@@ -1,0 +1,572 @@
+# CLAUDE.md：语料库元数据对齐到 MusicBrainz（交接文件）
+
+这份文件是从一段很长的聊天里整理出来的交接材料。新会话里的你没有那段聊天的记忆，请先完整读完这份文件，再列出项目目录核对现状，然后再动手。文中用三种标记区分可信度：
+- [已核对]：直接在用户的原始文件上统计出来的，或由用户的运行结果得到。
+- [报告]：来自用户提供的 composer_report.md，我没有在数据库里复核。
+- [未核对]：推测或别处听来的，使用前必须自己验证。
+
+---
+
+## 1. 项目目标
+
+用户在做博士论文的钢琴曲目语料库。要把三个来源表对齐到本地 MusicBrainz（MB）数据库，用 MB 作为权威来源补全作曲家与作品信息。
+
+用户要的是可审计，不是一次洗干净：
+- 每个值都要能追溯来源（MB 还是来源表自己的值）。
+- 没把握的匹配宁可留空，不要硬凑。
+- 来源表自带的值（如 GiantMIDI 的 nationality、birth、death）要原样保留，之后要和 MB 做对比（用户称为"打擂台"）。方法章节需要报告对齐的可靠性，所以覆盖率和精度都要有数字。
+
+三个来源表：IMSLP 钢琴独奏表、MAESTRO、GiantMIDI 的 full_music_pieces.tsv。
+
+---
+
+## 2. 与用户协作的规则（很重要）
+
+用户之前用别的 AI 做这件事，被反复坑过，原因是那个 AI 没有证据就下结论：编造"已经查看过你的本地文件"，把有问题的代码夸成"天衣无缝"，声称"没有数据错位"但用户眼前的表明明错位了。所以：
+
+1. 不要说"已完成""没问题""完美"，除非附上真实的运行输出或文件里的数字。
+2. 区分"我核对过"和"我推测"，用户习惯质疑不精确或没验证的说法，直接给证据。
+3. 用户主要靠 AI 写代码，不要假设他会读代码。每一步用通俗中文说明做了什么、结果意味着什么。
+4. 每个阶段的结果都要写进 out/ 下的文件（Markdown 或 CSV），因为之前的工具里用户看不到终端输出。写完后告诉用户文件路径。
+5. 默认用中文回复，技术名词保留英文。文字里不要用破折号（em dash）。
+6. 遇到文件内容、列名、数据库结构与本文描述不一致，停下来报告，不要猜。
+7. 不要把大文件整个读进对话（GiantMIDI 有 21 万行）。用脚本做汇总，只看汇总和少量样本。
+
+---
+
+## 3. 硬性规则
+
+1. raw/ 下的原始文件只读，永远不覆盖、不重命名、不删除。任何可能修改 raw/ 的命令，先问用户。
+2. 所有输出写到 out/，文件名固定。不要出现 _2、_3、final、clean 之类的后缀，需要改动就覆盖同名输出文件。
+3. 不要凭记忆写 MusicBrainz 的 link_type ID，也不要假设表结构。先查本地库，按名字取 id，并在脚本开头断言存在。
+4. 三个来源各自单独处理，保留各自的原始列，不用 pd.concat 强行合并。
+5. 分阶段写成独立脚本。每个阶段结束就停下来，汇报真实数字，等用户确认再进入下一阶段。
+6. 数据库连接信息在 stage1_composer_alignment.py 的 DB_CONFIG 里（本机 PostgreSQL，数据库 musicbrainz_db，schema 为 musicbrainz）。数据库密码暂时保留在 DB_CONFIG 里，用户决定不改成环境变量，上传代码到网上之前再处理。新脚本需要连接时从 stage1_composer_alignment.py 导入 DB_CONFIG，不要把密码再抄进新文件。数据库连接用完要显式 close()（psycopg2 的 with connection 不会关闭连接）。
+7. 年份写进 CSV 时必须是整数字符串，不能出现 "1810.0"（用户明确讨厌小数点）。
+
+---
+
+## 4. 项目目录与脚本现状
+
+先列目录，确认下面哪些文件真实存在，不要假设。以下是阶段 1d 修订完成时的清单 [已核对：2026-11-12 列目录]。
+
+**原始数据 raw/（只读）：**
+- imslp_piano_solo.csv
+- imslp_piano_solo_with_year.csv（不单独对齐，见第 5 节）
+- maestro-v3.0.0.csv（用户本地的文件名，脚本里就是这个名字；上传到聊天时被改成了 maestro-v3_0_0.csv）
+- full_music_pieces.tsv
+
+**人工决定 overrides/（用户的输入文件，脚本只读，永远不得覆盖）：**
+- composer_overrides.csv：作曲家层的人工决定，格式见第 8.4 节。1d 时新建，只有表头。之后经用户授权，分两次写入了 MAESTRO 的 28 条 set_roles，写入前的版本分别在 V1/out_stage1d_r2/ 和 V1/out_stage1d_r3/。
+
+**当前使用的脚本（项目根目录）：**
+- stage1_composer_alignment.py：阶段 1 作曲家层对齐，现行规则见第 8 节。可加 --overrides、--out-dir 做测试运行。
+- stage1d_summary.py：生成 out/stage1d_summary.md 和 out/composer_changes_1d.csv。只读，比较 V1/out_stage1c/、V1/out_stage1d/ 的备份和 out/ 的新结果。
+- stage1c_baseline.py、stage1c_summary.py：阶段 1c 用过的脚本，保留作记录。
+- stage2_title_parser.py、stage2_work_alignment.py：阶段 2 作品层对齐（目前只做 MAESTRO），规则和现状见第 10 节。输出是 out/ 下的 work_*.csv、maestro_aligned.csv、stage2_maestro_summary.md。计划在 out/stage2_plan.md。
+- overrides/work_overrides.csv：作品层的人工决定，只有表头。CLAUDE.md 在阶段 2 开工前的备份在 V1/stage2_pre/。
+
+**当前输出 out/（每次运行覆盖同名文件）：**
+- 阶段 1 脚本写的：
+  - composer_map_imslp.csv、composer_map_maestro.csv、composer_map_giantmidi.csv、composer_report.md
+  - composer_review_queue.csv、composer_review_queue_counts.csv、composer_overrides_log.csv
+  - composer_ambiguous_review.csv、composer_unmatched_candidates.csv、composer_artist_without_works_review.csv、composer_validation.csv
+  - maestro_composer_review.csv、maestro_composite_review.csv、maestro_composite_roles.csv
+- 摘要和记录：
+  - stage1c_summary.md、stage1c_baseline.csv、composer_changes_1c.csv：阶段 1c 的结果，不再更新。
+  - stage1d_summary.md、composer_changes_1d.csv：阶段 1d 及其修订，由 stage1d_summary.py 生成。
+  - stage1d_overrides_test_input.csv、stage1d_overrides_test_log.csv：overrides 机制的测试证据。
+
+**备份 V1/（不要修改）：**
+- V1/stage1_composer_alignment_stage1b.py、V1/out_stage1b/：阶段 1b 的脚本和输出（1c 开工前备份）。
+- V1/out_stage1c/：阶段 1c 的脚本、CLAUDE.md 和输出（1d 开工前备份）。
+- V1/out_stage1d/：阶段 1d 的脚本、CLAUDE.md 和输出（第一次修订前的备份）。
+- V1/out_stage1d_r2/：第一次修订后的脚本、CLAUDE.md、overrides 文件和输出（第二次修订前的备份）。
+- V1/out_stage1d_r3/：第二次修订后的脚本、CLAUDE.md、overrides 文件和输出（追加 Cziffra 一行之前的备份）。
+- V1/build_corpus_metadata_comparison.py、V1/musicbrainz_aligned_database_2.csv、V1/raw_combined_corpus.csv：更早的旧产物，来历不明，不要使用。
+
+**已淘汰，不要使用，也不要在其上修补（见第 9 节）：**
+- reshape_corpus.py：旧的"生成统一表"脚本。
+- align_musicbrainz.py：旧的作品对齐脚本（带 choose_work_match 和 token_set_ratio，由另一个 AI 写的）。
+- clean_mb_aligned_2.py：会把 *_mb_aligned.csv 原地改写。
+- out/ 里的旧产物：*_mb_aligned.csv（4 个）、*_corpus.csv（4 个）。用户对它们的来历有疑惑。不要在其上继续构建，也不要删除。
+
+**其他：**
+- musicbrainz-docker/：本地 MusicBrainz 数据库的 docker 配置。
+- __pycache__/：Python 缓存，其中 reshape_final_corpus.pyc 对应的 .py 已不存在。
+
+---
+
+## 5. 三个来源表的事实 [已核对]
+
+### A. imslp_piano_solo.csv
+- 54,203 行，编码 utf-8-sig，列：Work Title、Composer、Year、URL。
+- Composer 是 "姓, 名" 格式，等于 IMSLP 的作曲家分类页名，也等于 URL 末尾括号里的名字（解码后全部 54,203 行 100% 一致）。保持原样，不要翻转。共 10,492 个不同的作曲家，极度长尾：Simpson, Cameron Lee 一人 987 行，Liszt 约 349 行，Czerny 约 317 行。
+- 含非人名字符串：Anonymous、Various、以 " - Pseudonym" 结尾的（约 606 行的 Composer 不含逗号）。这些不参与匹配，标记 excluded_non_person。
+- Work Title 丢了作品号。URL 解码后去掉末尾 "(作曲家)" 得到的标题更完整，例如 Work Title "Mazurka" 对 URL 标题 "Mazurka, Op.131"。按粗略正则统计，URL 标题含作品号的约占 41%，Work Title 列只有约 2.8%，有约 20,777 行是 URL 里有作品号而 Work Title 没有。后续作品匹配一律用 URL 标题，记为 src_title。
+- Year 是混合文本，不是干净的创作年份：约 23,140 行纯四位年份；约 10,830 行是"年份加文字"，其中既有 "1768 ca."、"1882 (December 13)" 这类创作时间的修饰，也有 "1830 Mainz: Schott" 这类出版信息；约 2,632 行是 "1857-61"、"ca.1907"、"1825?"、"2001, revised 2005 & 2015" 之类；16,288 行为空。处理方式：原样保留为 src_year_raw，另派生 src_year_first（用 (?<!\d)(1\d{3}|20[0-2]\d)(?!\d) 取第一个合法年份）。它既不是创作年份也不是出版年份，不得作为 composition_year 的兜底。
+- imslp_piano_solo_with_year.csv 是上表中 Year 非空的子集：37,915 行，URL 与 Year 完全相同，不单独对齐，需要时从总表筛选。
+
+### B. maestro-v3.0.0.csv
+- 1,276 行，列：canonical_composer、canonical_title、split、year、midi_filename、audio_filename、duration。
+- year 是演奏年份（2004 到 2018），不是创作年份。改名为 performance_year，不得进入任何创作年份字段。
+- canonical_composer 是 "名 姓" 格式。其中 54 行（27 种字符串）形如 "A / B"，例如 "Johann Sebastian Bach / Ferruccio Busoni"。大多是"原作曲家 / 改编者"，但第一项不一定是原作曲家 [已核对：用户确认]：
+  - "Franz Liszt / Camille Saint-Saëns" 的 "Danse Macabre S555/R240" 是 Liszt 改编 Saint-Saëns。
+  - "Johann Christian Fischer / Wolfgang Amadeus Mozart" 是 Mozart 作的变奏曲，主题来自 Fischer。
+- **更正**：以前写的"拆成 composer_main 和 arranger，匹配用 composer_main（默认第一项）"已作废。现在不默认任何一项是原作曲家：角色只由用户在 overrides 里用 set_roles 指定；没有指定的字符串标为 roles_unresolved，这些行暂时没有作曲家。复核队列的 suggested_roles 列只是建议，不会自动应用。规则和数字见第 8 节。
+- 只有 856 个不同的 (composer, title) 组合（同一首被多位选手演奏），约 75% 的标题含作品号。canonical_composer 共 60 种：33 种是单个人名，27 种含 " / "。只出现一个 " / "，没有三个人的。
+
+### C. full_music_pieces.tsv
+- 213,556 行，tab 分隔，utf-8，列：surname、firstname、music、nationality、birth、death。
+- 作曲家 key = surname + ", " + firstname，与 IMSLP 分类页名同格式；IMSLP 的作曲家约 97% 能在 GiantMIDI 里精确对上。GiantMIDI 共 27,427 个不同作曲家，其中只有约 37% 在 IMSLP 钢琴独奏表里。
+- 每位作曲家最多 200 行（88 位恰好 200 行，没有超过的），所以这是封顶的列表，不是完整曲目。以后不能用行数代表曲目多寡。
+- nationality 约 51%、birth 和 death 约 49% 是字符串 "unknown"（不是空值）。自带的 nationality 不可靠：Chopin 的 127 行、Bach 的 200 行都标成 "British"。这些值原样保留为 src_nationality、src_birth、src_death，用于和 MB 对比，不作兜底，不删除。
+
+---
+
+## 6. MusicBrainz 的已知事实与陷阱
+
+- link_type 的真实 id [已核对：本地库，阶段 1c 的查询全文和结果在 out/stage1c_summary.md 第 2 节]：
+  - composer 168（artist→work）。55 也叫 composer，但它是 artist→release，不要混用。旧代码只按名字取，拿到 168 纯属运气。
+  - arranger 293（artist→work）。295 是 artist→release，297 是 artist→recording。
+  - artist 的 IMSLP 链接 754（artist→url），链接形如 .../wiki/Category:Liszt,_Franz。
+  - work 之间的 parts 281（work→work）。另一个 AI 说的 278 是错的。方向 [已核对：out/stage2_plan.md 第 1.2 节，用 Chopin Op. 35 和 Schubert D. 664 查过]：entity0 是整体，entity1 是部分，link_order 是乐章顺序。
+  - MB 的 work 上的 IMSLP 链接用的是 274 "download for free"（url→work），不是名为 IMSLP 的关系。
+  - instrument arranger 282（artist→work）[已核对]；orchestrator 164（artist→work）[已核对]。
+  - 脚本里一律按 (name, entity_type0, entity_type1) 查 id 并断言唯一，不要写死数字。
+- MB 的 work 上的 IMSLP 链接 [已核对：out/stage1c_summary.md 第 12 节]：l_url_work 里含 imslp.org 的有 21,349 条，规范化后 20,243 个不同 URL。与 raw/imslp_piano_solo.csv 的 URL 列用同一规范化函数（scheme 和 host 小写、percent 解码、下划线换空格、去掉 # 片段和末尾斜杠）比较，交集是 2,891 个 URL，覆盖 2,891/54,203 行（5.33%），对应 2,989 个 MB work，其中 70 个 URL 连到不止一个 work。阶段 2 里它只能作为一部分作品的精确连接，大部分作品仍要靠作品号等规则。
+- IMSLP 的 Composer 可能是改编者 [已核对：同上]：交集里有 2,870 行可比（阶段 1 有匹配，MB 作品也有 composer 关系），其中 2,841 行一致，29 行不一致。不一致的 29 行里：
+  - 26 行是改编关系：MB 的 composer 是原作者，IMSLP 的 Composer 在 MB 里是 arranger（12 行）、instrument arranger（13 行）或两者都是（1 行）。例如 Liszt 改编的 Schubert 艺术歌曲。
+  - 另外 1 行是 previous attribution，1 行是 publishing，1 行是 MB 重复条目造成的平手（Fisher, Leander）。
+  
+  所以阶段 2 的候选作品池必须同时包含该作曲家作为 composer、arranger、instrument arranger 的作品；语料库层要区分 composer 和 arranger，或至少有 is_arrangement 标记。
+- MB 的 artist 没有国籍字段，只有 area 和 begin_area。所以输出列叫 mb_area 和 mb_birth_place，不要叫 nationality。
+- MB 的 work 没有日期字段，创作年份只能来自 composer 关系上的起止日期，缺失本来就很多。
+- MB 的名字里有特殊的连字符 [已核对]：Rimsky-Korsakov、Rameau 的 MB 名字中间是 U+2010。规范化统一连字符后，MAESTRO 的 Jean-Philippe Rameau 已经命中。
+- "Albert, Charles d'" 没命中的真实原因 [已核对]：MB 里这个人叫 "Charles d'Albert"，用的是 ASCII 撇号。问题出在把"姓, 名"翻转时多了一个空格，变成 "Charles d' Albert"。之前"弯撇号"的推测不成立。
+- 规范化函数的现状：统一 5 种连字符和 3 种撇号；翻转"姓, 名"时，如果名字部分以撇号结尾就不加空格；21 个断言测试全部通过。用户决定不再追加规范化规则。已知副作用：NFKD 会把西里尔字母 "й" 变成 "и"。来源和 MB 两侧用的是同一个函数，所以不影响匹配。
+- 许多俄语作曲家的 mb_name 是西里尔字母，Chopin 是 "Fryderyk Chopin"（来源里写 "Frédéric Chopin"）。不能把 mb_name 当显示名，以 mb_gid 作键，显示名用 mb_name_latin，取值顺序见第 8 节。
+- MB 里有同一个人的重复条目 [已核对]：生卒年完全相同、名字写法不同。例如 "Leander Fischer" 和 "Leander Fisher"（都是 1850-）、"Jan Nepomuk Vent" 和 "Johann Went"（都是 1745-1801）、"Jan Václav Stich" 和 "Giovanni Punto"（本名和艺名）。这是第 8 节平手规则的依据。
+- 同名不同人很常见 [已核对]：
+  - "Roberts, John" 在 MB 里有 1807-1876 和 1944-2025 两位。
+  - "Miller, Steve" 的候选里有一位 1943 年生的摇滚乐手（68 个作品）。
+  - IMSLP 的 "Cummings, Robert" 经 alias 配到了 Rob Zombie。
+  
+  所以候选不是同一个人时，不自动选。
+- imslp_url（精确 URL 键）比名字匹配更可靠：它能连上 MB 里拼写有出入的名字，例如 "Guglielmi, Pietro Alessandro" 对 MB 的 "Pietro Alessandro Gugliemi"，"Ryazanov, Pyotr" 对 "Pyotr Ryananov"。
+- 只按名字匹配时，候选 artist 必须在 composer 关系下至少有一个作品，否则容易匹配到同名歌手。imslp_url 是精确键，不需要这个限制。
+
+---
+
+## 7. 阶段进度与结果快照
+
+### 阶段 0：检查
+用户没有保存输出，作废。内容并入阶段 1c。
+
+### 阶段 1：作曲家层对齐
+匹配顺序（取第一个有候选的步骤，记录 method 和 match_step，不使用模糊匹配）：
+1. imslp_url（IMSLP 和 GiantMIDI）：MB 的 artist 到 URL 的 IMSLP 关系，取 URL 里 "Category:" 之后的部分，做 URL 解码并把下划线换成空格，与来源 key 精确比较。
+2. sort_name：来源 key 与 artist.sort_name 比较（仅 "姓, 名" 形式）。
+3. name：来源 key 若含逗号则翻转成 "名 姓"，再与 artist.name 比较；不含逗号的直接比较（MAESTRO）。
+4. alias：同样对 artist_alias 的 name 和 sort_name 比较。
+比较前统一规范化：NFKD 去音符、casefold、合并空格，再统一连字符、撇号和几个不可分解的字母（见第 6 节）。某一步出现多个候选时，按第 8 节的平手规则处理（阶段 1d 起取代"选 composer 作品数最多的"）。
+
+来源 key：
+- IMSLP：Composer 原样。
+- GiantMIDI："姓, 名"。
+- MAESTRO：不含 " / " 的 canonical_composer 原样；含 " / " 的，用 set_roles 指定的 composer_main，没有指定就是 roles_unresolved。
+
+阶段 1b、1c、1d 都已完成：1c 的 10 项结果在 out/stage1c_summary.md，1d 的结果在 out/stage1d_summary.md。
+
+### 第二版报告（阶段 1b）的结果 [报告]（历史记录，已被下面 1c、1d 的快照取代）
+
+| 来源 | 作曲家数 | 命中数 | 行加权覆盖率（排除项不计入分母） | 第一版覆盖率 |
+|---|---|---|---|---|
+| IMSLP | 10,492 | 2,951 | 26,068/53,825 (48.43%) | 40.52% |
+| MAESTRO | 43 | 42 | 1,275/1,276 (99.92%) | 92.63% |
+| GiantMIDI | 27,427 | 8,065 | 126,614/212,614 (59.55%) | 52.57% |
+
+- IMSLP 排除 7 个作曲家、378 行；GiantMIDI 排除 41 个作曲家、942 行。
+- IMSLP method：alias 48，imslp_url 2,272，imslp_url_ambiguous 7，name 32，name_ambiguous 1，sort_name 568，sort_name_ambiguous 23，unmatched 7,534。
+- GiantMIDI method：alias 153，alias_ambiguous 2，imslp_url 5,908，imslp_url_ambiguous 24，name 84，sort_name 1,816，sort_name_ambiguous 78，unmatched 19,321。
+- MAESTRO method：alias 10，name 31，name_ambiguous 1，unmatched 1（仅 Jean-Philippe Rameau，1 行，只差标点的候选）。
+- 按作曲家 n_rows 分层命中率：
+  - IMSLP：1 行 18.72%，2 到 9 行 32.89%，10 到 99 行 55.18%，100 行以上 67.57%。
+  - GiantMIDI：1 行 14.58%，2 到 9 行 32.45%，10 到 99 行 61.11%，100 行以上 74.74%。
+- 未命中前 50 名的原因：IMSLP 里 45 个 no_artist（MB 里根本没有这个名字）、4 个 artist_without_works、1 个只差标点的候选；GiantMIDI 里 45 个 no_artist、5 个 artist_without_works。所以未命中大部分是 MB 本身没有这个人（多为当代、拉美、法国沙龙作曲家），不是代码问题，不要追求 100%。全表各类原因的总数尚未统计。
+- 精度尚未验证。随机抽样里命中但没有生卒年的：IMSLP 样本 3/30（Davis, Frank M.、Langey, Otto、Durand, Lucien），GiantMIDI 样本 4/30（Nelson, Jack、Guillemant, Benoît、Breuer, Ernest、Greene, Edwin）。常见名字加无日期，最容易误配。
+- artist_without_works（例如 Allard, Michel 92 行、Barradas, Carmen 87 行）不要自动采用，同名可能是另一个人。
+- 日期缺失本身是 MB 的问题，不代表匹配错误，但需要人工核对。
+
+### 阶段 1c 结果快照 [已核对：out/stage1c_summary.md]
+- 覆盖率（行加权，排除项不计入分母）：IMSLP 26,130/53,825（48.55%），MAESTRO 1,276/1,276（100%），GiantMIDI 126,710/212,614（59.60%）。
+- no_artist（MB 里根本没有这个名字，不是代码问题）：IMSLP 6,881 个 key、25,178 行；GiantMIDI 17,149 个 key、75,178 行。不要追求 100%。
+- 规范化修复只新增了 9 个命中（IMSLP 3、MAESTRO 1、GiantMIDI 5），没有丢失任何命中。
+- 精度证据：
+  - GiantMIDI 有自带生卒年可比的 4,826 个作曲家里，84.27% 与 MB 完全相等，1.70% 相差 1 年以内，10.86% 不一致。不一致中排在前面的多半是 GiantMIDI 自带年份错了，例如 Byrd 标成 1623-2013。
+  - IMSLP 的 URL 交集中可比的 2,870 行里，2,841 行作曲家一致（见第 6 节）。
+
+### 阶段 1d 结果快照（修订前，已被下面"修订后"取代）[已核对：V1/out_stage1d/stage1d_summary.md]
+
+| 来源 | 高置信度 | 低：alias_unverified | 低：只有 year_conflict | 合计（高加低） |
+|---|---|---|---|---|
+| IMSLP | 25,883/53,825（48.09%） | 21 个 key、122 行 | 12 个 key、64 行 | 26,069（48.43%） |
+| MAESTRO | 1,222/1,276（95.77%） | 0 | 0 | 1,222（95.77%） |
+| GiantMIDI | 125,703/212,614（59.12%） | 57 个 key、357 行 | 17 个 key、137 行 | 126,197（59.35%） |
+
+与 1c 的差别：
+- 丢失命中 119 个、588 行，全部来自两条新规则：
+  - 候选不是同一个人的 ambiguous 改为留空：IMSLP 24 个，GiantMIDI 85 个。
+  - MAESTRO 里有 10 个作曲家只作为 " / " 字符串的第一项出现（14 行），现在等 set_roles。
+- mb_gid 变化 2 个：Agostini, Paolo 和 Went, Johann。都是同一人的重复条目，作品数相同，改为选 id 小的那个。
+- method 变了但 gid 没变的 107 个：alias 降级 78 个，年份冲突标记 29 个。
+- 没有自动解释不了的变化。
+- MAESTRO 少掉的 54 行是 27 个 " / " 字符串的行，用户用 set_roles 指定后就会恢复。
+
+复核队列（只收 n_rows >= 10，例外见第 8 节）共 379 个 key：
+
+| category | key 数 |
+|---|---|
+| ambiguous_unresolved | 12 |
+| year_conflict | 9 |
+| alias_unverified | 8 |
+| ambiguous_picked | 6 |
+| no_dates_name_match | 52 |
+| name_mismatch_candidate | 11 |
+| artist_without_works | 254 |
+| maestro_composite | 27 |
+
+overrides 应用 0 条（文件只有表头）。
+
+### 阶段 1d 第一次修订后的结果快照（已被下面的第二次修订取代）[已核对：out/stage1d_summary.md 第 0B 节]
+
+修订内容：用户确认 1d 后，alias 的核实改为"实际比对过且一致"，复核队列加了 suggested_roles 列（见第 8 节）。其他规则不变。
+
+| 来源 | 高置信度 | 低：alias_unverified | 低：只有 year_conflict | 合计（高加低，修订前后不变） |
+|---|---|---|---|---|
+| IMSLP | 25,905/53,825（48.13%） | 24 个 key、100 行 | 12 个 key、64 行 | 26,069（48.43%） |
+| MAESTRO | 1,222/1,276（95.77%） | 0 | 0 | 1,222（95.77%） |
+| GiantMIDI | 125,539/212,614（59.05%） | 106 个 key、521 行 | 17 个 key、137 行 | 126,197（59.35%） |
+
+alias 核实结果：
+- IMSLP：alias 命中 48 个，verified 从 27 个变成 24 个。
+- GiantMIDI：alias 命中 154 个，verified 从 97 个变成 48 个。
+- 核实状态变了的共 62 个：
+  - 57 个从 verified 变成 unverified：56 个是因为来源没有年份，1 个是比对后不一致。
+  - 5 个从 unverified 变成 verified：MB 只有一个年份，但比对过且一致。
+- GiantMIDI 的 48 个 verified 里，47 个所有可比年份都相差不超过 1 年。
+
+复核队列：共 380 个 key，比修订前多 1 个（alias_unverified 从 8 个变成 9 个）。
+
+MAESTRO 的 suggested_roles：27 个字符串里，10 个有建议，1 个不同标题互相矛盾（Johann Sebastian Bach / Franz Liszt），16 个无法判断。用户给的两个已知反例，规则得出的建议都和用户的结论一致。
+
+### 阶段 1d 第二次修订（现行）的结果快照 [已核对：out/stage1d_summary.md 第 0A 节]
+
+修订内容：
+- GiantMIDI 的 alias 核实收紧为每对年份相差不超过 1 年。
+- set_roles 支持按 canonical_title 按行指定。
+- 用户授权写入 27 条 set_roles：25 条整体规则，加 "Johann Sebastian Bach / Franz Liszt" 的 2 条按行规则。
+
+结果：
+- alias verified：IMSLP 24 个不变；GiantMIDI 从 48 个变成 47 个。唯一变化的是 Grudencz, Petrus Wilhelmi de：来源生年 1392，MB 生年 1400。
+- overrides：27 条全部应用，0 条 not_applied，一共命中 53 行。
+- MAESTRO 覆盖率：从 1,222/1,276（95.77%）升到 1,275/1,276（99.92%）。缺的 1 行是 "Sergei Rachmaninoff / György Cziffra" 的 'Flight of B.B.'，标题像 Rimsky-Korsakov 的《野蜂飞舞》，MAESTRO 的标注可能有误，用户看过标题再决定，暂不写 set_roles。
+- 复核队列：从 380 个 key 降到 354 个（maestro_composite 从 27 个降到 1 个）。
+- 其他来源的覆盖率不变。
+
+---
+
+## 8. 现行规则（阶段 1d）与当前状态
+
+### 8.1 当前状态
+- 阶段 1c、1d 已完成，1d 按用户确认做过一次修订。结果分别在 out/stage1c_summary.md 和 out/stage1d_summary.md（修订内容在第 0 节）。8.6 的解释用户已全部确认。
+- 等用户做的事：
+  1. 看 out/composer_review_queue.csv，把决定写进 overrides/composer_overrides.csv。
+  2. MAESTRO 的 " / " 字符串：27 个全部由用户写好 set_roles（共 28 条，其中 "Johann Sebastian Bach / Franz Liszt" 是 2 条按行规则）。MAESTRO 覆盖率 1,276/1,276（100%），全部是高置信度 [已核对：out/stage1d_summary.md 第 0A.3 节]。
+     - "Sergei Rachmaninoff / György Cziffra" 的 'Flight of B.B.'：用户判断 MAESTRO 的标注可能有误。这首是 Cziffra 改编 Rimsky-Korsakov 的《野蜂飞舞》，所以 composer_main = Nikolai Rimsky-Korsakov，arranger = György Cziffra。composer_main 不是字符串里的人名，规则允许，日志里标 composer_not_in_string。
+- 阶段 1 已结束（用户 2026-11-12 宣布）。下一步是阶段 2 的计划，见 out/stage2_plan.md 和第 10 节。
+- 下一步见第 11 节。不要重做 1c 或 1d，用户确认之前不要进入阶段 2。
+
+### 8.2 自动规则（stage1_composer_alignment.py，参数常量在文件开头）
+
+**平手规则**：某一步匹配出多个候选时：
+- 候选的 MB 生卒年完全相同（且不是都为空）：视为 MB 里同一人的重复条目，做确定性选择，先选 composer 作品数多的，再选 mb_artist_id 小的。method 保持 *_ambiguous，resolution = picked_duplicate，其余候选的 gid 写进 alt_mb_gids（分号分隔）。
+- 否则（候选是不同的人）：method = ambiguous_unresolved，resolution = unresolved，mb_ 列留空，全部候选的 gid 写进 alt_mb_gids，并进复核队列。
+- 例外：MAESTRO 的 Johann Strauss 保持 1c 的选择，即作品数最多的 1825-1899 那位（resolution = picked_exception）。脚本断言这个人的生卒年必须是 1825-1899，否则停止运行。它同时进复核队列，由用户确认。
+
+**alias 降级**（1d 修订后的定义，用户已确认）：IMSLP 和 GiantMIDI 的 alias 命中一律标 alias_unverified，除非"实际比对过且一致"。verified 要同时满足：
+- 来源有年份；
+- MB 至少有一个年份；
+- 所有能比对的年份都不冲突：
+  - GiantMIDI 比生年和卒年，每一对相差不超过 1 年（第二次修订时由用户确认；第一次修订时是 10 年）。这和年份冲突标记的 > 10 是两条不同用途的规则，不要合并。
+  - IMSLP 要求该作曲家每一个 src_year_first 都落在 MB 生年 + 5 到卒年 + 10 之间。MB 卒年为空就只看下限，生年为空就只看上限。
+
+来源没有年份，或 MB 没有年份，都算无法比对，保持 alias_unverified。
+- alias_unverified 的行：confidence = low，usable_for_corpus = no，mb_ 列保留。
+- alias_check 列记录核实结果，共 5 种值：
+  - verified：实际比对过且一致；
+  - unverified_no_mb_dates：MB 没有任何年份；
+  - unverified_no_src_years：来源没有年份；
+  - unverified_not_comparable：两边年份对不上同一项；
+  - unverified_conflict：比对后不一致。
+- 修订前用过的旧值 verified_checked、verified_no_src_years、unverified_year_conflict 已不再使用。修订前的 unverified_no_mb_dates 含义是"MB 生卒年不全"，和现在的含义不同。
+- alias_check 与 method 后缀 _year_conflict 是两条独立的规则。
+- MAESTRO 的 alias 不变。
+- 例：Alexander, Robert → Salis（IMSLP 61 行加 GiantMIDI 95 行）。
+
+**年份冲突只标记，不自动拒绝**：只检查非 URL 匹配（sort_name、name、alias 及它们的 *_ambiguous）；imslp_url 和 imslp_url_ambiguous 不受影响。
+- GiantMIDI：来源与 MB 的生年、卒年都相差超过 10 年（> 10）。
+- IMSLP：src_year_first < mb_birth_year + 5 的行，占该作曲家有年份行的 30% 以上。
+- 命中的 method 加后缀 _year_conflict，例如 sort_name_year_conflict、alias_unverified_year_conflict。
+
+**confidence 和 usable_for_corpus**：
+- confidence：high 是正常命中；low 是 alias_unverified 或 *_year_conflict；manual 是 overrides 决定的；没有 mb_gid 的为空。
+- 语料库层生成作曲家属性时，只能用 usable_for_corpus = yes 的行。alias_unverified 是 no；year_conflict 只标记，所以仍是 yes。
+
+**MAESTRO 的 " / "**：不再默认第一项是原作曲家。这一条更正了第 5 节 B 里"拆成 composer_main 和 arranger，匹配用 composer_main"的做法。
+- 没有 set_roles 的字符串，method = roles_unresolved，这些行暂时没有作曲家。
+- 两边的人名仍分别在 MB 里匹配，结果在 maestro_composite_review.csv 和 maestro_composer_review.csv。
+- 已知反例：Franz Liszt / Camille Saint-Saëns 的 "Danse Macabre S555/R240" 是 Liszt 改编 Saint-Saëns；Johann Christian Fischer / Wolfgang Amadeus Mozart 是 Mozart 作的变奏曲。
+
+**mb_name_latin 的取值顺序**：en 主别名 → mb_name（若已是拉丁字母）→ 其他 locale 的拉丁别名（只在 mb_name 不是拉丁字母时用，主别名优先）→ sort_name 翻转。取值来源写在 mb_name_latin_source。以前按 locale 字母序会取到 "Liszt Ferenc"（hu）、"Nikolo Paganīni"（lv）、"Antoni Soler"（ca）、"Georges Enesco"（fr），已经修正。
+
+**name_mismatch_candidate**：不自动采用；候选 composer 作品数 >= 10 的进复核队列。不再追加规范化规则。
+
+### 8.3 复核队列 out/composer_review_queue.csv
+- 每个候选一行，同一个 key 的候选排在一起，按 n_rows 降序。
+- 列：source、source_key、n_rows、category、other_flags、method、src_years、n_candidates、candidate_no、is_current_pick、mb_gid、mb_name、mb_sort_name、mb_birth_year、mb_death_year、mb_area、n_composer_works、context、suggested_roles、decision、chosen_mb_gid、note。
+- decision 和 chosen_mb_gid 留空，由用户填写。
+- suggested_roles 和 note 只对 maestro_composite 有内容：
+  - suggested_roles 是建议的角色，格式为 "composer_main=...; arranger=..."。只作建议，不自动应用。
+  - note 写建议的依据。
+  - 其他类别的 note 留空。
+- suggested_roles 的规则：
+  - 看编号归谁：S.、R. 属于 Liszt，BV 属于 Busoni，出现就说明这一版是他们做的；BWV、K.、D. 等属于原作者的目录。Op. 不用。
+  - 看人名在标题里的位置：by、after、from、on、's 表示素材来源；"X edition" 表示 X 做的版本。
+  - 看作品类型：有 Variations、Fantasia、Paraphrase、super 这类词，按基于别人主题的新作品处理，composer_main 是做这一版的人，arranger 空；否则按改编处理。
+  - 判断不出来，或同一字符串的不同标题互相矛盾，就留空。
+- category 有 8 种：ambiguous_unresolved、year_conflict、alias_unverified、ambiguous_picked、no_dates_name_match、name_mismatch_candidate、artist_without_works、maestro_composite。最后一种是 1d 为 MAESTRO 的 " / " 字符串新加的。
+- 一个 key 只出现在一个主类别下，按上面的顺序决定优先级，其他类别写进 other_flags。
+- 只收 n_rows >= 10 的 key。三类例外不限行数：候选作品数 >= 10 的 name_mismatch_candidate、MAESTRO 的 27 个 " / " 字符串、Johann Strauss。
+- 各类别的总数（包括不限行数的全部）在 out/composer_review_queue_counts.csv 和 stage1d_summary.md 第 4 节。
+- 队列文件每次运行都会被覆盖，决定不要填在队列里，要写进 overrides。
+
+### 8.4 overrides 机制：overrides/composer_overrides.csv
+
+**文件**：
+- 位置在项目根目录的 overrides/，与 raw/、out/ 并列。
+- 这是用户的输入文件。脚本每次运行都读它，永远不得覆盖或重写。文件不存在就当空文件。
+- 写入记录（Claude 只在用户每次明确授权时写这个文件）：
+  - 1d：新建，只有表头。
+  - 第二次修订：加了 canonical_title 列，写入 27 条 MAESTRO set_roles，写入前的版本在 V1/out_stage1d_r2/。
+  - 之后：追加 Cziffra 一行，追加前的版本在 V1/out_stage1d_r3/。
+- composer_main 可以不是字符串里的人名（照常去 MB 匹配），日志里会标 composer_not_in_string。
+- 列：source（IMSLP、MAESTRO、GiantMIDI，大小写不限）、source_key、decision、mb_gid、composer_main、arranger、canonical_title（可选）、note。
+- 读取时会把文字统一成 NFC 形式，所以从别处粘贴来的带音符字母也能精确匹配。
+- 要用 Excel 另存为"CSV UTF-8（逗号分隔）"，否则脚本会停下来提示编码问题。
+
+**decision 的四种取值**：
+- accept：接受自动结果，method = override_accept，confidence = manual。建议同时填 mb_gid：如果它和当次的自动结果不一致，这条就不应用，防止自动结果变了还被默认接受。
+- reject：mb_ 列清空，method = override_reject。
+- use_gid：指定一个 MB artist，method = override_use_gid。mb_gid 必填，而且必须在 MB 里存在。
+- set_roles：只用于 MAESTRO 含 " / " 的 canonical_composer，source_key 填整个字符串。composer_main 必填，arranger 可以空。
+  - 按行指定：填了 canonical_title 的 set_roles 只作用于该字符串下标题完全相同的行，并且优先于同一字符串的整体 set_roles。没填的作用于整个字符串里没被按行规则覆盖的行。
+  - 日志的 rows_matched 列记录每条 set_roles 实际作用的行数。按行规则命中 0 行（例如标题对不上）记为 not_applied，原因里列出该字符串现有的标题。
+  - canonical_title 只用于 set_roles。用在其他决定上会被记为 not_applied。
+  - 判断"同一个 key 有多条记录"时，按 source、source_key、canonical_title 三项一起判断。
+  - 每个"字符串加标题"最终的角色写在 out/maestro_composite_roles.csv。
+  - 角色原则（用户定的）：忠实改编，原作曲家是 composer_main，改编者是 arranger；基于他人主题的新作品（变奏、幻想、Paraphrase、Sonatina 等），做这一版的人是 composer_main，arranger 留空，note 写主题来源。
+
+**应用规则**：
+- decision 优先于所有自动规则。
+- 地图里的 auto_method、auto_mb_gid 保留自动规则的原结果；override_decision、override_note 记录人工决定。
+- 已经人工决定的 key 不再进复核队列。
+
+**日志**：每条记录的处理结果（applied 或 not_applied，以及原因）写在 out/composer_overrides_log.csv。以下情况都不应用，并写明原因：
+- source 或 decision 无法识别；
+- source_key 为空；
+- 同一个 key 有多条记录；
+- gid 在 MB 里不存在；
+- accept 没有可接受的对象；
+- set_roles 用错了地方；
+- key 在该来源里找不到。
+
+这套机制在 1d 用 15 条测试记录验证过，证据在 out/stage1d_overrides_test_input.csv 和 out/stage1d_overrides_test_log.csv。
+
+### 8.5 输出文件与脚本
+
+阶段 1 脚本的输出（每次运行覆盖同名文件）：
+- composer_map_imslp.csv、composer_map_maestro.csv、composer_map_giantmidi.csv：每个来源 key 一行。1d 新增的列：
+  - confidence、usable_for_corpus、match_step、resolution、alt_mb_gids、alias_check；
+  - auto_method、auto_mb_gid、override_decision、override_note；
+  - src_birth、src_death（GiantMIDI）；
+  - src_year_first_min、src_year_first_max、src_share_before_birth_plus_5（IMSLP）。
+- composer_review_queue.csv、composer_review_queue_counts.csv、composer_overrides_log.csv。
+- composer_ambiguous_review.csv：所有多候选 key 的全部候选。
+- composer_unmatched_candidates.csv、composer_artist_without_works_review.csv、composer_validation.csv。
+- maestro_composer_review.csv：每个人名一行，含它在各位置出现的行数。
+- maestro_composite_review.csv：27 个字符串，每个一行：角色状态（override、override_by_title、partial、unresolved）、两边人名各自的匹配。
+- maestro_composite_roles.csv：每个"字符串加标题"一行，记录最终的 composer_main、arranger，以及来自哪条 override 和它的 note。
+- composer_report.md。
+
+运行方式：
+- 正式运行：python stage1_composer_alignment.py。
+- 测试运行：用 --overrides 和 --out-dir 指向别的文件和目录，不碰正式结果。
+
+其他脚本和备份：
+- 摘要脚本：stage1c_summary.py、stage1d_summary.py。只读，比较备份和新结果。
+- 备份：V1/out_stage1b/、V1/out_stage1c/。
+
+### 8.6 实现时的解释（全部已由用户确认；第 2、3 条按用户的决定改了规则）
+1. 候选生卒年都为空时，按"不同的人"处理（20 个 key）。已确认。
+2. alias 的核实：原来的实现（MB 生卒年都非空即可，来源没有年份按"不冲突"）被用户否决，改为 8.2 里"实际比对过且一致"的定义。
+3. 用户已确认：冲突标记用 > 10，alias 核实用 <= 1。
+4. no_dates_name_match 也算上了 sort_name 命中，比 1c 的口径宽。
+5. 队列的行数门槛有 8.3 里说的三类例外。
+
+### 8.7 阶段 1c 的任务清单（已完成，保留作记录）
+
+当时的要求：所有结果写进 out/stage1c_summary.md，先读 stage1_composer_alignment.py 当前版本，逐项核对哪些已经做了，只补没做的。
+
+1. 规范化函数（来源和 MB 两侧必须用同一个函数）：
+   - 连字符和破折号变体（U+2010、U+2011、U+2012、U+2013、U+2212）统一为 ASCII "-"。
+   - 弯引号和类似撇号（U+2019、U+2018、U+02BC）统一为 ASCII "'"。
+   - 对不可分解的字母替换：ø→o、ł→l、đ→d、ð→d、þ→th、æ→ae、œ→oe、ß→ss。
+   - 写至少 10 个断言测试，必须包含："Jean-Philippe Rameau" 与 "Jean‐Philippe Rameau"（U+2010）规范化后相等；"Charles d'Albert" 与 "Charles d’Albert" 相等。在摘要里写明是否通过。
+   - 改完后重跑阶段 1，更新 out/composer_map_*.csv 和 out/composer_report.md。
+2. link_type 不写死：脚本开头按名字查询并断言存在。把这条查询的完整结果写进摘要：
+   SELECT id, name, entity_type0, entity_type1, link_phrase FROM musicbrainz.link_type WHERE name IN ('IMSLP','composer','arranger') OR (entity_type0='work' AND entity_type1='work') OR (entity_type0='url' AND entity_type1='work') OR (entity_type0='artist' AND entity_type1='url');
+3. imslp_url 这条路不要求 artist 在 composer 关系下有作品；基于名字的三种匹配仍要求。输出里新增列 n_composer_works（可以为 0）。
+4. 非人名排除对三个来源都生效：Anonymous、Various、Traditional、以 " - Pseudonym" 结尾、以 "Folk Songs," 开头。列出所有被排除的 key 和行数。被排除的不计入覆盖率分母。
+5. 摘要里每个来源一节：
+   a. 重跑前后对比表（命中作曲家数、行加权覆盖率）。
+   b. unmatched_reason 每一类（no_artist、artist_without_works、name_mismatch_candidate）的 key 数和行数。
+   c. method 数量与所有 *_ambiguous 的数量；输出 out/composer_ambiguous_review.csv（所有候选的 mb_gid、name、sort_name、生卒年、composer 作品数）；摘要里附随机 20 个。
+   d. 精度校验：
+      - GiantMIDI：已命中且 src_birth、src_death 不是 "unknown" 的作曲家，比较其与 mb_birth_year、mb_death_year，统计 相等 / 相差 1 年以内 / 不一致，列出不一致的前 30 个（source_key、src 生卒、mb 生卒、method）。
+      - IMSLP：已命中且 mb_birth_year 非空的作曲家，找出 src_year_first 小于 mb_birth_year + 5 的行数占比超过 30% 的作曲家，全部列出。
+      - 三个来源：method 是 name、alias 或 *_ambiguous 且 mb 生卒年都为空的 key，给总数并列出前 50。
+   e. 重跑后仍是"只差标点的候选"的前 30 个，及其候选 MB 名字（用 repr() 原样输出，方便看字符码位）。
+6. 输出 out/composer_artist_without_works_review.csv：对每个 artist_without_works 的 key，列出同名 MB artist（mb_gid、name、生卒年、mb_area）、该作曲家在来源里的行数，以及来源里该作曲家所有 src_year_first 的最小值和最大值（没有该列的来源留空）。只供用户人工判断，不要自动采用。
+7. MAESTRO 复核：maestro_composer_review.csv 增加 example_title 和 title_count 列。对所有含 " / " 的字符串，另输出 out/maestro_composite_review.csv，列：canonical_composer、composer_main 的 mb_name、arranger 的 mb_name、各自的 method、三个不同的 canonical_title 示例。不要自动决定谁是原作曲家。
+8. 输出里 mb_name 保持 MB 原样，另加 mb_name_latin：优先取 artist_alias 里拉丁字母的主要别名（先核对 artist_alias 的 locale、primary_for_locale 列），没有就用 sort_name 翻转后的形式。后续不要用 mb_name 作显示名。
+9. 年份列写成整数字符串，写出后随机打开 10 行验证没有 "1810.0"。
+10. MB 里的 IMSLP 链接统计：
+    a. 含 imslp.org 的 URL 总数，分别统计挂在 artist（l_artist_url）和 work（l_url_work）上的条数，按 link_type 名称分组，各给 5 个示例 URL。
+    b. 把 MB 中挂在 work 上的 imslp.org URL 规范化（小写 scheme 和 host，percent 解码，下划线换成空格，去掉末尾斜杠和 # 片段），与 raw/imslp_piano_solo.csv 的 URL 列用同一个规范化函数处理，统计两边交集的数量，给出 10 个交集示例（MB work gid、URL、work 名称）。这个数字决定阶段 2 怎么设计，务必认真做。
+
+---
+
+## 9. 已淘汰的做法（不要重复）
+
+旧的 reshape_corpus.py 的问题：
+- 用 "Year"/"year" 兜底 composition_year：MAESTRO 的 year 是演奏年份（2004 到 2018），会让肖邦、贝多芬的作品显示成 2008 年创作。
+- extract_year 的正则 (\d{4}) 没有边界和范围，板号之类的四位数字会被当成年份。
+- 没有任何来源标记：composer 和 work_title 是"MB 优先，否则原值"，原始值、MB 的 id、匹配方式和分数都没带出来。一旦作品匹配错了，正确的原始曲名会被错的 MB 曲名盖掉，事后无从发现。也没有 source 列。GiantMIDI 自带的 nationality、birth、death 被丢掉了。
+- glob("*mb_aligned*.csv") 会把 _mb_aligned_2.csv、_3.csv 也抓进来，输出名被剥成同一个 _corpus.csv，排序靠后的悄悄覆盖前面的。
+- payload 列不存在时被静默丢弃，不报错。
+- 作曲家层的信息（国籍、生卒年）绑在作品匹配上：作品没匹配上，连已经认出的作曲家信息也一起丢了。新设计把作曲家层和作品层拆开。
+
+旧的作品对齐脚本的问题：
+- 作曲家靠 name IN (...) 精确匹配；古典音乐最硬的匹配键（作品号、编号）没用上；用的是丢了作品号的 Work Title。
+- 用 token_set_ratio > 85 做作品标题匹配：只要一方的词是另一方的子集就给满分。实测："Piano Sonata No. 1" 对 "Piano Sonata No. 10 in G major, Op. 14 No. 2" 得 94，对 "Piano Sonata No. 1 in F minor, Op. 2 No. 1" 得 100，"Iberia, Book I" 对 "Iberia: Book II" 得 96。不要再用 token_set_ratio 做作品匹配。
+- 用 titles.index(...) 取第一个同名项，MB 里同名作品很多，会取错。
+- 乐章通过 UNION 展开，并让子乐章直接继承父作品的年份，这不是它自己的年份。
+
+---
+
+## 10. 后续阶段的设计（现在不要做，等用户确认阶段 1d 的结果并处理复核队列）
+
+### 总体结构（已采用）
+两层，永不覆盖：
+- 对齐层：每个来源一张表，保留原列，加 mb_ 列、匹配方式、分数、MB id；没对上就留空并标 none。
+- 语料库层：由对齐层按规则生成统一标准列，每个字段带 origin 标记（mb 或 source）。原始列不删，用 src_ 前缀放在标准列之后。
+
+标准列：composer、work_title、nationality（见下）、birth_place、birth_year、death_year、composition_year。
+附加列：source（imslp_piano_solo / maestro / giantmidi）、composer_origin、work_title_origin、mb_gid 等 id、src_composer、src_work_title（IMSLP 用 URL 标题）、src_nationality、src_birth_year、src_death_year（GiantMIDI）、src_year_raw 和 src_year_first（IMSLP）、performance_year（MAESTRO）。再加各表原有的 payload 列（IMSLP 的 URL；MAESTRO 的 split、midi_filename、audio_filename、duration）。
+
+- composition_year 只来自 MB 的 composer 关系上的起止日期，没有就留空，不用来源的年份兜底。
+- 国籍：MB 没有国籍字段，暂时只用 mb_area 近似。如果之后发现长尾覆盖或国籍可靠性成了问题，可以考虑 Wikidata（据我所知它有 IMSLP ID 和国籍属性，[未核对]），但现在不要加。
+- 作曲家层的信息（mb_area、生卒年）按作曲家匹配结果直接连接，不依赖作品是否匹配上。
+- 作曲家属性只能来自 usable_for_corpus = yes 的匹配（第 8 节）。alias_unverified 的 mb_ 列虽然保留，但不得用于作曲家属性。
+- 要区分 composer 和 arranger，或至少加 is_arrangement 标记：IMSLP 的 Composer 可能是改编者（第 6 节），MAESTRO 的 " / " 字符串由 set_roles 指定角色。
+
+### 阶段 2：作品层对齐
+待办（按顺序）：
+1. ~~先核对 parts（281）的方向~~：已完成，entity0 是整体，entity1 是部分（见第 6 节）。阶段 2 的详细计划在 out/stage2_plan.md，第 9 节有等用户拍板的 10 个问题；用户拍板之前不要写代码。
+2. 先从 MAESTRO 做起：只有 856 个不同的 (composer, title)，约 75% 带作品号，可以在小数据上把规则和阈值调对，并让用户人工核对，再放大到 IMSLP 和 GiantMIDI。MAESTRO 的 27 个 " / " 字符串最好先由用户写好 set_roles，否则这 54 行没有作曲家。
+3. 作品层的人工决定也用 overrides 机制：单独一个输入文件（文件名开工时和用户确认），脚本只读，优先于自动规则，每条记录的处理结果写日志，规则同第 8.4 节。
+
+规则：
+- 候选范围限制在已匹配到的作曲家的作品内，而且必须同时包含该作曲家作为 composer、arranger、instrument arranger 的作品（第 6 节）。instrument arranger 的 link_type id 用时按名字查。用哪些置信度的作曲家匹配来限定候选范围（例如 alias_unverified 要不要用），开工前先问用户。
+- 先抽取作品号（Op.、BWV、K./KV、D.、Hob.、S.、L.、WoO、RV、HWV、Sz.、BB）、编号（No.）和调性，做精确匹配；模糊匹配只作兜底，用 token_sort_ratio 或 WRatio，并要求与第二名拉开差距。
+- 输出前两名候选、分数、匹配方式；低于阈值的进人工核对文件，不强行匹配。
+- IMSLP 的 URL 精确连接（阶段 1c 已核对）：MB 的 work 上有 21,349 条 IMSLP 链接（link_type 274 "download for free"），与 IMSLP 表 URL 的交集是 2,891 个，只占 5.33% 的行。这部分先按 URL 精确连接（70 个 URL 连到多个 MB work，要另外处理），剩下约 95% 走上面的规则。URL 连接到的作品也要核对作曲家角色，因为它可能是改编。
+- 粒度：用户说过"sonata 不管几个乐章都算一首"。对齐时同时记录 mb_work_id 和 mb_parent_work_id，粒度留到分析时再选，不要用 UNION 把乐章展开成新行，也不要让乐章继承父作品的年份。parts 关系是 link_type 281，方向见待办第 1 条。
+
+### 阶段 2 的已定规则（用户 2026-11-13 对 out/stage2_plan.md 第 9 节的决定）
+
+十个问题的决定：
+1. 匹配单位：按（canonical_composer, canonical_title）去重后的组合匹配，再连回全部行。
+2. 粒度：合集里的单曲，mb_work 记那一首，mb_parent_work 记合集；单个乐章记乐章，上级记整首。
+3. 改编行找不到改编版作品时退回原作，但必须标 is_arrangement = yes、match_method = original_work_of_arrangement，并进人工核对。不能悄悄退回，因为改编版和原作的钢琴写法不同，用户的分析要能区分。
+4. 基于他人主题的新作品，只在 composer_main 的作品里找，不退回主题来源作曲家。
+5. orchestrator 不进候选池，只在摘要里统计受影响的数量。
+6. 模糊兜底先用"第一名 >= 90、比第二名高出 >= 8"。摘要里给分数分布和阈值上下各 10 个例子，最终值由用户定（**尚未定**）。
+7. 同名重复作品按"粒度、comment 是否为空、是否挂在 parts 结构里、录音数"的顺序选，仍然并列就进人工核对。
+8. 作品层的 overrides 文件是 overrides/work_overrides.csv。
+   - 列：source、canonical_composer、canonical_title、decision、mb_work_gid、note。
+   - decision：accept、reject、use_work_gid。
+   - 2026-11-13 经用户授权创建，只有表头。脚本只读。
+9. 验收：抽 100 个自动接受的组合，按 match_method 分层（模糊匹配至少 15 个），报告按组合和按行加权的准确率，附 Wilson 95% 置信区间。
+10. 不建同义词词典，缩写和错拼的标题走模糊匹配或进人工核对。
+
+用户补充的三点：
+- A. 单个作曲家的行，如果作品是通过 arranger 或 instrument arranger 关系配到的，标 is_arrangement = yes，并带出作品真正的作曲家（列 mb_work_composer_gid、mb_work_composer_name）。自动检查：composer_main 必须出现在所配作品的 composer、arranger 或 instrument arranger 关系里，不一致的数量必须是 0。
+- B. 部分乐章的标题（例如 "Sonata No. 1, 2nd, 3rd and 4th movements"）自动配到整首，granularity = partial_movements，只做标记，不进人工核对。整首和乐章的粒度对不上，仍然进人工核对。
+- C. 摘要开头先写：自动接受的组合数和行数、needs_review 的组合数和行数、review_reason 的分布。
+
+实现时 Claude 另外加的规则（已在摘要里向用户说明，用户还没有表态）：
+- 标题和候选都有作品号、但没有任何一个相同（例如 Op. 8 对 WoO 22），算矛盾，排除。
+- 读德语调名：B-dur 是降 B 大调，h-Moll 是 b 小调，es、as、fis 等同理。MB 里有德语作品名，例如 "Sonate für Klavier Nr. 55 B-dur, Hob. XVI:41"。
+- MB 合集单曲名里的罗马数字序号（"S. 139: XII. Chasse-neige"）当作编号 12，与来源的 "No. 12"、"S.139/12" 对应。
+- comment 只写着 "for piano"、"piano solo"、"original ..." 的，按原作对待，不算改编版。
+- 精确匹配剩多个候选时，先留下调性和标题完全一致的，再按第 7 条的顺序选。
+- 模糊匹配里的"第二名"指另一个不同的作品：和第一名同名的重复条目、它的上级和下级不算。
+
+### 阶段 2 的 MAESTRO 第一次运行 [已核对：out/stage2_maestro_summary.md，2026-11-13]
+
+- 脚本：stage2_title_parser.py（解析函数，59 条单元测试全部通过）和 stage2_work_alignment.py（匹配流程，数据库连接只读）。
+- 856 个组合、1,276 行：
+  - 自动接受 648 个组合（75.7%），1,003 行（78.6%）。
+  - needs_review 208 个组合（24.3%），273 行。其中 12 个已经配到作品等确认，196 个没有配到。
+- match_method：exact_catalog 359，exact_catalog_dedup 257，fuzzy 28，key_genre 11，original_work_of_arrangement 5，none 196。
+- review_reason：fuzzy_below_threshold 89，fuzzy_gap_too_small 74，key_genre_multiple 29，matched_work_comment_suggests_arrangement 6，original_work_of_arrangement 5，exact_multiple_tied 4，granularity_title_whole_matched_movement 1。
+- 自动检查的违规数是 0。
+- **准确率还没有任何数字**：验收样本在 out/work_acceptance_sample_maestro.csv，等用户填写。
+- 已知问题：WRatio 内部含有"子集也给高分"的成分，高分不一定可靠，摘要第 3 节有说明。
+- 输出文件：work_map_maestro.csv、maestro_aligned.csv、work_candidates_maestro.csv、work_review_queue_maestro.csv、work_acceptance_sample_maestro.csv、work_overrides_log.csv、stage2_maestro_summary.md。
+- 等用户做的事：看摘要；定模糊阈值；填验收样本；处理 work_review_queue_maestro.csv，把决定写进 overrides/work_overrides.csv。之后重跑，算准确率。**用户确认之前不要进入 IMSLP 或 GiantMIDI 的作品层。**
+
+### 阶段 3：生成语料库层
+按上面的标准列和 origin 规则生成。作曲家属性只用 usable_for_corpus = yes 的匹配，并带上 confidence。完成后做合理性检查：composition_year 大于 death_year 的行数、composition_year 小于 birth_year + 5 的行数、各来源 composition_year 为空的比例。
+
+### 验收
+每个来源随机抽 100 行，由用户人工判断对错，计算准确率。这个数字可以直接写进方法章节。命中率要按行数加权并按作曲家 n_rows 分层报告，只看"作曲家命中百分比"会误导（长尾作曲家在 MB 里大多没有）。
+
+---
+
+## 11. 开工时的第一步
+
+阶段 1 已完成到 1d（含用户确认后的修订）。**不要重做 1c 或 1d。**
+
+作曲家层的复核队列（out/composer_review_queue.csv）和阶段 2 可以并行，不必先填完队列（用户 2026-11-13 决定）。
+
+两条线：
+- **作曲家层复核**（随时可做）：用户填写 out/composer_review_queue.csv 里的决定，写进 overrides/composer_overrides.csv（格式见第 8.4 节），再重跑 stage1_composer_alignment.py。重跑后看 out/composer_overrides_log.csv，确认每条决定都已应用；没应用的，把原因告诉用户。作曲家层的结果变了以后，阶段 2 要跟着重跑。
+- **阶段 2（作品层）**：MAESTRO 已经跑过第一次，现状和等用户做的事见第 10 节"阶段 2 的 MAESTRO 第一次运行"。IMSLP 和 GiantMIDI 的作品层要等 MAESTRO 验收后另写计划，先给用户计划，不要直接运行。
+
+新会话开工时：
+1. 列出项目目录，对照第 4 节确认文件。
+2. 读第 8 节了解现行规则。
+3. 问用户进行到上面哪一步。

@@ -1,0 +1,16 @@
+﻿row_no,source,source_key,decision,mb_gid,composer_main,arranger,note,status,reason
+2,IMSLP,"Alexander, Robert",accept,b3d4625b-c823-4c17-95c1-45e12ed801a4,,,test accept (expect applied),applied,
+3,GiantMIDI,"Alexander, Robert",reject,,,,test reject (expect applied),applied,
+4,IMSLP,"Mackintosh, Robert",use_gid,d0aeeef8-e1d3-4a8e-b652-fe8113e9c2b8,,,test use_gid (expect applied),applied,
+5,MAESTRO,Franz Liszt / Camille Saint-Saëns,set_roles,,Camille Saint-Saëns,Franz Liszt,test set_roles (expect applied),applied,
+6,maestro,Johann Christian Fischer / Wolfgang Amadeus Mozart,set_roles,,Wolfgang Amadeus Mozart,,test set_roles lowercase source no arranger (expect applied),applied,
+7,Foo,"Bach, Johann Sebastian",accept,,,,bad source (expect not applied),not_applied,source 无法识别：'Foo'（可用 IMSLP、MAESTRO、GiantMIDI）
+8,IMSLP,"Bach, Johann Sebastian",maybe,,,,bad decision (expect not applied),not_applied,decision 无法识别：'maybe'（可用 accept、reject、use_gid、set_roles）
+9,IMSLP,"Liszt, Franz",use_gid,00000000-0000-0000-0000-000000000000,,,unknown gid (expect not applied),not_applied,同一 source 和 source_key 有多条记录，全部不应用
+10,IMSLP,"Chopin, Frédéric",accept,11111111-1111-1111-1111-111111111111,,,gid mismatch (expect not applied),not_applied,mb_gid 11111111-1111-1111-1111-111111111111 与当前自动结果 09ff1fe8-d61c-4b98-bb82-18487c74d7b7 不一致（自动结果可能已变化），未应用
+11,GiantMIDI,"Chopin, Frédéric",reject,,,,duplicate 1 (expect not applied),not_applied,同一 source 和 source_key 有多条记录，全部不应用
+12,GiantMIDI,"Chopin, Frédéric",accept,,,,duplicate 2 (expect not applied),not_applied,同一 source 和 source_key 有多条记录，全部不应用
+13,IMSLP,"Liszt, Franz",set_roles,,x,y,set_roles outside MAESTRO (expect not applied),not_applied,同一 source 和 source_key 有多条记录，全部不应用
+14,IMSLP,"Roberts, John",accept,,,,accept on unresolved (expect not applied),not_applied,自动结果没有选出 artist（method=ambiguous_unresolved），accept 无对象；请改用 use_gid
+15,MAESTRO,Johann Sebastian Bach / Ferruccio Busoni,accept,,,,composite needs set_roles (expect not applied),not_applied,含 ' / ' 的字符串只接受 set_roles；对其中某个人名的决定请用那个人名作 source_key
+16,IMSLP,"Nonexistent, Person",reject,,,,unknown key (expect not applied),not_applied,在该来源里找不到这个 source_key

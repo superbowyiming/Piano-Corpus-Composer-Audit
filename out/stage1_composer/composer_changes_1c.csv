@@ -1,0 +1,11 @@
+﻿source_file,source_key,n_rows,old_method,new_method,old_mb_gid,new_mb_gid
+composer_map_imslp.csv,"Albert, Charles d'",57,unmatched,name,,6267b388-d839-46e4-9fcd-198105be521c
+composer_map_imslp.csv,"Blanke-Belcher, Henriette",4,unmatched,sort_name,,dfc8fdd7-9cbc-48b7-8958-a62df258ea8b
+composer_map_imslp.csv,"O'Hara, Geoffrey",1,unmatched,sort_name,,d1033240-f863-42af-9c52-5e8f910e3a9f
+composer_map_maestro.csv,Jean-Philippe Rameau,1,unmatched,name,,b29a3b55-785c-4072-9daf-0153cac864b6
+composer_map_giantmidi.csv,"Albert, Charles d'",58,unmatched,name,,6267b388-d839-46e4-9fcd-198105be521c
+composer_map_giantmidi.csv,"Ali-Zadeh, Franghiz",1,unmatched,alias,,fd33624a-a34a-4954-a109-a0f9d92e8c05
+composer_map_giantmidi.csv,"Blanke-Belcher, Henriette",20,unmatched,sort_name,,dfc8fdd7-9cbc-48b7-8958-a62df258ea8b
+composer_map_giantmidi.csv,"Lefèvre d'Étaples, Jacques",1,unmatched,name,,7bafc37f-ab47-4872-a13c-b3911bd77c69
+composer_map_giantmidi.csv,"O'Hara, Geoffrey",16,unmatched,sort_name,,d1033240-f863-42af-9c52-5e8f910e3a9f
+composer_map_giantmidi.csv,"Went, Johann",9,imslp_url_ambiguous,imslp_url_ambiguous,a489c27a-ab79-44a8-bf88-818c4c51d467,3d8eed07-b121-40c2-bbcd-98872cd7aa24

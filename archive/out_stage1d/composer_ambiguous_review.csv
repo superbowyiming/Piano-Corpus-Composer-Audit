@@ -1,0 +1,302 @@
+﻿source,source_key,n_rows,match_step,resolution,auto_method,candidate_no,is_current_pick,mb_artist_id,mb_gid,mb_name,mb_name_latin,mb_sort_name,mb_birth_year,mb_death_year,mb_area,n_composer_works
+IMSLP,"Adams, George",1,sort_name,unresolved,ambiguous_unresolved,1,,366519,b1e7da08-7215-466c-95df-8d0192d5a78b,George Adams,George Adams,"Adams, George",1940,1992,United States,5
+IMSLP,"Adams, George",1,sort_name,unresolved,ambiguous_unresolved,2,,2423672,09f17295-b7f5-4219-b519-6eac92ac01e8,George Adams,George Adams,"Adams, George",1936,,,1
+IMSLP,"Bernard, James",1,sort_name,unresolved,ambiguous_unresolved,1,,429556,6a126371-3751-4f0d-9bd2-58785ffb38bd,James Bernard,James Bernard,"Bernard, James",1925,2001,United Kingdom,75
+IMSLP,"Bernard, James",1,sort_name,unresolved,ambiguous_unresolved,2,,138062,6e5fc1fe-3c65-4ea6-84f6-1a1e2258b2db,James Bernard,James Bernard,"Bernard, James",,,California,61
+IMSLP,"Brown, William",1,sort_name,unresolved,ambiguous_unresolved,1,,187869,d6951568-5f19-4fdc-a684-e21cdf0f5046,William Brown,William Brown,"Brown, William",,,United States,1
+IMSLP,"Brown, William",1,sort_name,unresolved,ambiguous_unresolved,2,,785951,9cf3b536-d398-4e11-9419-9b0168af3901,William Brown,William Brown,"Brown, William",1938,2004,United States,1
+IMSLP,"Campbell, William",2,sort_name,unresolved,ambiguous_unresolved,1,,984558,878e9a8a-12e5-465f-893e-5b2e2166de93,William Campbell,William Campbell,"Campbell, William",,,United States,1
+IMSLP,"Campbell, William",2,sort_name,unresolved,ambiguous_unresolved,2,,1349231,3a57f61b-5991-48b0-b3f0-98c19608dc1e,William Campbell,William Campbell,"Campbell, William",,,,1
+IMSLP,"Fisher, Leander",3,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,617303,179e27b7-4b60-4e0e-aa3c-fab3f80967c0,Leander Fischer,Leander Fischer,"Fischer, Leander",1850,,,1
+IMSLP,"Fisher, Leander",3,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1611256,5cb13ef0-65a7-44cf-8c6e-6d0ab1a64d4d,Leander Fisher,Leander Fisher,"Fisher, Leander",1850,,,1
+IMSLP,"Gallés, Josep",4,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,597651,19c0e80a-7e7d-42b5-963c-2f0b2f56db6f,Josep Gallés,Josep Gallés,"Gallés, Josep",1758,1836,Spain,3
+IMSLP,"Gallés, Josep",4,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,227298,9515a2e4-f9a4-40f6-b1b2-85cc7981595d,José Gallés,José Gallés,"Gallés, José",1758,1836,Spain,2
+IMSLP,"Garreta, Juli",1,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,562616,732a2596-0d59-4247-8afd-e2b42b238c9c,Juli Garreta i Arboix,Juli Garreta i Arboix,"Garreta i Arboix, Juli",1875,1925,Spain,16
+IMSLP,"Garreta, Juli",1,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1186447,fa21a630-c9b7-4d28-ae31-0f7c376066b5,Juli Garreta,Juli Garreta,"Garreta, Juli",1875,1925,Spain,2
+IMSLP,"Illiashenko, André",2,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1093834,61597b9b-4f92-4be1-9834-60a19f18ed39,Андрей Ильяшенко,Andrei Stepanovich Il'iashenko,"Illiashenko, André",1884,1954,Russia,3
+IMSLP,"Illiashenko, André",2,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1820792,8d1776a7-dd8c-4984-8a7f-6d22a5baaaad,Andrei Ilyashenko,Andrei Ilyashenko,"Ilyashenko, Andrei",1884,1954,Belgium,0
+IMSLP,"James, Billy",2,sort_name,unresolved,ambiguous_unresolved,1,,1730346,43e91279-cf86-49d1-ab69-a4cf907d3550,Billy James,Billy James,"James, Billy",1938,2011,United States,1
+IMSLP,"James, Billy",2,sort_name,unresolved,ambiguous_unresolved,2,,2450261,e0ef1c2c-4093-4bd2-9f40-61e8d4927520,Billy James,Billy James,"James, Billy",,,,1
+IMSLP,"Johnson, Howard",1,sort_name,unresolved,ambiguous_unresolved,1,,80641,540a5e63-0945-4cb5-afde-db1808b055b5,Howard Johnson,Howard Johnson,"Johnson, Howard",1956,,United States,2
+IMSLP,"Johnson, Howard",1,sort_name,unresolved,ambiguous_unresolved,2,,385997,b335705f-bdf9-45a0-bead-43c331563a1c,Howard Johnson,Howard Johnson,"Johnson, Howard",1941,2021,United States,2
+IMSLP,"Johnson, Howard",1,sort_name,unresolved,ambiguous_unresolved,3,,477482,db0e3ea1-6993-4449-ba62-bed76eeb1bb1,Howard Johnson,Howard Johnson,"Johnson, Howard",1887,1941,United States,1
+IMSLP,"Johnson, Lee",1,sort_name,unresolved,ambiguous_unresolved,1,,1231452,a386570b-c66b-4a93-b53c-f6c4fbe5dd7b,Lee Johnson,Lee Johnson,"Johnson, Lee",,,United States,1
+IMSLP,"Johnson, Lee",1,sort_name,unresolved,ambiguous_unresolved,2,,3409182,febbf0c1-6d7c-410d-8c3e-056f4ee81f28,Lee Johnson,Lee Johnson,"Johnson, Lee",,,,1
+IMSLP,"Johnson, Ted",1,sort_name,unresolved,ambiguous_unresolved,1,,2725473,4babed42-4d24-4b6f-bc3f-3d04f08d8a07,Ted Johnson,Ted Johnson,"Johnson, Ted",,,United States,4
+IMSLP,"Johnson, Ted",1,sort_name,unresolved,ambiguous_unresolved,2,,1430318,745325f5-1d78-406d-abeb-0f5095385a9c,Ted Johnson,Ted Johnson,"Johnson, Ted",,,United States,1
+IMSLP,"Kelly, Tom",1,sort_name,unresolved,ambiguous_unresolved,1,,352453,3ecdd624-0fa0-4dfe-9498-5a4801724d3b,Tom Kelly,Tom Kelly,"Kelly, Tom",1952,,United States,11
+IMSLP,"Kelly, Tom",1,sort_name,unresolved,ambiguous_unresolved,2,,3408949,eaba73bf-50be-4618-808c-ddd786939fe5,Tom Kelly,Tom Kelly,"Kelly, Tom",,,Virginia,1
+IMSLP,"King, David",1,sort_name,unresolved,ambiguous_unresolved,1,,1642113,19187be6-6c2c-421b-83ac-a8c04a725dfd,David King,David King,"King, David",,,Australia,4
+IMSLP,"King, David",1,sort_name,unresolved,ambiguous_unresolved,2,,2014188,46d97249-4ce6-4fbb-b8d8-571b3eba74b1,David King,David King,"King, David",,,,1
+IMSLP,"Kok, Leo",2,sort_name,unresolved,ambiguous_unresolved,1,,2103525,3b77eb9f-b8f4-4b5f-a6d3-5398513e7d02,Leo Kok,Leo Kok,"Kok, Leo",,,,5
+IMSLP,"Kok, Leo",2,sort_name,unresolved,ambiguous_unresolved,2,,1711329,3740de81-9202-45bd-a7ed-a2029a7553e2,Léo Kok,Léo Kok,"Kok, Léo",1893,1992,Netherlands,4
+IMSLP,"Lipiński, Karol Józef",3,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,825459,1114c306-6ae4-404b-ab8a-98e5e8cfd355,Karol Józef Lipiński,Karol Józef Lipiński,"Lipiński, Karol Józef",1790,1861,Poland,13
+IMSLP,"Lipiński, Karol Józef",3,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1431708,9f15109b-886e-49d6-9da9-c122620623f3,Karol Lipiński,Karol Lipiński,"Lipiński, Karol",1790,1861,Poland,8
+IMSLP,"Mackintosh, Robert",3,sort_name,unresolved,ambiguous_unresolved,1,,1082614,d0aeeef8-e1d3-4a8e-b652-fe8113e9c2b8,Robert Mackintosh,Robert Mackintosh,"Mackintosh, Robert",1745,1807,Scotland,2
+IMSLP,"Mackintosh, Robert",3,sort_name,unresolved,ambiguous_unresolved,2,,1542820,608885b7-b0ae-4487-8b68-e64797395e98,Robert Mackintosh,Robert Mackintosh,"Mackintosh, Robert",1950,,United Kingdom,1
+IMSLP,"Martin, John",1,sort_name,unresolved,ambiguous_unresolved,1,,3147495,5aaa5437-a687-4f77-8f0c-c8e9e4f59cee,John Martin,John Martin,"Martin, John",,,,7
+IMSLP,"Martin, John",1,sort_name,unresolved,ambiguous_unresolved,2,,959369,a7962d26-fcee-41d4-b768-68661b5cfe19,John Martin,John Martin,"Martin, John",,,Sweden,4
+IMSLP,"Martin, John",1,sort_name,unresolved,ambiguous_unresolved,3,,237133,c6cc0eae-2857-4b7e-b890-f9a63446846c,John Martin,John Martin,"Martin, John",1953,,United Kingdom,2
+IMSLP,"Martínez, José",2,sort_name,unresolved,ambiguous_unresolved,1,,1447004,50259fe5-df38-4d36-9ce8-1930a36df9db,José Martínez,José Martínez,"Martínez, José",1890,1939,,6
+IMSLP,"Martínez, José",2,sort_name,unresolved,ambiguous_unresolved,2,,2033001,11022661-3908-4205-8d76-71fd81aa4b65,José Martinez,José Martinez,"Martinez, José",,,Florida,2
+IMSLP,"Miller, Steve",2,sort_name,unresolved,ambiguous_unresolved,1,,248563,a54d9cd2-1359-4ea3-98a1-fe068fc66814,Steve Miller,Steve Miller,"Miller, Steve",1943,,United States,68
+IMSLP,"Miller, Steve",2,sort_name,unresolved,ambiguous_unresolved,2,,1586949,02361e59-89a1-4f5b-961b-f6b714ed04a0,Steve Miller,Steve Miller,"Miller, Steve",,,,8
+IMSLP,"Moore, Robert",3,sort_name,unresolved,ambiguous_unresolved,1,,604323,762e4844-9513-4c67-b8ba-6e45c98f3b48,Robert Moore,Robert Moore,"Moore, Robert",,,,1
+IMSLP,"Moore, Robert",3,sort_name,unresolved,ambiguous_unresolved,2,,2896023,e05a5102-c674-4a01-9ba3-baab6225b541,Robert Moore,Robert Moore,"Moore, Robert",,,Australia,1
+IMSLP,"Murphy, John",1,sort_name,unresolved,ambiguous_unresolved,1,,446440,e8aab2f0-164e-4984-a893-9e446f150202,John Murphy,John Murphy,"Murphy, John",1965,,United Kingdom,319
+IMSLP,"Murphy, John",1,sort_name,unresolved,ambiguous_unresolved,2,,352082,1ad39ddd-b4fd-49b7-8137-d5569c0eb2e5,John Murphy,John Murphy,"Murphy, John",1959,2015,Australia,1
+IMSLP,"Murphy, John",1,sort_name,unresolved,ambiguous_unresolved,3,,1698087,fcacce20-ebe4-45d0-b471-89c18ddbc9c8,John Murphy,John Murphy,"Murphy, John",,,United States,1
+IMSLP,"Murphy, John",1,sort_name,unresolved,ambiguous_unresolved,4,,2026899,587a72b5-9402-49b3-b816-225a30197832,John Murphy,John Murphy,"Murphy, John",,,Ireland,1
+IMSLP,"Peters, Rob",18,sort_name,unresolved,ambiguous_unresolved,1,,1217621,0c51e9d3-08a3-4f05-b0e6-049ff8b49440,Rob Peters,Rob Peters,"Peters, Rob",1948,2013,Netherlands,5
+IMSLP,"Peters, Rob",18,sort_name,unresolved,ambiguous_unresolved,2,,1261293,b319a24e-4d9c-4c78-8d8c-dbd12b2c8421,Rob Peters,Rob Peters,"Peters, Rob",,,United Kingdom,1
+IMSLP,"Ribeiro, Alberto",1,sort_name,unresolved,ambiguous_unresolved,1,,1105460,82e3aa9a-61df-47a9-8248-92f40f0b6dfc,Alberto Ribeiro,Alberto Ribeiro,"Ribeiro, Alberto",1902,1971,Rio de Janeiro,3
+IMSLP,"Ribeiro, Alberto",1,sort_name,unresolved,ambiguous_unresolved,2,,548096,4923d373-8d59-4a72-b192-19dadb3ee688,Alberto Ribeiro,Alberto Ribeiro,"Ribeiro, Alberto",1920,2000,Portugal,1
+IMSLP,"Roberts, John",2,sort_name,unresolved,ambiguous_unresolved,1,,792682,48e81f0b-df1d-4df9-87cd-ae98f7da9f02,John Roberts,John Roberts,"Roberts, John",1944,2025,New York,1
+IMSLP,"Roberts, John",2,sort_name,unresolved,ambiguous_unresolved,2,,1487561,bf9c5e89-1688-468a-b7bb-a7472bb0cf8e,John Roberts,John Roberts,"Roberts, John",1807,1876,Wales,1
+IMSLP,"Ross, John",11,sort_name,unresolved,ambiguous_unresolved,1,,3192381,8d885025-e656-4ae0-b813-7fd1f7e1628f,John Ross,John Ross,"Ross, John",,,New York,10
+IMSLP,"Ross, John",11,sort_name,unresolved,ambiguous_unresolved,2,,441486,ec7e5c9d-e8dc-4ee6-ae77-caa6e58f8c48,John Ross,John Ross,"Ross, John",,,United Kingdom,8
+IMSLP,"Ross, John",11,sort_name,unresolved,ambiguous_unresolved,3,,1262966,b92d14ee-5b93-4502-a816-6d422386ff58,John Ross,John Ross,"Ross, John",,,,1
+IMSLP,"Shaw, Thomas",1,sort_name,unresolved,ambiguous_unresolved,1,,426933,39147014-ef1a-42fb-a9db-2cafc3a92194,Thomas Shaw,Thomas Shaw,"Shaw, Thomas",1755,1830,United Kingdom,4
+IMSLP,"Shaw, Thomas",1,sort_name,unresolved,ambiguous_unresolved,2,,1910172,58668921-a136-4557-9402-0da177edd951,Thomas Shaw,Thomas Shaw,"Shaw, Thomas",,,,3
+IMSLP,Totó,1,name,unresolved,ambiguous_unresolved,1,,1165558,ca0b3a6f-e059-4628-8ea5-dc05faf32995,TOTO,TOTO,"Jang, Seong-kyu",,,South Korea,6
+IMSLP,Totó,1,name,unresolved,ambiguous_unresolved,2,,2402,aab5c954-cabe-432e-899e-1c4f99757327,Toto,Toto,Toto,1977,,United States,2
+IMSLP,Totó,1,name,unresolved,ambiguous_unresolved,3,,3329698,6ebc3c38-6857-406d-b5ab-8d1d2790d679,Totó,Totó,Totó,,,Brazil,1
+IMSLP,"Williams, Joseph",1,sort_name,unresolved,ambiguous_unresolved,1,,77606,e9eb5a12-95c8-4bc6-985c-e3b540a81dda,Joseph Williams,Joseph Williams,"Williams, Joseph",1960,,United States,6
+IMSLP,"Williams, Joseph",1,sort_name,unresolved,ambiguous_unresolved,2,,1425963,a166ce6c-d292-4750-be79-30924d628757,"Joseph ""Shotgun Joe"" Williams","Joseph ""Shotgun Joe"" Williams","Williams, Joseph",1986,2004,United States,2
+IMSLP,"Wright, Lawrence",2,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,792739,9c77d09d-3a0c-49e6-b93e-a631bf81cb09,Lawrence Wright,Lawrence Wright,"Wright, Lawrence",1888,1964,United Kingdom,3
+IMSLP,"Wright, Lawrence",2,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,2252845,8042fa01-08a3-463f-b32f-1524d7781d28,Gene Williams,Gene Williams,"Williams, Gene",1888,1964,,0
+IMSLP,"Zeuner, Charles",6,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1284170,bcb3a0b9-68b0-46c8-bfee-cc2933cfff49,Charles Zeuner,Charles Zeuner,"Zeuner, Charles",1795,1857,Germany,2
+IMSLP,"Zeuner, Charles",6,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,368694,645275d7-4af8-48d7-839e-2aa5de0d6718,Heinrich Christopher Zeuner,Heinrich Christopher Zeuner,"Zeuner, Heinrich Christopher",1795,1857,United States,1
+MAESTRO,Johann Strauss,1,name,picked_exception,name_ambiguous,1,是,24517,8255db36-4902-4cf6-8612-0f2b4288bc9a,Johann Strauss,Johann Strauss II,"Strauss, Johann",1825,1899,Austria,1029
+MAESTRO,Johann Strauss,1,name,picked_exception,name_ambiguous,2,,43621,725fb443-0a26-42f8-b4b7-5257b3a61eb5,Johann Strauss,Johann Strauss I,"Strauss, Johann",1804,1849,Austria,86
+MAESTRO,Johann Strauss,1,name,picked_exception,name_ambiguous,3,,1213826,67f113aa-4c2a-4ec2-85cc-96c60fa9dceb,Johann Strauss,Johann Strauss,"Strauss, Johann",1866,1939,Austria,1
+GiantMIDI,"Adams, George",1,sort_name,unresolved,ambiguous_unresolved,1,,366519,b1e7da08-7215-466c-95df-8d0192d5a78b,George Adams,George Adams,"Adams, George",1940,1992,United States,5
+GiantMIDI,"Adams, George",1,sort_name,unresolved,ambiguous_unresolved,2,,2423672,09f17295-b7f5-4219-b519-6eac92ac01e8,George Adams,George Adams,"Adams, George",1936,,,1
+GiantMIDI,"Agostini, Paolo",3,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1163322,1de63f62-a740-4cde-81e7-627d59959e4c,Paolo Agostino,Paolo Agostino,"Agostino, Paolo",1583,1629,Italy,0
+GiantMIDI,"Agostini, Paolo",3,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1834054,e15b27f2-7845-499d-9624-9f674c58d1b5,Paolo Agostini,Paolo Agostini,"Agostini, Paolo",1583,1629,Italy,0
+GiantMIDI,"Andrews, Mark",25,sort_name,unresolved,ambiguous_unresolved,1,,1325910,d94d50aa-101f-4fbf-8418-c3419b4503e5,Mark Andrews,Mark Andrews,"Andrews, Mark",,,England,5
+GiantMIDI,"Andrews, Mark",25,sort_name,unresolved,ambiguous_unresolved,2,,2235124,72318674-6e9a-4d57-9984-dbf9edf9c9a3,Mark Andrews,Mark Andrews,"Andrews, Mark",,,,1
+GiantMIDI,"Bateman, Robert",2,sort_name,unresolved,ambiguous_unresolved,1,,381318,0a28318c-3da4-42d3-a777-9b6c5560f37c,Robert Bateman,Robert Bateman,"Bateman, Robert",1936,2016,United States,4
+GiantMIDI,"Bateman, Robert",2,sort_name,unresolved,ambiguous_unresolved,2,,617538,936a8746-4512-4f3d-8955-49d678c11130,Robert Bateman,Robert Bateman,"Bateman, Robert",,,,1
+GiantMIDI,"Bernard, James",2,sort_name,unresolved,ambiguous_unresolved,1,,429556,6a126371-3751-4f0d-9bd2-58785ffb38bd,James Bernard,James Bernard,"Bernard, James",1925,2001,United Kingdom,75
+GiantMIDI,"Bernard, James",2,sort_name,unresolved,ambiguous_unresolved,2,,138062,6e5fc1fe-3c65-4ea6-84f6-1a1e2258b2db,James Bernard,James Bernard,"Bernard, James",,,California,61
+GiantMIDI,"Boyer, Jean",1,sort_name,unresolved,ambiguous_unresolved,1,,535280,318376f5-6d4a-4a4d-9797-2f6c537b6fe5,Jean Boyer,Jean Boyer,"Boyer, Jean",1901,1965,France,8
+GiantMIDI,"Boyer, Jean",1,sort_name,unresolved,ambiguous_unresolved,2,,807195,a27c466d-4258-45d8-a9d6-9edcbd124fe1,Jean Boyer,Jean Boyer,"Boyer, Jean",,1648,France,1
+GiantMIDI,"Brooks, James",3,sort_name,unresolved,ambiguous_unresolved,1,,627689,58f1e2d5-9470-4e63-be3a-9fd75670e09e,James Brooks,James Brooks,"Brooks, James",,,New Zealand,16
+GiantMIDI,"Brooks, James",3,sort_name,unresolved,ambiguous_unresolved,2,,426931,ad959409-a628-441f-9718-74d459777206,James Brooks,James Brooks,"Brooks, James",1760,1809,,4
+GiantMIDI,"Brown, Chris",1,sort_name,unresolved,ambiguous_unresolved,1,,564701,548bae0a-223e-4825-a79f-951e1f737a84,Chris Brown,Chris Brown,"Brown, Chris",1953,,United States,23
+GiantMIDI,"Brown, Chris",1,sort_name,unresolved,ambiguous_unresolved,2,,1205100,a9e9d82e-4ebd-4227-91c1-567fd15e5391,Chris Brown,Chris Brown,"Brown, Chris",,,Asbury Park,9
+GiantMIDI,"Brown, Chris",1,sort_name,unresolved,ambiguous_unresolved,3,,240486,c234fa42-e6a6-443e-937e-2f4b073538a3,Chris Brown,Chris Brown,"Brown, Chris",1989,,United States,7
+GiantMIDI,"Brown, James",1,sort_name,unresolved,ambiguous_unresolved,1,,1629,20ff3303-4fe2-4a47-a1b6-291e26aa3438,James Brown,James Brown,"Brown, James",1933,2006,United States,155
+GiantMIDI,"Brown, James",1,sort_name,unresolved,ambiguous_unresolved,2,,567964,84783313-2a3f-4f17-ab9a-425a5d527879,James Brown,James Brown,"Brown, James",,,New Zealand,9
+GiantMIDI,"Brown, James",1,sort_name,unresolved,ambiguous_unresolved,3,,2030889,27b775fa-5101-4536-bb86-a8dcf846f431,James Brown,James Brown,"Brown, James",,,Australia,3
+GiantMIDI,"Brown, William",1,sort_name,unresolved,ambiguous_unresolved,1,,187869,d6951568-5f19-4fdc-a684-e21cdf0f5046,William Brown,William Brown,"Brown, William",,,United States,1
+GiantMIDI,"Brown, William",1,sort_name,unresolved,ambiguous_unresolved,2,,785951,9cf3b536-d398-4e11-9419-9b0168af3901,William Brown,William Brown,"Brown, William",1938,2004,United States,1
+GiantMIDI,"Burmester, Willy",2,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1270407,bbf2c990-724e-4641-b8af-db87961b5c1c,Willy Burmeister,Willy Burmeister,"Burmeister, Willy",1869,1933,Germany,0
+GiantMIDI,"Burmester, Willy",2,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1859678,fb79a8d8-7953-4f12-8fd4-3f126b897ae2,Willy Burmester,Willy Burmester,"Burmester, Willy",1869,1933,Germany,0
+GiantMIDI,"Butler, Paul",1,sort_name,unresolved,ambiguous_unresolved,1,,732717,a825d714-61b7-493a-83ef-e373a4719327,Paul Butler,Paul Butler,"Butler, Paul",,,,11
+GiantMIDI,"Butler, Paul",1,sort_name,unresolved,ambiguous_unresolved,2,,1801570,aeb39cee-15cd-47d3-adac-11eed26e0882,Paul Butler,Paul Butler,"Butler, Paul",,,Ireland,1
+GiantMIDI,"Campbell, Jimmy",1,sort_name,unresolved,ambiguous_unresolved,1,,710954,e7a33c51-8bd5-42ac-b00d-4e86193c8fd0,Jimmy Campbell,Jimmy Campbell,"Campbell, Jimmy",1944,2007,United Kingdom,1
+GiantMIDI,"Campbell, Jimmy",1,sort_name,unresolved,ambiguous_unresolved,2,,1685352,7a88d9fb-8894-4327-a056-6ec56974b021,Jimmy Campbell,Jimmy Campbell,"Campbell, Jimmy",1963,2003,United States,1
+GiantMIDI,"Carlton, Carl",2,sort_name,unresolved,ambiguous_unresolved,1,,429412,5053b9b3-34ef-4b08-a328-d455495003c4,Carl Carlton,Carl Carlton,"Carlton, Carl",1955,,Germany,11
+GiantMIDI,"Carlton, Carl",2,sort_name,unresolved,ambiguous_unresolved,2,,78361,48b66d59-647d-42a9-b7a5-55abd5fca7ae,Carl Carlton,Carl Carlton,"Carlton, Carl",1952,2025,United States,1
+GiantMIDI,"Caruso, Enrico",1,sort_name,unresolved,ambiguous_unresolved,1,,3083541,5726230b-5294-4023-b8ce-e3c221fb129c,Enrico Caruso,Enrico Caruso,"Caruso, Enrico",,,Italy,2
+GiantMIDI,"Caruso, Enrico",1,sort_name,unresolved,ambiguous_unresolved,2,,2998,e4d389bb-fe8f-472d-8ffd-c2cb02a7b2b7,Enrico Caruso,Enrico Caruso,"Caruso, Enrico",1873,1921,Italy,1
+GiantMIDI,"Chilese, Bastiano",1,imslp_url,unresolved,ambiguous_unresolved,1,,412281,47ed37f3-6887-407c-8305-6454398503c6,Bastian Chilese,Bastian Chilese,"Chilese, Bastian",,,Italy,2
+GiantMIDI,"Chilese, Bastiano",1,imslp_url,unresolved,ambiguous_unresolved,2,,3260975,2bb5150c-fc3e-4691-997a-ef5bb4938299,Bastiano Chilese,Bastiano Chilese,Chilese Bastiano,,,,0
+GiantMIDI,"Clarke, Peter",1,sort_name,unresolved,ambiguous_unresolved,1,,117797,cf28a92f-69a4-4bc2-a971-b6af8da5f93c,Peter Clarke,Peter Clarke,"Clarke, Peter",1958,2025,United Kingdom,11
+GiantMIDI,"Clarke, Peter",1,sort_name,unresolved,ambiguous_unresolved,2,,889524,65c75a00-2f83-4d37-8955-9d0ef0c8e1e9,Peter Clarke,Peter Clarke,"Clarke, Peter",,,Canada,2
+GiantMIDI,"Coleman, Charles",13,sort_name,unresolved,ambiguous_unresolved,1,,769542,5834bb10-bfec-456b-9251-4e9f511016a9,Charles Coleman,Charles Coleman,"Coleman, Charles",1968,,United States,9
+GiantMIDI,"Coleman, Charles",13,sort_name,unresolved,ambiguous_unresolved,2,,1000400,b1652526-8a4f-46ac-9c5b-1eddba1b56ff,Charles Coleman,Charles Coleman,"Coleman, Charles",1605,1664,England,4
+GiantMIDI,"Coleman, Charles",13,sort_name,unresolved,ambiguous_unresolved,3,,2201106,12753587-624d-4e16-97c6-e2deb5ea6387,Charles Coleman,Charles Coleman,"Coleman, Charles",,,,1
+GiantMIDI,"Costa, Alberto",3,sort_name,unresolved,ambiguous_unresolved,1,,2728796,d9b7db78-187e-4099-8868-6860dedb22e0,Alberto Costa,Alberto Costa,"Costa, Alberto",,,Portugal,12
+GiantMIDI,"Costa, Alberto",3,sort_name,unresolved,ambiguous_unresolved,2,,559075,15f64920-6b83-4665-9bba-04a8e80294b6,Alberto Costa,Alberto Costa,"Costa, Alberto",1886,1934,Brazil,3
+GiantMIDI,"Dawson, Peter",1,sort_name,unresolved,ambiguous_unresolved,1,,1582930,8a73cec5-8af9-490c-b13e-29eec094a586,Peter Dawson,Peter Dawson,"Dawson, Peter",,,Canada,3
+GiantMIDI,"Dawson, Peter",1,sort_name,unresolved,ambiguous_unresolved,2,,121797,5aa05945-14f6-43ec-b583-ee93a1cd93bc,Peter Dawson,Peter Dawson,"Dawson, Peter",1882,1961,Australia,1
+GiantMIDI,"Evans, David",1,alias,unresolved,ambiguous_unresolved,1,,1432981,1521bbaa-d426-4710-87e9-5a85f16a4538,David Home Evans,David Home Evans,"Evans, David Home",1874,1948,United Kingdom,3
+GiantMIDI,"Evans, David",1,alias,unresolved,ambiguous_unresolved,2,,2662691,bb74559f-6679-4fcb-ab1b-404a60cc89a6,David Emlyn Evans,David Emlyn Evans,"Evans, David Emlyn",1843,1913,,1
+GiantMIDI,"Evans, George",9,sort_name,unresolved,ambiguous_unresolved,1,,668517,c77e62ff-f2f8-418e-8ce3-bbdeaa5dacad,George Evans,George Evans,"Evans, George",,,,12
+GiantMIDI,"Evans, George",9,sort_name,unresolved,ambiguous_unresolved,2,,1574930,3aacabfc-028b-4f53-9112-8a62c8143dba,George Evans,George Evans,"Evans, George",1870,1915,United States,2
+GiantMIDI,"Evans, George",9,sort_name,unresolved,ambiguous_unresolved,3,,635310,c4da2456-beb7-4f49-b479-b4f5c9a5c7a5,George Evans,George Evans,"Evans, George",1915,1993,United Kingdom,1
+GiantMIDI,"Fisher, Leander",5,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,617303,179e27b7-4b60-4e0e-aa3c-fab3f80967c0,Leander Fischer,Leander Fischer,"Fischer, Leander",1850,,,1
+GiantMIDI,"Fisher, Leander",5,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1611256,5cb13ef0-65a7-44cf-8c6e-6d0ab1a64d4d,Leander Fisher,Leander Fisher,"Fisher, Leander",1850,,,1
+GiantMIDI,"Ford, John",2,sort_name,unresolved,ambiguous_unresolved,1,,381773,97250cff-3b4c-4303-b16d-66367e99cecf,John Ford,John Ford,"Ford, John",1948,,,4
+GiantMIDI,"Ford, John",2,sort_name,unresolved,ambiguous_unresolved,2,,2761560,2dca630a-8343-455b-bdc4-0124ebe58dac,John Ford,John Ford,"Ford, John",,,United Kingdom,1
+GiantMIDI,"Gallés, Josep",5,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,597651,19c0e80a-7e7d-42b5-963c-2f0b2f56db6f,Josep Gallés,Josep Gallés,"Gallés, Josep",1758,1836,Spain,3
+GiantMIDI,"Gallés, Josep",5,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,227298,9515a2e4-f9a4-40f6-b1b2-85cc7981595d,José Gallés,José Gallés,"Gallés, José",1758,1836,Spain,2
+GiantMIDI,"García, Joaquín",1,sort_name,unresolved,ambiguous_unresolved,1,,2679234,16846453-f6fe-48c5-a0ff-bc9824f2ac8c,Joaquin Garcia,Joaquin Garcia,"Garcia, Joaquin",,,,29
+GiantMIDI,"García, Joaquín",1,sort_name,unresolved,ambiguous_unresolved,2,,2415588,65758156-3abc-4d1d-8b32-5c879bc37964,Joaquin Garcia,Joaquin Garcia,"Garcia, Joaquin",,,,18
+GiantMIDI,"Garreta, Juli",3,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,562616,732a2596-0d59-4247-8afd-e2b42b238c9c,Juli Garreta i Arboix,Juli Garreta i Arboix,"Garreta i Arboix, Juli",1875,1925,Spain,16
+GiantMIDI,"Garreta, Juli",3,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1186447,fa21a630-c9b7-4d28-ae31-0f7c376066b5,Juli Garreta,Juli Garreta,"Garreta, Juli",1875,1925,Spain,2
+GiantMIDI,"Godfrey, Fred",3,sort_name,unresolved,ambiguous_unresolved,1,,1203223,e8e8a4c3-3925-43cd-8e6b-ede0daeadfa8,Fred Godfrey,Fred Godfrey,"Godfrey, Fred",1837,1882,United Kingdom,4
+GiantMIDI,"Godfrey, Fred",3,sort_name,unresolved,ambiguous_unresolved,2,,914354,b3dd78d2-8ca3-42f0-90d9-7e4b7ff7610a,Fred Godfrey,Fred Godfrey,"Godfrey, Fred",1880,1953,United Kingdom,2
+GiantMIDI,"Goublier, Gustave",19,sort_name,unresolved,ambiguous_unresolved,1,,1336588,a9585a9b-9eeb-49ef-997c-5188a59ee0d9,Gustave Goublier,Gustave Goublier,"Goublier, Gustave",1856,1926,France,11
+GiantMIDI,"Goublier, Gustave",19,sort_name,unresolved,ambiguous_unresolved,2,,1329002,82f9260f-e8e4-4f47-894d-ab6fd054ca0c,Gustave Goublier,Gustave Goublier,"Goublier, Gustave",,,France,1
+GiantMIDI,"Grancini, Michel Angelo",6,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1573333,ccf6dfc7-ba26-4ad1-b7ce-563ae6244716,Michelangelo Grancino,Michelangelo Grancino,"Grancino, Michelangelo",1605,1669,Italy,0
+GiantMIDI,"Grancini, Michel Angelo",6,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1972466,d28f9674-ebb0-4580-b8fa-a4623b6d4114,Michelangelo Grancini,Michelangelo Grancini,"Grancini, Michelangelo",1605,1669,Milano,0
+GiantMIDI,"Green, Eddie",1,sort_name,unresolved,ambiguous_unresolved,1,,3082925,1044db86-4be8-46b6-be86-4e1c9b0840a0,Eddie Green,Eddie Green,"Green, Eddie",,,London,11
+GiantMIDI,"Green, Eddie",1,sort_name,unresolved,ambiguous_unresolved,2,,893326,e3e0bf39-20f6-46ac-807b-03443902d242,Eddie Green,Eddie Green,"Green, Eddie",1891,1950,United States,2
+GiantMIDI,"Green, Johnny",1,sort_name,unresolved,ambiguous_unresolved,1,,161187,f84eb94a-1953-4955-94bc-e9385c4e43f8,Johnny Green,Johnny Green,"Green, Johnny",1908,1989,United States,22
+GiantMIDI,"Green, Johnny",1,sort_name,unresolved,ambiguous_unresolved,2,,1307219,f3516136-e34b-408c-bfc9-d95652c58e53,Johnny Green,Johnny Green,"Green, Johnny",,,United States,1
+GiantMIDI,"Greenberg, David",1,sort_name,unresolved,ambiguous_unresolved,1,,2087190,b91abef3-fd04-4a75-9169-99cc035c9eb1,David Greenberg,David Greenberg,"Greenberg, David",1952,,,3
+GiantMIDI,"Greenberg, David",1,sort_name,unresolved,ambiguous_unresolved,2,,512064,6cfa4d52-d0a1-48b9-affe-19a55f486089,David Greenberg,David Greenberg,"Greenberg, David",,,,2
+GiantMIDI,"Head, Michael",12,sort_name,unresolved,ambiguous_unresolved,1,,432141,75ced646-ed80-4372-9800-4a220fd5b33e,Michael Head,Michael Head,"Head, Michael",1900,1976,United Kingdom,69
+GiantMIDI,"Head, Michael",12,sort_name,unresolved,ambiguous_unresolved,2,,1327698,aff9105a-32ce-4f0a-a4ab-0e6665eb0eb1,Michael Head,Michael Head,"Head, Michael",1961,,Liverpool,56
+GiantMIDI,"Hermann, Friedrich",25,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,857349,256324b8-69bd-4230-8957-d69dd14b0d29,Friedrich Valentin Hermann,Friedrich Valentin Hermann,"Hermann, Friedrich Valentin",1828,1907,Germany,14
+GiantMIDI,"Hermann, Friedrich",25,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1337236,2f146eed-c618-4b22-80d1-62cddb0e3a4c,Friedrich Hermann,Friedrich Hermann,"Hermann, Friedrich",1828,1907,Germany,0
+GiantMIDI,"Hollman, Joseph",15,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1205371,2a322737-1dc8-48fb-8cdf-2a8d76a10075,Joseph Hollman,Joseph Hollman,"Hollman, Joseph",1852,1926,Netherlands,4
+GiantMIDI,"Hollman, Joseph",15,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1440521,4b62d1ed-20c9-4f8e-ad20-641ae8da5154,Joseph Hollmann,Joseph Hollmann,"Hollmann, Joseph",1852,1926,France,0
+GiantMIDI,"Illiashenko, André",3,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1093834,61597b9b-4f92-4be1-9834-60a19f18ed39,Андрей Ильяшенко,Andrei Stepanovich Il'iashenko,"Illiashenko, André",1884,1954,Russia,3
+GiantMIDI,"Illiashenko, André",3,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1820792,8d1776a7-dd8c-4984-8a7f-6d22a5baaaad,Andrei Ilyashenko,Andrei Ilyashenko,"Ilyashenko, Andrei",1884,1954,Belgium,0
+GiantMIDI,"Jackson, Herman",1,sort_name,unresolved,ambiguous_unresolved,1,,1293110,2d8aafad-096b-4c3e-ba8c-f0d37706a4f3,Herman Jackson,Herman Jackson,"Jackson, Herman",,,,1
+GiantMIDI,"Jackson, Herman",1,sort_name,unresolved,ambiguous_unresolved,2,,1532169,14eb1e8b-76d9-4f5d-8157-96a8b0b744cf,Herman Jackson,Herman Jackson,"Jackson, Herman",1965,,United States,1
+GiantMIDI,"Jackson, James",1,alias,unresolved,ambiguous_unresolved,1,,1664389,06ff439a-798e-4a1f-b191-7ec56b49f130,Siskiyou,Siskiyou,Siskiyou,,,Manchester,1
+GiantMIDI,"Jackson, James",1,alias,unresolved,ambiguous_unresolved,2,,2412995,1c204449-7f61-4a06-a489-5c36fd5540d0,JayJax,JayJax,JayJax,,,,1
+GiantMIDI,"Jackson, Thomas",1,sort_name,unresolved,ambiguous_unresolved,1,,2124355,ff7fa71b-998c-47e3-950c-de7347c08590,Thomas Jackson,Thomas Jackson,"Jackson, Thomas",,,,1
+GiantMIDI,"Jackson, Thomas",1,sort_name,unresolved,ambiguous_unresolved,2,,2226156,ca284d0d-8ee0-46d7-9afb-475dccd8943b,Thomas Jackson,Thomas Jackson,"Jackson, Thomas",1715,1781,England,1
+GiantMIDI,"Jacobs, Paul",6,sort_name,unresolved,ambiguous_unresolved,1,,64160,14abc84c-8c36-42a6-b684-ff9c1b334d62,Paul Jacobs,Paul Jacobs,"Jacobs, Paul",,,Canada,18
+GiantMIDI,"Jacobs, Paul",6,sort_name,unresolved,ambiguous_unresolved,2,,1965281,2eaa49a8-9c47-49eb-ae2d-2795db46aeb3,Paul Jacobs,Paul Jacobs,"Jacobs, Paul",1950,,,7
+GiantMIDI,"Jacobs, Paul",6,sort_name,unresolved,ambiguous_unresolved,3,,939102,37fe20ba-9300-4268-9fca-99a844b8961b,Paul Jacobs,Paul Jacobs,"Jacobs, Paul",,,United States,1
+GiantMIDI,"James, Billy",4,sort_name,unresolved,ambiguous_unresolved,1,,1730346,43e91279-cf86-49d1-ab69-a4cf907d3550,Billy James,Billy James,"James, Billy",1938,2011,United States,1
+GiantMIDI,"James, Billy",4,sort_name,unresolved,ambiguous_unresolved,2,,2450261,e0ef1c2c-4093-4bd2-9f40-61e8d4927520,Billy James,Billy James,"James, Billy",,,,1
+GiantMIDI,"Johnson, Howard",3,sort_name,unresolved,ambiguous_unresolved,1,,80641,540a5e63-0945-4cb5-afde-db1808b055b5,Howard Johnson,Howard Johnson,"Johnson, Howard",1956,,United States,2
+GiantMIDI,"Johnson, Howard",3,sort_name,unresolved,ambiguous_unresolved,2,,385997,b335705f-bdf9-45a0-bead-43c331563a1c,Howard Johnson,Howard Johnson,"Johnson, Howard",1941,2021,United States,2
+GiantMIDI,"Johnson, Howard",3,sort_name,unresolved,ambiguous_unresolved,3,,477482,db0e3ea1-6993-4449-ba62-bed76eeb1bb1,Howard Johnson,Howard Johnson,"Johnson, Howard",1887,1941,United States,1
+GiantMIDI,"Johnson, Lee",4,sort_name,unresolved,ambiguous_unresolved,1,,1231452,a386570b-c66b-4a93-b53c-f6c4fbe5dd7b,Lee Johnson,Lee Johnson,"Johnson, Lee",,,United States,1
+GiantMIDI,"Johnson, Lee",4,sort_name,unresolved,ambiguous_unresolved,2,,3409182,febbf0c1-6d7c-410d-8c3e-056f4ee81f28,Lee Johnson,Lee Johnson,"Johnson, Lee",,,,1
+GiantMIDI,"Johnson, Ted",1,sort_name,unresolved,ambiguous_unresolved,1,,2725473,4babed42-4d24-4b6f-bc3f-3d04f08d8a07,Ted Johnson,Ted Johnson,"Johnson, Ted",,,United States,4
+GiantMIDI,"Johnson, Ted",1,sort_name,unresolved,ambiguous_unresolved,2,,1430318,745325f5-1d78-406d-abeb-0f5095385a9c,Ted Johnson,Ted Johnson,"Johnson, Ted",,,United States,1
+GiantMIDI,"Jones, Billy",1,sort_name,unresolved,ambiguous_unresolved,1,,737539,40062810-ba4e-424a-8dad-8511cff079ff,Billy Jones,Billy Jones,"Jones, Billy",,,,5
+GiantMIDI,"Jones, Billy",1,sort_name,unresolved,ambiguous_unresolved,2,,504365,8e410e1a-0fb6-40b9-bf74-6b34830e9088,Billy Jones,Billy Jones,"Jones, Billy",1945,1982,Denison,4
+GiantMIDI,"Jones, Billy",1,sort_name,unresolved,ambiguous_unresolved,3,,1169495,cece214e-62bc-4252-be30-3f34acf2c946,Billy Jones,Billy Jones,"Jones, Billy",1949,1995,United States,1
+GiantMIDI,"Jones, Glenn",1,sort_name,unresolved,ambiguous_unresolved,1,,711769,d321f5ea-b3f9-4478-a9cd-7317d673d3f4,Glenn Jones,Glenn Jones,"Jones, Glenn",1953,,Cambridge,7
+GiantMIDI,"Jones, Glenn",1,sort_name,unresolved,ambiguous_unresolved,2,,88616,4862f06e-8d8a-4fe4-b44a-b343170c711f,Glenn Jones,Glenn Jones,"Jones, Glenn",1962,,United States,1
+GiantMIDI,"Jones, Stephen",3,sort_name,unresolved,ambiguous_unresolved,1,,207207,b72d0ffa-31dc-457d-b344-416e36b1aa79,Stephen Jones,Stephen Jones,"Jones, Stephen",1962,,United Kingdom,110
+GiantMIDI,"Jones, Stephen",3,sort_name,unresolved,ambiguous_unresolved,2,,460234,2e63b992-f275-4ce8-9ab9-a897ec3ec404,Stephen Jones,Stephen Jones,"Jones, Stephen",,,United Kingdom,20
+GiantMIDI,"Jones, Stephen",3,sort_name,unresolved,ambiguous_unresolved,3,,1158444,d99836ec-237b-4bd8-b0f3-8d001d944ad7,Stephen Jones,Stephen Jones,"Jones, Stephen",1960,,,1
+GiantMIDI,"Jones, Stephen",3,sort_name,unresolved,ambiguous_unresolved,4,,2749117,1441d7d4-5614-476a-936d-f6b66461d88a,Stephen Jones,Stephen Jones,"Jones, Stephen",,,,1
+GiantMIDI,"Kelly, Tom",1,sort_name,unresolved,ambiguous_unresolved,1,,352453,3ecdd624-0fa0-4dfe-9498-5a4801724d3b,Tom Kelly,Tom Kelly,"Kelly, Tom",1952,,United States,11
+GiantMIDI,"Kelly, Tom",1,sort_name,unresolved,ambiguous_unresolved,2,,3408949,eaba73bf-50be-4618-808c-ddd786939fe5,Tom Kelly,Tom Kelly,"Kelly, Tom",,,Virginia,1
+GiantMIDI,"Khandoshkin, Ivan",3,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,525493,a63fe88a-0088-4eac-9071-adaabfa5f710,Иван Евстафьевич Хандошкин,Ivan Yevstafyevich Khandoshkin,"Khandoshkin, Ivan Yevstafyevich",1747,1804,Russia,6
+GiantMIDI,"Khandoshkin, Ivan",3,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1789983,ade8ce13-6c34-48b5-b797-e419f602dbdf,Ivan Evstafievitch Khandochkin,Ivan Evstafievitch Khandochkin,"Khandochkin, Ivan Evstafievitch",1747,1804,Russia,0
+GiantMIDI,"King, David",3,sort_name,unresolved,ambiguous_unresolved,1,,1642113,19187be6-6c2c-421b-83ac-a8c04a725dfd,David King,David King,"King, David",,,Australia,4
+GiantMIDI,"King, David",3,sort_name,unresolved,ambiguous_unresolved,2,,2014188,46d97249-4ce6-4fbb-b8d8-571b3eba74b1,David King,David King,"King, David",,,,1
+GiantMIDI,"King, Robert",6,sort_name,unresolved,ambiguous_unresolved,1,,913809,9878e26c-d0d3-4907-8a0a-f857768e1d32,Robert King,Robert King,"King, Robert",1862,1932,United States,6
+GiantMIDI,"King, Robert",6,sort_name,unresolved,ambiguous_unresolved,2,,2085332,e3dcac90-d9ef-4da7-ba8d-b14af30a80c6,Robert King,Robert King,"King, Robert",,,England,2
+GiantMIDI,"Kok, Leo",2,sort_name,unresolved,ambiguous_unresolved,1,,2103525,3b77eb9f-b8f4-4b5f-a6d3-5398513e7d02,Leo Kok,Leo Kok,"Kok, Leo",,,,5
+GiantMIDI,"Kok, Leo",2,sort_name,unresolved,ambiguous_unresolved,2,,1711329,3740de81-9202-45bd-a7ed-a2029a7553e2,Léo Kok,Léo Kok,"Kok, Léo",1893,1992,Netherlands,4
+GiantMIDI,"Leach, James",2,sort_name,unresolved,ambiguous_unresolved,1,,1087508,cf4c8991-02a3-4274-a17b-d43f85cf434f,James Leach,James Leach,"Leach, James",,,London,34
+GiantMIDI,"Leach, James",2,sort_name,unresolved,ambiguous_unresolved,2,,1627454,750f17f2-4718-443d-83b1-9726382bcdc0,James Leach,James Leach,"Leach, James",1762,1798,United Kingdom,2
+GiantMIDI,"Lefort, Narcisse Augustin",2,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,2490062,a579608a-f86e-4e06-aafe-ccf70b310c09,Narcisse Augustin Lefort,Narcisse Augustin Lefort,"Lefort, Narcisse Augustin",1852,1933,,1
+GiantMIDI,"Lefort, Narcisse Augustin",2,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,2147283,263c02b6-1658-485d-b82b-66cf458a1940,Narcisse-Augustin Lefort,Narcisse-Augustin Lefort,"Lefort, Narcisse-Augustin",1852,1933,France,0
+GiantMIDI,"Leite, António da Silva",1,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,951305,1f015535-902d-4160-bc79-8e6d25e504b5,António da Silva Leite,António da Silva Leite,"da Silva Leite, António",1759,1833,Portugal,4
+GiantMIDI,"Leite, António da Silva",1,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,624392,222f5d47-5f97-4b5b-9423-dfb3a535b168,Antonio de Silve Leite,Antonio de Silve Leite,"Leite, Antonio de Silve",1759,1833,Portugal,0
+GiantMIDI,"Levina, Zara",3,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1632003,e6e40d4a-ecd6-4a35-a028-f4420bcaddbe,Zara Levina,Zara Levina,"Levina, Zara",1906,1976,Ukraine,21
+GiantMIDI,"Levina, Zara",3,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1298601,b34ee840-a78e-460f-9c99-470f6a3d19a3,Зара Левина,Zara Levina,"Левина, Зара",1906,1976,Soviet Union,2
+GiantMIDI,"Lewis, Roger",1,sort_name,unresolved,ambiguous_unresolved,1,,668347,88402c96-c6fb-4ca7-839f-357ecb1a83a3,Roger Lewis,Roger Lewis,"Lewis, Roger",,,New Orleans,4
+GiantMIDI,"Lewis, Roger",1,sort_name,unresolved,ambiguous_unresolved,2,,413653,d943f258-1a68-409d-898f-d3609752ba5f,Roger Lewis,Roger Lewis,"Lewis, Roger",,,,2
+GiantMIDI,"Lindner, August",7,imslp_url,unresolved,ambiguous_unresolved,1,,1210507,dc6a9d9b-a3c6-4692-8af2-a77137c29b9a,August Lindner,August Lindner,"Lindner, August",1820,1878,Germany,1
+GiantMIDI,"Lindner, August",7,imslp_url,unresolved,ambiguous_unresolved,2,,1217201,03e5a590-ff82-45a9-b890-746e8649e63b,August Schmid-Lindner,August Schmid-Lindner,"Schmid-Lindner, August",1870,1959,Germany,0
+GiantMIDI,"Linley, Thomas",6,imslp_url,unresolved,ambiguous_unresolved,1,,426932,6a2e17c0-cbbd-45ff-a163-cfcc79bb81ea,Thomas Linley,Thomas Linley,"Linley, Thomas",1756,1778,United Kingdom,43
+GiantMIDI,"Linley, Thomas",6,imslp_url,unresolved,ambiguous_unresolved,2,,1217011,a591d129-9945-4571-b719-329ea7c13ef0,Thomas Linley,Thomas Linley,"Linley, Thomas",1733,1795,United Kingdom,9
+GiantMIDI,"Lipiński, Karol Józef",32,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,825459,1114c306-6ae4-404b-ab8a-98e5e8cfd355,Karol Józef Lipiński,Karol Józef Lipiński,"Lipiński, Karol Józef",1790,1861,Poland,13
+GiantMIDI,"Lipiński, Karol Józef",32,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1431708,9f15109b-886e-49d6-9da9-c122620623f3,Karol Lipiński,Karol Lipiński,"Lipiński, Karol",1790,1861,Poland,8
+GiantMIDI,"Mackintosh, Robert",1,sort_name,unresolved,ambiguous_unresolved,1,,1082614,d0aeeef8-e1d3-4a8e-b652-fe8113e9c2b8,Robert Mackintosh,Robert Mackintosh,"Mackintosh, Robert",1745,1807,Scotland,2
+GiantMIDI,"Mackintosh, Robert",1,sort_name,unresolved,ambiguous_unresolved,2,,1542820,608885b7-b0ae-4487-8b68-e64797395e98,Robert Mackintosh,Robert Mackintosh,"Mackintosh, Robert",1950,,United Kingdom,1
+GiantMIDI,"Mariotti, Mario",1,sort_name,unresolved,ambiguous_unresolved,1,,1307616,9c9902d3-ae12-495f-8b82-e17523ccb423,Mario Mariotti,Mario Mariotti,"Mariotti, Mario",,,,1
+GiantMIDI,"Mariotti, Mario",1,sort_name,unresolved,ambiguous_unresolved,2,,3070727,3e779aab-5b32-4f87-9839-e981ad7e8508,Mario Mariotti,Mario Mariotti,"Mariotti, Mario",1936,1997,Italy,1
+GiantMIDI,"Martin, John",2,sort_name,unresolved,ambiguous_unresolved,1,,3147495,5aaa5437-a687-4f77-8f0c-c8e9e4f59cee,John Martin,John Martin,"Martin, John",,,,7
+GiantMIDI,"Martin, John",2,sort_name,unresolved,ambiguous_unresolved,2,,959369,a7962d26-fcee-41d4-b768-68661b5cfe19,John Martin,John Martin,"Martin, John",,,Sweden,4
+GiantMIDI,"Martin, John",2,sort_name,unresolved,ambiguous_unresolved,3,,237133,c6cc0eae-2857-4b7e-b890-f9a63446846c,John Martin,John Martin,"Martin, John",1953,,United Kingdom,2
+GiantMIDI,"Martin, Robert",2,sort_name,unresolved,ambiguous_unresolved,1,,1434328,39de75d2-1aae-4cfe-a282-c2b68017186d,Robert Martin,Robert Martin,"Martin, Robert",,,United Kingdom,3
+GiantMIDI,"Martin, Robert",2,sort_name,unresolved,ambiguous_unresolved,2,,144347,1c9aed94-2f97-4361-b57f-3bcde4db8540,Robert Martin,Robert Martin,"Martin, Robert",,,,1
+GiantMIDI,"Martin, Robert",2,sort_name,unresolved,ambiguous_unresolved,3,,1981951,fca60b05-d0f4-44fd-b028-af308a850b29,Robert Martin,Robert Martin,"Martin, Robert",1952,,United States,1
+GiantMIDI,"Martínez, José",2,sort_name,unresolved,ambiguous_unresolved,1,,1447004,50259fe5-df38-4d36-9ce8-1930a36df9db,José Martínez,José Martínez,"Martínez, José",1890,1939,,6
+GiantMIDI,"Martínez, José",2,sort_name,unresolved,ambiguous_unresolved,2,,2033001,11022661-3908-4205-8d76-71fd81aa4b65,José Martinez,José Martinez,"Martinez, José",,,Florida,2
+GiantMIDI,"McHugh, Jimmy",12,sort_name,unresolved,ambiguous_unresolved,1,,242363,c414371b-3377-43b5-9dc2-2a20254ed520,Jimmy McHugh,Jimmy McHugh,"McHugh, Jimmy",1894,1969,United States,141
+GiantMIDI,"McHugh, Jimmy",12,sort_name,unresolved,ambiguous_unresolved,2,,1493571,024c292a-0f1f-4904-9a15-f8d71d35df77,Jimmy McHugh,Jimmy McHugh,"McHugh, Jimmy",1930,1999,,1
+GiantMIDI,"Miller, Charles",2,sort_name,unresolved,ambiguous_unresolved,1,,1439374,18c0339e-3e0d-48aa-9da3-06bd568dee85,Charles Miller,Charles Miller,"Miller, Charles",,,,11
+GiantMIDI,"Miller, Charles",2,sort_name,unresolved,ambiguous_unresolved,2,,557978,b202c59a-bee0-40f6-a982-2e17590fc2f7,Charles Miller,Charles Miller,"Miller, Charles",1939,1980,United States,5
+GiantMIDI,"Miller, Charles",2,sort_name,unresolved,ambiguous_unresolved,3,,1312432,f30b4c4e-d92d-4ebd-9c06-7ebd2464f726,Charles Miller,Charles Miller,"Miller, Charles",,,United Kingdom,3
+GiantMIDI,"Miller, Steve",6,sort_name,unresolved,ambiguous_unresolved,1,,248563,a54d9cd2-1359-4ea3-98a1-fe068fc66814,Steve Miller,Steve Miller,"Miller, Steve",1943,,United States,68
+GiantMIDI,"Miller, Steve",6,sort_name,unresolved,ambiguous_unresolved,2,,1586949,02361e59-89a1-4f5b-961b-f6b714ed04a0,Steve Miller,Steve Miller,"Miller, Steve",,,,8
+GiantMIDI,"Moore, Robert",29,sort_name,unresolved,ambiguous_unresolved,1,,604323,762e4844-9513-4c67-b8ba-6e45c98f3b48,Robert Moore,Robert Moore,"Moore, Robert",,,,1
+GiantMIDI,"Moore, Robert",29,sort_name,unresolved,ambiguous_unresolved,2,,2896023,e05a5102-c674-4a01-9ba3-baab6225b541,Robert Moore,Robert Moore,"Moore, Robert",,,Australia,1
+GiantMIDI,"Morel, Jacques",2,sort_name,unresolved,ambiguous_unresolved,1,,1636646,89fbe783-6170-46eb-8064-a3390f361654,Jacques Morel,Jacques Morel,"Morel, Jacques",1641,1715,France,10
+GiantMIDI,"Morel, Jacques",2,sort_name,unresolved,ambiguous_unresolved,2,,794497,414a7483-6bdc-4cd5-8448-8187b6d24f36,Jacques Morel,Jacques Morel,"Morel, Jacques",1922,2008,France,1
+GiantMIDI,"Müller, Peter",4,sort_name,unresolved,ambiguous_unresolved,1,,1032412,122411af-bdd4-431f-b806-31a012433a52,Peter Müller,Peter Müller,"Müller, Peter",1955,,Austria,13
+GiantMIDI,"Müller, Peter",4,sort_name,unresolved,ambiguous_unresolved,2,,527741,9c9bee19-7c0f-466e-9cfe-a0dfe2a29b0e,Peter Müller,Peter Müller,"Müller, Peter",1942,2021,Austria,3
+GiantMIDI,"Müller, Peter",4,sort_name,unresolved,ambiguous_unresolved,3,,3383928,25cfbf7e-4e15-49e0-b81b-7ed593415565,Peter Müller,Peter Müller,"Müller, Peter",1791,1877,Germany,2
+GiantMIDI,"Palmer, Robert",1,sort_name,unresolved,ambiguous_unresolved,1,,12129,96b1d906-0fda-406d-beb6-19c6758998df,Robert Palmer,Robert Palmer,"Palmer, Robert",1949,2003,United Kingdom,73
+GiantMIDI,"Palmer, Robert",1,sort_name,unresolved,ambiguous_unresolved,2,,506707,bb9cf82b-ddea-4188-bc4c-2d0f56d6474d,Robert Palmer,Robert Palmer,"Palmer, Robert",,,United States,1
+GiantMIDI,"Papen, Frans",1,imslp_url,unresolved,ambiguous_unresolved,1,,2426309,6dbeddd8-1d1e-42fe-835d-e59388d44e9b,Frans Papen,Frans Papen,"Papen, Frans",1849,1906,Belgium,0
+GiantMIDI,"Papen, Frans",1,imslp_url,unresolved,ambiguous_unresolved,2,,2426314,42d15c94-3b61-4014-a11b-73200316e791,Alex Papen,Alex Papen,"Papen, Alex",1882,1965,Belgium,0
+GiantMIDI,"Peters, Rob",200,sort_name,unresolved,ambiguous_unresolved,1,,1217621,0c51e9d3-08a3-4f05-b0e6-049ff8b49440,Rob Peters,Rob Peters,"Peters, Rob",1948,2013,Netherlands,5
+GiantMIDI,"Peters, Rob",200,sort_name,unresolved,ambiguous_unresolved,2,,1261293,b319a24e-4d9c-4c78-8d8c-dbd12b2c8421,Rob Peters,Rob Peters,"Peters, Rob",,,United Kingdom,1
+GiantMIDI,"Punto, Giovanni",12,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1177614,6d5508bd-fbfa-4cd7-856e-c944390b1b1d,Jan Václav Stich,Jan Václav Stich,"Stich, Jan Václav",1746,1803,Czechia,29
+GiantMIDI,"Punto, Giovanni",12,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1616999,e1966d35-0d95-4b53-a664-ef28a3f44760,Giovanni Punto,Giovanni Punto,"Punto, Giovanni",1746,1803,Czechia,1
+GiantMIDI,"Ribeiro, Alberto",1,sort_name,unresolved,ambiguous_unresolved,1,,1105460,82e3aa9a-61df-47a9-8248-92f40f0b6dfc,Alberto Ribeiro,Alberto Ribeiro,"Ribeiro, Alberto",1902,1971,Rio de Janeiro,3
+GiantMIDI,"Ribeiro, Alberto",1,sort_name,unresolved,ambiguous_unresolved,2,,548096,4923d373-8d59-4a72-b192-19dadb3ee688,Alberto Ribeiro,Alberto Ribeiro,"Ribeiro, Alberto",1920,2000,Portugal,1
+GiantMIDI,"Roberts, John",2,sort_name,unresolved,ambiguous_unresolved,1,,792682,48e81f0b-df1d-4df9-87cd-ae98f7da9f02,John Roberts,John Roberts,"Roberts, John",1944,2025,New York,1
+GiantMIDI,"Roberts, John",2,sort_name,unresolved,ambiguous_unresolved,2,,1487561,bf9c5e89-1688-468a-b7bb-a7472bb0cf8e,John Roberts,John Roberts,"Roberts, John",1807,1876,Wales,1
+GiantMIDI,"Ross, John",11,sort_name,unresolved,ambiguous_unresolved,1,,3192381,8d885025-e656-4ae0-b813-7fd1f7e1628f,John Ross,John Ross,"Ross, John",,,New York,10
+GiantMIDI,"Ross, John",11,sort_name,unresolved,ambiguous_unresolved,2,,441486,ec7e5c9d-e8dc-4ee6-ae77-caa6e58f8c48,John Ross,John Ross,"Ross, John",,,United Kingdom,8
+GiantMIDI,"Ross, John",11,sort_name,unresolved,ambiguous_unresolved,3,,1262966,b92d14ee-5b93-4502-a816-6d422386ff58,John Ross,John Ross,"Ross, John",,,,1
+GiantMIDI,"Shaw, Thomas",3,sort_name,unresolved,ambiguous_unresolved,1,,426933,39147014-ef1a-42fb-a9db-2cafc3a92194,Thomas Shaw,Thomas Shaw,"Shaw, Thomas",1755,1830,United Kingdom,4
+GiantMIDI,"Shaw, Thomas",3,sort_name,unresolved,ambiguous_unresolved,2,,1910172,58668921-a136-4557-9402-0da177edd951,Thomas Shaw,Thomas Shaw,"Shaw, Thomas",,,,3
+GiantMIDI,"Silvers, Louis",6,sort_name,unresolved,ambiguous_unresolved,1,,937339,8fe55ea3-e9dc-4beb-aee4-62f0a61c9dc5,Louis Silvers,Louis Silvers,"Silvers, Louis",1889,1954,United States,3
+GiantMIDI,"Silvers, Louis",6,sort_name,unresolved,ambiguous_unresolved,2,,2670061,96f8e81e-efaa-4a53-9b87-5b54d88dc6e4,Louis Silvers,Louis Silvers,"Silvers, Louis",,,,1
+GiantMIDI,"Smith, Carl",11,sort_name,unresolved,ambiguous_unresolved,1,,194895,bc933822-d278-4388-ac7a-af8244e9f2b9,Carl Smith,Carl Smith,"Smith, Carl",1927,2010,United States,1
+GiantMIDI,"Smith, Carl",11,sort_name,unresolved,ambiguous_unresolved,2,,1531706,726186ed-5430-455d-9723-6e2d6b47b924,Carl Smith,Carl Smith,"Smith, Carl",,,United States,1
+GiantMIDI,"Smith, Christopher",1,sort_name,unresolved,ambiguous_unresolved,1,,937641,488a85fb-8d00-4686-9806-df6e6c04cc75,Christopher Smith,Christopher Smith,"Smith, Christopher",,,Canada,13
+GiantMIDI,"Smith, Christopher",1,sort_name,unresolved,ambiguous_unresolved,2,,592564,e1a4cdf5-9375-4edd-8add-b6d59401b6e3,Christopher Smith,Christopher Smith,"Smith, Christopher",,,United States,1
+GiantMIDI,"Smith, Christopher",1,sort_name,unresolved,ambiguous_unresolved,3,,611455,07b6ced2-34ff-40b4-aecc-523619346eab,Christopher Smith,Christopher Smith,"Smith, Christopher",,,San Anselmo,1
+GiantMIDI,"Smith, Emily",6,sort_name,unresolved,ambiguous_unresolved,1,,3113090,3048e0ac-93ce-4f84-b987-0c117d40991e,Emily Smith,Emily Smith,"Smith, Emily",,,,11
+GiantMIDI,"Smith, Emily",6,sort_name,unresolved,ambiguous_unresolved,2,,129771,cf67f358-9a02-4a59-ac6e-db8c713037ec,Emily Smith,Emily Smith,"Smith, Emily",1981,,Scotland,1
+GiantMIDI,"Smith, Henry",1,sort_name,unresolved,ambiguous_unresolved,1,,56524,ddcbdcac-0955-4d33-8413-ee9856cf3b4a,Henry Smith,Henry Smith,"Smith, Henry",1952,,,2
+GiantMIDI,"Smith, Henry",1,sort_name,unresolved,ambiguous_unresolved,2,,2543898,2ae1703a-edea-4bab-b027-ce4b029b266d,Henry Smith,Henry Smith,"Smith, Henry",,,,1
+GiantMIDI,"Smith, Robert",1,sort_name,unresolved,ambiguous_unresolved,1,,53637,7d1a1624-784b-4f89-8ff9-b9b493cd059d,Robert Smith,Robert Smith,"Smith, Robert",1959,,United Kingdom,280
+GiantMIDI,"Smith, Robert",1,sort_name,unresolved,ambiguous_unresolved,2,,1400160,bb7d7b17-ef04-48f3-a47c-45d8a8acee0c,Robert Smith,Robert Smith,"Smith, Robert",1980,,United Kingdom,2
+GiantMIDI,"Smith, Robert",1,sort_name,unresolved,ambiguous_unresolved,3,,592020,0c6cf046-96e6-408b-b4a8-d13a9bf67f26,Robert Smith,Robert Smith,"Smith, Robert",,,,1
+GiantMIDI,"Smith, Robert",1,sort_name,unresolved,ambiguous_unresolved,4,,2223971,b2731c2a-9a0d-422a-8d1f-9fe6c1b873f1,Robert Smith,Robert Smith,"Smith, Robert",,,,1
+GiantMIDI,"Smith, Warren",1,sort_name,unresolved,ambiguous_unresolved,1,,712649,534bbfeb-96b7-4e6b-ae0a-ca10cda688ce,Warren Smith,Warren Smith,"Smith, Warren",1934,,United States,31
+GiantMIDI,"Smith, Warren",1,sort_name,unresolved,ambiguous_unresolved,2,,74920,faac6919-9883-420b-812d-33cb207522e5,Warren Smith,Warren Smith,"Smith, Warren",1932,1980,United States,2
+GiantMIDI,"Smith, Warren",1,sort_name,unresolved,ambiguous_unresolved,3,,418004,55ca8464-aa80-4ae0-b466-c4ecc2edca0d,Warren Smith,Warren Smith,"Smith, Warren",,,United Kingdom,1
+GiantMIDI,"Smith, Warren",1,sort_name,unresolved,ambiguous_unresolved,4,,2268211,a6ce509a-58e0-4bb9-bf7d-7cc434722902,Warren Smith,Warren Smith,"Smith, Warren",,,,1
+GiantMIDI,"Thomas, James",1,sort_name,unresolved,ambiguous_unresolved,1,,3216055,fa1f9294-4df3-476c-a674-080e86348306,James Thomas,James Thomas,"Thomas, James",,,United Kingdom,4
+GiantMIDI,"Thomas, James",1,sort_name,unresolved,ambiguous_unresolved,2,,1600715,a44c401e-e00d-4f88-8972-3f938caefa3a,James Thomas,James Thomas,"Thomas, James",,,,1
+GiantMIDI,"Toeschi, Carl Joseph",14,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1101124,ec2b2839-7be4-44ee-82c8-afd60460be2c,Karl Joseph Toeschi,Karl Joseph Toeschi,"Toeschi, Karl Joseph",1731,1788,Germany,5
+GiantMIDI,"Toeschi, Carl Joseph",14,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,2726506,c45ffbe5-19f9-4388-bea8-1188e3f36f32,Carlo Giuseppe Toeschi,Carlo Giuseppe Toeschi,Carlo Giuseppe Toeschi,1731,1788,Italy,1
+GiantMIDI,"Valentin, Karl",3,imslp_url,unresolved,ambiguous_unresolved,1,,58830,f1e493e6-caa3-4918-8df4-056b0ed7fc49,Karl Valentin,Karl Valentin,"Valentin, Karl",1882,1948,Germany,2
+GiantMIDI,"Valentin, Karl",3,imslp_url,unresolved,ambiguous_unresolved,2,,1400720,f70d14f5-6ae7-4e0c-b1f2-5d1c8a12aa8b,Karl Valentin,Karl Valentin,"Valentin, Karl",1853,1918,Sweden,2
+GiantMIDI,"Walsh, James",1,sort_name,unresolved,ambiguous_unresolved,1,,860891,0eed8db5-bf45-41c0-a990-057f1a773451,James Walsh,James Walsh,"Walsh, James",1980,,United Kingdom,5
+GiantMIDI,"Walsh, James",1,sort_name,unresolved,ambiguous_unresolved,2,,1828675,6e56aad4-36b1-4175-94fd-8ab4b959d494,James Walsh,James Walsh,"Walsh, James",1948,2023,United States,3
+GiantMIDI,"Went, Johann",9,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,614033,a489c27a-ab79-44a8-bf88-818c4c51d467,Jan Nepomuk Vent,Jan Nepomuk Vent,"Vent, Jan Nepomuk",1745,1801,Czechia,0
+GiantMIDI,"Went, Johann",9,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,1440735,3d8eed07-b121-40c2-bbcd-98872cd7aa24,Johann Went,Johann Went,"Went, Johann",1745,1801,Czechia,0
+GiantMIDI,"Williams, Harry",3,sort_name,unresolved,ambiguous_unresolved,1,,1373442,c6b78829-fd1c-4841-8f17-e5606ccb23f9,Harry Williams,Harry Williams,"Williams, Harry",1927,1991,Australia,2
+GiantMIDI,"Williams, Harry",3,sort_name,unresolved,ambiguous_unresolved,2,,519271,aef35dca-ae8b-4f0c-9023-955105760ea3,Harry Williams,Harry Williams,"Williams, Harry",1879,1922,United States,1
+GiantMIDI,"Williams, Jack",1,sort_name,unresolved,ambiguous_unresolved,1,,2714748,cfff2858-6d90-4cfa-8e58-fdb7bbcdac69,Jack Williams,Jack Williams,"Williams, Jack",2005,,Wales,14
+GiantMIDI,"Williams, Jack",1,sort_name,unresolved,ambiguous_unresolved,2,,1425951,0eb930b8-6543-4357-919e-f1cfa747d6bb,Jack Williams,Jack Williams,"Williams, Jack",,,United States,2
+GiantMIDI,"Williams, Joseph",4,sort_name,unresolved,ambiguous_unresolved,1,,77606,e9eb5a12-95c8-4bc6-985c-e3b540a81dda,Joseph Williams,Joseph Williams,"Williams, Joseph",1960,,United States,6
+GiantMIDI,"Williams, Joseph",4,sort_name,unresolved,ambiguous_unresolved,2,,1425963,a166ce6c-d292-4750-be79-30924d628757,"Joseph ""Shotgun Joe"" Williams","Joseph ""Shotgun Joe"" Williams","Williams, Joseph",1986,2004,United States,2
+GiantMIDI,"Williams, Sam",1,sort_name,unresolved,ambiguous_unresolved,1,,723664,8e3fd4a2-4efe-4651-9bda-55b4c468b616,Sam Williams,Sam Williams,"Williams, Sam",1974,,United States,5
+GiantMIDI,"Williams, Sam",1,sort_name,unresolved,ambiguous_unresolved,2,,2237460,c14340c4-e9c9-4dbb-a40a-4efa603aca03,Sam Williams,Sam Williams,"Williams, Sam",,,United States,1
+GiantMIDI,"Williams, Thomas",3,sort_name,unresolved,ambiguous_unresolved,1,,2095276,2c30c782-6213-43c2-b258-3a7be8990ada,Thomas Williams,Thomas Williams,"Williams, Thomas",,,Bristol,22
+GiantMIDI,"Williams, Thomas",3,sort_name,unresolved,ambiguous_unresolved,2,,1613472,ea95c135-3314-46d4-b967-924c295ef074,Thomas Williams,Thomas Williams,"Williams, Thomas",,,United States,10
+GiantMIDI,"Williams, Thomas",3,sort_name,unresolved,ambiguous_unresolved,3,,1368012,402d1970-251b-454e-b21e-f17a212a4071,Thomas Williams,Thomas Williams,"Williams, Thomas",,,,2
+GiantMIDI,"Williams, Thomas",3,sort_name,unresolved,ambiguous_unresolved,4,,642313,09c26da4-faa5-45c3-933c-e94af4c79367,Thomas Williams,Thomas Williams,"Williams, Thomas",,1854,,1
+GiantMIDI,"Wilson, Joe",5,sort_name,unresolved,ambiguous_unresolved,1,,1764803,910473b6-467a-49c6-b744-b0ec88a92671,Joe Wilson,Joe Wilson,"Wilson, Joe",,,London,24
+GiantMIDI,"Wilson, Joe",5,sort_name,unresolved,ambiguous_unresolved,2,,426772,194d025d-a423-4076-b1ac-38ebe58cf01e,Joe Wilson,Joe Wilson,"Wilson, Joe",,,United Kingdom,1
+GiantMIDI,"Wilson, Joe",5,sort_name,unresolved,ambiguous_unresolved,3,,952196,9ea84642-a143-433c-b133-2d095931cdd6,Joe Wilson,Joe Wilson,"Wilson, Joe",1841,1875,United Kingdom,1
+GiantMIDI,"Wilson, Stanley",1,sort_name,unresolved,ambiguous_unresolved,1,,1210748,36f6ec88-6c20-46a5-b3c7-6bacf80edb35,Stanley Wilson,Stanley Wilson,"Wilson, Stanley",1899,1953,United Kingdom,3
+GiantMIDI,"Wilson, Stanley",1,sort_name,unresolved,ambiguous_unresolved,2,,985651,4caa02ea-6b37-4836-af46-c25ebe14948d,Stanley Wilson,Stanley Wilson,"Wilson, Stanley",1915,1970,United States,1
+GiantMIDI,"Wood, David",12,sort_name,unresolved,ambiguous_unresolved,1,,478306,39c3e6af-47d0-4638-84e2-a56a6de4a306,David Wood,David Wood,"Wood, David",,,,1
+GiantMIDI,"Wood, David",12,sort_name,unresolved,ambiguous_unresolved,2,,3025263,f27405a7-83ab-4996-ac67-f3cfcb2126c8,David Wood,David Wood,"Wood, David",,,,1
+GiantMIDI,"Wood, Leo",3,sort_name,unresolved,ambiguous_unresolved,1,,1776572,4b99d94c-41e9-4350-9195-39c0720d5dbd,Leo Wood,Leo Wood,"Wood, Leo",,,Bristol,3
+GiantMIDI,"Wood, Leo",3,sort_name,unresolved,ambiguous_unresolved,2,,875830,22a36a5f-cde3-40dc-a701-d28be5bb1ccf,Leo Wood,Leo Wood,"Wood, Leo",1882,1929,United States,2
+GiantMIDI,"Wright, Lawrence",9,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,792739,9c77d09d-3a0c-49e6-b93e-a631bf81cb09,Lawrence Wright,Lawrence Wright,"Wright, Lawrence",1888,1964,United Kingdom,3
+GiantMIDI,"Wright, Lawrence",9,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,2252845,8042fa01-08a3-463f-b32f-1524d7781d28,Gene Williams,Gene Williams,"Williams, Gene",1888,1964,,0
+GiantMIDI,"Young, Arthur",1,sort_name,unresolved,ambiguous_unresolved,1,,1208746,9241c168-af4f-4ef3-96b2-b571632c1502,Arthur Young,Arthur Young,"Young, Arthur",1904,1965,United Kingdom,5
+GiantMIDI,"Young, Arthur",1,sort_name,unresolved,ambiguous_unresolved,2,,1168824,99ed6d44-5520-4b24-92fc-69161218f1a9,Arthur Young,Arthur Young,"Young, Arthur",,,,4
+GiantMIDI,"Zeuner, Charles",9,imslp_url,picked_duplicate,imslp_url_ambiguous,1,是,1284170,bcb3a0b9-68b0-46c8-bfee-cc2933cfff49,Charles Zeuner,Charles Zeuner,"Zeuner, Charles",1795,1857,Germany,2
+GiantMIDI,"Zeuner, Charles",9,imslp_url,picked_duplicate,imslp_url_ambiguous,2,,368694,645275d7-4af8-48d7-839e-2aa5de0d6718,Heinrich Christopher Zeuner,Heinrich Christopher Zeuner,"Zeuner, Heinrich Christopher",1795,1857,United States,1

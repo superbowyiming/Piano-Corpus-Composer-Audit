@@ -1,0 +1,17 @@
+﻿source,category,keys_all,rows_all,keys_in_queue,rows_in_queue
+GiantMIDI,ambiguous_unresolved,85,513,10,344
+GiantMIDI,year_conflict,21,154,7,120
+GiantMIDI,alias_unverified,103,506,8,305
+GiantMIDI,ambiguous_picked,19,161,5,98
+GiantMIDI,no_dates_name_match,396,1983,44,1191
+GiantMIDI,name_mismatch_candidate,8,50,8,50
+GiantMIDI,artist_without_works,2003,10160,206,6032
+IMSLP,ambiguous_unresolved,24,61,2,29
+IMSLP,year_conflict,14,75,2,46
+IMSLP,alias_unverified,22,89,1,61
+IMSLP,ambiguous_picked,7,21,0,0
+IMSLP,no_dates_name_match,127,503,8,281
+IMSLP,name_mismatch_candidate,3,10,3,10
+IMSLP,artist_without_works,588,2360,48,1236
+MAESTRO,ambiguous_picked,1,1,1,1
+MAESTRO,artist_without_works,1,1,0,0

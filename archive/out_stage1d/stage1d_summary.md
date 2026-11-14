@@ -1,0 +1,633 @@
+# 阶段 1d 摘要
+
+生成时间：2026-11-12 20:33。由 stage1d_summary.py 自动生成。"重跑前"= V1/out_stage1c/ 里备份的 1c 结果，"重跑后"= out/ 里的新结果。
+
+运行顺序：stage1_composer_alignment.py（阶段 1，按 1d 规则）→ stage1d_summary.py（本文件）。
+
+本轮新建的输出：composer_review_queue.csv、composer_review_queue_counts.csv、composer_overrides_log.csv、composer_changes_1d.csv、stage1d_overrides_test_input.csv、stage1d_overrides_test_log.csv、stage1d_summary.md。覆盖更新：composer_map_imslp/maestro/giantmidi.csv、composer_report.md、composer_ambiguous_review.csv、composer_validation.csv、composer_unmatched_candidates.csv、composer_artist_without_works_review.csv（现在由阶段 1 脚本生成）、maestro_composer_review.csv、maestro_composite_review.csv。
+
+## 1. 本轮规则，以及我在你的规则之外做的解释
+
+规则（全部在 stage1_composer_alignment.py 里，参数在文件开头）：
+
+- **平手规则**（取代"选作品数最多"）：某一步匹配出多个候选时，若所有候选的 MB 生卒年完全相同，视为同一人的重复条目，按"composer 作品数多者优先，再 mb_artist_id 小者"确定性选择，method 保持 *_ambiguous，其余候选的 gid 写进 alt_mb_gids；否则 method = ambiguous_unresolved，mb_ 列留空，全部候选的 gid 写进 alt_mb_gids，并进复核队列。
+- **Johann Strauss 例外**（MAESTRO）：保持 1c 的选择（作品数最多的 1825-1899），脚本断言这个人的生卒年必须是 1825-1899，否则停止运行；同时进复核队列（ambiguous_picked）。
+- **alias 降级**（只对 IMSLP 和 GiantMIDI）：alias 命中默认是 alias_unverified，confidence = low，usable_for_corpus = no，mb_ 列保留；只有 MB 生卒年都非空且与来源年份不冲突时才保持 alias。MAESTRO 的 alias 不变。
+- **年份冲突只标记**：非 URL 匹配（sort_name、name、alias 及其 *_ambiguous）才检查，imslp_url 和 imslp_url_ambiguous 不受影响。GiantMIDI：来源与 MB 的生年、卒年都相差超过 10 年；IMSLP：src_year_first < mb_birth_year + 5 的行占该作曲家有年份行的 30% 以上。命中的 method 加后缀 _year_conflict。
+- **confidence 与 usable_for_corpus**：high = 正常命中；low = alias_unverified 或 *_year_conflict；manual = overrides 决定；没有 mb_gid 的为空。usable_for_corpus = no 的只有 alias_unverified 和没有 mb_gid 的；year_conflict 只标记不拒绝，所以仍是 yes。
+- **overrides**：每次运行读取 overrides/composer_overrides.csv（只读，脚本从不写它），优先于所有自动规则。每条记录的处理结果写在 out/composer_overrides_log.csv。地图里新增 auto_method、auto_mb_gid 两列保存自动规则的原结果，override_decision、override_note 记录人工决定。
+- **MAESTRO 的 " / "**：不再默认第一项是原作曲家。没有 set_roles 的组合字符串，method = roles_unresolved，这些行暂时没有作曲家；两边的人名仍分别在 MB 里匹配（见 maestro_composite_review.csv）。
+- **mb_name_latin**：en 主别名 → mb_name（若已是拉丁字母）→ 其他 locale 的拉丁别名（主别名优先）→ sort_name 翻转。来源记在 mb_name_latin_source。
+
+**我做的解释（你的规则没写明，请确认）：**
+
+1. 候选生卒年**都为空**时，字面上也算"完全相同"，但空日期不能说明是同一人，我按"不同的人"处理（ambiguous_unresolved），清单在第 7 节。
+2. alias 的"MB 生卒年非空"我理解为生年和卒年**都**非空。若改为"至少一个非空"，会多 30 个 alias 算已核实（210 行）。来源本身没有年份可比的 alias（GiantMIDI 生卒 unknown，或 IMSLP 没有年份）我按"不冲突"处理：这样核实的有 56 个（172 行），alias_check = verified_no_src_years，可以单独筛出来。
+3. alias 的"与来源年份冲突"沿用第 3 条年份冲突的同一定义。"相差 10 年以上"按 > 10 实现，与 1c 摘要里那 23 个的口径一致。
+4. 复核队列"只收 n_rows >= 10"与你点名的例子冲突（Albero, Sebastián 只有 1 行、Rouget de Lisle 7 行）。我让三类不受行数限制：候选作品数 >= 10 的 name_mismatch_candidate（共 11 个）、MAESTRO 的 27 个组合字符串、Johann Strauss。其余类别按 >= 10 筛。
+5. 一个 key 可能同时属于多个类别（例如 alias_unverified 又有年份冲突）。队列里每个 key 只出现在一个主类别下，按 ambiguous_unresolved > year_conflict > alias_unverified > ambiguous_picked > no_dates_name_match > name_mismatch_candidate > artist_without_works 的优先级取，其余写在 other_flags 列。
+6. no_dates_name_match = 非 URL 匹配（sort_name、name、alias）命中、且 MB 生卒年都为空。比 1c 的口径（只算 name、alias、*_ambiguous）多算了 sort_name，因为 sort_name 也是名字匹配。按匹配步骤（三个来源合计）：alias 42 个（241 行），name 27 个（102 行），sort_name 496 个（2,384 行）。其中 alias 的这些都已经是 alias_unverified，在队列里归到 alias_unverified 类别下；如果你认为 sort_name 不该算，这一类会从 523 个降到只剩 name 的那些。
+7. MAESTRO 组合字符串在队列里的类别名叫 maestro_composite（你的类别清单里没有对应项，这是我加的）。
+8. 队列文件是普通表格，没有在文件顶部插入汇总行（插入非表格行会让 Excel 和 pandas 读错列），各类别总数在本文第 4 节，也写在 out/composer_review_queue_counts.csv。
+
+## 2. 覆盖率（行加权，排除项不计入分母）
+
+| 来源 | 重跑前 1c（有 mb_gid） | 1d 高置信度 | 1d 低：alias_unverified | 1d 低：只有 year_conflict | 1d 合计（高加低） |
+|---|---|---|---|---|---|
+| IMSLP | 2,954 个；26,130/53,825 (48.55%) | 2,897 个；25,883/53,825 (48.09%) | 21 个；122/53,825 (0.23%) | 12 个；64/53,825 (0.12%) | 2,930 个；26,069/53,825 (48.43%) |
+| MAESTRO | 43 个；1,276/1,276 (100.00%) | 33 个；1,222/1,276 (95.77%) | 0 个；0/1,276 (0.00%) | 0 个；0/1,276 (0.00%) | 33 个；1,222/1,276 (95.77%) |
+| GiantMIDI | 8,070 个；126,710/212,614 (59.60%) | 7,911 个；125,703/212,614 (59.12%) | 57 个；357/212,614 (0.17%) | 17 个；137/212,614 (0.06%) | 7,985 个；126,197/212,614 (59.35%) |
+
+说明：
+- 1c 没有置信度区分，"重跑前"一列就是 1c 的全部命中。
+- MAESTRO 下降是因为 27 个含 " / " 的字符串（54 行）在你用 set_roles 指定之前没有作曲家（roles_unresolved）。这些字符串两边的人名在 MB 里都已分别匹配，见第 10 节。
+- IMSLP 和 GiantMIDI 下降主要来自新平手规则：候选不是同一人的 ambiguous 不再自动选，见第 6、7 节。
+
+## 3. method 数量（key 数）
+
+### IMSLP
+
+| method | 1c | 1d |
+|---|---|---|
+| alias | 48 | 27 |
+| alias_unverified | 0 | 19 |
+| alias_unverified_year_conflict | 0 | 2 |
+| ambiguous_unresolved | 0 | 24 |
+| excluded_non_person | 7 | 7 |
+| imslp_url | 2272 | 2272 |
+| imslp_url_ambiguous | 7 | 7 |
+| name | 33 | 32 |
+| name_ambiguous | 1 | 0 |
+| name_year_conflict | 0 | 1 |
+| sort_name | 570 | 559 |
+| sort_name_ambiguous | 23 | 0 |
+| sort_name_year_conflict | 0 | 11 |
+| unmatched | 7531 | 7531 |
+
+### MAESTRO
+
+| method | 1c | 1d |
+|---|---|---|
+| alias | 10 | 8 |
+| name | 32 | 25 |
+| name_ambiguous | 1 | 0 |
+| roles_unresolved | 0 | 27 |
+
+### GiantMIDI
+
+| method | 1c | 1d |
+|---|---|---|
+| alias | 154 | 97 |
+| alias_ambiguous | 2 | 0 |
+| alias_unverified | 0 | 53 |
+| alias_unverified_year_conflict | 0 | 4 |
+| ambiguous_unresolved | 0 | 85 |
+| excluded_non_person | 41 | 41 |
+| imslp_url | 5908 | 5908 |
+| imslp_url_ambiguous | 24 | 19 |
+| name | 86 | 86 |
+| sort_name | 1818 | 1801 |
+| sort_name_ambiguous | 78 | 0 |
+| sort_name_year_conflict | 0 | 17 |
+| unmatched | 19316 | 19316 |
+
+## 4. 复核队列（out/composer_review_queue.csv）
+
+队列共 379 个 key、459 行（一个候选一行，同一个 key 的候选排在一起，按 n_rows 降序）。其中 5 个 key 同时有其他标记（other_flags 列）。
+
+| category | 进队列 key | 进队列行数（来源行） | 全部 key（不限行数） | 全部来源行数 | 各来源 进队列/全部 key |
+|---|---|---|---|---|---|
+| ambiguous_unresolved | 12 | 373 | 109 | 574 | GiantMIDI 10/85；IMSLP 2/24 |
+| year_conflict | 9 | 166 | 35 | 229 | GiantMIDI 7/21；IMSLP 2/14 |
+| alias_unverified | 8 | 329 | 72 | 451 | GiantMIDI 5/53；IMSLP 3/19 |
+| ambiguous_picked | 6 | 99 | 27 | 183 | GiantMIDI 5/19；IMSLP 0/7；MAESTRO 1/1 |
+| no_dates_name_match | 52 | 1,472 | 523 | 2,486 | GiantMIDI 44/396；IMSLP 8/127 |
+| name_mismatch_candidate | 11 | 60 | 11 | 60 | GiantMIDI 8/8；IMSLP 3/3 |
+| artist_without_works | 254 | 7,268 | 2,592 | 12,521 | GiantMIDI 206/2003；IMSLP 48/588；MAESTRO 0/1 |
+| maestro_composite | 27 | 54 | 27 | 54 | MAESTRO 27/27 |
+
+怎么用：队列文件每次运行都会被覆盖，**不要直接在队列文件里填决定**。请把决定写进 overrides/composer_overrides.csv（列：source、source_key、decision、mb_gid、composer_main、arranger、note），队列里的 chosen_mb_gid 对应 overrides 的 mb_gid。decision 的含义：
+
+- accept：接受自动结果。建议同时填 mb_gid，若下次运行自动结果变了，这条不会被应用，会在日志里说明。
+- reject：拒绝，mb_ 列清空。
+- use_gid：指定 MB artist，mb_gid 必填，必须在 MB 里存在。
+- set_roles：只用于 MAESTRO 含 " / " 的字符串，source_key 填整个字符串，composer_main 必填，arranger 可空。
+
+文件请用 Excel 另存为"CSV UTF-8（逗号分隔）"，否则带音符的名字会乱码，脚本会停下来提示。
+
+## 5. overrides 应用情况
+
+- 文件：overrides/composer_overrides.csv，存在。本轮由我新建，只有表头，没有任何决定。
+- 本次运行：读到 0 条记录，应用 0 条，未应用 0 条（明细：out/composer_overrides_log.csv）。
+
+机制测试（证据文件：out/stage1d_overrides_test_input.csv 和 out/stage1d_overrides_test_log.csv）：用 15 条测试记录跑了一次完整的阶段 1，输出写在临时目录，没有碰 out/ 的正式结果。应用 5 条，拒绝 10 条，与预期一致：
+
+| 行 | source | source_key | decision | 结果 | 原因 |
+|---|---|---|---|---|---|
+| 2 | IMSLP | Alexander, Robert | accept | applied |  |
+| 3 | GiantMIDI | Alexander, Robert | reject | applied |  |
+| 4 | IMSLP | Mackintosh, Robert | use_gid | applied |  |
+| 5 | MAESTRO | Franz Liszt / Camille Saint-Saëns | set_roles | applied |  |
+| 6 | maestro | Johann Christian Fischer / Wolfgang Amadeus Mozart | set_roles | applied |  |
+| 7 | Foo | Bach, Johann Sebastian | accept | not_applied | source 无法识别：'Foo'（可用 IMSLP、MAESTRO、GiantMIDI） |
+| 8 | IMSLP | Bach, Johann Sebastian | maybe | not_applied | decision 无法识别：'maybe'（可用 accept、reject、use_gid、set_roles） |
+| 9 | IMSLP | Liszt, Franz | use_gid | not_applied | 同一 source 和 source_key 有多条记录，全部不应用 |
+| 10 | IMSLP | Chopin, Frédéric | accept | not_applied | mb_gid 11111111-1111-1111-1111-111111111111 与当前自动结果 09ff1fe8-d61c-4b98-bb82-18487c74d7b7 不一致（自动结果可能已变化），未应用 |
+| 11 | GiantMIDI | Chopin, Frédéric | reject | not_applied | 同一 source 和 source_key 有多条记录，全部不应用 |
+| 12 | GiantMIDI | Chopin, Frédéric | accept | not_applied | 同一 source 和 source_key 有多条记录，全部不应用 |
+| 13 | IMSLP | Liszt, Franz | set_roles | not_applied | 同一 source 和 source_key 有多条记录，全部不应用 |
+| 14 | IMSLP | Roberts, John | accept | not_applied | 自动结果没有选出 artist（method=ambiguous_unresolved），accept 无对象；请改用 use_gid |
+| 15 | MAESTRO | Johann Sebastian Bach / Ferruccio Busoni | accept | not_applied | 含 ' / ' 的字符串只接受 set_roles；对其中某个人名的决定请用那个人名作 source_key |
+| 16 | IMSLP | Nonexistent, Person | reject | not_applied | 在该来源里找不到这个 source_key |
+
+测试文件里第 9 行和第 13 行用了同一个 key，被"重复记录"规则一起拦下，所以"gid 不存在"和"set_roles 用在非 MAESTRO"两种情况另外直接调用函数测过：分别得到"MB 里找不到 gid"和"set_roles 只用于 MAESTRO 里含 ' / ' 的字符串"，都没有应用。
+
+## 6. 重跑前后变化清单（1c → 1d）
+
+逐个 key 比较 V1/out_stage1c/ 的旧 map 和 out/ 的新 map（只看 method 和 mb_gid）。有变化的 key 共 255 个，全部写在 out/composer_changes_1d.csv，格式同 1c，末尾多一列 change_reason（自动生成的原因）。
+
+| 来源 | 新增命中 | 丢失命中 | mb_gid 变化 | method 变但 gid 不变 | 仍未命中、method 变化（含新 key） |
+|---|---|---|---|---|---|
+| IMSLP | 0 个 / 0 行 | 24 个 / 61 行 | 0 | 33 | 0 |
+| MAESTRO | 0 个 / 0 行 | 10 个 / 14 行 | 0 | 0 | 27 |
+| GiantMIDI | 0 个 / 0 行 | 85 个 / 513 行 | 2 | 74 | 0 |
+
+**没有自动解释的变化：0 个。**
+
+### 6.1 丢失命中：119 个、588 行（预期内，原因如下，逐个见 6.1.1）
+
+丢失命中不是 0，原因全部来自本轮你定下的两条规则：候选不是同一人的 ambiguous 不再自动选；MAESTRO 不再默认第一项是原作曲家。
+
+| 来源 | 原因 | key 数 | 行数 |
+|---|---|---|---|
+| GiantMIDI | 新平手规则 | 85 | 513 |
+| IMSLP | 新平手规则 | 24 | 61 |
+| MAESTRO | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现 | 10 | 14 |
+
+#### 6.1.1 丢失命中逐个列出（按来源、行数降序）
+
+| 来源 | source_key | n_rows | old_method | new_method | old_mb_gid | 原因 |
+|---|---|---|---|---|---|---|
+| GiantMIDI | Peters, Rob | 200 | sort_name_ambiguous | ambiguous_unresolved | 0c51e9d3 | 新平手规则：2 个候选不是同一人（生卒年 - / 1948-2013），留空待人工 |
+| GiantMIDI | Moore, Robert | 29 | sort_name_ambiguous | ambiguous_unresolved | 762e4844 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Andrews, Mark | 25 | sort_name_ambiguous | ambiguous_unresolved | d94d50aa | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Goublier, Gustave | 19 | sort_name_ambiguous | ambiguous_unresolved | a9585a9b | 新平手规则：2 个候选不是同一人（生卒年 - / 1856-1926），留空待人工 |
+| GiantMIDI | Coleman, Charles | 13 | sort_name_ambiguous | ambiguous_unresolved | 5834bb10 | 新平手规则：3 个候选不是同一人（生卒年 - / 1605-1664 / 1968-），留空待人工 |
+| GiantMIDI | Head, Michael | 12 | sort_name_ambiguous | ambiguous_unresolved | 75ced646 | 新平手规则：2 个候选不是同一人（生卒年 1900-1976 / 1961-），留空待人工 |
+| GiantMIDI | McHugh, Jimmy | 12 | sort_name_ambiguous | ambiguous_unresolved | c414371b | 新平手规则：2 个候选不是同一人（生卒年 1894-1969 / 1930-1999），留空待人工 |
+| GiantMIDI | Wood, David | 12 | sort_name_ambiguous | ambiguous_unresolved | f27405a7 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Ross, John | 11 | sort_name_ambiguous | ambiguous_unresolved | 8d885025 | 新平手规则：3 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Smith, Carl | 11 | sort_name_ambiguous | ambiguous_unresolved | 726186ed | 新平手规则：2 个候选不是同一人（生卒年 - / 1927-2010），留空待人工 |
+| GiantMIDI | Evans, George | 9 | sort_name_ambiguous | ambiguous_unresolved | c77e62ff | 新平手规则：3 个候选不是同一人（生卒年 - / 1870-1915 / 1915-1993），留空待人工 |
+| GiantMIDI | Lindner, August | 7 | imslp_url_ambiguous | ambiguous_unresolved | dc6a9d9b | 新平手规则：2 个候选不是同一人（生卒年 1820-1878 / 1870-1959），留空待人工 |
+| GiantMIDI | Jacobs, Paul | 6 | sort_name_ambiguous | ambiguous_unresolved | 14abc84c | 新平手规则：3 个候选不是同一人（生卒年 - / 1950-），留空待人工 |
+| GiantMIDI | King, Robert | 6 | sort_name_ambiguous | ambiguous_unresolved | 9878e26c | 新平手规则：2 个候选不是同一人（生卒年 - / 1862-1932），留空待人工 |
+| GiantMIDI | Linley, Thomas | 6 | imslp_url_ambiguous | ambiguous_unresolved | 6a2e17c0 | 新平手规则：2 个候选不是同一人（生卒年 1733-1795 / 1756-1778），留空待人工 |
+| GiantMIDI | Miller, Steve | 6 | sort_name_ambiguous | ambiguous_unresolved | a54d9cd2 | 新平手规则：2 个候选不是同一人（生卒年 - / 1943-），留空待人工 |
+| GiantMIDI | Silvers, Louis | 6 | sort_name_ambiguous | ambiguous_unresolved | 8fe55ea3 | 新平手规则：2 个候选不是同一人（生卒年 - / 1889-1954），留空待人工 |
+| GiantMIDI | Smith, Emily | 6 | sort_name_ambiguous | ambiguous_unresolved | 3048e0ac | 新平手规则：2 个候选不是同一人（生卒年 - / 1981-），留空待人工 |
+| GiantMIDI | Wilson, Joe | 5 | sort_name_ambiguous | ambiguous_unresolved | 910473b6 | 新平手规则：3 个候选不是同一人（生卒年 - / 1841-1875），留空待人工 |
+| GiantMIDI | James, Billy | 4 | sort_name_ambiguous | ambiguous_unresolved | e0ef1c2c | 新平手规则：2 个候选不是同一人（生卒年 - / 1938-2011），留空待人工 |
+| GiantMIDI | Johnson, Lee | 4 | sort_name_ambiguous | ambiguous_unresolved | a386570b | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Müller, Peter | 4 | sort_name_ambiguous | ambiguous_unresolved | 122411af | 新平手规则：3 个候选不是同一人（生卒年 1791-1877 / 1942-2021 / 1955-），留空待人工 |
+| GiantMIDI | Williams, Joseph | 4 | sort_name_ambiguous | ambiguous_unresolved | e9eb5a12 | 新平手规则：2 个候选不是同一人（生卒年 1960- / 1986-2004），留空待人工 |
+| GiantMIDI | Brooks, James | 3 | sort_name_ambiguous | ambiguous_unresolved | 58f1e2d5 | 新平手规则：2 个候选不是同一人（生卒年 - / 1760-1809），留空待人工 |
+| GiantMIDI | Costa, Alberto | 3 | sort_name_ambiguous | ambiguous_unresolved | d9b7db78 | 新平手规则：2 个候选不是同一人（生卒年 - / 1886-1934），留空待人工 |
+| GiantMIDI | Godfrey, Fred | 3 | sort_name_ambiguous | ambiguous_unresolved | e8e8a4c3 | 新平手规则：2 个候选不是同一人（生卒年 1837-1882 / 1880-1953），留空待人工 |
+| GiantMIDI | Johnson, Howard | 3 | sort_name_ambiguous | ambiguous_unresolved | 540a5e63 | 新平手规则：3 个候选不是同一人（生卒年 1887-1941 / 1941-2021 / 1956-），留空待人工 |
+| GiantMIDI | Jones, Stephen | 3 | sort_name_ambiguous | ambiguous_unresolved | b72d0ffa | 新平手规则：4 个候选不是同一人（生卒年 - / 1960- / 1962-），留空待人工 |
+| GiantMIDI | King, David | 3 | sort_name_ambiguous | ambiguous_unresolved | 19187be6 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Shaw, Thomas | 3 | sort_name_ambiguous | ambiguous_unresolved | 39147014 | 新平手规则：2 个候选不是同一人（生卒年 - / 1755-1830），留空待人工 |
+| GiantMIDI | Valentin, Karl | 3 | imslp_url_ambiguous | ambiguous_unresolved | f70d14f5 | 新平手规则：2 个候选不是同一人（生卒年 1853-1918 / 1882-1948），留空待人工 |
+| GiantMIDI | Williams, Harry | 3 | sort_name_ambiguous | ambiguous_unresolved | c6b78829 | 新平手规则：2 个候选不是同一人（生卒年 1879-1922 / 1927-1991），留空待人工 |
+| GiantMIDI | Williams, Thomas | 3 | sort_name_ambiguous | ambiguous_unresolved | 2c30c782 | 新平手规则：4 个候选不是同一人（生卒年 - / -1854），留空待人工 |
+| GiantMIDI | Wood, Leo | 3 | sort_name_ambiguous | ambiguous_unresolved | 4b99d94c | 新平手规则：2 个候选不是同一人（生卒年 - / 1882-1929），留空待人工 |
+| GiantMIDI | Bateman, Robert | 2 | sort_name_ambiguous | ambiguous_unresolved | 0a28318c | 新平手规则：2 个候选不是同一人（生卒年 - / 1936-2016），留空待人工 |
+| GiantMIDI | Bernard, James | 2 | sort_name_ambiguous | ambiguous_unresolved | 6a126371 | 新平手规则：2 个候选不是同一人（生卒年 - / 1925-2001），留空待人工 |
+| GiantMIDI | Carlton, Carl | 2 | sort_name_ambiguous | ambiguous_unresolved | 5053b9b3 | 新平手规则：2 个候选不是同一人（生卒年 1952-2025 / 1955-），留空待人工 |
+| GiantMIDI | Ford, John | 2 | sort_name_ambiguous | ambiguous_unresolved | 97250cff | 新平手规则：2 个候选不是同一人（生卒年 - / 1948-），留空待人工 |
+| GiantMIDI | Kok, Leo | 2 | sort_name_ambiguous | ambiguous_unresolved | 3b77eb9f | 新平手规则：2 个候选不是同一人（生卒年 - / 1893-1992），留空待人工 |
+| GiantMIDI | Leach, James | 2 | sort_name_ambiguous | ambiguous_unresolved | cf4c8991 | 新平手规则：2 个候选不是同一人（生卒年 - / 1762-1798），留空待人工 |
+| GiantMIDI | Martin, John | 2 | sort_name_ambiguous | ambiguous_unresolved | 5aaa5437 | 新平手规则：3 个候选不是同一人（生卒年 - / 1953-），留空待人工 |
+| GiantMIDI | Martin, Robert | 2 | sort_name_ambiguous | ambiguous_unresolved | 39de75d2 | 新平手规则：3 个候选不是同一人（生卒年 - / 1952-），留空待人工 |
+| GiantMIDI | Martínez, José | 2 | sort_name_ambiguous | ambiguous_unresolved | 50259fe5 | 新平手规则：2 个候选不是同一人（生卒年 - / 1890-1939），留空待人工 |
+| GiantMIDI | Miller, Charles | 2 | sort_name_ambiguous | ambiguous_unresolved | 18c0339e | 新平手规则：3 个候选不是同一人（生卒年 - / 1939-1980），留空待人工 |
+| GiantMIDI | Morel, Jacques | 2 | sort_name_ambiguous | ambiguous_unresolved | 89fbe783 | 新平手规则：2 个候选不是同一人（生卒年 1641-1715 / 1922-2008），留空待人工 |
+| GiantMIDI | Roberts, John | 2 | sort_name_ambiguous | ambiguous_unresolved | bf9c5e89 | 新平手规则：2 个候选不是同一人（生卒年 1807-1876 / 1944-2025），留空待人工 |
+| GiantMIDI | Adams, George | 1 | sort_name_ambiguous | ambiguous_unresolved | b1e7da08 | 新平手规则：2 个候选不是同一人（生卒年 1936- / 1940-1992），留空待人工 |
+| GiantMIDI | Boyer, Jean | 1 | sort_name_ambiguous | ambiguous_unresolved | 318376f5 | 新平手规则：2 个候选不是同一人（生卒年 -1648 / 1901-1965），留空待人工 |
+| GiantMIDI | Brown, Chris | 1 | sort_name_ambiguous | ambiguous_unresolved | 548bae0a | 新平手规则：3 个候选不是同一人（生卒年 - / 1953- / 1989-），留空待人工 |
+| GiantMIDI | Brown, James | 1 | sort_name_ambiguous | ambiguous_unresolved | 20ff3303 | 新平手规则：3 个候选不是同一人（生卒年 - / 1933-2006），留空待人工 |
+| GiantMIDI | Brown, William | 1 | sort_name_ambiguous | ambiguous_unresolved | d6951568 | 新平手规则：2 个候选不是同一人（生卒年 - / 1938-2004），留空待人工 |
+| GiantMIDI | Butler, Paul | 1 | sort_name_ambiguous | ambiguous_unresolved | a825d714 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Campbell, Jimmy | 1 | sort_name_ambiguous | ambiguous_unresolved | e7a33c51 | 新平手规则：2 个候选不是同一人（生卒年 1944-2007 / 1963-2003），留空待人工 |
+| GiantMIDI | Caruso, Enrico | 1 | sort_name_ambiguous | ambiguous_unresolved | 5726230b | 新平手规则：2 个候选不是同一人（生卒年 - / 1873-1921），留空待人工 |
+| GiantMIDI | Chilese, Bastiano | 1 | imslp_url_ambiguous | ambiguous_unresolved | 47ed37f3 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Clarke, Peter | 1 | sort_name_ambiguous | ambiguous_unresolved | cf28a92f | 新平手规则：2 个候选不是同一人（生卒年 - / 1958-2025），留空待人工 |
+| GiantMIDI | Dawson, Peter | 1 | sort_name_ambiguous | ambiguous_unresolved | 8a73cec5 | 新平手规则：2 个候选不是同一人（生卒年 - / 1882-1961），留空待人工 |
+| GiantMIDI | Evans, David | 1 | alias_ambiguous | ambiguous_unresolved | 1521bbaa | 新平手规则：2 个候选不是同一人（生卒年 1843-1913 / 1874-1948），留空待人工 |
+| GiantMIDI | García, Joaquín | 1 | sort_name_ambiguous | ambiguous_unresolved | 16846453 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Green, Eddie | 1 | sort_name_ambiguous | ambiguous_unresolved | 1044db86 | 新平手规则：2 个候选不是同一人（生卒年 - / 1891-1950），留空待人工 |
+| GiantMIDI | Green, Johnny | 1 | sort_name_ambiguous | ambiguous_unresolved | f84eb94a | 新平手规则：2 个候选不是同一人（生卒年 - / 1908-1989），留空待人工 |
+| GiantMIDI | Greenberg, David | 1 | sort_name_ambiguous | ambiguous_unresolved | b91abef3 | 新平手规则：2 个候选不是同一人（生卒年 - / 1952-），留空待人工 |
+| GiantMIDI | Jackson, Herman | 1 | sort_name_ambiguous | ambiguous_unresolved | 14eb1e8b | 新平手规则：2 个候选不是同一人（生卒年 - / 1965-），留空待人工 |
+| GiantMIDI | Jackson, James | 1 | alias_ambiguous | ambiguous_unresolved | 06ff439a | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Jackson, Thomas | 1 | sort_name_ambiguous | ambiguous_unresolved | ff7fa71b | 新平手规则：2 个候选不是同一人（生卒年 - / 1715-1781），留空待人工 |
+| GiantMIDI | Johnson, Ted | 1 | sort_name_ambiguous | ambiguous_unresolved | 4babed42 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Jones, Billy | 1 | sort_name_ambiguous | ambiguous_unresolved | 40062810 | 新平手规则：3 个候选不是同一人（生卒年 - / 1945-1982 / 1949-1995），留空待人工 |
+| GiantMIDI | Jones, Glenn | 1 | sort_name_ambiguous | ambiguous_unresolved | d321f5ea | 新平手规则：2 个候选不是同一人（生卒年 1953- / 1962-），留空待人工 |
+| GiantMIDI | Kelly, Tom | 1 | sort_name_ambiguous | ambiguous_unresolved | 3ecdd624 | 新平手规则：2 个候选不是同一人（生卒年 - / 1952-），留空待人工 |
+| GiantMIDI | Lewis, Roger | 1 | sort_name_ambiguous | ambiguous_unresolved | 88402c96 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Mackintosh, Robert | 1 | sort_name_ambiguous | ambiguous_unresolved | d0aeeef8 | 新平手规则：2 个候选不是同一人（生卒年 1745-1807 / 1950-），留空待人工 |
+| GiantMIDI | Mariotti, Mario | 1 | sort_name_ambiguous | ambiguous_unresolved | 9c9902d3 | 新平手规则：2 个候选不是同一人（生卒年 - / 1936-1997），留空待人工 |
+| GiantMIDI | Palmer, Robert | 1 | sort_name_ambiguous | ambiguous_unresolved | 96b1d906 | 新平手规则：2 个候选不是同一人（生卒年 - / 1949-2003），留空待人工 |
+| GiantMIDI | Papen, Frans | 1 | imslp_url_ambiguous | ambiguous_unresolved | 42d15c94 | 新平手规则：2 个候选不是同一人（生卒年 1849-1906 / 1882-1965），留空待人工 |
+| GiantMIDI | Ribeiro, Alberto | 1 | sort_name_ambiguous | ambiguous_unresolved | 82e3aa9a | 新平手规则：2 个候选不是同一人（生卒年 1902-1971 / 1920-2000），留空待人工 |
+| GiantMIDI | Smith, Christopher | 1 | sort_name_ambiguous | ambiguous_unresolved | 488a85fb | 新平手规则：3 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Smith, Henry | 1 | sort_name_ambiguous | ambiguous_unresolved | ddcbdcac | 新平手规则：2 个候选不是同一人（生卒年 - / 1952-），留空待人工 |
+| GiantMIDI | Smith, Robert | 1 | sort_name_ambiguous | ambiguous_unresolved | 7d1a1624 | 新平手规则：4 个候选不是同一人（生卒年 - / 1959- / 1980-），留空待人工 |
+| GiantMIDI | Smith, Warren | 1 | sort_name_ambiguous | ambiguous_unresolved | 534bbfeb | 新平手规则：4 个候选不是同一人（生卒年 - / 1932-1980 / 1934-），留空待人工 |
+| GiantMIDI | Thomas, James | 1 | sort_name_ambiguous | ambiguous_unresolved | fa1f9294 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| GiantMIDI | Walsh, James | 1 | sort_name_ambiguous | ambiguous_unresolved | 0eed8db5 | 新平手规则：2 个候选不是同一人（生卒年 1948-2023 / 1980-），留空待人工 |
+| GiantMIDI | Williams, Jack | 1 | sort_name_ambiguous | ambiguous_unresolved | cfff2858 | 新平手规则：2 个候选不是同一人（生卒年 - / 2005-），留空待人工 |
+| GiantMIDI | Williams, Sam | 1 | sort_name_ambiguous | ambiguous_unresolved | 8e3fd4a2 | 新平手规则：2 个候选不是同一人（生卒年 - / 1974-），留空待人工 |
+| GiantMIDI | Wilson, Stanley | 1 | sort_name_ambiguous | ambiguous_unresolved | 36f6ec88 | 新平手规则：2 个候选不是同一人（生卒年 1899-1953 / 1915-1970），留空待人工 |
+| GiantMIDI | Young, Arthur | 1 | sort_name_ambiguous | ambiguous_unresolved | 9241c168 | 新平手规则：2 个候选不是同一人（生卒年 - / 1904-1965），留空待人工 |
+| IMSLP | Peters, Rob | 18 | sort_name_ambiguous | ambiguous_unresolved | 0c51e9d3 | 新平手规则：2 个候选不是同一人（生卒年 - / 1948-2013），留空待人工 |
+| IMSLP | Ross, John | 11 | sort_name_ambiguous | ambiguous_unresolved | 8d885025 | 新平手规则：3 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| IMSLP | Mackintosh, Robert | 3 | sort_name_ambiguous | ambiguous_unresolved | d0aeeef8 | 新平手规则：2 个候选不是同一人（生卒年 1745-1807 / 1950-），留空待人工 |
+| IMSLP | Moore, Robert | 3 | sort_name_ambiguous | ambiguous_unresolved | 762e4844 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| IMSLP | Campbell, William | 2 | sort_name_ambiguous | ambiguous_unresolved | 878e9a8a | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| IMSLP | James, Billy | 2 | sort_name_ambiguous | ambiguous_unresolved | e0ef1c2c | 新平手规则：2 个候选不是同一人（生卒年 - / 1938-2011），留空待人工 |
+| IMSLP | Kok, Leo | 2 | sort_name_ambiguous | ambiguous_unresolved | 3b77eb9f | 新平手规则：2 个候选不是同一人（生卒年 - / 1893-1992），留空待人工 |
+| IMSLP | Martínez, José | 2 | sort_name_ambiguous | ambiguous_unresolved | 50259fe5 | 新平手规则：2 个候选不是同一人（生卒年 - / 1890-1939），留空待人工 |
+| IMSLP | Miller, Steve | 2 | sort_name_ambiguous | ambiguous_unresolved | a54d9cd2 | 新平手规则：2 个候选不是同一人（生卒年 - / 1943-），留空待人工 |
+| IMSLP | Roberts, John | 2 | sort_name_ambiguous | ambiguous_unresolved | bf9c5e89 | 新平手规则：2 个候选不是同一人（生卒年 1807-1876 / 1944-2025），留空待人工 |
+| IMSLP | Adams, George | 1 | sort_name_ambiguous | ambiguous_unresolved | b1e7da08 | 新平手规则：2 个候选不是同一人（生卒年 1936- / 1940-1992），留空待人工 |
+| IMSLP | Bernard, James | 1 | sort_name_ambiguous | ambiguous_unresolved | 6a126371 | 新平手规则：2 个候选不是同一人（生卒年 - / 1925-2001），留空待人工 |
+| IMSLP | Brown, William | 1 | sort_name_ambiguous | ambiguous_unresolved | d6951568 | 新平手规则：2 个候选不是同一人（生卒年 - / 1938-2004），留空待人工 |
+| IMSLP | Johnson, Howard | 1 | sort_name_ambiguous | ambiguous_unresolved | 540a5e63 | 新平手规则：3 个候选不是同一人（生卒年 1887-1941 / 1941-2021 / 1956-），留空待人工 |
+| IMSLP | Johnson, Lee | 1 | sort_name_ambiguous | ambiguous_unresolved | a386570b | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| IMSLP | Johnson, Ted | 1 | sort_name_ambiguous | ambiguous_unresolved | 4babed42 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| IMSLP | Kelly, Tom | 1 | sort_name_ambiguous | ambiguous_unresolved | 3ecdd624 | 新平手规则：2 个候选不是同一人（生卒年 - / 1952-），留空待人工 |
+| IMSLP | King, David | 1 | sort_name_ambiguous | ambiguous_unresolved | 19187be6 | 新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工 |
+| IMSLP | Martin, John | 1 | sort_name_ambiguous | ambiguous_unresolved | 5aaa5437 | 新平手规则：3 个候选不是同一人（生卒年 - / 1953-），留空待人工 |
+| IMSLP | Murphy, John | 1 | sort_name_ambiguous | ambiguous_unresolved | e8aab2f0 | 新平手规则：4 个候选不是同一人（生卒年 - / 1959-2015 / 1965-），留空待人工 |
+| IMSLP | Ribeiro, Alberto | 1 | sort_name_ambiguous | ambiguous_unresolved | 82e3aa9a | 新平手规则：2 个候选不是同一人（生卒年 1902-1971 / 1920-2000），留空待人工 |
+| IMSLP | Shaw, Thomas | 1 | sort_name_ambiguous | ambiguous_unresolved | 39147014 | 新平手规则：2 个候选不是同一人（生卒年 - / 1755-1830），留空待人工 |
+| IMSLP | Totó | 1 | name_ambiguous | ambiguous_unresolved | ca0b3a6f | 新平手规则：3 个候选不是同一人（生卒年 - / 1977-），留空待人工 |
+| IMSLP | Williams, Joseph | 1 | sort_name_ambiguous | ambiguous_unresolved | e9eb5a12 | 新平手规则：2 个候选不是同一人（生卒年 1960- / 1986-2004），留空待人工 |
+| MAESTRO | Georges Bizet | 3 | name |  | 9bd20e6a | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Georges Bizet / Ferruccio Busoni；Georges Bizet / Moritz Moszkowski；Georges Bizet / Vladimir Horowitz）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles |
+| MAESTRO | Mikhail Glinka | 2 | alias |  | e539699a | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Mikhail Glinka / Mily Balakirev）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles |
+| MAESTRO | Richard Wagner | 2 | name |  | eefd7c1e | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Richard Wagner / Franz Liszt）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles |
+| MAESTRO | Charles Gounod | 1 | name |  | cd4636e1 | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Charles Gounod / Franz Liszt）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles |
+| MAESTRO | Fritz Kreisler | 1 | name |  | 590fcad4 | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Fritz Kreisler / Sergei Rachmaninoff）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles |
+| MAESTRO | Giuseppe Verdi | 1 | name |  | f1bedf1f | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Giuseppe Verdi / Franz Liszt）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles |
+| MAESTRO | Johann Christian Fischer | 1 | name |  | c0571410 | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Johann Christian Fischer / Wolfgang Amadeus Mozart）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles |
+| MAESTRO | Johann Strauss | 1 | name_ambiguous |  | 8255db36 | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Johann Strauss / Alfred Grünfeld）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles |
+| MAESTRO | Niccolò Paganini | 1 | name |  | d581b2f2 | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Niccolò Paganini / Franz Liszt）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles |
+| MAESTRO | Nikolai Rimsky-Korsakov | 1 | alias |  | 4cfe7051 | 该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Nikolai Rimsky-Korsakov / Sergei Rachmaninoff）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles |
+
+### 6.2 mb_gid 发生变化：2 个
+
+| 来源 | source_key | n_rows | method | old_mb_gid | new_mb_gid | 原因 |
+|---|---|---|---|---|---|---|
+| GiantMIDI | Agostini, Paolo | 3 | imslp_url_ambiguous | e15b27f2-7845-499d-9624-9f674c58d1b5 | 1de63f62-a740-4cde-81e7-627d59959e4c | 同一人的重复条目（候选生卒年都是 1583-1629）。1c 选作品数最多者、平手时取数据库返回顺序；1d 改为作品数多者、再 mb_artist_id 小者 |
+| GiantMIDI | Went, Johann | 9 | imslp_url_ambiguous | 3d8eed07-b121-40c2-bbcd-98872cd7aa24 | a489c27a-ab79-44a8-bf88-818c4c51d467 | 同一人的重复条目（候选生卒年都是 1745-1801）。1c 选作品数最多者、平手时取数据库返回顺序；1d 改为作品数多者、再 mb_artist_id 小者 |
+
+### 6.3 method 变了但 mb_gid 没变：107 个
+
+| 来源 | old_method → new_method | 个数 |
+|---|---|---|
+| GiantMIDI | alias → alias_unverified | 53 |
+| GiantMIDI | alias → alias_unverified_year_conflict | 4 |
+| GiantMIDI | sort_name → sort_name_year_conflict | 17 |
+| IMSLP | alias → alias_unverified | 19 |
+| IMSLP | alias → alias_unverified_year_conflict | 2 |
+| IMSLP | name → name_year_conflict | 1 |
+| IMSLP | sort_name → sort_name_year_conflict | 11 |
+
+按行数降序前 30 个：
+
+| 来源 | source_key | n_rows | old_method | new_method | 原因 |
+|---|---|---|---|---|---|
+| GiantMIDI | Alexander, Robert | 95 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Cummings, Robert | 70 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| IMSLP | Alexander, Robert | 61 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Hatzimichelakis, George | 49 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| IMSLP | Bernard, Jean | 36 | sort_name | sort_name_year_conflict | 年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1923） |
+| GiantMIDI | Frech, Johann Georg | 32 | sort_name | sort_name_year_conflict | 年份冲突：GiantMIDI 1712-1786 vs MB 1770-1864 |
+| GiantMIDI | Leduc, Alphonse | 30 | sort_name | sort_name_year_conflict | 年份冲突：GiantMIDI 1841-1841 vs MB 1804-1868 |
+| GiantMIDI | Pearson, Kevin | 15 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| IMSLP | Hatzimichelakis, George | 14 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Wilder, Philip van | 14 | sort_name | sort_name_year_conflict | 年份冲突：GiantMIDI 1100-1500 vs MB 1500-1554 |
+| IMSLP | Pearson, Kevin | 14 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Sandoni, Pietro Giuseppe | 12 | sort_name | sort_name_year_conflict | 年份冲突：GiantMIDI 1490-1560 vs MB 1685-1748 |
+| GiantMIDI | Finotti, Marco | 11 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Brymn, James Timothy | 11 | alias | alias_unverified_year_conflict | alias 降级：与来源年份冲突；年份冲突：GiantMIDI 1946-2024 vs MB 1881-1946 |
+| GiantMIDI | Loqueville, Richard | 11 | sort_name | sort_name_year_conflict | 年份冲突：GiantMIDI 1418-2020 vs MB 1370-1418 |
+| GiantMIDI | Löfgren, Albert | 10 | sort_name | sort_name_year_conflict | 年份冲突：GiantMIDI 1854-1918 vs MB 1872-1930 |
+| IMSLP | Cummings, Robert | 10 | alias | alias_unverified_year_conflict | alias 降级：MB 生卒年不全；年份冲突：IMSLP 年份早于 MB 生年+5 的占 33%（MB 生年 1965） |
+| IMSLP | Wehle, Karl | 9 | sort_name | sort_name_year_conflict | 年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1901） |
+| GiantMIDI | De Costa, Harry | 8 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Nixon, Henry Cotter | 6 | sort_name | sort_name_year_conflict | 年份冲突：GiantMIDI 1912-1984 vs MB 1842-1907 |
+| IMSLP | Baker, Fred T. | 6 | sort_name | sort_name_year_conflict | 年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1960） |
+| GiantMIDI | Padilla, José | 5 | sort_name | sort_name_year_conflict | 年份冲突：GiantMIDI 1889-1960 vs MB 1955-2020 |
+| GiantMIDI | Myers, Richard | 5 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Frost, Jack | 5 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Carl, Carl | 4 | sort_name | sort_name_year_conflict | 年份冲突：GiantMIDI 2009-2010 vs MB 1830-1898 |
+| GiantMIDI | Williams, Gus | 4 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Solomons, David Warin | 4 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Shepherd, John | 4 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Orton, Noah James | 4 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+| GiantMIDI | Röllig, Carl Leopold | 3 | alias | alias_unverified | alias 降级：MB 生卒年不全 |
+
+### 6.4 仍未命中、method 有变化（含新出现的 key）：27 个
+
+| 来源 | source_key | n_rows | old_method | new_method | 原因 |
+|---|---|---|---|---|---|
+| MAESTRO | Franz Schubert / Franz Liszt | 10 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Pyotr Ilyich Tchaikovsky / Mikhail Pletnev | 6 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Johann Sebastian Bach / Ferruccio Busoni | 5 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Felix Mendelssohn / Sergei Rachmaninoff | 3 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Johann Sebastian Bach / Franz Liszt | 3 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Franz Liszt / Vladimir Horowitz | 2 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Johann Sebastian Bach / Egon Petri | 2 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Mikhail Glinka / Mily Balakirev | 2 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Pyotr Ilyich Tchaikovsky / Sergei Rachmaninoff | 2 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Richard Wagner / Franz Liszt | 2 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Charles Gounod / Franz Liszt | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Franz Liszt / Camille Saint-Saëns | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Franz Schubert / Leopold Godowsky | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Fritz Kreisler / Sergei Rachmaninoff | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Georges Bizet / Ferruccio Busoni | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Georges Bizet / Moritz Moszkowski | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Georges Bizet / Vladimir Horowitz | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Giuseppe Verdi / Franz Liszt | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Isaac Albéniz / Leopold Godowsky | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Johann Christian Fischer / Wolfgang Amadeus Mozart | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Johann Sebastian Bach / Myra Hess | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Johann Strauss / Alfred Grünfeld | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Niccolò Paganini / Franz Liszt | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Nikolai Rimsky-Korsakov / Sergei Rachmaninoff | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Robert Schumann / Franz Liszt | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Sergei Rachmaninoff / György Cziffra | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+| MAESTRO | Sergei Rachmaninoff / Vyacheslav Gryaznov | 1 | （1c 无此 key） | roles_unresolved | 新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles |
+
+### 6.5 新增命中：0 个；其中 method 为 name、alias 或 *_ambiguous 的 0 个
+
+
+## 7. 平手规则明细
+
+| 来源 | picked_duplicate（同一人重复条目） | picked_exception | unresolved |
+|---|---|---|---|
+| GiantMIDI | 19 | 0 | 85 |
+| IMSLP | 7 | 0 | 24 |
+| MAESTRO | 0 | 1 | 0 |
+
+### 7.1 自动选定的 27 个（全部列出）
+
+| 来源 | source_key | n_rows | resolution | 选中 | 其余候选 | 与 1c 的选择 |
+|---|---|---|---|---|---|---|
+| GiantMIDI | Agostini, Paolo | 3 | picked_duplicate | Paolo Agostino（1583-1629，作品 0，id 1163322） | Paolo Agostini（1583-1629，作品 0，id 1834054） | 不同 |
+| GiantMIDI | Burmester, Willy | 2 | picked_duplicate | Willy Burmeister（1869-1933，作品 0，id 1270407） | Willy Burmester（1869-1933，作品 0，id 1859678） | 相同 |
+| GiantMIDI | Fisher, Leander | 5 | picked_duplicate | Leander Fischer（1850-，作品 1，id 617303） | Leander Fisher（1850-，作品 1，id 1611256） | 相同 |
+| GiantMIDI | Gallés, Josep | 5 | picked_duplicate | Josep Gallés（1758-1836，作品 3，id 597651） | José Gallés（1758-1836，作品 2，id 227298） | 相同 |
+| GiantMIDI | Garreta, Juli | 3 | picked_duplicate | Juli Garreta i Arboix（1875-1925，作品 16，id 562616） | Juli Garreta（1875-1925，作品 2，id 1186447） | 相同 |
+| GiantMIDI | Grancini, Michel Angelo | 6 | picked_duplicate | Michelangelo Grancino（1605-1669，作品 0，id 1573333） | Michelangelo Grancini（1605-1669，作品 0，id 1972466） | 相同 |
+| GiantMIDI | Hermann, Friedrich | 25 | picked_duplicate | Friedrich Valentin Hermann（1828-1907，作品 14，id 857349） | Friedrich Hermann（1828-1907，作品 0，id 1337236） | 相同 |
+| GiantMIDI | Hollman, Joseph | 15 | picked_duplicate | Joseph Hollman（1852-1926，作品 4，id 1205371） | Joseph Hollmann（1852-1926，作品 0，id 1440521） | 相同 |
+| GiantMIDI | Illiashenko, André | 3 | picked_duplicate | Андрей Ильяшенко（1884-1954，作品 3，id 1093834） | Andrei Ilyashenko（1884-1954，作品 0，id 1820792） | 相同 |
+| GiantMIDI | Khandoshkin, Ivan | 3 | picked_duplicate | Иван Евстафьевич Хандошкин（1747-1804，作品 6，id 525493） | Ivan Evstafievitch Khandochkin（1747-1804，作品 0，id 1789983） | 相同 |
+| GiantMIDI | Lefort, Narcisse Augustin | 2 | picked_duplicate | Narcisse Augustin Lefort（1852-1933，作品 1，id 2490062） | Narcisse-Augustin Lefort（1852-1933，作品 0，id 2147283） | 相同 |
+| GiantMIDI | Leite, António da Silva | 1 | picked_duplicate | António da Silva Leite（1759-1833，作品 4，id 951305） | Antonio de Silve Leite（1759-1833，作品 0，id 624392） | 相同 |
+| GiantMIDI | Levina, Zara | 3 | picked_duplicate | Zara Levina（1906-1976，作品 21，id 1632003） | Зара Левина（1906-1976，作品 2，id 1298601） | 相同 |
+| GiantMIDI | Lipiński, Karol Józef | 32 | picked_duplicate | Karol Józef Lipiński（1790-1861，作品 13，id 825459） | Karol Lipiński（1790-1861，作品 8，id 1431708） | 相同 |
+| GiantMIDI | Punto, Giovanni | 12 | picked_duplicate | Jan Václav Stich（1746-1803，作品 29，id 1177614） | Giovanni Punto（1746-1803，作品 1，id 1616999） | 相同 |
+| GiantMIDI | Toeschi, Carl Joseph | 14 | picked_duplicate | Karl Joseph Toeschi（1731-1788，作品 5，id 1101124） | Carlo Giuseppe Toeschi（1731-1788，作品 1，id 2726506） | 相同 |
+| GiantMIDI | Went, Johann | 9 | picked_duplicate | Jan Nepomuk Vent（1745-1801，作品 0，id 614033） | Johann Went（1745-1801，作品 0，id 1440735） | 不同 |
+| GiantMIDI | Wright, Lawrence | 9 | picked_duplicate | Lawrence Wright（1888-1964，作品 3，id 792739） | Gene Williams（1888-1964，作品 0，id 2252845） | 相同 |
+| GiantMIDI | Zeuner, Charles | 9 | picked_duplicate | Charles Zeuner（1795-1857，作品 2，id 1284170） | Heinrich Christopher Zeuner（1795-1857，作品 1，id 368694） | 相同 |
+| IMSLP | Fisher, Leander | 3 | picked_duplicate | Leander Fischer（1850-，作品 1，id 617303） | Leander Fisher（1850-，作品 1，id 1611256） | 相同 |
+| IMSLP | Gallés, Josep | 4 | picked_duplicate | Josep Gallés（1758-1836，作品 3，id 597651） | José Gallés（1758-1836，作品 2，id 227298） | 相同 |
+| IMSLP | Garreta, Juli | 1 | picked_duplicate | Juli Garreta i Arboix（1875-1925，作品 16，id 562616） | Juli Garreta（1875-1925，作品 2，id 1186447） | 相同 |
+| IMSLP | Illiashenko, André | 2 | picked_duplicate | Андрей Ильяшенко（1884-1954，作品 3，id 1093834） | Andrei Ilyashenko（1884-1954，作品 0，id 1820792） | 相同 |
+| IMSLP | Lipiński, Karol Józef | 3 | picked_duplicate | Karol Józef Lipiński（1790-1861，作品 13，id 825459） | Karol Lipiński（1790-1861，作品 8，id 1431708） | 相同 |
+| IMSLP | Wright, Lawrence | 2 | picked_duplicate | Lawrence Wright（1888-1964，作品 3，id 792739） | Gene Williams（1888-1964，作品 0，id 2252845） | 相同 |
+| IMSLP | Zeuner, Charles | 6 | picked_duplicate | Charles Zeuner（1795-1857，作品 2，id 1284170） | Heinrich Christopher Zeuner（1795-1857，作品 1，id 368694） | 相同 |
+| MAESTRO | Johann Strauss | 1 | picked_exception | Johann Strauss（1825-1899，作品 1029，id 24517） | Johann Strauss（1804-1849，作品 86，id 43621）；Johann Strauss（1866-1939，作品 1，id 1213826） | 相同 |
+
+### 7.2 留空待人工（ambiguous_unresolved）：109 个；其中候选生卒年都为空的 20 个（按我的解释算作不同的人，全部列出）
+
+| 来源 | source_key | n_rows | 候选数 | 候选 |
+|---|---|---|---|---|
+| IMSLP | Campbell, William | 2 | 2 | William Campbell（作品 1）；William Campbell（作品 1） |
+| IMSLP | Johnson, Lee | 1 | 2 | Lee Johnson（作品 1）；Lee Johnson（作品 1） |
+| IMSLP | Johnson, Ted | 1 | 2 | Ted Johnson（作品 4）；Ted Johnson（作品 1） |
+| IMSLP | King, David | 1 | 2 | David King（作品 4）；David King（作品 1） |
+| IMSLP | Moore, Robert | 3 | 2 | Robert Moore（作品 1）；Robert Moore（作品 1） |
+| IMSLP | Ross, John | 11 | 3 | John Ross（作品 10）；John Ross（作品 8）；John Ross（作品 1） |
+| GiantMIDI | Andrews, Mark | 25 | 2 | Mark Andrews（作品 5）；Mark Andrews（作品 1） |
+| GiantMIDI | Butler, Paul | 1 | 2 | Paul Butler（作品 11）；Paul Butler（作品 1） |
+| GiantMIDI | Chilese, Bastiano | 1 | 2 | Bastian Chilese（作品 2）；Bastiano Chilese（作品 0） |
+| GiantMIDI | García, Joaquín | 1 | 2 | Joaquin Garcia（作品 29）；Joaquin Garcia（作品 18） |
+| GiantMIDI | Jackson, James | 1 | 2 | Siskiyou（作品 1）；JayJax（作品 1） |
+| GiantMIDI | Johnson, Lee | 4 | 2 | Lee Johnson（作品 1）；Lee Johnson（作品 1） |
+| GiantMIDI | Johnson, Ted | 1 | 2 | Ted Johnson（作品 4）；Ted Johnson（作品 1） |
+| GiantMIDI | King, David | 3 | 2 | David King（作品 4）；David King（作品 1） |
+| GiantMIDI | Lewis, Roger | 1 | 2 | Roger Lewis（作品 4）；Roger Lewis（作品 2） |
+| GiantMIDI | Moore, Robert | 29 | 2 | Robert Moore（作品 1）；Robert Moore（作品 1） |
+| GiantMIDI | Ross, John | 11 | 3 | John Ross（作品 10）；John Ross（作品 8）；John Ross（作品 1） |
+| GiantMIDI | Smith, Christopher | 1 | 3 | Christopher Smith（作品 13）；Christopher Smith（作品 1）；Christopher Smith（作品 1） |
+| GiantMIDI | Thomas, James | 1 | 2 | James Thomas（作品 4）；James Thomas（作品 1） |
+| GiantMIDI | Wood, David | 12 | 2 | David Wood（作品 1）；David Wood（作品 1） |
+
+生卒年不同的 ambiguous_unresolved 按行数降序前 20 个（全部在 composer_ambiguous_review.csv；n_rows >= 10 的在复核队列里）：
+
+| 来源 | source_key | n_rows | 匹配步骤 | 候选 |
+|---|---|---|---|---|
+| GiantMIDI | Peters, Rob | 200 | sort_name | Rob Peters（1948-2013，作品 5）；Rob Peters（-，作品 1） |
+| GiantMIDI | Goublier, Gustave | 19 | sort_name | Gustave Goublier（1856-1926，作品 11）；Gustave Goublier（-，作品 1） |
+| IMSLP | Peters, Rob | 18 | sort_name | Rob Peters（1948-2013，作品 5）；Rob Peters（-，作品 1） |
+| GiantMIDI | Coleman, Charles | 13 | sort_name | Charles Coleman（1968-，作品 9）；Charles Coleman（1605-1664，作品 4）；Charles Coleman（-，作品 1） |
+| GiantMIDI | Head, Michael | 12 | sort_name | Michael Head（1900-1976，作品 69）；Michael Head（1961-，作品 56） |
+| GiantMIDI | McHugh, Jimmy | 12 | sort_name | Jimmy McHugh（1894-1969，作品 141）；Jimmy McHugh（1930-1999，作品 1） |
+| GiantMIDI | Smith, Carl | 11 | sort_name | Carl Smith（1927-2010，作品 1）；Carl Smith（-，作品 1） |
+| GiantMIDI | Evans, George | 9 | sort_name | George Evans（-，作品 12）；George Evans（1870-1915，作品 2）；George Evans（1915-1993，作品 1） |
+| GiantMIDI | Lindner, August | 7 | imslp_url | August Lindner（1820-1878，作品 1）；August Schmid-Lindner（1870-1959，作品 0） |
+| GiantMIDI | Smith, Emily | 6 | sort_name | Emily Smith（-，作品 11）；Emily Smith（1981-，作品 1） |
+| GiantMIDI | Miller, Steve | 6 | sort_name | Steve Miller（1943-，作品 68）；Steve Miller（-，作品 8） |
+| GiantMIDI | Linley, Thomas | 6 | imslp_url | Thomas Linley（1756-1778，作品 43）；Thomas Linley（1733-1795，作品 9） |
+| GiantMIDI | Jacobs, Paul | 6 | sort_name | Paul Jacobs（-，作品 18）；Paul Jacobs（1950-，作品 7）；Paul Jacobs（-，作品 1） |
+| GiantMIDI | King, Robert | 6 | sort_name | Robert King（1862-1932，作品 6）；Robert King（-，作品 2） |
+| GiantMIDI | Silvers, Louis | 6 | sort_name | Louis Silvers（1889-1954，作品 3）；Louis Silvers（-，作品 1） |
+| GiantMIDI | Wilson, Joe | 5 | sort_name | Joe Wilson（-，作品 24）；Joe Wilson（-，作品 1）；Joe Wilson（1841-1875，作品 1） |
+| GiantMIDI | James, Billy | 4 | sort_name | Billy James（1938-2011，作品 1）；Billy James（-，作品 1） |
+| GiantMIDI | Williams, Joseph | 4 | sort_name | Joseph Williams（1960-，作品 6）；Joseph "Shotgun Joe" Williams（1986-2004，作品 2） |
+| GiantMIDI | Müller, Peter | 4 | sort_name | Peter Müller（1955-，作品 13）；Peter Müller（1942-2021，作品 3）；Peter Müller（1791-1877，作品 2） |
+| GiantMIDI | Brooks, James | 3 | sort_name | James Brooks（-，作品 16）；James Brooks（1760-1809，作品 4） |
+
+## 8. alias 降级明细（IMSLP、GiantMIDI）
+
+| 来源 | 情况 | key 数 | 行数 |
+|---|---|---|---|
+| IMSLP | 保持 alias：MB 生卒年齐全，且与来源年份比对过、不冲突 | 20 | 84 |
+| IMSLP | 保持 alias：MB 生卒年齐全，来源没有年份可比 | 7 | 9 |
+| IMSLP | alias_unverified：MB 生卒年不全 | 21 | 122 |
+| IMSLP | alias_unverified：与来源年份冲突 | 0 | 0 |
+| GiantMIDI | 保持 alias：MB 生卒年齐全，且与来源年份比对过、不冲突 | 48 | 406 |
+| GiantMIDI | 保持 alias：MB 生卒年齐全，来源没有年份可比 | 49 | 163 |
+| GiantMIDI | alias_unverified：MB 生卒年不全 | 53 | 340 |
+| GiantMIDI | alias_unverified：与来源年份冲突 | 4 | 17 |
+
+注意：alias_check 只记一个原因，"MB 生卒年不全"优先。年份冲突另由 method 后缀 _year_conflict 标出，所以 MB 生卒年不全、同时又与来源年份冲突的 alias（例如 IMSLP 的 Cummings, Robert → Rob Zombie）在上表算在"MB 生卒年不全"里，在第 9 节的年份冲突清单里也会出现。
+
+alias_unverified 按行数降序前 15 个（Alexander, Robert → Salis 在其中）：
+
+| 来源 | source_key | n_rows | mb_name | MB 生卒 | method | alias_check |
+|---|---|---|---|---|---|---|
+| GiantMIDI | Alexander, Robert | 95 | Salis | - | alias_unverified | unverified_no_mb_dates |
+| GiantMIDI | Cummings, Robert | 70 | Rob Zombie | 1965- | alias_unverified | unverified_no_mb_dates |
+| IMSLP | Alexander, Robert | 61 | Salis | - | alias_unverified | unverified_no_mb_dates |
+| GiantMIDI | Hatzimichelakis, George | 49 | Γιώργος Χατζημιχελάκης | 1959- | alias_unverified | unverified_no_mb_dates |
+| GiantMIDI | Pearson, Kevin | 15 | Kev Pearson | 1988- | alias_unverified | unverified_no_mb_dates |
+| IMSLP | Hatzimichelakis, George | 14 | Γιώργος Χατζημιχελάκης | 1959- | alias_unverified | unverified_no_mb_dates |
+| IMSLP | Pearson, Kevin | 14 | Kev Pearson | 1988- | alias_unverified | unverified_no_mb_dates |
+| GiantMIDI | Brymn, James Timothy | 11 | James “Tim” Brymn | 1881-1946 | alias_unverified_year_conflict | unverified_year_conflict |
+| GiantMIDI | Finotti, Marco | 11 | Marc | - | alias_unverified | unverified_no_mb_dates |
+| IMSLP | Cummings, Robert | 10 | Rob Zombie | 1965- | alias_unverified_year_conflict | unverified_no_mb_dates |
+| GiantMIDI | De Costa, Harry | 8 | Harry DeCosta | - | alias_unverified | unverified_no_mb_dates |
+| GiantMIDI | Frost, Jack | 5 | Bob Dylan | 1941- | alias_unverified | unverified_no_mb_dates |
+| GiantMIDI | Myers, Richard | 5 | Thoreau | - | alias_unverified | unverified_no_mb_dates |
+| GiantMIDI | Orton, Noah James | 4 | Noah Orton | 2004- | alias_unverified | unverified_no_mb_dates |
+| GiantMIDI | Solomons, David Warin | 4 | David W. Solomons | 1953- | alias_unverified | unverified_no_mb_dates |
+
+## 9. 年份冲突标记（全部列出；只标记，没有拒绝）
+
+### GiantMIDI：21 个，154 行
+
+| source_key | n_rows | GiantMIDI 生卒 | MB 生卒 | mb_name | method |
+|---|---|---|---|---|---|
+| Frech, Johann Georg | 32 | 1712-1786 | 1770-1864 | Johann Georg Frech | sort_name_year_conflict |
+| Leduc, Alphonse | 30 | 1841-1841 | 1804-1868 | Alphonse Leduc | sort_name_year_conflict |
+| Wilder, Philip van | 14 | 1100-1500 | 1500-1554 | Philip van Wilder | sort_name_year_conflict |
+| Sandoni, Pietro Giuseppe | 12 | 1490-1560 | 1685-1748 | Pietro Giuseppe Sandoni | sort_name_year_conflict |
+| Brymn, James Timothy | 11 | 1946-2024 | 1881-1946 | James “Tim” Brymn | alias_unverified_year_conflict |
+| Loqueville, Richard | 11 | 1418-2020 | 1370-1418 | Richard Loqueville | sort_name_year_conflict |
+| Löfgren, Albert | 10 | 1854-1918 | 1872-1930 | Albert Löfgren | sort_name_year_conflict |
+| Nixon, Henry Cotter | 6 | 1912-1984 | 1842-1907 | Henry Cotter Nixon | sort_name_year_conflict |
+| Padilla, José | 5 | 1889-1960 | 1955-2020 | José Padilla | sort_name_year_conflict |
+| Carl, Carl | 4 | 2009-2010 | 1830-1898 | Carl Carl | sort_name_year_conflict |
+| Fischer, Carl | 3 | 1872-2012 | 1913-1954 | Carl Fischer | sort_name_year_conflict |
+| Narekatsi, Grigor | 2 | 2025-2026 | 951-1003 | St. Gregory of Nareg | alias_unverified_year_conflict |
+| Gistou, Nicolo | 2 | 1609-2025 | 1560-1609 | Nicholas Gistou | alias_unverified_year_conflict |
+| Taylor, Edward | 2 | 1784-1863 | 1923-1985 | Eddie Taylor | alias_unverified_year_conflict |
+| Servidio, Luis | 2 | 1807-1858 | 1895-1961 | Luis Servidio | sort_name_year_conflict |
+| Goodman, Al | 2 | 1890-1972 | 1943-2010 | Al Goodman | sort_name_year_conflict |
+| Larsen, Nils | 2 | 1888-1937 | 1907-1973 | Nils Larsen | sort_name_year_conflict |
+| Franc, Guillaume | 1 | 1571-2021 | 1505-1570 | Guillaume Franc | sort_name_year_conflict |
+| Donovan, Walter | 1 | 2016-2016 | 1888-1964 | Walter Donovan | sort_name_year_conflict |
+| Mercier, René | 1 | 1973-2026 | 1896-1973 | René Mercier | sort_name_year_conflict |
+| Swift, Richard | 1 | 1927-2003 | 1977-2018 | Richard Swift | sort_name_year_conflict |
+
+### IMSLP：14 个，75 行
+
+| source_key | n_rows | IMSLP 年份范围 | 早于 MB 生年+5 的占比 | MB 生卒 | mb_name | method |
+|---|---|---|---|---|---|---|
+| Bernard, Jean | 36 | 1873-1912 | 100% | 1923-2009 | Jean Bernard | sort_name_year_conflict |
+| Cummings, Robert | 10 | 1962-1994 | 33% | 1965- | Rob Zombie | alias_unverified_year_conflict |
+| Wehle, Karl | 9 | 1858-1877 | 100% | 1901-1933 | Karl Wehle | sort_name_year_conflict |
+| Baker, Fred T. | 6 | 1882-1885 | 100% | 1960- | Fred T. Baker | sort_name_year_conflict |
+| Lang, Walter | 3 | 1956-1958 | 100% | 1961-2021 | Walter Lang | sort_name_year_conflict |
+| Gunther, Anton | 2 | 1864-1864 | 100% | 1876-1937 | Anton Günther | sort_name_year_conflict |
+| Wood, Will | 2 | 1907-1907 | 100% | 1992- | Will Wood | sort_name_year_conflict |
+| Barros, Raul de | 1 | 1911-1911 | 100% | 1915-2009 | Raul de Barros | name_year_conflict |
+| Alonso, Francisco | 1 | 1853-1853 | 100% | 1887-1948 | Francisco Alonso | sort_name_year_conflict |
+| Amaral, José | 1 | 1905-1905 | 100% | 1919-2001 | José Amaral | sort_name_year_conflict |
+| Celina | 1 | 1904-1904 | 100% | 1979- | Celina Bostic | alias_unverified_year_conflict |
+| Klein, Oscar | 1 | 1892-1892 | 100% | 1930-2006 | Oscar Klein | sort_name_year_conflict |
+| Smith, Russell | 1 | 1912-1912 | 100% | 1949-2019 | Russell Smith | sort_name_year_conflict |
+| Mayer, Henry | 1 | 1879-1879 | 100% | 1925-1998 | Henry Mayer | sort_name_year_conflict |
+
+## 10. MAESTRO
+
+- 含 " / " 的字符串 27 个：roles_unresolved 27 个，已由 set_roles 指定 0 个。
+- 已知反例（你提供的）：Franz Liszt / Camille Saint-Saëns 的 "Danse Macabre S555/R240" 是 Liszt 改编 Saint-Saëns；Johann Christian Fischer / Wolfgang Amadeus Mozart 是 Mozart 作的变奏曲。两条都还没有 set_roles，在复核队列里。
+- Johann Strauss：只出现在 "Johann Strauss / Alfred Grünfeld" 里（1 行）。人名层面按例外保持 Johann Strauss（1825-1899），method=name_ambiguous；但这个字符串的角色同样待 set_roles，所以这一行目前没有作曲家。
+- Myra Hess：只作为第二项出现（1 行），在 MB 里是 artist_without_works（有同名 artist 但没有 composer 作品），这不影响作曲家归属（若它是改编者，本来就不该有 composer 作品），只在 maestro_composite 的队列行里显示为 unmatched。
+
+27 个字符串两边人名在 MB 里的匹配（maestro_composite_review.csv）：
+
+| canonical_composer | 行数 | 第一项 → MB | method | 第二项 → MB | method | 标题示例 1 |
+|---|---|---|---|---|---|---|
+| Charles Gounod / Franz Liszt | 1 | Charles Gounod | name | Franz Liszt | name | Faust Waltz |
+| Felix Mendelssohn / Sergei Rachmaninoff | 3 | Felix Mendelssohn | name | Сергей Васильевич Рахманинов | alias | Scherzo |
+| Franz Liszt / Camille Saint-Saëns | 1 | Franz Liszt | name | Camille Saint‐Saëns | name | Danse Macabre S555/R240 |
+| Franz Liszt / Vladimir Horowitz | 2 | Franz Liszt | name | Vladimir Horowitz | name | Hungarian Rhapsody No. 15 (Horowitz edition) |
+| Franz Schubert / Franz Liszt | 10 | Franz Schubert | name | Franz Liszt | name | Der Mueller und der Bach |
+| Franz Schubert / Leopold Godowsky | 1 | Franz Schubert | name | Leopold Godowsky | name | Moment Musical Op. 94 No. 3 in F-sharp Minor |
+| Fritz Kreisler / Sergei Rachmaninoff | 1 | Fritz Kreisler | name | Сергей Васильевич Рахманинов | alias | Liebesfreud |
+| Georges Bizet / Ferruccio Busoni | 1 | Georges Bizet | name | Ferruccio Busoni | name | Sonatina No. 6, BV284 “Fantasia da Camera super Carmen” |
+| Georges Bizet / Moritz Moszkowski | 1 | Georges Bizet | name | Moritz Moszkowski | name | Chanson Boheme de l'Opera "Carmen" by Georges Bizet |
+| Georges Bizet / Vladimir Horowitz | 1 | Georges Bizet | name | Vladimir Horowitz | name | Carmen Variations |
+| Giuseppe Verdi / Franz Liszt | 1 | Giuseppe Verdi | name | Franz Liszt | name | Rigoletto Parap. |
+| Isaac Albéniz / Leopold Godowsky | 1 | Isaac Albéniz | name | Leopold Godowsky | name | Tango |
+| Johann Christian Fischer / Wolfgang Amadeus Mozart | 1 | Johann Christian Fischer | name | Wolfgang Amadeus Mozart | name | 12 Variations on a Theme from a Menuet by Fischer |
+| Johann Sebastian Bach / Egon Petri | 2 | Johann Sebastian Bach | name | Egon Petri | name | "Sheep May Safely Graze" |
+| Johann Sebastian Bach / Ferruccio Busoni | 5 | Johann Sebastian Bach | name | Ferruccio Busoni | name | "Wachet  auf, ruft uns die Stimme' BWV 645 |
+| Johann Sebastian Bach / Franz Liszt | 3 | Johann Sebastian Bach | name | Franz Liszt | name | Prelude and Fugue in A Minor, S.462/1 |
+| Johann Sebastian Bach / Myra Hess | 1 | Johann Sebastian Bach | name |  | unmatched | Jesu, Joy of Man’s Desiring, BWV 147 |
+| Johann Strauss / Alfred Grünfeld | 1 | Johann Strauss | name_ambiguous | Alfred Grünfeld | name | Soiree de Vienne, Op. 56 (Concert Paraphrase on the overture from Die Fledermaus) |
+| Mikhail Glinka / Mily Balakirev | 2 | Михаил Иванович Глинка | alias | Милий Алексеевич Балакирев | alias | Lark |
+| Niccolò Paganini / Franz Liszt | 1 | Niccolò Paganini | name | Franz Liszt | name | Etude No. 6 in A Minor |
+| Nikolai Rimsky-Korsakov / Sergei Rachmaninoff | 1 | Николай Андреевич Римский‐Корсаков | alias | Сергей Васильевич Рахманинов | alias | The Flight of the Bunble-Bee |
+| Pyotr Ilyich Tchaikovsky / Mikhail Pletnev | 6 | Пётр Ильич Чайковский | alias | Михаил Плетнёв | alias | Andante Maestoso from "Nutcracker Suite" |
+| Pyotr Ilyich Tchaikovsky / Sergei Rachmaninoff | 2 | Пётр Ильич Чайковский | alias | Сергей Васильевич Рахманинов | alias | Lullaby |
+| Richard Wagner / Franz Liszt | 2 | Richard Wagner | name | Franz Liszt | name | IsoldasLiebestod |
+| Robert Schumann / Franz Liszt | 1 | Robert Schumann | name | Franz Liszt | name | Widmung |
+| Sergei Rachmaninoff / György Cziffra | 1 | Сергей Васильевич Рахманинов | alias | Georges Cziffra | alias | Flight of B.B. |
+| Sergei Rachmaninoff / Vyacheslav Gryaznov | 1 | Сергей Васильевич Рахманинов | alias | Vyacheslav Gryaznov | name | Italian Polka |
+
+## 11. mb_name_latin
+
+已命中 key 的 mb_name_latin 来源：
+
+| 来源 | 命中 key | alias:en | mb_name | 其他 locale 别名 | sort_name 翻转 | 与 1c 相比 mb_name_latin 变了（同一 gid） | 仍不是拉丁字母 |
+|---|---|---|---|---|---|---|---|
+| IMSLP | 2930 | 166 | 2726 | 7 | 31 | 62 | 0 |
+| MAESTRO | 33 | 17 | 16 | 0 | 0 | 3 | 0 |
+| GiantMIDI | 7985 | 253 | 7656 | 10 | 66 | 185 | 1 |
+
+你点名的 4 个例子（另加 Chopin、Tchaikovsky 两个对照），MAESTRO：
+
+| source_key | mb_name | 1c 的 mb_name_latin | 1d 的 mb_name_latin | 1d 来源 |
+|---|---|---|---|---|
+| Franz Liszt | Franz Liszt | Liszt Ferenc | Franz Liszt | mb_name |
+| Niccolò Paganini | Niccolò Paganini | Nikolo Paganīni | Niccolò Paganini | mb_name |
+| Antonio Soler | Padre Antonio Soler | Antoni Soler | Padre Antonio Soler | mb_name |
+| George Enescu | George Enescu | Georges Enesco | George Enescu | mb_name |
+| Frédéric Chopin | Fryderyk Chopin | Frédéric Chopin | Frédéric Chopin | alias:en |
+| Pyotr Ilyich Tchaikovsky | Пётр Ильич Чайковский | Pyotr Ilyich Tchaikovsky | Pyotr Ilyich Tchaikovsky | alias:en |
+
+mb_name_latin 仍不是拉丁字母的例子（每个来源最多 5 个；MB 里没有任何拉丁写法时只能用 sort_name 翻转）：
+
+| 来源 | source_key | mb_name | mb_name_latin | 来源 |
+|---|---|---|---|---|
+| GiantMIDI | Sokalsky, Pyotr | Пётр Сокальский | Пётр Сокальский | sort_name_flipped |
+
+## 12. 年份格式检查
+
+统计每个文件所有年份列里形如 "1810.0" 的值：
+
+| 文件 | 行数 | 年份列 | 含小数点的值 |
+|---|---|---|---|
+| composer_map_imslp.csv | 10492 | mb_birth_year, mb_death_year, src_birth, src_death, src_year_first_min, src_year_first_max | 0 |
+| composer_map_maestro.csv | 60 | mb_birth_year, mb_death_year, src_birth, src_death, src_year_first_min, src_year_first_max | 0 |
+| composer_map_giantmidi.csv | 27427 | mb_birth_year, mb_death_year, src_birth, src_death, src_year_first_min, src_year_first_max | 0 |
+| composer_ambiguous_review.csv | 301 | mb_birth_year, mb_death_year | 0 |
+| composer_validation.csv | 5387 | src_birth, src_death, mb_birth_year, mb_death_year | 0 |
+| composer_unmatched_candidates.csv | 27556 | mb_birth_year, mb_death_year | 0 |
+| composer_artist_without_works_review.csv | 3255 | src_year_first_min, src_year_first_max, mb_birth_year, mb_death_year | 0 |
+| maestro_composer_review.csv | 54 | mb_birth_year, mb_death_year, src_birth, src_death, src_year_first_min, src_year_first_max | 0 |
+| composer_review_queue.csv | 459 | mb_birth_year, mb_death_year | 0 |
+

@@ -1,0 +1,308 @@
+﻿source_file,source_key,n_rows,old_method,new_method,old_mb_gid,new_mb_gid,change_reason
+composer_map_imslp.csv,"Adams, George",1,sort_name_ambiguous,ambiguous_unresolved,b1e7da08-7215-466c-95df-8d0192d5a78b,,新平手规则：2 个候选不是同一人（生卒年 1936- / 1940-1992），留空待人工
+composer_map_imslp.csv,"Alexander, Robert",61,alias,alias_unverified,b3d4625b-c823-4c17-95c1-45e12ed801a4,b3d4625b-c823-4c17-95c1-45e12ed801a4,alias 降级：MB 没有任何生卒年
+composer_map_imslp.csv,"Alonso, Francisco",1,sort_name,sort_name_year_conflict,e31d648f-716f-4a41-9782-50e08fcf2673,e31d648f-716f-4a41-9782-50e08fcf2673,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1887）
+composer_map_imslp.csv,"Amaral, José",1,sort_name,sort_name_year_conflict,d2aed4ba-5ef8-4aaf-a8a4-21b52db2aafe,d2aed4ba-5ef8-4aaf-a8a4-21b52db2aafe,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1919）
+composer_map_imslp.csv,"Armstrong, Henry W.",1,alias,alias_unverified,0d16d715-7606-4cc6-8784-52b86fc7b406,0d16d715-7606-4cc6-8784-52b86fc7b406,alias 降级：来源没有年份
+composer_map_imslp.csv,Arnold,1,alias,alias_unverified,b753584a-3664-46f8-bb84-f6deed133c80,b753584a-3664-46f8-bb84-f6deed133c80,alias 降级：来源没有年份
+composer_map_imslp.csv,"Ayer, Nathaniel Davis",1,alias,alias_unverified,ce48e85a-4c5e-4131-b368-689e3eec30a1,ce48e85a-4c5e-4131-b368-689e3eec30a1,alias 降级：来源没有年份
+composer_map_imslp.csv,"Baker, Fred T.",6,sort_name,sort_name_year_conflict,d4d273d6-d5be-48ca-a0aa-e8b7ae619084,d4d273d6-d5be-48ca-a0aa-e8b7ae619084,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1960）
+composer_map_imslp.csv,"Barros, Raul de",1,name,name_year_conflict,a1cc9b5c-1b73-45c0-94a0-93f18cbc8a83,a1cc9b5c-1b73-45c0-94a0-93f18cbc8a83,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1915）
+composer_map_imslp.csv,"Bernard, James",1,sort_name_ambiguous,ambiguous_unresolved,6a126371-3751-4f0d-9bd2-58785ffb38bd,,新平手规则：2 个候选不是同一人（生卒年 - / 1925-2001），留空待人工
+composer_map_imslp.csv,"Bernard, Jean",36,sort_name,sort_name_year_conflict,4f0cda56-6c66-4fba-9cae-6057de651a75,4f0cda56-6c66-4fba-9cae-6057de651a75,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1923）
+composer_map_imslp.csv,"Boasso, Marcelo",1,alias,alias_unverified,1b66a940-99e3-4250-92de-f410acdc79ac,1b66a940-99e3-4250-92de-f410acdc79ac,alias 降级：来源没有年份
+composer_map_imslp.csv,"Brown, P.",1,alias,alias_unverified,e220955e-2810-4bbb-811b-6d30f62b6392,e220955e-2810-4bbb-811b-6d30f62b6392,alias 降级：来源没有年份
+composer_map_imslp.csv,"Brown, Tom",2,alias,alias_unverified,2b2596a1-089b-47ee-9aad-0587da08383a,2b2596a1-089b-47ee-9aad-0587da08383a,alias 降级：来源没有年份
+composer_map_imslp.csv,"Brown, William",1,sort_name_ambiguous,ambiguous_unresolved,d6951568-5f19-4fdc-a684-e21cdf0f5046,,新平手规则：2 个候选不是同一人（生卒年 - / 1938-2004），留空待人工
+composer_map_imslp.csv,"Brymn, James Timothy",3,alias,alias_unverified,048ddbbf-5fdf-4956-bb99-b8f9c2689029,048ddbbf-5fdf-4956-bb99-b8f9c2689029,alias 降级：来源没有年份
+composer_map_imslp.csv,"Campbell, William",2,sort_name_ambiguous,ambiguous_unresolved,878e9a8a-12e5-465f-893e-5b2e2166de93,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_imslp.csv,"Carlos, J.",1,alias,alias_unverified,29d5642c-16d3-460c-a2ed-3d3c9ecf9063,29d5642c-16d3-460c-a2ed-3d3c9ecf9063,alias 降级：MB 没有任何生卒年
+composer_map_imslp.csv,Celina,1,alias,alias_unverified_year_conflict,6247a3f0-2635-4587-a769-d30c0b3d6156,6247a3f0-2635-4587-a769-d30c0b3d6156,alias 降级：比对后不一致；年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1979）
+composer_map_imslp.csv,"Cummings, Robert",10,alias,alias_unverified_year_conflict,c995a379-60b9-404b-bd97-a7e2de0751d3,c995a379-60b9-404b-bd97-a7e2de0751d3,alias 降级：比对后不一致；年份冲突：IMSLP 年份早于 MB 生年+5 的占 33%（MB 生年 1965）
+composer_map_imslp.csv,Decker,1,alias,alias_unverified,4d8b4720-7799-4405-a632-693e8dd4a573,4d8b4720-7799-4405-a632-693e8dd4a573,alias 降级：来源没有年份
+composer_map_imslp.csv,"Finotti, Marco",2,alias,alias_unverified,a231d225-a07b-4ea4-a194-5afb304e4bba,a231d225-a07b-4ea4-a194-5afb304e4bba,alias 降级：MB 没有任何生卒年
+composer_map_imslp.csv,"Gunther, Anton",2,sort_name,sort_name_year_conflict,85667509-2c2a-4bcf-be36-fbcd6760e26e,85667509-2c2a-4bcf-be36-fbcd6760e26e,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1876）
+composer_map_imslp.csv,Hunter,1,alias,alias_unverified,ccf7253d-96b7-4cf3-9e11-ad916081a37b,ccf7253d-96b7-4cf3-9e11-ad916081a37b,alias 降级：来源没有年份
+composer_map_imslp.csv,"James, Billy",2,sort_name_ambiguous,ambiguous_unresolved,e0ef1c2c-4093-4bd2-9f40-61e8d4927520,,新平手规则：2 个候选不是同一人（生卒年 - / 1938-2011），留空待人工
+composer_map_imslp.csv,"Johns, Al",1,alias,alias_unverified,13079eb7-8472-4c68-9a4c-c9eb14cbd65d,13079eb7-8472-4c68-9a4c-c9eb14cbd65d,alias 降级：MB 没有任何生卒年
+composer_map_imslp.csv,"Johnson, Howard",1,sort_name_ambiguous,ambiguous_unresolved,540a5e63-0945-4cb5-afde-db1808b055b5,,新平手规则：3 个候选不是同一人（生卒年 1887-1941 / 1941-2021 / 1956-），留空待人工
+composer_map_imslp.csv,"Johnson, Lee",1,sort_name_ambiguous,ambiguous_unresolved,a386570b-c66b-4a93-b53c-f6c4fbe5dd7b,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_imslp.csv,"Johnson, Ted",1,sort_name_ambiguous,ambiguous_unresolved,4babed42-4d24-4b6f-bc3f-3d04f08d8a07,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_imslp.csv,"Kelly, Tom",1,sort_name_ambiguous,ambiguous_unresolved,3ecdd624-0fa0-4dfe-9498-5a4801724d3b,,新平手规则：2 个候选不是同一人（生卒年 - / 1952-），留空待人工
+composer_map_imslp.csv,"King, David",1,sort_name_ambiguous,ambiguous_unresolved,19187be6-6c2c-421b-83ac-a8c04a725dfd,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_imslp.csv,"Klein, Oscar",1,sort_name,sort_name_year_conflict,19843450-b819-4602-8b18-9da9f6d79877,19843450-b819-4602-8b18-9da9f6d79877,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1930）
+composer_map_imslp.csv,"Kok, Leo",2,sort_name_ambiguous,ambiguous_unresolved,3b77eb9f-b8f4-4b5f-a6d3-5398513e7d02,,新平手规则：2 个候选不是同一人（生卒年 - / 1893-1992），留空待人工
+composer_map_imslp.csv,"Lang, Walter",3,sort_name,sort_name_year_conflict,a2068a51-9b71-475b-91ac-26307c38da1c,a2068a51-9b71-475b-91ac-26307c38da1c,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1961）
+composer_map_imslp.csv,M. M.,1,alias,alias_unverified,62631328-9190-4881-91be-4d75b444b0a3,62631328-9190-4881-91be-4d75b444b0a3,alias 降级：MB 没有任何生卒年
+composer_map_imslp.csv,"Mackintosh, Robert",3,sort_name_ambiguous,ambiguous_unresolved,d0aeeef8-e1d3-4a8e-b652-fe8113e9c2b8,,新平手规则：2 个候选不是同一人（生卒年 1745-1807 / 1950-），留空待人工
+composer_map_imslp.csv,"Marques, Arthur",2,alias,alias_unverified,23b85c6f-f7fd-4289-ba92-917da3d103d7,23b85c6f-f7fd-4289-ba92-917da3d103d7,alias 降级：MB 没有任何生卒年
+composer_map_imslp.csv,"Martin, John",1,sort_name_ambiguous,ambiguous_unresolved,5aaa5437-a687-4f77-8f0c-c8e9e4f59cee,,新平手规则：3 个候选不是同一人（生卒年 - / 1953-），留空待人工
+composer_map_imslp.csv,"Martínez, José",2,sort_name_ambiguous,ambiguous_unresolved,50259fe5-df38-4d36-9ce8-1930a36df9db,,新平手规则：2 个候选不是同一人（生卒年 - / 1890-1939），留空待人工
+composer_map_imslp.csv,"Mayer, Henry",1,sort_name,sort_name_year_conflict,c5719941-c8f6-4104-b60b-1436f1a3e0ab,c5719941-c8f6-4104-b60b-1436f1a3e0ab,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1925）
+composer_map_imslp.csv,"Miller, Steve",2,sort_name_ambiguous,ambiguous_unresolved,a54d9cd2-1359-4ea3-98a1-fe068fc66814,,新平手规则：2 个候选不是同一人（生卒年 - / 1943-），留空待人工
+composer_map_imslp.csv,"Moore, Robert",3,sort_name_ambiguous,ambiguous_unresolved,762e4844-9513-4c67-b8ba-6e45c98f3b48,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_imslp.csv,"Moorehead, John",1,alias,alias_unverified,8b5fb15e-7d80-4985-b1ad-f21c0ccab86e,8b5fb15e-7d80-4985-b1ad-f21c0ccab86e,alias 降级：来源没有年份
+composer_map_imslp.csv,"Murphy, John",1,sort_name_ambiguous,ambiguous_unresolved,e8aab2f0-164e-4984-a893-9e446f150202,,新平手规则：4 个候选不是同一人（生卒年 - / 1959-2015 / 1965-），留空待人工
+composer_map_imslp.csv,"N., J.",1,alias,alias_unverified,06f02e6d-bcae-4979-b8ec-aeabe17d2921,06f02e6d-bcae-4979-b8ec-aeabe17d2921,alias 降级：来源没有年份
+composer_map_imslp.csv,"Orton, Noah James",1,alias,alias_unverified,4743fb29-759d-4788-b26b-62396fee2ab8,4743fb29-759d-4788-b26b-62396fee2ab8,alias 降级：来源没有年份
+composer_map_imslp.csv,"Ossman, Vess",1,alias,alias_unverified,1b223dcc-04ca-4c74-948b-813f92468cc3,1b223dcc-04ca-4c74-948b-813f92468cc3,alias 降级：来源没有年份
+composer_map_imslp.csv,"Paul, Jean",3,alias,alias_unverified,3a29ea93-281e-4116-b627-5f328f2d1d0d,3a29ea93-281e-4116-b627-5f328f2d1d0d,alias 降级：MB 没有任何生卒年
+composer_map_imslp.csv,"Peters, Rob",18,sort_name_ambiguous,ambiguous_unresolved,0c51e9d3-08a3-4f05-b0e6-049ff8b49440,,新平手规则：2 个候选不是同一人（生卒年 - / 1948-2013），留空待人工
+composer_map_imslp.csv,"Price, David",1,alias,alias_unverified,8ce565aa-f4b0-4a94-ad29-78b9f0569d3d,8ce565aa-f4b0-4a94-ad29-78b9f0569d3d,alias 降级：MB 没有任何生卒年
+composer_map_imslp.csv,"Ribeiro, Alberto",1,sort_name_ambiguous,ambiguous_unresolved,82e3aa9a-61df-47a9-8248-92f40f0b6dfc,,新平手规则：2 个候选不是同一人（生卒年 1902-1971 / 1920-2000），留空待人工
+composer_map_imslp.csv,"Robert, Jean",1,alias,alias_unverified,9f7fb04d-4c53-4053-b411-5b5376b14605,9f7fb04d-4c53-4053-b411-5b5376b14605,alias 降级：MB 没有任何生卒年
+composer_map_imslp.csv,"Roberts, John",2,sort_name_ambiguous,ambiguous_unresolved,bf9c5e89-1688-468a-b7bb-a7472bb0cf8e,,新平手规则：2 个候选不是同一人（生卒年 1807-1876 / 1944-2025），留空待人工
+composer_map_imslp.csv,"Ross, John",11,sort_name_ambiguous,ambiguous_unresolved,8d885025-e656-4ae0-b813-7fd1f7e1628f,,新平手规则：3 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_imslp.csv,"Shaw, Thomas",1,sort_name_ambiguous,ambiguous_unresolved,39147014-ef1a-42fb-a9db-2cafc3a92194,,新平手规则：2 个候选不是同一人（生卒年 - / 1755-1830），留空待人工
+composer_map_imslp.csv,"Smith, Russell",1,sort_name,sort_name_year_conflict,993f8406-29a6-4210-91fe-02c0066e6089,993f8406-29a6-4210-91fe-02c0066e6089,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1949）
+composer_map_imslp.csv,Totó,1,name_ambiguous,ambiguous_unresolved,ca0b3a6f-e059-4628-8ea5-dc05faf32995,,新平手规则：3 个候选不是同一人（生卒年 - / 1977-），留空待人工
+composer_map_imslp.csv,"Wehle, Karl",9,sort_name,sort_name_year_conflict,fd523f7a-a6e7-4c22-a08f-4f46c0842aa1,fd523f7a-a6e7-4c22-a08f-4f46c0842aa1,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1901）
+composer_map_imslp.csv,"Williams, Joseph",1,sort_name_ambiguous,ambiguous_unresolved,e9eb5a12-95c8-4bc6-985c-e3b540a81dda,,新平手规则：2 个候选不是同一人（生卒年 1960- / 1986-2004），留空待人工
+composer_map_imslp.csv,"Wood, Will",2,sort_name,sort_name_year_conflict,1e1b8366-680d-4072-9c85-7f3a277af0d6,1e1b8366-680d-4072-9c85-7f3a277af0d6,年份冲突：IMSLP 年份早于 MB 生年+5 的占 100%（MB 生年 1992）
+composer_map_maestro.csv,Charles Gounod,1,name,,cd4636e1-06a3-41fc-848a-624b84bbb023,,该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Charles Gounod / Franz Liszt）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles
+composer_map_maestro.csv,Charles Gounod / Franz Liszt,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Felix Mendelssohn / Sergei Rachmaninoff,3,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Franz Liszt / Camille Saint-Saëns,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Franz Liszt / Vladimir Horowitz,2,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Franz Schubert / Franz Liszt,10,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Franz Schubert / Leopold Godowsky,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Fritz Kreisler,1,name,,590fcad4-2ba4-43bc-a22f-a4bb9b496fe8,,该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Fritz Kreisler / Sergei Rachmaninoff）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles
+composer_map_maestro.csv,Fritz Kreisler / Sergei Rachmaninoff,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Georges Bizet,3,name,,9bd20e6a-b41d-4983-a5b6-c0ff849fa235,,该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Georges Bizet / Ferruccio Busoni；Georges Bizet / Moritz Moszkowski；Georges Bizet / Vladimir Horowitz）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles
+composer_map_maestro.csv,Georges Bizet / Ferruccio Busoni,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Georges Bizet / Moritz Moszkowski,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Georges Bizet / Vladimir Horowitz,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Giuseppe Verdi,1,name,,f1bedf1f-4445-4651-9c35-f4a3f3860a13,,该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Giuseppe Verdi / Franz Liszt）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles
+composer_map_maestro.csv,Giuseppe Verdi / Franz Liszt,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Isaac Albéniz / Leopold Godowsky,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Johann Christian Fischer,1,name,,c0571410-d2e6-4cef-a13c-85de4a14cd8a,,该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Johann Christian Fischer / Wolfgang Amadeus Mozart）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles
+composer_map_maestro.csv,Johann Christian Fischer / Wolfgang Amadeus Mozart,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Johann Sebastian Bach / Egon Petri,2,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Johann Sebastian Bach / Ferruccio Busoni,5,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Johann Sebastian Bach / Franz Liszt,3,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Johann Sebastian Bach / Myra Hess,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Johann Strauss,1,name_ambiguous,,8255db36-4902-4cf6-8612-0f2b4288bc9a,,该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Johann Strauss / Alfred Grünfeld）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles
+composer_map_maestro.csv,Johann Strauss / Alfred Grünfeld,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Mikhail Glinka,2,alias,,e539699a-5cb3-4f73-b60f-691b1499d0af,,该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Mikhail Glinka / Mily Balakirev）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles
+composer_map_maestro.csv,Mikhail Glinka / Mily Balakirev,2,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Niccolò Paganini,1,name,,d581b2f2-f945-4566-a249-2d0171466993,,该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Niccolò Paganini / Franz Liszt）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles
+composer_map_maestro.csv,Niccolò Paganini / Franz Liszt,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Nikolai Rimsky-Korsakov,1,alias,,4cfe7051-f649-4d07-83b3-7a732abe7249,,该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Nikolai Rimsky-Korsakov / Sergei Rachmaninoff）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles
+composer_map_maestro.csv,Nikolai Rimsky-Korsakov / Sergei Rachmaninoff,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Pyotr Ilyich Tchaikovsky / Mikhail Pletnev,6,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Pyotr Ilyich Tchaikovsky / Sergei Rachmaninoff,2,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Richard Wagner,2,name,,eefd7c1e-abcf-4ccc-ba60-0fd435c9061f,,该作曲家在 MAESTRO 里只作为含 ' / ' 字符串的第一项出现（Richard Wagner / Franz Liszt）。不再默认第一项是原作曲家，这些行现归入 roles_unresolved 的字符串 key，待 set_roles
+composer_map_maestro.csv,Richard Wagner / Franz Liszt,2,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Robert Schumann / Franz Liszt,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Sergei Rachmaninoff / György Cziffra,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_maestro.csv,Sergei Rachmaninoff / Vyacheslav Gryaznov,1,,roles_unresolved,,,新 key：MAESTRO 含 ' / ' 的字符串，不再默认第一项是原作曲家，待 set_roles
+composer_map_giantmidi.csv,"Adams, George",1,sort_name_ambiguous,ambiguous_unresolved,b1e7da08-7215-466c-95df-8d0192d5a78b,,新平手规则：2 个候选不是同一人（生卒年 1936- / 1940-1992），留空待人工
+composer_map_giantmidi.csv,"Agostini, Paolo",3,imslp_url_ambiguous,imslp_url_ambiguous,e15b27f2-7845-499d-9624-9f674c58d1b5,1de63f62-a740-4cde-81e7-627d59959e4c,同一人的重复条目（候选生卒年都是 1583-1629）。1c 选作品数最多者、平手时取数据库返回顺序；1d 改为作品数多者、再 mb_artist_id 小者
+composer_map_giantmidi.csv,"Alexander, Robert",95,alias,alias_unverified,b3d4625b-c823-4c17-95c1-45e12ed801a4,b3d4625b-c823-4c17-95c1-45e12ed801a4,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Allen, Edward",1,alias,alias_unverified,82812eab-f342-4bec-8a3d-756de2e00ca6,82812eab-f342-4bec-8a3d-756de2e00ca6,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Andrews, Mark",25,sort_name_ambiguous,ambiguous_unresolved,d94d50aa-101f-4fbf-8418-c3419b4503e5,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Baker, Henry",1,alias,alias_unverified,9f43b80d-c0b0-4b72-b792-3e4b1945d36f,9f43b80d-c0b0-4b72-b792-3e4b1945d36f,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Balbulus, Notker",1,alias,alias_unverified,80840853-80bf-47f8-b8b3-365c0a7e4fd1,80840853-80bf-47f8-b8b3-365c0a7e4fd1,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Bateman, Robert",2,sort_name_ambiguous,ambiguous_unresolved,0a28318c-3da4-42d3-a777-9b6c5560f37c,,新平手规则：2 个候选不是同一人（生卒年 - / 1936-2016），留空待人工
+composer_map_giantmidi.csv,"Beckand, Charles",1,alias,alias_unverified,9ff8dd88-cb30-498d-a767-9c2b80e9a8a4,9ff8dd88-cb30-498d-a767-9c2b80e9a8a4,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Bell, Christopher",1,alias,alias_unverified,266612b2-169c-4c78-a8a1-45dd1bbbf40a,266612b2-169c-4c78-a8a1-45dd1bbbf40a,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Berger, Leon",1,alias,alias_unverified,42f15623-0474-4593-83aa-bee402eda78f,42f15623-0474-4593-83aa-bee402eda78f,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Bernard, James",2,sort_name_ambiguous,ambiguous_unresolved,6a126371-3751-4f0d-9bd2-58785ffb38bd,,新平手规则：2 个候选不是同一人（生卒年 - / 1925-2001），留空待人工
+composer_map_giantmidi.csv,"Boasso, Marcelo",1,alias,alias_unverified,1b66a940-99e3-4250-92de-f410acdc79ac,1b66a940-99e3-4250-92de-f410acdc79ac,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Boyer, Jean",1,sort_name_ambiguous,ambiguous_unresolved,318376f5-6d4a-4a4d-9797-2f6c537b6fe5,,新平手规则：2 个候选不是同一人（生卒年 -1648 / 1901-1965），留空待人工
+composer_map_giantmidi.csv,"Brooks, James",3,sort_name_ambiguous,ambiguous_unresolved,58f1e2d5-9470-4e63-be3a-9fd75670e09e,,新平手规则：2 个候选不是同一人（生卒年 - / 1760-1809），留空待人工
+composer_map_giantmidi.csv,"Brown, Billie",1,alias,alias_unverified,1de819bc-3034-404d-be5d-ca69f15dc408,1de819bc-3034-404d-be5d-ca69f15dc408,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Brown, Chris",1,sort_name_ambiguous,ambiguous_unresolved,548bae0a-223e-4825-a79f-951e1f737a84,,新平手规则：3 个候选不是同一人（生卒年 - / 1953- / 1989-），留空待人工
+composer_map_giantmidi.csv,"Brown, James",1,sort_name_ambiguous,ambiguous_unresolved,20ff3303-4fe2-4a47-a1b6-291e26aa3438,,新平手规则：3 个候选不是同一人（生卒年 - / 1933-2006），留空待人工
+composer_map_giantmidi.csv,"Brown, P.",1,alias,alias_unverified,e220955e-2810-4bbb-811b-6d30f62b6392,e220955e-2810-4bbb-811b-6d30f62b6392,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Brown, William",1,sort_name_ambiguous,ambiguous_unresolved,d6951568-5f19-4fdc-a684-e21cdf0f5046,,新平手规则：2 个候选不是同一人（生卒年 - / 1938-2004），留空待人工
+composer_map_giantmidi.csv,"Brymn, James Timothy",11,alias,alias_unverified_year_conflict,048ddbbf-5fdf-4956-bb99-b8f9c2689029,048ddbbf-5fdf-4956-bb99-b8f9c2689029,alias 降级：比对后不一致；年份冲突：GiantMIDI 1946-2024 vs MB 1881-1946
+composer_map_giantmidi.csv,"Bussac, Charles",1,alias,alias_unverified,7991cca8-ee71-4cb0-b563-52250fc93a53,7991cca8-ee71-4cb0-b563-52250fc93a53,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Butler, Paul",1,sort_name_ambiguous,ambiguous_unresolved,a825d714-61b7-493a-83ef-e373a4719327,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Campbell, Jimmy",1,sort_name_ambiguous,ambiguous_unresolved,e7a33c51-8bd5-42ac-b00d-4e86193c8fd0,,新平手规则：2 个候选不是同一人（生卒年 1944-2007 / 1963-2003），留空待人工
+composer_map_giantmidi.csv,"Carl, Carl",4,sort_name,sort_name_year_conflict,d9277880-4a06-4d46-953c-5ea112e2ea62,d9277880-4a06-4d46-953c-5ea112e2ea62,年份冲突：GiantMIDI 2009-2010 vs MB 1830-1898
+composer_map_giantmidi.csv,"Carlos, J.",1,alias,alias_unverified,29d5642c-16d3-460c-a2ed-3d3c9ecf9063,29d5642c-16d3-460c-a2ed-3d3c9ecf9063,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Carlton, Carl",2,sort_name_ambiguous,ambiguous_unresolved,5053b9b3-34ef-4b08-a328-d455495003c4,,新平手规则：2 个候选不是同一人（生卒年 1952-2025 / 1955-），留空待人工
+composer_map_giantmidi.csv,"Carnicer, Ramón",6,alias,alias_unverified,d962eec2-ccff-433c-9562-7c431f80cad6,d962eec2-ccff-433c-9562-7c431f80cad6,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Carter, George",2,alias,alias_unverified,493347df-c385-4b08-b283-de54a2b57e03,493347df-c385-4b08-b283-de54a2b57e03,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Caruso, Enrico",1,sort_name_ambiguous,ambiguous_unresolved,5726230b-5294-4023-b8ce-e3c221fb129c,,新平手规则：2 个候选不是同一人（生卒年 - / 1873-1921），留空待人工
+composer_map_giantmidi.csv,"Carvalho, Francisco",1,alias,alias_unverified,4430e7d6-17ea-40a3-a7ed-74668dd7d565,4430e7d6-17ea-40a3-a7ed-74668dd7d565,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Chilese, Bastiano",1,imslp_url_ambiguous,ambiguous_unresolved,47ed37f3-6887-407c-8305-6454398503c6,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Ciociano, Michele",2,alias,alias_unverified,7fa049e6-e9b2-42e8-a2c4-ec1be7980765,7fa049e6-e9b2-42e8-a2c4-ec1be7980765,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Clark, Kenneth S.",4,alias,alias_unverified,48eaf8a1-6e44-488c-a91a-736867f1ba50,48eaf8a1-6e44-488c-a91a-736867f1ba50,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Clarke, Peter",1,sort_name_ambiguous,ambiguous_unresolved,cf28a92f-69a4-4bc2-a971-b6af8da5f93c,,新平手规则：2 个候选不是同一人（生卒年 - / 1958-2025），留空待人工
+composer_map_giantmidi.csv,"Coleman, Charles",13,sort_name_ambiguous,ambiguous_unresolved,5834bb10-bfec-456b-9251-4e9f511016a9,,新平手规则：3 个候选不是同一人（生卒年 - / 1605-1664 / 1968-），留空待人工
+composer_map_giantmidi.csv,"Costa, Alberto",3,sort_name_ambiguous,ambiguous_unresolved,d9b7db78-187e-4099-8868-6860dedb22e0,,新平手规则：2 个候选不是同一人（生卒年 - / 1886-1934），留空待人工
+composer_map_giantmidi.csv,"Coward, Henry",1,alias,alias_unverified,b821dd8c-4583-4385-9293-6f1015b74ef9,b821dd8c-4583-4385-9293-6f1015b74ef9,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Cummings, Robert",70,alias,alias_unverified,c995a379-60b9-404b-bd97-a7e2de0751d3,c995a379-60b9-404b-bd97-a7e2de0751d3,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Cuvelier, Jean",1,alias,alias_unverified,ea640714-0e7d-4c57-8aa8-65b0ee17bd58,ea640714-0e7d-4c57-8aa8-65b0ee17bd58,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Daniele, Giuseppe",2,alias,alias_unverified,5b1633c8-cb78-4d85-a7d1-a6d145d8d472,5b1633c8-cb78-4d85-a7d1-a6d145d8d472,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Davies, Oliver",1,alias,alias_unverified,a0f37d9c-dd27-4572-8d24-65736e8c70a8,a0f37d9c-dd27-4572-8d24-65736e8c70a8,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Dawson, Peter",1,sort_name_ambiguous,ambiguous_unresolved,8a73cec5-8af9-490c-b13e-29eec094a586,,新平手规则：2 个候选不是同一人（生卒年 - / 1882-1961），留空待人工
+composer_map_giantmidi.csv,"De Boer, Eduard",2,alias,alias_unverified,8bdf5144-0668-4e84-ae34-4d6345027c41,8bdf5144-0668-4e84-ae34-4d6345027c41,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"De Costa, Harry",8,alias,alias_unverified,6ea37e05-8bce-4ec5-bd80-40730d23eeab,6ea37e05-8bce-4ec5-bd80-40730d23eeab,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Desormes, Louis César",31,alias,alias_unverified,88e5a5ca-d78c-4b39-a55c-d3cba3ab34a8,88e5a5ca-d78c-4b39-a55c-d3cba3ab34a8,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Donovan, Walter",1,sort_name,sort_name_year_conflict,6aa24ea7-3ad0-4dc6-ac24-54288ba0fd2b,6aa24ea7-3ad0-4dc6-ac24-54288ba0fd2b,年份冲突：GiantMIDI 2016-2016 vs MB 1888-1964
+composer_map_giantmidi.csv,"Dunn, Michael",3,alias,alias_unverified,18cc0f21-d54f-4cb4-9248-c9b68e3e24db,18cc0f21-d54f-4cb4-9248-c9b68e3e24db,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Durán, Manuel",1,alias,alias_unverified,2e0af7de-3e7f-41c5-9799-cbe132556594,2e0af7de-3e7f-41c5-9799-cbe132556594,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Emerson, Billy",2,alias,alias_unverified,81a480f8-2e71-4242-b0f5-55535b53db9f,81a480f8-2e71-4242-b0f5-55535b53db9f,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Espen, Theodor",5,alias,alias_unverified,5e18118a-672e-4a94-be69-023e818a0c0d,5e18118a-672e-4a94-be69-023e818a0c0d,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Esposito, Raffaele",1,alias,alias_unverified,b357846e-da7f-4bb4-94ed-111fffa0b9a9,b357846e-da7f-4bb4-94ed-111fffa0b9a9,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Evans, D. Emlyn",2,alias,alias_unverified,bb74559f-6679-4fcb-ab1b-404a60cc89a6,bb74559f-6679-4fcb-ab1b-404a60cc89a6,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Evans, David",1,alias_ambiguous,ambiguous_unresolved,1521bbaa-d426-4710-87e9-5a85f16a4538,,新平手规则：2 个候选不是同一人（生卒年 1843-1913 / 1874-1948），留空待人工
+composer_map_giantmidi.csv,"Evans, George",9,sort_name_ambiguous,ambiguous_unresolved,c77e62ff-f2f8-418e-8ce3-bbdeaa5dacad,,新平手规则：3 个候选不是同一人（生卒年 - / 1870-1915 / 1915-1993），留空待人工
+composer_map_giantmidi.csv,"Evans, Harry",1,alias,alias_unverified,85dcfa09-9346-4631-8a1c-7e0e322170be,85dcfa09-9346-4631-8a1c-7e0e322170be,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Fearis, John Sylvester",6,alias,alias_unverified,e8a0aba2-53b8-4c69-9579-328f91d80055,e8a0aba2-53b8-4c69-9579-328f91d80055,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Finotti, Marco",11,alias,alias_unverified,a231d225-a07b-4ea4-a194-5afb304e4bba,a231d225-a07b-4ea4-a194-5afb304e4bba,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Fischer, Carl",3,sort_name,sort_name_year_conflict,9bb2e341-a898-46b8-9e57-20608cddce49,9bb2e341-a898-46b8-9e57-20608cddce49,年份冲突：GiantMIDI 1872-2012 vs MB 1913-1954
+composer_map_giantmidi.csv,"Ford, John",2,sort_name_ambiguous,ambiguous_unresolved,97250cff-3b4c-4303-b16d-66367e99cecf,,新平手规则：2 个候选不是同一人（生卒年 - / 1948-），留空待人工
+composer_map_giantmidi.csv,"Franc, Guillaume",1,sort_name,sort_name_year_conflict,763357ce-07ff-4b97-8cb8-296045de6cc3,763357ce-07ff-4b97-8cb8-296045de6cc3,年份冲突：GiantMIDI 1571-2021 vs MB 1505-1570
+composer_map_giantmidi.csv,"Frech, Johann Georg",32,sort_name,sort_name_year_conflict,77859fc7-9ad5-4b6f-b5f0-b1b2eda647b2,77859fc7-9ad5-4b6f-b5f0-b1b2eda647b2,年份冲突：GiantMIDI 1712-1786 vs MB 1770-1864
+composer_map_giantmidi.csv,"French, Percy",2,alias,alias_unverified,a161f5df-f628-407b-ad4d-3bbca99fce74,a161f5df-f628-407b-ad4d-3bbca99fce74,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Frost, Jack",5,alias,alias_unverified,72c536dc-7137-4477-a521-567eeb840fa8,72c536dc-7137-4477-a521-567eeb840fa8,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Fuchs, Valentin",2,alias,alias_unverified,9267c185-e4f0-453b-9d48-68c0f57ff752,9267c185-e4f0-453b-9d48-68c0f57ff752,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Fulmer, H. J.",1,alias,alias_unverified,3fca019a-221d-4178-be4a-48168114270b,3fca019a-221d-4178-be4a-48168114270b,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Gallois, Charles",2,alias,alias_unverified,476a397c-152e-4751-a8ef-778eff0be413,476a397c-152e-4751-a8ef-778eff0be413,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"García, Joaquín",1,sort_name_ambiguous,ambiguous_unresolved,16846453-f6fe-48c5-a0ff-bc9824f2ac8c,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Gersbach, Joseph",1,alias,alias_unverified,d828b55f-7805-4276-bfb6-ce56fa272f3b,d828b55f-7805-4276-bfb6-ce56fa272f3b,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Gistou, Nicolo",2,alias,alias_unverified_year_conflict,2e580712-b97a-45e5-9803-47a7be76db9b,2e580712-b97a-45e5-9803-47a7be76db9b,alias 降级：比对后不一致；年份冲突：GiantMIDI 1609-2025 vs MB 1560-1609
+composer_map_giantmidi.csv,"Godfrey, Adolphus Frederick",2,alias,alias_unverified,e8e8a4c3-3925-43cd-8e6b-ede0daeadfa8,e8e8a4c3-3925-43cd-8e6b-ede0daeadfa8,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Godfrey, Fred",3,sort_name_ambiguous,ambiguous_unresolved,e8e8a4c3-3925-43cd-8e6b-ede0daeadfa8,,新平手规则：2 个候选不是同一人（生卒年 1837-1882 / 1880-1953），留空待人工
+composer_map_giantmidi.csv,"Goodman, Al",2,sort_name,sort_name_year_conflict,a47d580f-fe5b-4c27-ac7d-06e0ceed534f,a47d580f-fe5b-4c27-ac7d-06e0ceed534f,年份冲突：GiantMIDI 1890-1972 vs MB 1943-2010
+composer_map_giantmidi.csv,"Goublier, Gustave",19,sort_name_ambiguous,ambiguous_unresolved,a9585a9b-9eeb-49ef-997c-5188a59ee0d9,,新平手规则：2 个候选不是同一人（生卒年 - / 1856-1926），留空待人工
+composer_map_giantmidi.csv,"Green, Eddie",1,sort_name_ambiguous,ambiguous_unresolved,1044db86-4be8-46b6-be86-4e1c9b0840a0,,新平手规则：2 个候选不是同一人（生卒年 - / 1891-1950），留空待人工
+composer_map_giantmidi.csv,"Green, Johnny",1,sort_name_ambiguous,ambiguous_unresolved,f84eb94a-1953-4955-94bc-e9385c4e43f8,,新平手规则：2 个候选不是同一人（生卒年 - / 1908-1989），留空待人工
+composer_map_giantmidi.csv,"Greenberg, David",1,sort_name_ambiguous,ambiguous_unresolved,b91abef3-fd04-4a75-9169-99cc035c9eb1,,新平手规则：2 个候选不是同一人（生卒年 - / 1952-），留空待人工
+composer_map_giantmidi.csv,"Hatzimichelakis, George",49,alias,alias_unverified,1ec9f9bc-2c4c-467f-826d-66a8b178e40a,1ec9f9bc-2c4c-467f-826d-66a8b178e40a,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Head, Michael",12,sort_name_ambiguous,ambiguous_unresolved,75ced646-ed80-4372-9800-4a220fd5b33e,,新平手规则：2 个候选不是同一人（生卒年 1900-1976 / 1961-），留空待人工
+composer_map_giantmidi.csv,"Hodges, John",1,alias,alias_unverified,881d33d8-e86f-42e8-b571-dbde156f6907,881d33d8-e86f-42e8-b571-dbde156f6907,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Holm, Albert",2,alias,alias_unverified,42ec7203-93e6-4f0c-b3f6-05314c5196d2,42ec7203-93e6-4f0c-b3f6-05314c5196d2,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Horn, Charles Frank",1,alias,alias_unverified,e35de8ff-de67-44ca-b0b4-0e76a75e7134,e35de8ff-de67-44ca-b0b4-0e76a75e7134,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Howard, Dick",1,alias,alias_unverified,17379fb1-95e3-413c-b523-a1dccdb5f42e,17379fb1-95e3-413c-b523-a1dccdb5f42e,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Hunter, J.",1,alias,alias_unverified,284944b7-fb94-4ab6-8ed3-c8ee1383d987,284944b7-fb94-4ab6-8ed3-c8ee1383d987,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Huwet, Gregorio",1,alias,alias_unverified,2ca24b00-2089-4a9f-b2f2-12c45fa7d7dc,2ca24b00-2089-4a9f-b2f2-12c45fa7d7dc,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Isenberg, Gabriel",2,alias,alias_unverified,6ac7f27f-fc32-496e-99c3-e2ff9180a2de,6ac7f27f-fc32-496e-99c3-e2ff9180a2de,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Jackson, Herman",1,sort_name_ambiguous,ambiguous_unresolved,14eb1e8b-76d9-4f5d-8157-96a8b0b744cf,,新平手规则：2 个候选不是同一人（生卒年 - / 1965-），留空待人工
+composer_map_giantmidi.csv,"Jackson, James",1,alias_ambiguous,ambiguous_unresolved,06ff439a-798e-4a1f-b191-7ec56b49f130,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Jackson, Thomas",1,sort_name_ambiguous,ambiguous_unresolved,ff7fa71b-998c-47e3-950c-de7347c08590,,新平手规则：2 个候选不是同一人（生卒年 - / 1715-1781），留空待人工
+composer_map_giantmidi.csv,"Jacobs, Paul",6,sort_name_ambiguous,ambiguous_unresolved,14abc84c-8c36-42a6-b684-ff9c1b334d62,,新平手规则：3 个候选不是同一人（生卒年 - / 1950-），留空待人工
+composer_map_giantmidi.csv,"James, Billy",4,sort_name_ambiguous,ambiguous_unresolved,e0ef1c2c-4093-4bd2-9f40-61e8d4927520,,新平手规则：2 个候选不是同一人（生卒年 - / 1938-2011），留空待人工
+composer_map_giantmidi.csv,"Johns, Al",3,alias,alias_unverified,13079eb7-8472-4c68-9a4c-c9eb14cbd65d,13079eb7-8472-4c68-9a4c-c9eb14cbd65d,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Johnson, Howard",3,sort_name_ambiguous,ambiguous_unresolved,540a5e63-0945-4cb5-afde-db1808b055b5,,新平手规则：3 个候选不是同一人（生卒年 1887-1941 / 1941-2021 / 1956-），留空待人工
+composer_map_giantmidi.csv,"Johnson, Lee",4,sort_name_ambiguous,ambiguous_unresolved,a386570b-c66b-4a93-b53c-f6c4fbe5dd7b,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Johnson, Ted",1,sort_name_ambiguous,ambiguous_unresolved,4babed42-4d24-4b6f-bc3f-3d04f08d8a07,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Jones, Billy",1,sort_name_ambiguous,ambiguous_unresolved,40062810-ba4e-424a-8dad-8511cff079ff,,新平手规则：3 个候选不是同一人（生卒年 - / 1945-1982 / 1949-1995），留空待人工
+composer_map_giantmidi.csv,"Jones, Glenn",1,sort_name_ambiguous,ambiguous_unresolved,d321f5ea-b3f9-4478-a9cd-7317d673d3f4,,新平手规则：2 个候选不是同一人（生卒年 1953- / 1962-），留空待人工
+composer_map_giantmidi.csv,"Jones, Stephen",3,sort_name_ambiguous,ambiguous_unresolved,b72d0ffa-31dc-457d-b344-416e36b1aa79,,新平手规则：4 个候选不是同一人（生卒年 - / 1960- / 1962-），留空待人工
+composer_map_giantmidi.csv,"Kaihau, Erima Maewa",3,alias,alias_unverified,c20b5d5f-9dc5-4b96-b76f-bdd043451db9,c20b5d5f-9dc5-4b96-b76f-bdd043451db9,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Kelly, Tom",1,sort_name_ambiguous,ambiguous_unresolved,3ecdd624-0fa0-4dfe-9498-5a4801724d3b,,新平手规则：2 个候选不是同一人（生卒年 - / 1952-），留空待人工
+composer_map_giantmidi.csv,"King, Charles",1,alias,alias_unverified,cf832ebc-1eb4-4810-8286-95a49cdc1258,cf832ebc-1eb4-4810-8286-95a49cdc1258,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"King, David",3,sort_name_ambiguous,ambiguous_unresolved,19187be6-6c2c-421b-83ac-a8c04a725dfd,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"King, Robert",6,sort_name_ambiguous,ambiguous_unresolved,9878e26c-d0d3-4907-8a0a-f857768e1d32,,新平手规则：2 个候选不是同一人（生卒年 - / 1862-1932），留空待人工
+composer_map_giantmidi.csv,"Kok, Leo",2,sort_name_ambiguous,ambiguous_unresolved,3b77eb9f-b8f4-4b5f-a6d3-5398513e7d02,,新平手规则：2 个候选不是同一人（生卒年 - / 1893-1992），留空待人工
+composer_map_giantmidi.csv,"Krein, Yulian",6,alias,alias_unverified,0c27194d-fd40-474d-b091-8f2e4b715baf,0c27194d-fd40-474d-b091-8f2e4b715baf,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Kropfgans, Johann",1,alias,alias_unverified,a8b975a8-412d-4ecf-aeee-3274cccd3378,a8b975a8-412d-4ecf-aeee-3274cccd3378,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Larsen, Nils",2,sort_name,sort_name_year_conflict,0d2e64f7-974e-4bb6-9d53-df9ab8430027,0d2e64f7-974e-4bb6-9d53-df9ab8430027,年份冲突：GiantMIDI 1888-1937 vs MB 1907-1973
+composer_map_giantmidi.csv,"Leach, James",2,sort_name_ambiguous,ambiguous_unresolved,cf4c8991-02a3-4274-a17b-d43f85cf434f,,新平手规则：2 个候选不是同一人（生卒年 - / 1762-1798），留空待人工
+composer_map_giantmidi.csv,"Lecocq, Jean",2,alias,alias_unverified,ea58f92e-fab9-4167-a3ad-963a94a2d9be,ea58f92e-fab9-4167-a3ad-963a94a2d9be,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Leduc, Alphonse",30,sort_name,sort_name_year_conflict,d6f26525-7ddb-433c-b8e1-d32f51e386de,d6f26525-7ddb-433c-b8e1-d32f51e386de,年份冲突：GiantMIDI 1841-1841 vs MB 1804-1868
+composer_map_giantmidi.csv,"Lewis, Roger",1,sort_name_ambiguous,ambiguous_unresolved,88402c96-c6fb-4ca7-839f-357ecb1a83a3,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Libert, Gualterius",3,alias,alias_unverified,7dbdc3a4-4683-4396-a38a-8e9c50292727,7dbdc3a4-4683-4396-a38a-8e9c50292727,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Lindner, August",7,imslp_url_ambiguous,ambiguous_unresolved,dc6a9d9b-a3c6-4692-8af2-a77137c29b9a,,新平手规则：2 个候选不是同一人（生卒年 1820-1878 / 1870-1959），留空待人工
+composer_map_giantmidi.csv,"Linley, Thomas",6,imslp_url_ambiguous,ambiguous_unresolved,6a2e17c0-cbbd-45ff-a163-cfcc79bb81ea,,新平手规则：2 个候选不是同一人（生卒年 1733-1795 / 1756-1778），留空待人工
+composer_map_giantmidi.csv,"Lopez, Diego",1,alias,alias_unverified,ff2b42e1-4191-435a-9663-55c1e7094fdf,ff2b42e1-4191-435a-9663-55c1e7094fdf,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Loqueville, Richard",11,sort_name,sort_name_year_conflict,ca1558fe-ed6e-4821-aad9-622a4e9b65bc,ca1558fe-ed6e-4821-aad9-622a4e9b65bc,年份冲突：GiantMIDI 1418-2020 vs MB 1370-1418
+composer_map_giantmidi.csv,"Löfgren, Albert",10,sort_name,sort_name_year_conflict,9078dacd-7bf6-49a3-989e-7819013efde1,9078dacd-7bf6-49a3-989e-7819013efde1,年份冲突：GiantMIDI 1854-1918 vs MB 1872-1930
+composer_map_giantmidi.csv,"Löti von Kelenföld, Isidor",1,alias,alias_unverified,3558b917-ded8-4952-b663-ecca0a95d639,3558b917-ded8-4952-b663-ecca0a95d639,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Mackintosh, Robert",1,sort_name_ambiguous,ambiguous_unresolved,d0aeeef8-e1d3-4a8e-b652-fe8113e9c2b8,,新平手规则：2 个候选不是同一人（生卒年 1745-1807 / 1950-），留空待人工
+composer_map_giantmidi.csv,"Mantzaros, Nikolaos",1,alias,alias_unverified,8264937b-f43a-4b05-afd7-76407b689d6d,8264937b-f43a-4b05-afd7-76407b689d6d,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Mariotti, Mario",1,sort_name_ambiguous,ambiguous_unresolved,9c9902d3-ae12-495f-8b82-e17523ccb423,,新平手规则：2 个候选不是同一人（生卒年 - / 1936-1997），留空待人工
+composer_map_giantmidi.csv,"Marques, Arthur",2,alias,alias_unverified,23b85c6f-f7fd-4289-ba92-917da3d103d7,23b85c6f-f7fd-4289-ba92-917da3d103d7,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Martin, John",2,sort_name_ambiguous,ambiguous_unresolved,5aaa5437-a687-4f77-8f0c-c8e9e4f59cee,,新平手规则：3 个候选不是同一人（生卒年 - / 1953-），留空待人工
+composer_map_giantmidi.csv,"Martin, Robert",2,sort_name_ambiguous,ambiguous_unresolved,39de75d2-1aae-4cfe-a282-c2b68017186d,,新平手规则：3 个候选不是同一人（生卒年 - / 1952-），留空待人工
+composer_map_giantmidi.csv,"Martínez, José",2,sort_name_ambiguous,ambiguous_unresolved,50259fe5-df38-4d36-9ce8-1930a36df9db,,新平手规则：2 个候选不是同一人（生卒年 - / 1890-1939），留空待人工
+composer_map_giantmidi.csv,"Massenet, J.",1,alias,alias_unverified,85d783d6-6795-4726-b817-9d83095ad7be,85d783d6-6795-4726-b817-9d83095ad7be,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"McCall, Michael",1,alias,alias_unverified,06bf8276-ae0b-4ac2-bd18-7a422b152053,06bf8276-ae0b-4ac2-bd18-7a422b152053,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"McClintock, Harry K.",1,alias,alias_unverified,6585cb4b-9be2-43ce-94df-63a8a5325540,6585cb4b-9be2-43ce-94df-63a8a5325540,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"McHugh, Jimmy",12,sort_name_ambiguous,ambiguous_unresolved,c414371b-3377-43b5-9dc2-2a20254ed520,,新平手规则：2 个候选不是同一人（生卒年 1894-1969 / 1930-1999），留空待人工
+composer_map_giantmidi.csv,"Mendelsohn, Jack",1,alias,alias_unverified,df8a022a-2cad-4016-a2d1-5107a5858300,df8a022a-2cad-4016-a2d1-5107a5858300,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Mercier, René",1,sort_name,sort_name_year_conflict,4727b5ac-cd2d-4ce1-aeb1-6a331b5e9a85,4727b5ac-cd2d-4ce1-aeb1-6a331b5e9a85,年份冲突：GiantMIDI 1973-2026 vs MB 1896-1973
+composer_map_giantmidi.csv,"Meyer-Eigen, Augustus Guido Maria",1,alias,alias_unverified,aadbf6dd-5ffa-474f-80ca-277275cb47ca,aadbf6dd-5ffa-474f-80ca-277275cb47ca,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Miles, C. Austin",10,alias,alias_unverified,26bb43a4-87a1-4e25-a913-9f5876c149f5,26bb43a4-87a1-4e25-a913-9f5876c149f5,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Miller, Charles",2,sort_name_ambiguous,ambiguous_unresolved,18c0339e-3e0d-48aa-9da3-06bd568dee85,,新平手规则：3 个候选不是同一人（生卒年 - / 1939-1980），留空待人工
+composer_map_giantmidi.csv,"Miller, Steve",6,sort_name_ambiguous,ambiguous_unresolved,a54d9cd2-1359-4ea3-98a1-fe068fc66814,,新平手规则：2 个候选不是同一人（生卒年 - / 1943-），留空待人工
+composer_map_giantmidi.csv,"Moore, Robert",29,sort_name_ambiguous,ambiguous_unresolved,762e4844-9513-4c67-b8ba-6e45c98f3b48,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Moorehead, John",6,alias,alias_unverified,8b5fb15e-7d80-4985-b1ad-f21c0ccab86e,8b5fb15e-7d80-4985-b1ad-f21c0ccab86e,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Morandi, Pietro",3,alias,alias_unverified,92e0b1c2-2df4-4509-8ecb-5bf5c00e736e,92e0b1c2-2df4-4509-8ecb-5bf5c00e736e,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Morel, Jacques",2,sort_name_ambiguous,ambiguous_unresolved,89fbe783-6170-46eb-8064-a3390f361654,,新平手规则：2 个候选不是同一人（生卒年 1641-1715 / 1922-2008），留空待人工
+composer_map_giantmidi.csv,"Myers, Richard",5,alias,alias_unverified,784a58a9-5ad7-4318-a640-32615b1fc859,784a58a9-5ad7-4318-a640-32615b1fc859,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Müller, Peter",4,sort_name_ambiguous,ambiguous_unresolved,122411af-bdd4-431f-b806-31a012433a52,,新平手规则：3 个候选不是同一人（生卒年 1791-1877 / 1942-2021 / 1955-），留空待人工
+composer_map_giantmidi.csv,"N., J.",3,alias,alias_unverified,06f02e6d-bcae-4979-b8ec-aeabe17d2921,06f02e6d-bcae-4979-b8ec-aeabe17d2921,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Narekatsi, Grigor",2,alias,alias_unverified_year_conflict,5ab4dd69-e60d-48e2-98f0-347822decee5,5ab4dd69-e60d-48e2-98f0-347822decee5,alias 降级：比对后不一致；年份冲突：GiantMIDI 2025-2026 vs MB 951-1003
+composer_map_giantmidi.csv,"Nava, Antonio Maria",24,alias,alias_unverified,01a9474a-b5bd-4646-8ba7-89d87a673176,01a9474a-b5bd-4646-8ba7-89d87a673176,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Nelson, Edward G.",7,alias,alias_unverified,2374ae4b-3304-47d0-91f4-0034a881edb2,2374ae4b-3304-47d0-91f4-0034a881edb2,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Nixon, Henry Cotter",6,sort_name,sort_name_year_conflict,f4696396-998a-404e-8a78-8a703454ff5c,f4696396-998a-404e-8a78-8a703454ff5c,年份冲突：GiantMIDI 1912-1984 vs MB 1842-1907
+composer_map_giantmidi.csv,"Norcombe, Daniel",1,alias,alias_unverified,86afd0bd-433b-467c-8fea-cd932ad18785,86afd0bd-433b-467c-8fea-cd932ad18785,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Orton, Noah James",4,alias,alias_unverified,4743fb29-759d-4788-b26b-62396fee2ab8,4743fb29-759d-4788-b26b-62396fee2ab8,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"P., J.",1,alias,alias_unverified,2b49619a-4961-4b6b-ba21-ffedeb2bc056,2b49619a-4961-4b6b-ba21-ffedeb2bc056,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Padilla, José",5,sort_name,sort_name_year_conflict,3a238c56-3790-4a6a-89af-4aa0c71fa732,3a238c56-3790-4a6a-89af-4aa0c71fa732,年份冲突：GiantMIDI 1889-1960 vs MB 1955-2020
+composer_map_giantmidi.csv,"Palmer, Robert",1,sort_name_ambiguous,ambiguous_unresolved,96b1d906-0fda-406d-beb6-19c6758998df,,新平手规则：2 个候选不是同一人（生卒年 - / 1949-2003），留空待人工
+composer_map_giantmidi.csv,"Papen, Frans",1,imslp_url_ambiguous,ambiguous_unresolved,42d15c94-3b61-4014-a11b-73200316e791,,新平手规则：2 个候选不是同一人（生卒年 1849-1906 / 1882-1965），留空待人工
+composer_map_giantmidi.csv,"Paul, Jean",3,alias,alias_unverified,3a29ea93-281e-4116-b627-5f328f2d1d0d,3a29ea93-281e-4116-b627-5f328f2d1d0d,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Paul, John",1,alias,alias_unverified,e8aab2f0-164e-4984-a893-9e446f150202,e8aab2f0-164e-4984-a893-9e446f150202,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Pearson, Kevin",15,alias,alias_unverified,70ba0276-acb3-46b9-9d3e-01d8514b0720,70ba0276-acb3-46b9-9d3e-01d8514b0720,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Peters, Rob",200,sort_name_ambiguous,ambiguous_unresolved,0c51e9d3-08a3-4f05-b0e6-049ff8b49440,,新平手规则：2 个候选不是同一人（生卒年 - / 1948-2013），留空待人工
+composer_map_giantmidi.csv,"Pontio, Isabelle",2,alias,alias_unverified,f3736285-4e2a-4873-b2ee-065e0eb27947,f3736285-4e2a-4873-b2ee-065e0eb27947,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Price, David",1,alias,alias_unverified,8ce565aa-f4b0-4a94-ad29-78b9f0569d3d,8ce565aa-f4b0-4a94-ad29-78b9f0569d3d,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Raymond, Eugene",1,alias,alias_unverified,9a26065c-c0a5-48f6-96cd-51255a055924,9a26065c-c0a5-48f6-96cd-51255a055924,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Ribeiro, Alberto",1,sort_name_ambiguous,ambiguous_unresolved,82e3aa9a-61df-47a9-8248-92f40f0b6dfc,,新平手规则：2 个候选不是同一人（生卒年 1902-1971 / 1920-2000），留空待人工
+composer_map_giantmidi.csv,"Robert, Jean",2,alias,alias_unverified,9f7fb04d-4c53-4053-b411-5b5376b14605,9f7fb04d-4c53-4053-b411-5b5376b14605,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Roberts, John",2,sort_name_ambiguous,ambiguous_unresolved,bf9c5e89-1688-468a-b7bb-a7472bb0cf8e,,新平手规则：2 个候选不是同一人（生卒年 1807-1876 / 1944-2025），留空待人工
+composer_map_giantmidi.csv,"Robinson, Avery",1,alias,alias_unverified,c4a564dc-1564-4744-a66a-32bfd462f71b,c4a564dc-1564-4744-a66a-32bfd462f71b,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Ross, John",11,sort_name_ambiguous,ambiguous_unresolved,8d885025-e656-4ae0-b813-7fd1f7e1628f,,新平手规则：3 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Röllig, Carl Leopold",3,alias,alias_unverified,0e35d9f6-9f69-4482-ae3b-ab4737418cc7,0e35d9f6-9f69-4482-ae3b-ab4737418cc7,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Sandoni, Pietro Giuseppe",12,sort_name,sort_name_year_conflict,5d13a376-9dd4-4d54-9f57-abad0bf75abb,5d13a376-9dd4-4d54-9f57-abad0bf75abb,年份冲突：GiantMIDI 1490-1560 vs MB 1685-1748
+composer_map_giantmidi.csv,"Sankey, Ira David",1,alias,alias_unverified,d317af8d-04a1-4e40-8cc0-af8b29e9e112,d317af8d-04a1-4e40-8cc0-af8b29e9e112,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Santos, J.",5,alias,alias_unverified,2b8431ea-91ae-4d00-8a90-92b5dff19108,2b8431ea-91ae-4d00-8a90-92b5dff19108,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Schläger, Hans",1,alias,alias_unverified,7faf2d68-2a71-4b60-aada-5c5cda72dd81,7faf2d68-2a71-4b60-aada-5c5cda72dd81,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Schonberger, John",1,alias,alias_unverified,ff1f3691-cfb6-4d12-b41c-f4e6857c987b,ff1f3691-cfb6-4d12-b41c-f4e6857c987b,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Schwartz, J.",1,alias,alias_unverified,4973a570-04a8-420d-b6fb-428d390aa30d,4973a570-04a8-420d-b6fb-428d390aa30d,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Sebuh, Kemani",1,alias,alias_unverified,44f2c917-fc2c-4c45-bc52-c6c57db8cbd4,44f2c917-fc2c-4c45-bc52-c6c57db8cbd4,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Servidio, Luis",2,sort_name,sort_name_year_conflict,1f573f03-0867-47dc-8e30-10f1a0d923bd,1f573f03-0867-47dc-8e30-10f1a0d923bd,年份冲突：GiantMIDI 1807-1858 vs MB 1895-1961
+composer_map_giantmidi.csv,"Shaw, Thomas",3,sort_name_ambiguous,ambiguous_unresolved,39147014-ef1a-42fb-a9db-2cafc3a92194,,新平手规则：2 个候选不是同一人（生卒年 - / 1755-1830），留空待人工
+composer_map_giantmidi.csv,"Shepherd, John",4,alias,alias_unverified,0e08930a-9174-4eac-9530-ee8f863a3972,0e08930a-9174-4eac-9530-ee8f863a3972,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Shvedov, Konstantin",4,alias,alias_unverified,0b2143f1-0b48-4878-8acc-ed6d2146bb35,0b2143f1-0b48-4878-8acc-ed6d2146bb35,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Silvers, Louis",6,sort_name_ambiguous,ambiguous_unresolved,8fe55ea3-e9dc-4beb-aee4-62f0a61c9dc5,,新平手规则：2 个候选不是同一人（生卒年 - / 1889-1954），留空待人工
+composer_map_giantmidi.csv,"Smith, Carl",11,sort_name_ambiguous,ambiguous_unresolved,726186ed-5430-455d-9723-6e2d6b47b924,,新平手规则：2 个候选不是同一人（生卒年 - / 1927-2010），留空待人工
+composer_map_giantmidi.csv,"Smith, Christopher",1,sort_name_ambiguous,ambiguous_unresolved,488a85fb-8d00-4686-9806-df6e6c04cc75,,新平手规则：3 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Smith, Eli",1,alias,alias_unverified,0d82aea4-e2e5-44a7-a45a-f1f00259df80,0d82aea4-e2e5-44a7-a45a-f1f00259df80,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Smith, Emily",6,sort_name_ambiguous,ambiguous_unresolved,3048e0ac-93ce-4f84-b987-0c117d40991e,,新平手规则：2 个候选不是同一人（生卒年 - / 1981-），留空待人工
+composer_map_giantmidi.csv,"Smith, Henry",1,sort_name_ambiguous,ambiguous_unresolved,ddcbdcac-0955-4d33-8413-ee9856cf3b4a,,新平手规则：2 个候选不是同一人（生卒年 - / 1952-），留空待人工
+composer_map_giantmidi.csv,"Smith, Robert",1,sort_name_ambiguous,ambiguous_unresolved,7d1a1624-784b-4f89-8ff9-b9b493cd059d,,新平手规则：4 个候选不是同一人（生卒年 - / 1959- / 1980-），留空待人工
+composer_map_giantmidi.csv,"Smith, Warren",1,sort_name_ambiguous,ambiguous_unresolved,534bbfeb-96b7-4e6b-ae0a-ca10cda688ce,,新平手规则：4 个候选不是同一人（生卒年 - / 1932-1980 / 1934-），留空待人工
+composer_map_giantmidi.csv,"Solomons, David Warin",4,alias,alias_unverified,c2b21163-1969-40ea-b80b-0e5ea5ca44b7,c2b21163-1969-40ea-b80b-0e5ea5ca44b7,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Strauss, J.",1,alias,alias_unverified,8255db36-4902-4cf6-8612-0f2b4288bc9a,8255db36-4902-4cf6-8612-0f2b4288bc9a,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Swift, Richard",1,sort_name,sort_name_year_conflict,dd5f8909-245d-458b-833a-cd6b698399ce,dd5f8909-245d-458b-833a-cd6b698399ce,年份冲突：GiantMIDI 1927-2003 vs MB 1977-2018
+composer_map_giantmidi.csv,"Tapissier, Johannes",2,alias,alias_unverified,5b12d18d-a163-4d75-bce9-58252fe0a7e0,5b12d18d-a163-4d75-bce9-58252fe0a7e0,alias 降级：比对后不一致
+composer_map_giantmidi.csv,"Tatlıyay, Haydar",1,alias,alias_unverified,16e35015-db59-4bb9-8169-988c0347e27a,16e35015-db59-4bb9-8169-988c0347e27a,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Taylor, Edward",2,alias,alias_unverified_year_conflict,3088612f-a12d-4929-9c97-c15da18788b3,3088612f-a12d-4929-9c97-c15da18788b3,alias 降级：比对后不一致；年份冲突：GiantMIDI 1784-1863 vs MB 1923-1985
+composer_map_giantmidi.csv,"Thomas, James",1,sort_name_ambiguous,ambiguous_unresolved,fa1f9294-4df3-476c-a674-080e86348306,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Titov, Vasily",2,alias,alias_unverified,95d33b4e-d026-4656-81e8-ad2f77e10287,95d33b4e-d026-4656-81e8-ad2f77e10287,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Valentin, Karl",3,imslp_url_ambiguous,ambiguous_unresolved,f70d14f5-6ae7-4e0c-b1f2-5d1c8a12aa8b,,新平手规则：2 个候选不是同一人（生卒年 1853-1918 / 1882-1948），留空待人工
+composer_map_giantmidi.csv,"Vercolier, Jules Amable",3,alias,alias_unverified,30dd2928-e42b-423a-a90f-d7a2d69095d5,30dd2928-e42b-423a-a90f-d7a2d69095d5,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Walsh, James",1,sort_name_ambiguous,ambiguous_unresolved,0eed8db5-bf45-41c0-a990-057f1a773451,,新平手规则：2 个候选不是同一人（生卒年 1948-2023 / 1980-），留空待人工
+composer_map_giantmidi.csv,"Went, Johann",9,imslp_url_ambiguous,imslp_url_ambiguous,3d8eed07-b121-40c2-bbcd-98872cd7aa24,a489c27a-ab79-44a8-bf88-818c4c51d467,同一人的重复条目（候选生卒年都是 1745-1801）。1c 选作品数最多者、平手时取数据库返回顺序；1d 改为作品数多者、再 mb_artist_id 小者
+composer_map_giantmidi.csv,"Wilder, Philip van",14,sort_name,sort_name_year_conflict,96710f53-8563-4345-a293-e8093bb86f00,96710f53-8563-4345-a293-e8093bb86f00,年份冲突：GiantMIDI 1100-1500 vs MB 1500-1554
+composer_map_giantmidi.csv,"Williams, Gus",4,alias,alias_unverified,e294663e-074a-4f3f-8519-f156be71b0b3,e294663e-074a-4f3f-8519-f156be71b0b3,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Williams, Harry",3,sort_name_ambiguous,ambiguous_unresolved,c6b78829-fd1c-4841-8f17-e5606ccb23f9,,新平手规则：2 个候选不是同一人（生卒年 1879-1922 / 1927-1991），留空待人工
+composer_map_giantmidi.csv,"Williams, Jack",1,sort_name_ambiguous,ambiguous_unresolved,cfff2858-6d90-4cfa-8e58-fdb7bbcdac69,,新平手规则：2 个候选不是同一人（生卒年 - / 2005-），留空待人工
+composer_map_giantmidi.csv,"Williams, Joseph",4,sort_name_ambiguous,ambiguous_unresolved,e9eb5a12-95c8-4bc6-985c-e3b540a81dda,,新平手规则：2 个候选不是同一人（生卒年 1960- / 1986-2004），留空待人工
+composer_map_giantmidi.csv,"Williams, Sam",1,sort_name_ambiguous,ambiguous_unresolved,8e3fd4a2-4efe-4651-9bda-55b4c468b616,,新平手规则：2 个候选不是同一人（生卒年 - / 1974-），留空待人工
+composer_map_giantmidi.csv,"Williams, Thomas",3,sort_name_ambiguous,ambiguous_unresolved,2c30c782-6213-43c2-b258-3a7be8990ada,,新平手规则：4 个候选不是同一人（生卒年 - / -1854），留空待人工
+composer_map_giantmidi.csv,"Wilson, Henry",1,alias,alias_unverified,5aa7a044-6513-4965-b472-c76cb2d6f8b7,5aa7a044-6513-4965-b472-c76cb2d6f8b7,alias 降级：MB 没有任何生卒年
+composer_map_giantmidi.csv,"Wilson, Joe",5,sort_name_ambiguous,ambiguous_unresolved,910473b6-467a-49c6-b744-b0ec88a92671,,新平手规则：3 个候选不是同一人（生卒年 - / 1841-1875），留空待人工
+composer_map_giantmidi.csv,"Wilson, Stanley",1,sort_name_ambiguous,ambiguous_unresolved,36f6ec88-6c20-46a5-b3c7-6bacf80edb35,,新平手规则：2 个候选不是同一人（生卒年 1899-1953 / 1915-1970），留空待人工
+composer_map_giantmidi.csv,"Wilson, Walter",3,alias,alias_unverified,087fde57-a174-4aa4-878a-afc07307ac75,087fde57-a174-4aa4-878a-afc07307ac75,alias 降级：来源没有年份
+composer_map_giantmidi.csv,"Wood, David",12,sort_name_ambiguous,ambiguous_unresolved,f27405a7-83ab-4996-ac67-f3cfcb2126c8,,新平手规则：2 个候选生卒年都为空，无法判断是否同一人，留空待人工
+composer_map_giantmidi.csv,"Wood, Leo",3,sort_name_ambiguous,ambiguous_unresolved,4b99d94c-41e9-4350-9195-39c0720d5dbd,,新平手规则：2 个候选不是同一人（生卒年 - / 1882-1929），留空待人工
+composer_map_giantmidi.csv,"Young, Arthur",1,sort_name_ambiguous,ambiguous_unresolved,9241c168-af4f-4ef3-96b2-b571632c1502,,新平手规则：2 个候选不是同一人（生卒年 - / 1904-1965），留空待人工
