@@ -98,6 +98,13 @@ MOVEMENT_NOUN = re.compile(r"\b(mov(?:ement|t)?s?|mvts?)\b\.?")
 NOS_LIST = re.compile(r"\bnos\.?\s*(\d+(?:\s*(?:,|&|\band\b|-|\bto\b)\s*\d+)*)")
 # any "No" / "Nos" / "Nr" / "#" followed by digits in a title (used to list titles whose number was not read)
 NUMBER_MARK = re.compile(r"(?:\bnos?|\bnr|#)\.?\s*\d")
+# movements listed with roman numerals or ordinals (user rule 2026-11-15), e.g. "I. and II.", "II., III. & IV.", "2nd & 3rd",
+# "2nd, 3rd and 4th movements": handled like "Nos. 4 & 5" (the listed movements go into `listed`, the title is partial).
+# Every roman numeral must carry its own full stop, so "Book II, III" (book 2, piece 3) and "Books I and II" are not listings.
+ROMAN_NUMERAL = r"x?(?:ix|iv|v?i{1,3}|v|x)"
+ROMAN_LISTING = re.compile(rf"(?<![a-z]){ROMAN_NUMERAL}\.(?:\s*(?:,|&|\band\b)\s*{ROMAN_NUMERAL}\.)+")
+ORDINAL_WORD = r"1st|2nd|3rd|4th|5th|first|second|third|fourth|fifth"
+ORDINAL_LISTING = re.compile(rf"\b(?:{ORDINAL_WORD})\b(?:\s*(?:,|&|\band\b)\s*\b(?:{ORDINAL_WORD})\b)+")
 
 
 @dataclass
@@ -172,6 +179,11 @@ def parse_title(text: object, scope: frozenset = frozenset(), read_plural: bool 
                 listed |= set(numbers)
                 replacement = " "  # several pieces: kept in `listed`, not read as one number
             norm = norm[:match.start()] + replacement + norm[match.end():]
+    # movements listed with roman numerals or ordinals (user rule 2026-11-15)
+    for match in ROMAN_LISTING.finditer(norm):
+        listed |= {ROMAN[r] for r in re.findall(rf"(?<![a-z])({ROMAN_NUMERAL})\.", match.group(0)) if r in ROMAN}
+    for match in ORDINAL_LISTING.finditer(norm):
+        listed |= {ORDINALS[w] for w in re.findall(rf"\b({ORDINAL_WORD})\b", match.group(0))}
     parsed = Parsed(text=norm, listed=listed)
     spans = []
     for catalogue, pattern, kind in CATALOG_PATTERNS:
@@ -293,6 +305,18 @@ def number_check(title: Parsed, work_name: Parsed) -> str:
     return "agree" if title_numbers & work_numbers else "mismatch"
 
 
+def genre_check(title: Parsed, names: list) -> str:
+    """User rule 2026-11-15 (exact catalogue matches): a genre read in the title must also be in the matched work's name or
+    in its parent work's name (at least one genre in common). Returns 'no_title_genre', 'agree' or 'mismatch'."""
+    if not title.genres:
+        return "no_title_genre"
+    found: set = set()
+    for name in names:
+        if name:
+            found |= parse_title(name).genres
+    return "agree" if title.genres & found else "mismatch"
+
+
 def exact_ok(source: Parsed, candidate: Parsed, check_key: bool = True) -> bool:
     """Step A: every catalogue number of the source is on the candidate; numbers and key agree."""
     if not source.catalogs or not source.catalogs <= candidate.catalogs:
@@ -336,6 +360,12 @@ def run_tests() -> list[tuple[str, bool, str]]:
     beet_mb5 = P("Sonata for Piano no. 5 in C minor, op. 10 no. 1")
     moz_m = P("Sonata in G Major, K. 283", moz)
     moz_mb = P("Sonata for Piano no. 5 in G major, K. 189h/283", moz)
+    lis_16 = P("Sonata No. 16 in G Major, Op. 31 No. 1, I. and II. ")
+    adieux = P("Sonata No. 26 in E-flat Major, Op. 81a (2nd & 3rd Movements)")
+    book_iii = P("Preludes, Book II, III - La puerta del vino")
+    books = P("Paganini Variations, Op. 35 Books I and II")
+    first_mov = P("Sonata No. 21 in C Major, Op. 53, First Movement")
+    mb_mov = P("Sonata for Piano no. 16 in G major, op. 31 no. 1: I. Allegro vivace")
     checks = [
         ("Chopin Op.35: 目录号", chopin_m.catalogs == {("op", "35")}),
         ("Chopin Op.35: 编号 2", chopin_m.numbers == {2}),
@@ -427,6 +457,23 @@ def run_tests() -> list[tuple[str, bool, str]]:
         ("编号检查: 罗马数字序号 VI 等于 No. 6", number_check(P("Prelude No. 6, Book I"), P("Préludes, Livre I, L. 117, CD 125: VI. Des pas sur la neige", deb)) == "agree"),
         ("编号检查: 作品名没有编号单独计", number_check(P("Etude Op. 42, Nos. 4 & 5"), P("8 Études, op. 42")) == "work_has_no_number"),
         ("编号检查: 标题没有编号不检查", number_check(P("Polonaise in A-flat Major, Op. 53"), P("Polonaise in A-flat major, op. 53")) == "no_title_number"),
+        # ---- movement listings and the genre check (2026-11-15)
+        ("乐章列举: 'Op. 31 No. 1, I. and II.' 算部分乐章，列出 1、2", lis_16.partial and lis_16.movement is None and lis_16.listed == {1, 2}
+         and lis_16.numbers == {16, 1} and lis_16.catalogs == {("op", "31")}),
+        ("乐章列举: 'Op. 2 No. 3, I. and II.'", P("Sonata No. 3 in C Major, Op. 2 No. 3, I. and II. ").listed == {1, 2}),
+        ("乐章列举: 'II., III. & IV.'", P("Sonata in A Major, D. 959, II., III. & IV.", sch).listed == {2, 3, 4}),
+        ("序数列举: '(2nd & 3rd Movements)' 记下 2、3", adieux.listed == {2, 3} and adieux.partial),
+        ("序数列举: '2nd, 3rd and 4th movements'", P("Sonata No. 1, 2nd, 3rd and 4th movements").listed == {2, 3, 4}),
+        ("不是乐章列举: 'Book II, III'（第二册第 3 首）", not book_iii.listed and not book_iii.partial),
+        ("不是乐章列举: 'Books I and II'", not books.listed and not books.partial),
+        ("单个乐章不变: 'First Movement' 仍是第一乐章", first_mov.movement == 1 and not first_mov.partial and not first_mov.listed),
+        ("MB 乐章名不算列举: ': I. Allegro vivace'", mb_mov.movement == 1 and not mb_mov.listed and not mb_mov.partial),
+        ("编号检查: 列举乐章的标题配整首算一致", number_check(lis_16, P("Sonata for Piano no. 16 in G major, op. 31 no. 1")) == "agree"),
+        ("体裁检查: 'Sonata in C Major, D841' 对 '2 Deutsche Tänze, D. 841' 不一致", genre_check(P("Sonata in C Major, D841", sch), ["2 Deutsche Tänze, D. 841"]) == "mismatch"),
+        ("体裁检查: 'Sonata in B-flat Major D. 962' 对 'Tantum ergo, D. 962' 不一致", genre_check(P("Sonata in B-flat Major D. 962", sch), ["Tantum ergo, D. 962"]) == "mismatch"),
+        ("体裁检查: 德语 'Sonate' 算 sonata", genre_check(P("Sonata in B-flat Major, Hob.XVI:41"), ["Sonate für Klavier Nr. 55 B-dur, Hob. XVI:41"]) == "agree"),
+        ("体裁检查: 作品名没有体裁时看上级作品", genre_check(P("Etude Op. 10 No. 3"), ["No. 3 in E major", "12 Études, op. 10"]) == "agree"),
+        ("体裁检查: 标题没有体裁不检查", genre_check(P("Kreisleriana, Op. 16"), ["Kreisleriana, op. 16"]) == "no_title_genre"),
     ]
     return [(name, bool(ok), "") for name, ok in checks]
 

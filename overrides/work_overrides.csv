@@ -1,1 +1,12 @@
 ﻿source,canonical_composer,canonical_title,decision,mb_work_gid,note
+MAESTRO,Franz Liszt,Venezia e Napoli,use_work_gid,4dd9bc61-4d9f-40eb-8d50-84c52447aa0f,three consecutive tracks totalling 1059 s; the two complete S. 162 performances are 991 s and 1033 s.
+MAESTRO,Franz Liszt,"Tarantella, Venezia e Napoli in G Minor, S.159",use_work_gid,51f2bc32-f104-4278-916a-1c7c176dd9ff,"following the label; duration 504 s is close to the S. 162 Tarantella (488 s), label may be wrong."
+MAESTRO,Franz Schubert,"""Gretchen am Spinnrade""",use_work_gid,d21e89df-f390-3acb-a9fd-0620fa2efd77,MAESTRO is solo piano and omitted the arranger Liszt.
+MAESTRO,Robert Schumann,Symphonic Etudes,use_work_gid,5dfe1c03-1c37-4dec-b438-9328a0601d8a,whole work; edition not stated in the title.
+MAESTRO,Robert Schumann,Symphonic Etudes Op. 13,use_work_gid,5dfe1c03-1c37-4dec-b438-9328a0601d8a,whole work; edition not stated in the title.
+MAESTRO,Robert Schumann,"Symphonic Etudes, Op. 13",use_work_gid,5dfe1c03-1c37-4dec-b438-9328a0601d8a,whole work; edition not stated in the title.
+MAESTRO,Robert Schumann,Symphonic Etudes Op. 13 (with Posthumous variations),use_work_gid,5dfe1c03-1c37-4dec-b438-9328a0601d8a,"whole work; edition not stated in the title. also includes the posthumous variations (Anhang, 2edb342f)."
+MAESTRO,Robert Schumann,"Symphonic Etudes, Op. 13 (with Posthumous Etudes)",use_work_gid,5dfe1c03-1c37-4dec-b438-9328a0601d8a,"whole work; edition not stated in the title. also includes the posthumous variations (Anhang, 2edb342f)."
+MAESTRO,Felix Mendelssohn / Sergei Rachmaninoff,Scherzo,use_work_gid,4c6f108a-fe6b-409d-ac99-8aad1da3099a,Rachmaninoff's transcription exists in MB; the title scored 85.5 and missed the threshold.
+MAESTRO,Felix Mendelssohn / Sergei Rachmaninoff,Scherzo from A Midsummer Night's Dream,use_work_gid,4c6f108a-fe6b-409d-ac99-8aad1da3099a,Rachmaninoff's transcription exists in MB; the title scored 85.5 and missed the threshold.
+MAESTRO,Felix Mendelssohn / Sergei Rachmaninoff,"Scherzo from Mendelssohn's ""Midsummer Night's Dream""",use_work_gid,4c6f108a-fe6b-409d-ac99-8aad1da3099a,Rachmaninoff's transcription exists in MB; the title scored 85.5 and missed the threshold.

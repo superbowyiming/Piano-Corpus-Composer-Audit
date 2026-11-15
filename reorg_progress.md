@@ -43,3 +43,56 @@
 - G.3：archive/pre_reorg_2026-11-14/reorg_report.md。
 
 整理全部完成。没有改规则，没有进入 IMSLP 或 GiantMIDI。
+
+---
+
+# 第五轮：验收、改规则、写 override、重跑（2026-11-15）
+
+## A. 开工核对：完成（2026-11-15）
+- stage2_title_parser.py 的 SHA-256 前 8 位 f2e77ccb，stage2_work_alignment.py 的是 bdfa722f。
+- 单元测试：解析函数 84/84，合集规则自检 15/15。
+
+## B. 保住验收样本：在 B.1 停下（2026-11-15），等用户决定
+- overrides/work_acceptance_sample_maestro.csv 是填过的（100 行，UTF-8 带 BOM），out/stage2_work/ 里那份没填过。
+- 和预期不符：correct_yes_no 是 97 个 yes、3 个 unsure（预期 98 yes、2 unsure）。
+- 3 个 unsure 是 sample_no 32（Venezia e Napoli）、45（D841）、53（D. 962）。sample_no 32 已经是 unsure，备注是用户原来写的那句，没有 "Changed to unsure on 2026-11-15" 这一句。
+- 没有移动、没有修改任何文件，没有运行任何脚本（A 步的单元测试除外）。
+
+## B. 保住验收样本：完成（2026-11-15，按用户选的第 1 种）
+- 用户说明：第 32 行是用户自己改成 unsure 的，correct_yes_no 保持不动；原来的 B.4 取消。
+- 第 32 行 note 末尾插入 ". Changed from yes to unsure by the user on 2026-11-15: version cannot be determined from the title."（100 个字节）。脚本断言新文件 = 旧文件在这一处插入这段文字，其他单元格 0 处改动。改动前的副本在 Claude 临时目录 acceptance_run4_before_note_edit.csv（项目外）。
+- B.2：和 archive/pre_reorg_2026-11-14/out/work_acceptance_sample_maestro.csv 比，100 行的 sample_no、canonical_composer、canonical_title、mb_work_gid 逐行相同（其余 12 个生成列也相同）。
+- B.3：新建 validation/，用 mv 移成 validation/maestro_work_acceptance_run4.csv。项目里另外 5 份同名样本文件（out/stage2_work/ 和 archive/ 里）都没有填过。
+- 判断结果：97 yes、3 unsure（sample_no 32、45、53）。
+
+## C. 准确率报告：完成（2026-11-15）
+- 新脚本 stage2_acceptance_report.py（只读），输出 out/stage2_work/acceptance_report_maestro.md。分层比例取自第四轮的 work_map（archive/pre_reorg_2026-11-14/out/work_map_maestro.csv）；100 个样本组合都核对为第四轮自动接受、所配作品相同。
+- 按组合 97/100 = 97.0%，Wilson 95% 区间 91.5% 到 99.0%；按行 136/141 = 96.5%；按层加权 97.2%。和用户手算的结果一致。
+
+## D. 备份：完成（2026-11-15）
+- archive/stage2_r4/：14 个文件（两个阶段 2 脚本、CLAUDE.md、work_overrides.csv、out/stage2_work/ 的 10 个文件），逐个 cmp 一致。没有做整个 out/ 的快照。stage2_acceptance_report.py 不在用户列的清单里，没有复制。
+- PREVIOUS_MAP 改成 archive/stage2_r4/work_map_maestro.csv（同时改了文件开头说明和第 957 行注释里的上一轮位置）。
+
+## E. 改规则：完成（2026-11-15）
+- E.1 体裁检查：范围是 exact_catalog、exact_catalog_dedup；用解析函数的 GENRES 词表；新列 genre_check（agree、mismatch、no_title_genre）。写 override 之前的试运行（输出到 Claude 临时目录，没碰 out/）命中 26 个，超过 25 个：按用户指示规则保持关闭（开关 GENRE_CHECK_ENABLED = False），只列清单。26 个里约 13 个是 MAESTRO 作品号写错（Schubert 12 个、Mozart K537），11 个是词表漏洞（Vals、Konzert、Etüden、Konzertetüden、Fantasiestücke），2 个是配到整套。写入 override 后检查范围内会剩 21 个，所以开关要明确设为关闭，不能只靠 25 这条线自动判断。
+- E.2 乐章列举：罗马数字每个带句点（"I. and II."）或序数列举，记进 parsed_listed、按部分乐章配整首。新增单元测试 10 条（另加体裁检查 5 条），解析函数 99/99 通过。试运行改变 2 个组合（两个 "I. and II."，从第一乐章改成整首）。
+- E.3 只统计：标题有 from、所配作品下面挂着乐章或单曲的组合（判断条件从"没有上级"改成"有下级"，否则会漏掉 English Suite 的 4 个）。
+- E.4 第 12 条词表加 arrangement（Franck 的 "Arrangement Delle Vigne" 改由第 12 条拦下；它第四轮本来也没有自动接受）。
+- E.5 PREVIOUS_MAP 不存在时报错停下。
+- F 用到的代码也一起加了：use_work_gid 指到挂着别人改编关系的作品时 is_arrangement = yes。
+
+## F. 写入 override：完成（2026-11-15）
+- overrides/work_overrides.csv 追加 11 条 use_work_gid（只追加，原来的表头逐字节不变；写入前的版本在 archive/stage2_r4/work_overrides.csv）。canonical_composer、canonical_title 从 work_map 原样取，每条 gid 在 MB 里存在、名字和用户写的一致。
+- Mendelssohn / Rachmaninoff 三条：4c6f108a-fe6b-409d-ac99-8aad1da3099a，"Scherzo in G minor, TN iii/7 (transcribed from Mendelssohn's Scherzo in "A Midsummer Night's Dream", op. 61)"，全库按名字开头找恰好 1 个；关系是 Mendelssohn（composer）和 Rachmaninoff（instrument arranger）。
+
+## G. 重跑：完成（2026-11-15）
+- 正式重跑阶段 2：自动接受 683 个组合（1,050 行），由 override 决定 11 个（17 行），需要核对 162 个（209 行）。work_overrides_log.csv 里 11 条全部 applied。
+- 和第四轮比有变化的组合 14 个（11 个 override、Franck、两个 "I. and II."），第四轮自动接受、这一轮不再接受的 0 个；五项必须为 0 的检查都是 0。
+- 体裁检查规则关闭：这一轮命中 21 个，另 5 个被 override 盖住，都列在摘要 1.1 节。
+- 脚本新指纹：stage2_title_parser.py 42407153，stage2_work_alignment.py be1b9482；测试 99/99、15/15。
+
+## H. 文档：完成（2026-11-15）
+- CLAUDE.md：第 3 节加第 8 条（validation/ 只读）；第 4 节加 validation/、stage2_acceptance_report.py、archive/stage2_r4/、acceptance_report_maestro.md、work_overrides.csv 的 11 条、PREVIOUS_MAP 的新位置；第 10 节加第 14 到 18 条（用户已确认 2026-11-15）和"第五次运行（现行）"，第四次运行压缩成"已被取代"；第 11 节改成跑过五次。新指纹 42407153、be1b9482。
+- README.md：加 validation/，"平时只需要打开的文件"里的验收样本换成验收报告。
+
+第五轮全部完成。没有进入 IMSLP 或 GiantMIDI。
