@@ -1,0 +1,178 @@
+﻿canonical_composer,canonical_title,n_rows,decision,mb_work_gid,target_work_name,lookup_instruction,is_arrangement,confidence,note,where_it_is_now
+Franz Schubert,Sonata in A Min.,8,leave_unmatched,,,,,,"three A minor piano sonatas exist (D. 537, D. 784, D. 845); cannot tell from the title",review_queue
+Franz Liszt,Dante Sonata,5,use_work_gid,bd803a97-de2e-44e6-9082-13f48a1afd3e,"Années de pèlerinage, Deuxième année; Italie, S. 161: Après une lecture de Dante: Fantasia quasi sonata, S. 161 no. 7",,,sure,,review_queue
+Franz Schubert / Franz Liszt,"Song Transcriptions: Aufenthalt, Gretchen am Spinnrade, Standchen von Shakespeare, Der Erlkonig",4,leave_unmatched,,,,,,the four rows are four different songs under one title; needs a per-row decision,review_queue
+Modest Mussorgsky,Pictures at an Exhibition,4,use_work_gid,fef21cee-269d-45cb-b41e-f90980979aca,Pictures at an Exhibition,,,sure,,review_queue
+Franz Liszt,"""La Campanella""",3,use_work_gid,b6a880ce-35bc-357e-aade-a251fc021a66,"Grandes études de Paganini, S. 141: No. 3. La campanella in G‐sharp minor",,,sure,,review_queue
+Franz Schubert,Son. in Bb D.961,3,use_work_gid,9b2804ae-3991-4ad0-bbee-98d235c8a185,"Sonata for Piano no. 21 in B-flat major, D. 960",,,pattern,catalogue number in the label looks auto-incremented in the source; the B-flat major sonata is D. 960,review_queue
+Franz Schubert,Sonata in A D960,3,use_work_gid,c782e7e9-23c8-49e0-a5c9-9eed3696bdb8,"Sonata for Piano no. 20 in A major, D. 959",,,pattern,catalogue number in the label looks auto-incremented in the source; the A major sonata is D. 959,review_queue
+Franz Schubert,Sonata in A D961,3,use_work_gid,c782e7e9-23c8-49e0-a5c9-9eed3696bdb8,"Sonata for Piano no. 20 in A major, D. 959",,,pattern,catalogue number in the label looks auto-incremented in the source; the A major sonata is D. 959,review_queue
+Frédéric Chopin,"Scherzo No. 2 in B-flat Major, Op. 31",3,use_work_gid,a8b0ecb3-1d72-3901-b256-4514fcc08ade,"Scherzo no. 2 in B‐flat minor, op. 31",,,sure,label says B-flat major; Scherzo no. 2 op. 31 is in B-flat minor,review_queue
+Johann Sebastian Bach,French Suite No. 5 in G Major,3,use_work_gid,01d06139-946b-41bc-8527-9a7aed416def,"Französische Suite Nr. 5 G-dur, BWV 816",,,sure,,review_queue
+Alexander Scriabin,Sonata No. 9,2,use_work_gid,91223e03-a552-3fcb-a48e-83c0f671a575,"Piano Sonata no. 9, op. 68 ""Messe noire"". Moderato quasi andante",,,sure,,review_queue
+Claude Debussy,"Preludes No. 2, 6, 12",2,leave_unmatched,,,,,,book not stated,review_queue
+Franz Liszt,"Concert Etude ""Waldesrauschen""",2,use_work_gid,456d35b0-fb23-38de-967d-e8e29b0c8cb8,"Zwei Konzertetüden, S. 145, Nr. 1: Waldesrauschen",,,sure,,review_queue
+Franz Liszt,Rhapsody Esp.,2,use_work_gid,ea5e7834-8ceb-48f9-a59a-88428432ad93,"Rhapsodie espagnole, S. 254, R. 90",,,sure,,review_queue
+Franz Liszt,Spanish Rhapsody,2,use_work_gid,ea5e7834-8ceb-48f9-a59a-88428432ad93,"Rhapsodie espagnole, S. 254, R. 90",,,sure,,review_queue
+Franz Schubert,"Sonata in C Minor, D. 959",2,use_work_gid,5860cd7d-cf07-48de-88f2-17177dd1ea7f,"Sonata for Piano no. 19 in C minor, D. 958",,,pattern,catalogue number in the label looks auto-incremented in the source; the C minor sonata is D. 958,review_queue
+Franz Schubert,"Sonata in C Minor, D. 960",2,use_work_gid,5860cd7d-cf07-48de-88f2-17177dd1ea7f,"Sonata for Piano no. 19 in C minor, D. 958",,,pattern,catalogue number in the label looks auto-incremented in the source; the C minor sonata is D. 958,review_queue
+Franz Schubert,"Sonata in C Minor, D. 961",2,use_work_gid,5860cd7d-cf07-48de-88f2-17177dd1ea7f,"Sonata for Piano no. 19 in C minor, D. 958",,,pattern,catalogue number in the label looks auto-incremented in the source; the C minor sonata is D. 958,review_queue
+Franz Schubert,"Sonata in G Major, D. 895",2,use_work_gid,d0b81cac-8367-45bc-bccf-c2b7d3a42de2,"Sonata for Piano no. 18 in G major, op. 78, D. 894",,,pattern,catalogue number in the label looks auto-incremented in the source; the G major sonata is D. 894,review_queue
+Franz Schubert,"Sonata in G Major, D. 897",2,use_work_gid,d0b81cac-8367-45bc-bccf-c2b7d3a42de2,"Sonata for Piano no. 18 in G major, op. 78, D. 894",,,pattern,catalogue number in the label looks auto-incremented in the source; the G major sonata is D. 894,review_queue
+Frédéric Chopin,Nocturne in Db,2,use_work_gid,db13a2b1-1bce-3cfa-945d-1cf4df7eeccf,"Nocturne no. 8 in D‐flat major, op. 27 no. 2: Lento sostenuto",,,sure,the only Nocturne in D-flat major,review_queue
+George Frideric Handel,Suite No. 3 in D Minor,2,use_work_gid,fd13ef00-cf0a-42e2-8412-591ab749ab25,"Suite de pièce in D minor, Vol. 1 no. 3, HWV 428",,,sure,,review_queue
+Isaac Albéniz,"Iberia, Evocation, Triana",2,use_work_gid,d79d77d6-957d-4a7e-bde4-7634707b9a3e,"Iberia, B. 47",,,partial,"two pieces (Evocacion, Triana) under one title; matched to the whole Iberia",review_queue
+Johann Sebastian Bach,Prelude & Fugue,2,leave_unmatched,,,,,,no key or number,review_queue
+Johann Sebastian Bach,"Prelude and Fugue in D-flat Major, WTC I, BWV 848",2,use_work_gid,515b47a5-5d4a-3039-b1e6-3130e090ebc9,"The Well-Tempered Clavier, Book I: Prelude and Fugue no. 3 in C-sharp major, BWV 848.2/848",,,sure,D-flat major and C-sharp major are enharmonic,review_queue
+Joseph Haydn,"Sonata in B-flat Major, Hob.XVI:41",2,use_work_gid,,,"the parent work of b8d5ee52-2807-3b40-90a7-651495fd6f9d (Sonate für Klavier Nr. 55 B-dur, Hob. XVI:41: I. Allegro)",,sure,,review_queue
+Ludwig van Beethoven,"Sonata Op. 81 No. 26, 'Les Adieux'",2,use_work_gid,,,"Beethoven: Sonata for Piano no. 26 in E-flat major, op. 81a ""Les Adieux"" (whole work; the work already matched for the combo ""Sonata No. 26 in 3-flat Major, Op. 81a (2nd & 3rd Movements)"")",,sure,,review_queue
+Modest Mussorgsky,Pictures at an E,2,use_work_gid,fef21cee-269d-45cb-b41e-f90980979aca,Pictures at an Exhibition,,,sure,,review_queue
+Alexander Scriabin,"Entragete, Op.63",1,use_work_gid,0992d0b5-9d82-4d6c-b1ff-944ecdc29daf,"2 Poèmes, op. 63",,,partial,"Etrangete is op. 63 no. 2; matched to the set 2 Poemes, op. 63",review_queue
+Alexander Scriabin,"Etude Op. 2 No.1;  Etudes Op. 8, Nos. 5, 11 and 12",1,leave_unmatched,,,,,,several works under one title,review_queue
+Alexander Scriabin,"Etude Op. 8, No. 13",1,leave_unmatched,,,,,,op. 8 has only 12 etudes; label error,review_queue
+Alexander Scriabin,"Fragilite, Op.51",1,use_work_gid,fe14af26-3a6d-4ad0-a89a-31c3616dd10e,"Quatre morceaux, op. 51",,,partial,"Fragilite is op. 51 no. 1; matched to the set Quatre morceaux, op. 51",review_queue
+Alexander Scriabin,Sonata No. 2,1,use_work_gid,1d09596d-ee5a-4b21-a0a7-9d23238c61b3,"Piano Sonata no. 2 in G-sharp minor, op. 19 ""Sonata-Fantasy""",,,sure,,review_queue
+Carl Maria von Weber,"Sonata No. 1, 2nd, 3rd and 4th movements",1,use_work_gid,,,"Weber: Piano Sonata no. 1 in C major, op. 24 (J. 138), whole work",,sure,movements 2 to 4 only,review_queue
+Charles Gounod / Franz Liszt,Faust Waltz,1,use_work_gid,,,"Liszt: Valse de l'opera Faust de Gounod, S. 407 (for piano)",,sure,,review_queue
+Claude Debussy,"""Feux d'artifice"" from Book II",1,use_work_gid,e5523e04-7b75-380f-b5d9-f08ff2bbf9bd,"Préludes, Livre II, L. 123: XII. Feux d’artifice. Modérément animé",,,sure,,review_queue
+Claude Debussy,"""Images"", Series I",1,use_work_gid,,,"the parent work of eb7155d9-3bba-34da-bbf6-6ff2584e2d4b (Images, Livre 1, L. 110, CD 105 : No. 1. Reflets dans l’eau)",,sure,,review_queue
+Claude Debussy,"""Les collines d'Anacapri"" from Preludes, Book I",1,use_work_gid,17617878-5058-3448-a804-64b0111bea1d,"Préludes, Livre I, L. 117, CD 125: V. Les collines d'Anacapri. Très modéré",,,sure,,review_queue
+Claude Debussy,"""Ondine"" from Book II",1,use_work_gid,,,"Debussy: Preludes, Livre II, L. 123: VIII. Ondine",,sure,,review_queue
+Claude Debussy,"""Voiles"" from Preludes, Book I",1,use_work_gid,50b37d10-66d0-35d5-ae33-7fc94705f153,"Préludes, Livre I, L. 117, CD 125: II. Voiles. Modéré",,,sure,,review_queue
+Claude Debussy,"Barcarolle, Op. 60",1,leave_unmatched,,,,,,composer error in MAESTRO: Barcarolle op. 60 is by Chopin,review_queue
+Claude Debussy,Bruyeres,1,use_work_gid,8752aad4-8c92-37fb-8929-7ec388a34934,"Préludes, Livre II, L. 123: V. Bruyères. Calme",,,sure,,review_queue
+Claude Debussy,Estampes (Complete),1,use_work_gid,,,"the parent work of bc7d0107-3bc8-3433-b6f1-f9d2ecfeb01c (Estampes, L. 100: III. Jardins sous la pluie. Net et vif)",,sure,,review_queue
+Claude Debussy,"Etude ""Pour le arpeges composes""",1,use_work_gid,e0cc6236-8900-37d1-a7c8-23098a0cc54b,"Études, L. 136: XI. Pour les arpèges composés",,,sure,,review_queue
+Claude Debussy,"Etude ""Pour les accords""",1,use_work_gid,eb82bd5d-067d-33a6-ba7a-c23455a93ec6,"Études, L. 136: XII. Pour les accords",,,sure,,review_queue
+Claude Debussy,"Etude ""Pour les huit doigts""",1,use_work_gid,544e6b62-3e96-3ec2-9cb5-5c57bf0019b7,"Études, L. 136: VI. Pour les huits doigts",,,sure,,review_queue
+Claude Debussy,"Etude No. 6, Book I, ""Pour les huits doigts""",1,use_work_gid,544e6b62-3e96-3ec2-9cb5-5c57bf0019b7,"Études, L. 136: VI. Pour les huits doigts",,,sure,,review_queue
+Claude Debussy,"Etude No. 7 ""Study in Chromatic Steps""",1,use_work_gid,fc16882e-e1b0-396a-aaec-0d04a5ea742d,"Études, L. 136: VII. Pour les degrés chromatiques",,,sure,,review_queue
+Claude Debussy,Feux d'artifice,1,use_work_gid,e5523e04-7b75-380f-b5d9-f08ff2bbf9bd,"Préludes, Livre II, L. 123: XII. Feux d’artifice. Modérément animé",,,sure,,review_queue
+Claude Debussy,Four Preludes,1,leave_unmatched,,,,,,book and numbers not stated,review_queue
+Claude Debussy,Image (Book II),1,leave_unmatched,,,,,,which Image of Book II is not stated,review_queue
+Claude Debussy,Images Book II,1,use_work_gid,,,"the parent work of f2997b31-b1ec-382b-8b9b-679db8be353d (Images, Livre 2, L. 111, CD 120 : No. 3. Poissons d’or)",,sure,,review_queue
+Claude Debussy,"Images, Book I",1,use_work_gid,,,"the parent work of eb7155d9-3bba-34da-bbf6-6ff2584e2d4b (Images, Livre 1, L. 110, CD 105 : No. 1. Reflets dans l’eau)",,sure,,review_queue
+Claude Debussy,"Images, Book II",1,use_work_gid,,,"the parent work of f2997b31-b1ec-382b-8b9b-679db8be353d (Images, Livre 2, L. 111, CD 120 : No. 3. Poissons d’or)",,sure,,review_queue
+Claude Debussy,Les Collines d'Anacapri from Book I,1,use_work_gid,17617878-5058-3448-a804-64b0111bea1d,"Préludes, Livre I, L. 117, CD 125: V. Les collines d'Anacapri. Très modéré",,,sure,,review_queue
+Claude Debussy,Pagodas from Estampes No. 1,1,use_work_gid,71d55229-3dd9-3f62-b82e-d5c1444b8e04,"Estampes, L. 100: I. Pagodes. Modérément animé",,,sure,,review_queue
+Claude Debussy,Pour le piano (Complete),1,use_work_gid,,,"Debussy: Pour le piano, L. 95 (whole suite)",,sure,,review_queue
+Claude Debussy,"Prelude No. 24 ""Fireworks""",1,use_work_gid,e5523e04-7b75-380f-b5d9-f08ff2bbf9bd,"Préludes, Livre II, L. 123: XII. Feux d’artifice. Modérément animé",,,sure,Prelude no. 24 overall is Book II no. 12,review_queue
+Claude Debussy,"Preludes, Book II, III - La puerta del vino",1,use_work_gid,8c02a94f-74cb-3c9d-93f7-ee3157f5386e,"Préludes, Livre II, L. 123: III. La puerta del Vino. Mouvement de Habanera",,,sure,,review_queue
+Claude Debussy,"Preludes, Book II, VII - La terasse des audiences du clair de lune",1,use_work_gid,979ca39d-7ec3-34e8-a283-34e224693bdb,"Préludes, Livre II, L. 123: VII. La terrasse des audiences du clair de lune. Lent",,,sure,,review_queue
+Claude Debussy,PreludesBII/7-12,1,use_work_gid,,,"the parent work of 979ca39d-7ec3-34e8-a283-34e224693bdb (Préludes, Livre II, L. 123: VII. La terrasse des audiences du clair de lune. Lent)",,partial,Book II nos. 7 to 12,review_queue
+Claude Debussy,SuiteBergamasque,1,use_work_gid,,,"the parent work of 8d331505-4d88-39ae-81c7-bec5da77af96 (Suite bergamasque, L. 75, CD 82 : III. Clair de lune)",,sure,,review_queue
+Claude Debussy,Three Etudes,1,use_work_gid,089505e0-b2b5-4972-899a-b4d251ce0e13,"Douze Études, pour piano, L. 136, CD 143",,,partial,three unspecified etudes; matched to the whole set,review_queue
+César Franck,Prel./Chor./Fug.,1,use_work_gid,80c1bb41-5106-4b89-97db-8189619ca3e3,"Prélude, choral et fugue FWV 21",,,sure,,review_queue
+César Franck,"Prelude, Fugue et Variation, Op. 18, Arrangement Delle Vigne",1,use_work_gid,6ef78bda-987e-438c-a5e1-ca410f7c83a0,"Prélude, Fugue et Variation, op. 18, FWV 30, CFF 30b",,yes,sure,piano arrangement (Delle Vigne); matched to the organ original; is_arrangement = yes,review_queue
+César Franck,"Prélude, chorale, et fugue, M. 21",1,use_work_gid,80c1bb41-5106-4b89-97db-8189619ca3e3,"Prélude, choral et fugue FWV 21",,,sure,,review_queue
+Domenico Scarlatti,"Sonata in C Major, K. 179",1,leave_unmatched,,,,,,K. 179 is in G minor; several C major sonatas possible,review_queue
+Domenico Scarlatti,"Sonata in D Major, K. 576",1,leave_unmatched,,,,,,composer error in MAESTRO: the D major sonata K. 576 is by Mozart,review_queue
+Domenico Scarlatti,Two Sonatas,1,leave_unmatched,,,,,,not specified,review_queue
+Franz Liszt,Annes de Pelerinage III: Le jeux d'eau a la Villa d'Este,1,use_work_gid,bdd04666-9c32-3f15-b7e3-23883c67cfe2,"Les Jeux d’eaux à la Villa d’Este, S. 163 no. 4",,,sure,,review_queue
+Franz Liszt,Au bord d'une source,1,use_work_gid,6ed7e1b0-d7ff-35ed-be6c-561041de97b5,"Au bord d'une source, S. 160 no. 4",,,sure,,review_queue
+Franz Liszt,"Concert Etude ""Gnomenreigen""",1,use_work_gid,fa55df70-75a7-3304-9859-7c06587c0c38,"Zwei Konzertetüden, S. 145, Nr. 2: Gnomenreigen",,,sure,,review_queue
+Franz Liszt,"Concert Etude ""La Leggierezza""",1,use_work_gid,5fa00411-288d-36da-b1f5-f6ed08d64b5a,"Trois études de concert, S. 144: II. ""La leggierezza"" in F minor",,,sure,,review_queue
+Franz Liszt,"Concert Etude ""Un Sospiro""",1,use_work_gid,ebacd0a3-ee0d-32e6-9279-441c068918ea,"Trois études de concert, S. 144: III. ""Un sospiro"" in D-flat major",,,sure,,review_queue
+Franz Liszt,"Concert Etude No. 2 ""Gnomenreigen""",1,use_work_gid,fa55df70-75a7-3304-9859-7c06587c0c38,"Zwei Konzertetüden, S. 145, Nr. 2: Gnomenreigen",,,sure,,review_queue
+Franz Liszt,Hungarian Rhapsody,1,leave_unmatched,,,,,,number not stated,review_queue
+Franz Liszt,"Hungarian Rhapsody No. 10 in E-flat Major, S. 244/10",1,use_work_gid,780ebd17-8c00-3009-a0df-a6ea2c7b2e1c,"19 Hungarian Rhapsodies, S. 244 / R. 106: No. 10 in E major",,,sure,label says E-flat major; Hungarian Rhapsody no. 10 is in E major,review_queue
+Franz Liszt,Hungarian Rhapsody No. 13 (arr. Volodos),1,use_work_gid,83279d7d-8516-3e20-8234-d482efa526e2,"19 Hungarian Rhapsodies, S. 244 / R. 106: No. 13 in A minor",,yes,sure,Volodos arrangement; matched to Liszt's original; is_arrangement = yes,review_queue
+Franz Liszt,Mephisto Waltz,1,use_work_gid,982af684-2449-35de-abdb-04dfcd61358b,"Mephisto Waltz no. 1, S. 514 “Der Tanz in der Dorfschenke”",,,assumed,number not stated; assumed no. 1,review_queue
+Franz Liszt,Rem. of Don Juan,1,use_work_gid,6cc8e1aa-e868-43c5-854b-8db6dd81de09,"Réminiscences de Don Juan, S. 418",,,sure,,review_queue
+Franz Liszt,Rigoletto Paraphrase,1,use_work_gid,7d2dae89-f601-3cd3-a56e-5a5691e787dd,"Konzert-Paraphrase über Verdis ""Rigoletto"", S. 434",,,sure,,review_queue
+Franz Liszt,Sonetto 123 del Petrarca,1,use_work_gid,03d57967-0170-3686-bcaf-021ee19e72f1,"Années de pèlerinage, Deuxième année; Italie, S. 161: Sonetto 123 del Petrarca, S. 161 no. 6",,,sure,,review_queue
+Franz Liszt,Tarantella,1,use_work_gid,ab1b5891-e692-361b-b854-8748797dc6fe,"Venezia e Napoli, S. 162: no. 3. Tarantella",,,assumed,"assumed to be the Tarantella from Venezia e Napoli, S. 162",review_queue
+Franz Liszt,Tarantella from Annees de Pelerinage 2eme Annee,1,use_work_gid,ab1b5891-e692-361b-b854-8748797dc6fe,"Venezia e Napoli, S. 162: no. 3. Tarantella",,,sure,,review_queue
+Franz Liszt,"Tarantelle di Bravura, S. 386",1,use_work_gid,887cb140-a020-488a-892d-e0b028948fdd,"Tarantelle di bravura d’après la tarantelle de La muette de Portici, S. 386/1",,,version,version not stated; MB has a first and a second version,review_queue
+Franz Liszt / Vladimir Horowitz,Hungarian Rhapsody No. 15 (Horowitz edition),1,use_work_gid,5454927e-701a-3c59-a53f-e033e7765712,"19 Hungarian Rhapsodies, S. 244 / R. 106: No. 15 in A minor ""Rákóczi March""",,yes,sure,Horowitz edition; matched to Liszt's original; is_arrangement = yes,review_queue
+Franz Schubert,"""Der Mueller und der Bach""",1,use_work_gid,9dd0b419-5978-366b-a4cc-c4681b6953bb,"Der Müller und der Bach, S. 565 no. 2",,yes,omitted_arranger,MAESTRO is solo piano and omitted the arranger Liszt,review_queue
+Franz Schubert,"""Erlkoenig""",1,use_work_gid,881ce157-2d00-3696-bb4d-41f14c1ee86d,"Erlkönig, S. 558 Nr. 4",,yes,omitted_arranger,MAESTRO is solo piano and omitted the arranger Liszt,review_queue
+Franz Schubert,Sonata in B-flat Major D. 961,1,use_work_gid,9b2804ae-3991-4ad0-bbee-98d235c8a185,"Sonata for Piano no. 21 in B-flat major, D. 960",,,pattern,catalogue number in the label looks auto-incremented in the source; the B-flat major sonata is D. 960,review_queue
+Franz Schubert,"Sonata in B-flat Major, D. 961",1,use_work_gid,9b2804ae-3991-4ad0-bbee-98d235c8a185,"Sonata for Piano no. 21 in B-flat major, D. 960",,,pattern,catalogue number in the label looks auto-incremented in the source; the B-flat major sonata is D. 960,review_queue
+Franz Schubert,"Sonata in C  Minor, D. 959",1,use_work_gid,5860cd7d-cf07-48de-88f2-17177dd1ea7f,"Sonata for Piano no. 19 in C minor, D. 958",,,pattern,catalogue number in the label looks auto-incremented in the source; the C minor sonata is D. 958,review_queue
+Franz Schubert,"Sonata in C  Minor, D. 960",1,use_work_gid,5860cd7d-cf07-48de-88f2-17177dd1ea7f,"Sonata for Piano no. 19 in C minor, D. 958",,,pattern,catalogue number in the label looks auto-incremented in the source; the C minor sonata is D. 958,review_queue
+Franz Schubert,"Sonata in C  Minor, D. 961",1,use_work_gid,5860cd7d-cf07-48de-88f2-17177dd1ea7f,"Sonata for Piano no. 19 in C minor, D. 958",,,pattern,catalogue number in the label looks auto-incremented in the source; the C minor sonata is D. 958,review_queue
+Franz Schubert,Valse-Caprice No. 6 from Soirees de Vienne,1,use_work_gid,,,"Liszt: Soirees de Vienne, S. 427: No. 6 (Valse-caprice after Schubert)",,sure,the piece is Liszt's Soirees de Vienne; MAESTRO lists Schubert only,review_queue
+Franz Schubert,Wanderer Fantasy,1,use_work_gid,40f46c9e-a64f-3e4e-bbdd-27a1ead8503a,"Fantasy in C major, D. 760 “Wanderer”",,,sure,,review_queue
+Franz Schubert / Franz Liszt,Die Forelle,1,use_work_gid,aec5116d-09a7-4253-a91e-303ac7c128a0,"Die Forelle, S. 564",,yes,version,Liszt made two versions (S. 563 no. 6 and S. 564); version not stated,review_queue
+Franz Schubert / Franz Liszt,"Fruelingsglaube, Die Junge Nonne",1,use_work_gid,,,"the parent work of d21e6261-1ceb-3340-a6c5-e2d0db1ef344 (Die junge Nonne, S. 558 Nr. 6)",,partial,two songs under one title: Fruhlingsglaube (no. 7) and Die junge Nonne (no. 6),review_queue
+Franz Schubert / Franz Liszt,"Staendchen from Schwannengesang, R245/7",1,use_work_gid,759b2e05-6717-43c1-bbf9-8ddb0554ed55,"Schwanengesang, S. 560: No. 7. Ständchen",,,sure,,review_queue
+Franz Schubert / Leopold Godowsky,Moment Musical Op. 94 No. 3 in F-sharp Minor,1,use_work_gid,,,"Schubert: 6 Moments musicaux, op. 94, D. 780: No. 3 in F minor (the original piano piece, the entry without arranger relations)",yes,sure,Godowsky's arrangement is not in MB; matched to the original; is_arrangement = yes; label says F-sharp minor,review_queue
+Frédéric Chopin,Barcarolle in F#,1,use_work_gid,0d5d12d1-19d8-34fa-9c5d-61e118e4ff4c,"Barcarolle in F‐sharp major, op. 60",,,sure,,review_queue
+Frédéric Chopin,"Nocturne in C-Sharp Minor, Op. Posth.",1,use_work_gid,a7619cf9-0d62-31a5-aa0c-436edd8b7dd1,"Nocturne no. 20 in C‐sharp minor “Reminiscence”, op. posth. 1 no. 16, B. 49, KKIVa/16",,,sure,,review_queue
+Frédéric Chopin,"Preludes, Book II, L 123, VI. Général Lavine - eccentric",1,leave_unmatched,,,,,,composer error in MAESTRO: General Lavine is by Debussy,review_queue
+Frédéric Chopin,Sonata No. 3,1,use_work_gid,2eeca1e5-6ef5-4725-af55-fba234f34528,"Sonata for Piano no. 3 in B minor, op. 58",,,sure,,review_queue
+Frédéric Chopin,"Variations and Fugue in E-flat Major, Op. 35, ""Eroica""",1,leave_unmatched,,,,,,composer error in MAESTRO: the Eroica Variations op. 35 are by Beethoven,review_queue
+George Frideric Handel,Chaconne in G,1,use_work_gid,ccc71955-fc14-3f87-b3b3-7051200fd606,"Suite de pièce in G major, Vol. 2 no. 2, HWV 435",,,assumed,"assumed to be the Chaconne in G major, HWV 435",review_queue
+Georges Bizet / Moritz Moszkowski,"Chanson Boheme de l'Opera ""Carmen"" by Georges Bizet",1,leave_unmatched,,,,,,Moszkowski's transcription is not in MB and the original number is not among the candidates,review_queue
+Georges Bizet / Vladimir Horowitz,Carmen Variations,1,use_work_gid,71cbac8d-58da-3b19-bc05-9a86455c8112,Variations on a Theme from Carmen,,,sure,,review_queue
+Henry Purcell,"Suite in C Major, Z. 666 (Complete)",1,use_work_gid,33e8b34e-002f-4c83-80ab-e0096764adb9,"Harpsichord Suite no. 5 in C major, Z. 666",,,sure,,review_queue
+Isaac Albéniz,"Evocacion from ""Iberia""",1,use_work_gid,0e562edf-ff1e-3a9a-910a-7c16e7a37c1a,"Iberia, B. 47: Book I: I. Evocación",,,sure,,review_queue
+Isaac Albéniz,Iberia Book II,1,use_work_gid,d79d77d6-957d-4a7e-bde4-7634707b9a3e,"Iberia, B. 47",,,partial,Book II only; matched to the whole Iberia,review_queue
+Isaac Albéniz,Triana from 'Iberia',1,use_work_gid,1bbf05b5-f77b-3608-9665-8da77ef8984d,"Iberia, B. 47: Book II: III. Triana",,,sure,,review_queue
+Jean-Philippe Rameau,RameauSelections,1,leave_unmatched,,,,,,not specified,review_queue
+Johann Christian Fischer / Wolfgang Amadeus Mozart,12 Variations on a Theme from a Menuet by Fischer,1,use_work_gid,,,"Mozart: 12 Variations in C major on a Minuet by Johann Christian Fischer, K. 179 (189a)",,sure,,review_queue
+Johann Sebastian Bach,"English Suite no. 3 in G Minor, Prelude",1,use_work_gid,44707734-69c7-363d-b364-2d72a5a74c2f,"Englische Suite Nr. 3 g-Moll, BWV 808: I. Prélude",,,sure,,review_queue
+Johann Sebastian Bach,Partita No. 6 in E Minor,1,use_work_gid,13f9f078-8ce3-4b66-be68-7b6815d4fa08,"Partita no. 6 in E minor, BWV 830",,,sure,,review_queue
+Johann Sebastian Bach,"Prelude & Fugue in G Minor, WTK II",1,use_work_gid,89df67e7-acfd-38b3-9064-b5b80880c5fb,"The Well-Tempered Clavier, Book II: Prelude and Fugue no. 16 in G minor, BWV 885",,,sure,,review_queue
+Johann Sebastian Bach,"Prelude and Fugue in A Minor, WTC II, BWV 847",1,leave_unmatched,,,,,,"BWV 847 is C minor, Book I; A minor in Book II would be BWV 889; cannot tell",review_queue
+Johann Sebastian Bach,"Prelude and Fugue in B-Moll, No. 22 WTKII",1,use_work_gid,bc14958d-eb42-30dd-9ce0-915ae0e1cbcc,"The Well-Tempered Clavier, Book II: Prelude and Fugue no. 22 in B-flat minor, BWV 891",,,sure,,review_queue
+Johann Sebastian Bach,"Prelude and Fugue in D Major, Book II",1,use_work_gid,4af192b9-b98e-3d2f-9c09-42f93389cd9e,"The Well-Tempered Clavier, Book II: Prelude and Fugue no. 5 in D major, BWV 874",,,sure,,review_queue
+Johann Sebastian Bach,"Prelude and Fugue in D Minor, Book II",1,use_work_gid,4b42cecf-e6b0-39b2-8f51-2adcee8ed3c7,"The Well-Tempered Clavier, Book II: Prelude and Fugue no. 6 in D minor, BWV 875",,,sure,,review_queue
+Johann Sebastian Bach,Prelude from English Suite No. 3 in G Major,1,use_work_gid,44707734-69c7-363d-b364-2d72a5a74c2f,"Englische Suite Nr. 3 g-Moll, BWV 808: I. Prélude",,,sure,label says G major; English Suite no. 3 is in G minor,review_queue
+Johann Sebastian Bach,Prelude from the English Suite No. 6,1,use_work_gid,,,"Bach: Englische Suite Nr. 6 d-Moll, BWV 811: I. Prelude",,sure,,review_queue
+Johann Sebastian Bach,"Toccata from Partita No. 6 in E Minor, Missing Opening!!!!",1,use_work_gid,801c3afb-f8be-3993-81b7-27b555957d76,"Partita no. 6 in E minor, BWV 830: I. Toccata",,,sure,,review_queue
+Johann Sebastian Bach / Ferruccio Busoni,Chaconne in D Minor,1,use_work_gid,85ab65cb-5218-3c95-bbe0-e095230ecb14,"Chaconne, BWV 1004, BV B24",,,sure,,review_queue
+Johann Sebastian Bach / Franz Liszt,Var. on BACH,1,leave_unmatched,,,,,,"could be the Variations on Weinen, Klagen (S. 180) or the Fantasy and Fugue on B-A-C-H",review_queue
+Johann Sebastian Bach / Myra Hess,"Jesu, Joy of Man’s Desiring, BWV 147",1,use_work_gid,,,"Bach, BWV 147: the work whose comment mentions Myra Hess (piano arrangement). If there is not exactly one, use 06c2dd8c (the chorale movement) with is_arrangement = yes",yes,sure,,review_queue
+Johannes Brahms,"16 Waltzes, Op. 39",1,use_work_gid,06780369-eaa0-39cb-84ad-fe51fe2e3153,"16 Walzer, op. 39",,,sure,solo piano (two hands) version,review_queue
+Johannes Brahms,Sonata No. 1,1,use_work_gid,,,"Brahms: Piano Sonata no. 1 in C major, op. 1 (whole work)",,sure,,review_queue
+Joseph Haydn,Andante w/Var.,1,use_work_gid,,,"Haydn: Andante con variazioni in F minor, Hob. XVII:6",,sure,,review_queue
+Leoš Janáček,"In the Mists, I. Andante  ",1,use_work_gid,44074e9a-a883-3bf8-b295-3e38bcfede51,V mlhách: I. Andante - Poco mosso,,,sure,,review_queue
+Leoš Janáček,"Piano Sonata 1. X. 1905 ""From the Street""",1,use_work_gid,1768b942-731e-4c70-8ea7-8ce8ab47c3b3,Sonata 1. X. 1905,,,sure,,review_queue
+Leoš Janáček,"Sonata 1.x.1905 ""On the Streets""",1,use_work_gid,1768b942-731e-4c70-8ea7-8ce8ab47c3b3,Sonata 1. X. 1905,,,sure,,review_queue
+Ludwig van Beethoven,"Sonata No. 11 in E-flat Major, Op. 22 (Complete)",1,use_work_gid,94bc3c50-ea92-421f-b9a7-c9bc2b0b4695,"Sonata for Piano no. 11 in B-flat major, op. 22",,,sure,label says E-flat major; op. 22 is in B-flat major,review_queue
+Mily Balakirev,"In the Garden, Etude-Idyll",1,use_work_gid,,,"Balakirev: Au jardin (In the Garden), etude-idylle",,sure,,review_queue
+Mily Balakirev,Islamei,1,use_work_gid,e4118c63-cf29-3487-a94b-b7d9962e0fc9,"“Islamey, Oriental Fantasy”, op. 18",,,sure,,review_queue
+Mily Balakirev,Islamey,1,use_work_gid,e4118c63-cf29-3487-a94b-b7d9962e0fc9,"“Islamey, Oriental Fantasy”, op. 18",,,sure,the current pick is the Lyapunov orchestration,review_queue
+Mily Balakirev,"Oriental Fantasy ""Islamey""",1,use_work_gid,e4118c63-cf29-3487-a94b-b7d9962e0fc9,"“Islamey, Oriental Fantasy”, op. 18",,,sure,,review_queue
+Niccolò Paganini / Franz Liszt,Etude No. 6 in A Minor,1,use_work_gid,,,"Liszt: Grandes etudes de Paganini, S. 141: No. 6 in A minor",,sure,,review_queue
+Nikolai Medtner,"Fairy Tales Op. 51 No. 1, 2 and No. 3",1,use_work_gid,075c6100-af0d-41dd-8a43-f3358c1322fa,"6 Fairy Tales, op. 51",,,partial,nos. 1 to 3 only; matched to the whole set,review_queue
+Nikolai Medtner,Two Fairy Tales,1,leave_unmatched,,,,,,several sets of two Fairy Tales exist,review_queue
+Orlando Gibbons,Pavan,1,leave_unmatched,,,,,,several Pavans exist,review_queue
+Percy Grainger,Ramble on the Last Love - Duet,1,use_work_gid,,,Grainger: Ramble on Love (Ramble on the Last Love-Duet in Strauss's Der Rosenkavalier),,sure,,review_queue
+Pyotr Ilyich Tchaikovsky,Meditation,1,use_work_gid,a2be6d49-40b7-4449-99ef-5e6f2af35d77,"18 Pieces, op. 72: V. Méditation",,,sure,"the solo piano Meditation, op. 72 no. 5",review_queue
+Pyotr Ilyich Tchaikovsky / Mikhail Pletnev,"Andante Maestoso from ""Nutcracker Suite""",1,use_work_gid,3d35ba21-7e21-4fbf-ba63-8446686bb02f,Klaviersuite aus “Nussknacker” (Pletnev),,,partial,one movement of Pletnev's suite; matched to the whole suite,review_queue
+Pyotr Ilyich Tchaikovsky / Mikhail Pletnev,"Intermezzo from ""Nutcracker Suite""",1,use_work_gid,3d35ba21-7e21-4fbf-ba63-8446686bb02f,Klaviersuite aus “Nussknacker” (Pletnev),,,partial,one movement of Pletnev's suite; matched to the whole suite,review_queue
+Pyotr Ilyich Tchaikovsky / Mikhail Pletnev,"March from ""Nutcracker Suite",1,use_work_gid,3d35ba21-7e21-4fbf-ba63-8446686bb02f,Klaviersuite aus “Nussknacker” (Pletnev),,,partial,one movement of Pletnev's suite; matched to the whole suite,review_queue
+Pyotr Ilyich Tchaikovsky / Mikhail Pletnev,Nutcracker Suite,1,use_work_gid,3d35ba21-7e21-4fbf-ba63-8446686bb02f,Klaviersuite aus “Nussknacker” (Pletnev),,,sure,,review_queue
+Richard Wagner / Franz Liszt,IsoldasLiebestod,1,use_work_gid,17b7c39d-a40f-3f11-9657-3e5e1fdb6896,"Isoldens Liebestod, S. 447",,,sure,,review_queue
+Robert Schumann / Franz Liszt,Widmung,1,use_work_gid,,,"Liszt: Liebeslied (Widmung), S. 566, after Schumann. If there is not exactly one, keep the current match (82efe4de, the song) with is_arrangement = yes",yes,sure,,review_queue
+Sergei Rachmaninoff,Etudes-Tableaux,1,leave_unmatched,,,,,,op. 33 or op. 39 not stated,review_queue
+Sergei Rachmaninoff,"Humoresque Op. 10, No. 5",1,use_work_gid,c90f6019-76ff-4304-b5cc-295aa0eecf70,"Morceaux de salon, op. 10: No. 5. Humoresque in G major",,,version,version not stated; MB's unknown-revision entry,review_queue
+Sergei Rachmaninoff,Lilac,1,use_work_gid,1a707ccd-1138-3df8-b2a3-30e23746824a,"12 Romances, op. 21: no. 5 Lilacs",,,sure,the composer's own solo piano version,review_queue
+Sergei Rachmaninoff,Moments Musicaux,1,use_work_gid,ec96faf2-f16a-4741-a132-d21e82938cc7,"6 moments musicaux, op. 16",,,sure,,review_queue
+Sergei Rachmaninoff,"Polka de ""W.R.""",1,use_work_gid,066d503d-7607-411c-ba8e-d4c18f8232ec,"Polka de W.R., TN ii/18",,,sure,,review_queue
+Sergei Rachmaninoff,Polka de W. R.,1,use_work_gid,066d503d-7607-411c-ba8e-d4c18f8232ec,"Polka de W.R., TN ii/18",,,sure,,review_queue
+Sergei Rachmaninoff,Polka de W.R.,1,use_work_gid,066d503d-7607-411c-ba8e-d4c18f8232ec,"Polka de W.R., TN ii/18",,,sure,,review_queue
+Sergei Rachmaninoff,Sonata No. 2 in B-flat Minor,1,use_work_gid,8d16c7ff-0db4-4512-8fa2-cb63a5dda29f,"Piano Sonata no. 2 in B-flat minor, op. 36",,,version,version not stated; MB's unknown-revision entry,review_queue
+Sergei Rachmaninoff / György Cziffra,Flight of B.B.,1,use_work_gid,4b7bf903-0ff4-4459-82a7-1ba64fd982d6,Flight of the Bumblebee,,,sure,,review_queue
+Sergei Rachmaninoff / Vyacheslav Gryaznov,Italian Polka,1,use_work_gid,d508a290-4aee-4240-b8ca-309fe408c02f,"Polka italienne in E-flat major, TN ii/21",,yes,sure,Gryaznov's arrangement is not in MB; matched to the original; is_arrangement = yes,review_queue
+Wolfgang Amadeus Mozart,Fantasy in C Min,1,use_work_gid,95557a03-c668-3619-ab8f-74a141f277dc,"Fantasia no. 4 in C minor, K. 475",,,assumed,assumed to be K. 475; K. 396 is also a Fantasy in C minor,review_queue
+Wolfgang Amadeus Mozart,Sonata in F,1,leave_unmatched,,,,,,several F major sonatas,review_queue
+Wolfgang Amadeus Mozart,"Sonata in F Major, K533/K494",1,use_work_gid,,,"the parent work of 6d4a3e06-4cc3-35a3-abda-ca23bf18b543 (Sonata for Piano no. 15 in F major, K. 533: I. Allegro)",,sure,,review_queue
+Franz Schubert,Sonata in A D962,,use_work_gid,c782e7e9-23c8-49e0-a5c9-9eed3696bdb8,"Sonata for Piano no. 20 in A major, D. 959",,,pattern,catalogue number in the label looks auto-incremented in the source; the A major sonata is D. 959,auto_accepted_now
+Franz Schubert,"Sonata in A Minor, D. 846",,use_work_gid,12b2dd39-728e-4b19-b206-dab05d4c421d,"Sonata for Piano no. 16 in A minor, op. 42, D. 845",,,pattern,catalogue number in the label looks auto-incremented in the source; the A minor sonata is D. 845,auto_accepted_now
+Franz Schubert,"Sonata in A Minor, D. 847",,use_work_gid,12b2dd39-728e-4b19-b206-dab05d4c421d,"Sonata for Piano no. 16 in A minor, op. 42, D. 845",,,pattern,catalogue number in the label looks auto-incremented in the source; the A minor sonata is D. 845,auto_accepted_now
+Franz Schubert,"Sonata in A Minor, D. 848",,use_work_gid,12b2dd39-728e-4b19-b206-dab05d4c421d,"Sonata for Piano no. 16 in A minor, op. 42, D. 845",,,pattern,catalogue number in the label looks auto-incremented in the source; the A minor sonata is D. 845,auto_accepted_now
+Franz Schubert,Sonata in B-flat Major D. 962,,use_work_gid,9b2804ae-3991-4ad0-bbee-98d235c8a185,"Sonata for Piano no. 21 in B-flat major, D. 960",,,pattern,catalogue number in the label looks auto-incremented in the source; the B-flat major sonata is D. 960,auto_accepted_now
+Franz Schubert,"Sonata in B-flat Major, D. 962",,use_work_gid,9b2804ae-3991-4ad0-bbee-98d235c8a185,"Sonata for Piano no. 21 in B-flat major, D. 960",,,pattern,catalogue number in the label looks auto-incremented in the source; the B-flat major sonata is D. 960,auto_accepted_now
+Franz Schubert,Sonata in B-flat Major D. 963,,use_work_gid,9b2804ae-3991-4ad0-bbee-98d235c8a185,"Sonata for Piano no. 21 in B-flat major, D. 960",,,pattern,catalogue number in the label looks auto-incremented in the source; the B-flat major sonata is D. 960,auto_accepted_now
+Franz Schubert,"Sonata in B-flat Major, D. 963",,use_work_gid,9b2804ae-3991-4ad0-bbee-98d235c8a185,"Sonata for Piano no. 21 in B-flat major, D. 960",,,pattern,catalogue number in the label looks auto-incremented in the source; the B-flat major sonata is D. 960,auto_accepted_now
+Franz Schubert,"Sonata in C Major, D841",,use_work_gid,,,"Schubert: Sonata for Piano no. 15 in C major, D. 840 ""Reliquie"" (whole work)",,pattern,catalogue number in the label looks auto-incremented in the source; the C major sonata is D. 840,auto_accepted_now
+Franz Schubert,"Sonata in C Major, D842",,use_work_gid,,,"Schubert: Sonata for Piano no. 15 in C major, D. 840 ""Reliquie"" (whole work)",,pattern,catalogue number in the label looks auto-incremented in the source; the C major sonata is D. 840,auto_accepted_now
+Franz Schubert,"Sonata in C Major, D843",,use_work_gid,,,"Schubert: Sonata for Piano no. 15 in C major, D. 840 ""Reliquie"" (whole work)",,pattern,catalogue number in the label looks auto-incremented in the source; the C major sonata is D. 840,auto_accepted_now
+Franz Schubert,"Sonata in G Major, D. 896",,use_work_gid,d0b81cac-8367-45bc-bccf-c2b7d3a42de2,"Sonata for Piano no. 18 in G major, op. 78, D. 894",,,pattern,catalogue number in the label looks auto-incremented in the source; the G major sonata is D. 894,auto_accepted_now
+Wolfgang Amadeus Mozart,"Nine variations on a minuet by Duport, K537",,use_work_gid,,,"Mozart: 9 Variations in D major on a Minuet by Duport, K. 573",,sure,label says K537 (a piano concerto); the Duport Variations are K. 573,auto_accepted_now
+Sergei Rachmaninoff,"Sonata No. 2 in B-flat Minor, Op. 36",,use_work_gid,8d16c7ff-0db4-4512-8fa2-cb63a5dda29f,"Piano Sonata no. 2 in B-flat minor, op. 36",,,version,version not stated; MB's unknown-revision entry (currently auto-matched to the 1931 revision),auto_accepted_now
+Pyotr Ilyich Tchaikovsky,Russian Scherzo Op. 1,,use_work_gid,,,"Tchaikovsky: 2 Pieces, op. 1: No. 1 Scherzo a la russe. If there is not exactly one, keep the current match (the set 2 Pieces, op. 1)",,sure,,auto_accepted_now

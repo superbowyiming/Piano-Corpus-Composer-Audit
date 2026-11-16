@@ -96,3 +96,53 @@
 - README.md：加 validation/，"平时只需要打开的文件"里的验收样本换成验收报告。
 
 第五轮全部完成。没有进入 IMSLP 或 GiantMIDI。
+
+---
+
+# 第六轮：MAESTRO 作品层收尾（2026-11-16）
+
+## A. 开工核对：完成（2026-11-16）
+- stage2_title_parser.py 42407153，stage2_work_alignment.py be1b9482；单元测试 99/99、15/15。
+
+## B. 备份：完成（2026-11-16）
+- archive/stage2_r5/：15 个文件（三个阶段 2 脚本、CLAUDE.md、work_overrides.csv、out/stage2_work/ 的 10 个文件），逐个 cmp 一致。
+- PREVIOUS_MAP 改成 archive/stage2_r5/work_map_maestro.csv（同时改了开头说明和比较那一段的注释）。摘要里写"第四轮"的文字留到 F 前和摘要一起改。
+
+## C. 体裁检查补词表后启用：完成（2026-11-16）
+- stage2_title_parser.py：体裁检查改用 contained_genres（体裁词按"包含"比较，补 vals→waltz、konzert→concerto）。原来的整词词表 GENRES 不变，key_genre 仍用它。新增单元测试 9 条，解析函数 108/108 通过。
+- stage2_work_alignment.py：GENRE_CHECK_ENABLED = True，去掉 25 个的上限；摘要 1.1 节改写。
+- 预计：上一轮 21 个命中里 7 个词表误报消失；Tchaikovsky "Russian Scherzo Op. 1"（配到名字里没有体裁词的 "2 Pieces, op. 1"）这两处修改消不掉，但它在 D 的 override 里，会改由人工决定。
+
+## D. 写入 override：在检查阶段停下（2026-11-16），等用户决定
+- 只跑了检查模式，没有写任何项目文件：overrides/work_overrides.csv 没动（SHA-256 前 16 位 1f40d487a544b8f4），work_overrides_proposed_maestro.csv 仍在 overrides/。
+- 177 行里可以照规则写入的 169 行（use_work_gid 146、reject 23）；按规则不写入的 3 行（查找找到多个、没有备用做法：第 95、100、123 行）。
+- 停下的 5 行：第 131 行 Janáček 'In the Mists, I. Andante  '（MAESTRO 标题末尾有两个空格，脚本读 override 时会去掉首尾空格，写进去也对不上）；第 145 到 148 行 Pletnev 的 4 行（gid 3d35ba21 在 MB 里的名字是 'Klaviersuite aus “Nussknacker”'，备注 'for piano, Pletnev'，target_work_name 多了 " (Pletnev)"）。
+- Balakirev 第 135 行：Claude 一开始写的查找条件太宽（"jardin、garden、idyl 任一"，把民歌 "I went into the garden" 也算进来），改成指示里的两样都要有（garden 或 jardin，加上 idyl），找到 1 个：3c8d52a7 "Etude-Idyll in D-flat major, "In the Garden""。
+- 检查日志在 Claude 临时目录 override_import_check.csv。
+
+## D（续）：在第 1 条决定的前置检查停下（2026-11-16）
+- 用户决定：Janáček 选 (a) 去首尾空格匹配；Pletnev 4 行写入；加可选列 is_arrangement；3 行用 1994b141、07bd01cc、304d28bc；Balakirev 用 3c8d52a7。
+- 前置检查：856 个组合去掉首尾空格后只剩 854 个，有 2 对撞在一起（Bach "Prelude and Fugue in E Major, WTC I, BWV 854" 和末尾带两个空格的同名标题；Beethoven "Thirty-Two Variations in C minor, WoO 80" 和末尾带四个空格的同名标题）。按用户要求停下。仍然没有写任何项目文件。
+
+## D. 写入 override：完成（2026-11-16）
+- 用户决定 (a)：匹配 override 时两边都去掉首尾空格（加 NFC）再比，对上几个组合就作用于几个；日志新增 n_combos 列。脚本加 override_key 和 5 条单元测试（override_key_tests）。MAESTRO 有 2 对标题只差末尾空格（Bach BWV 854、Beethoven WoO 80），按同一个标题处理。
+- overrides/work_overrides.csv：加可选列 is_arrangement（原有 11 行每行只多一个空值，逐行核对为"原内容 + 逗号"），追加 177 行：use_work_gid 154、reject 23（leave_unmatched）。note = "[confidence] note"。
+- 31 行查找：28 行恰好找到 1 个；3 行找到多个，按用户指定写入 1994b141、07bd01cc、304d28bc；Pletnev 4 行按用户确认写入 3d35ba21。逐行记录在 out/stage2_work/override_import_maestro.csv。
+- work_overrides_proposed_maestro.csv 已用 mv 移到 archive/stage2_r5/。
+
+## E. 创作年份统计：代码完成（2026-11-16），数字在 F 的摘要 1.3 节
+- 所配作品的 composer 关系上有没有 begin_date_year 或 end_date_year；作品没有、上级作品有的另计；按 match_method 分列。只统计，不改结果，不加输出列。
+
+## F. 重跑：完成（2026-11-16）
+- 正式重跑：自动接受 667 个组合（1,033 行），人工决定 188 个（242 行：use_work_gid 165、reject 23），需要核对 1 个（1 行）。work_overrides_log.csv 188 条全部 applied，n_combos 都是 1。
+- 留在核对里的 1 个：Brahms "Intermezzos Op. 119" → "Klavierstücke, op. 119"。体裁检查改成"包含"之后，标题里的 intermezzos 才读得出 intermezzo，作品名里没有，所以被拦下（第五轮它是自动接受）。没有改规则。
+- 体裁检查：范围内命中 1 个（上面这个）；另 15 个的自动结果会命中，已由 override 决定。
+- 修了一处检查口径："自动接受的改编行，改编者不在关系里"原来把人工决定的行也算进去（第一次重跑显示 6 个），改成只看自动接受，现在是 0。七项必须为 0 的检查都是 0。
+- 3 个人工决定的作品上没有 composer_main 的关系（Faust Waltz、Soirées de Vienne No. 6、Paganini Etude No. 6，作品的 composer 都是 Liszt），摘要 1.2 节单独列出。
+- 新指纹：stage2_title_parser.py ceae626c，stage2_work_alignment.py db3d7dbf；测试 108、15、5。
+
+## G. 文档：完成（2026-11-16）
+- CLAUDE.md：第 4 节（work_overrides.csv 188 条和可选列 is_arrangement、archive/stage2_r5/、override_import_maestro.csv、PREVIOUS_MAP）；第 10 节第 8 条（列说明、去首尾空格匹配、2 对只差末尾空格的标题）、第 19 到 20 条（用户已确认 2026-11-16）、"MAESTRO 作品层到此收尾，不再加规则"、留到以后的两件事、"第六次运行（现行）"，第五次运行压缩；第 11 节。新指纹 ceae626c、db3d7dbf。
+- README.md：现状一句、清单里的说明。
+
+第六轮全部完成。MAESTRO 作品层收尾。没有进入 IMSLP 或 GiantMIDI。

@@ -1,6 +1,8 @@
 # 项目目录说明
 
-博士论文钢琴曲目语料库：把 IMSLP、MAESTRO、GiantMIDI 三个来源表对齐到本地 MusicBrainz 数据库。规则、进度和数字都在 CLAUDE.md（写给 Claude 的交接文件）。这份说明 2026-11-14 整理文件夹后写成，2026-11-15 更新。
+博士论文钢琴曲目语料库：把 IMSLP、MAESTRO、GiantMIDI 三个来源表对齐到本地 MusicBrainz 数据库。规则、进度和数字都在 CLAUDE.md（写给 Claude 的交接文件）。这份说明 2026-11-14 整理文件夹后写成，2026-11-15、2026-11-16 更新。
+
+**现状（2026-11-16）**：MAESTRO 的作品层已经收尾，不再加规则；IMSLP 和 GiantMIDI 的作品层还没有开始。
 
 ## 每个文件夹是什么
 
@@ -29,14 +31,14 @@
 | 文件 | 用来做什么 |
 |---|---|
 | out/stage2_work/stage2_maestro_summary.md | 阶段 2 每次运行的摘要，先看这个。 |
-| out/stage2_work/work_review_queue_maestro.csv | 需要你核对的组合，按行数从多到少排。 |
+| out/stage2_work/work_review_queue_maestro.csv | 需要你核对的组合，按行数从多到少排（第六次运行后只剩 1 个）。 |
 | out/stage2_work/acceptance_report_maestro.md | 第四次运行的准确率报告（按你的验收判断算的）。 |
-| overrides/work_overrides.csv | 你对作品层的决定写在这里。 |
+| overrides/work_overrides.csv | 你对作品层的决定写在这里（现在 188 条；可选列 is_arrangement 写 yes 就记为改编）。 |
 
 这张清单会随阶段变化，换阶段时一起更新。
 
 ## 注意
 
-- out/ 里的文件每次运行都会被覆盖。out/stage2_work/work_acceptance_sample_maestro.csv 是每轮新抽的样本，第五轮这一份不需要填；以后要填新的样本时，填好后放进 validation/，不要留在 out/。
+- out/ 里的文件每次运行都会被覆盖。out/stage2_work/work_acceptance_sample_maestro.csv 是每轮新抽的样本，第五、第六轮的这一份都不需要填；以后要填新的样本时，填好后放进 validation/，不要留在 out/。
 - 你的决定要写进 overrides/ 里的文件，不要写在 out/ 的核对队列里。
 - 用 Excel 编辑 overrides/ 或 validation/ 里的文件后，要另存为"CSV UTF-8（逗号分隔）"，否则脚本读不了。

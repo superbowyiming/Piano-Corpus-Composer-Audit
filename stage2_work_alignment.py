@@ -1,7 +1,7 @@
 """Stage 2: work-level alignment, MAESTRO only (decisions recorded in CLAUDE.md section 10).
 
 Reads: raw/maestro-v3.0.0.csv, out/stage1_composer/maestro_composer_review.csv, out/stage1_composer/maestro_composite_roles.csv (stage 1 results),
-overrides/work_overrides.csv (read only), archive/stage2_r4/work_map_maestro.csv (previous run, for the before/after table)
+overrides/work_overrides.csv (read only), archive/stage2_r5/work_map_maestro.csv (previous run, for the before/after table)
 and the local MusicBrainz database (read-only session, SELECT only).
 Writes (fixed names, out/stage2_work/): work_map_maestro.csv, maestro_aligned.csv, work_candidates_maestro.csv,
 work_review_queue_maestro.csv, work_overrides_log.csv, work_acceptance_sample_maestro.csv, stage2_maestro_summary.md.
@@ -25,14 +25,14 @@ from rapidfuzz import fuzz, process
 
 from stage1_composer_alignment import DB_CONFIG, normalize
 from stage2_title_parser import (NUMBER_MARK, ORDINAL_LISTING, ROMAN_LISTING, Parsed, catalogs_conflict, contradiction, exact_ok,
-                                 foreign_catalogs, genre_check, keys_conflict, keys_enharmonic, keys_equal, norm_title, number_check,
+                                 contained_genres, foreign_catalogs, genre_check, keys_conflict, keys_enharmonic, keys_equal, norm_title, number_check,
                                  numbers_of, parse_key, parse_title, run_tests, scope_for, surnames)
 
 BASE_DIR = Path(__file__).resolve().parent
 RAW_DIR, OUT_DIR = BASE_DIR / "raw", BASE_DIR / "out" / "stage2_work"
 STAGE1_DIR = BASE_DIR / "out" / "stage1_composer"  # stage 1 results (read only)
 OVERRIDES_PATH = BASE_DIR / "overrides" / "work_overrides.csv"
-PREVIOUS_MAP = BASE_DIR / "archive" / "stage2_r4" / "work_map_maestro.csv"  # fourth run, before the 2026-11-15 revision
+PREVIOUS_MAP = BASE_DIR / "archive" / "stage2_r5" / "work_map_maestro.csv"  # fifth run, before the 2026-11-16 revision
 SCRIPTS = [BASE_DIR / "stage2_title_parser.py", BASE_DIR / "stage2_work_alignment.py"]
 FUZZY_MIN, FUZZY_GAP = 90, 8  # kept by the user for now
 SEED = 2026111404  # new draw for the fourth run (date + run number)
@@ -50,6 +50,8 @@ ARRANGER_PRESENT = {"yes", "yes_on_parent"}
 # first candidate count as the same work (duplicates / other versions), not as the "second place". Set False to switch off.
 SAME_CATALOG_IS_SAME_WORK = True
 OVERRIDE_COLUMNS = ["source", "canonical_composer", "canonical_title", "decision", "mb_work_gid", "note"]
+# optional column (user 2026-11-16): is_arrangement = yes makes the result is_arrangement = yes; empty = the usual rules
+OPTIONAL_OVERRIDE_COLUMNS = ["is_arrangement"]
 # a comment that only says "for piano" / "piano solo" / "original ..." describes the piano original, not an arrangement
 PIANO_COMMENT = re.compile(r"^(?:for (?:solo )?piano(?: solo)?|piano solo|original(?: piano)?(?: solo)? version|original)$", re.IGNORECASE)
 ARRANGEMENT_COMMENT = re.compile(r"arr|orch|transcri|\bfor\b|catch|version|reduction", re.IGNORECASE)
@@ -60,15 +62,15 @@ TITLE_ARRANGED = re.compile(r"\barr\b|\barranged\b|\barrangement\b|\btranscripti
 # only counted and listed (no effect on results): "edition" / "version" (user's list)
 TITLE_EDITION = re.compile(r"\bedition\b|\bversion\b")
 # user rule 2026-11-15 (E.1): for exact catalogue matches, a genre read in the title must also be in the matched work's name or
-# in its parent work's name; a mismatch is not auto-accepted (review_reason = source_label_conflict). If more than
-# GENRE_CHECK_MAX_HITS combinations are hit, the genre word list probably has gaps: the rule then stays off and the hits are only listed.
-# Switched off 2026-11-15: the trial run made when the rule was added (before the user's overrides were written) hit 26
-# combinations, more than GENRE_CHECK_MAX_HITS, and 11 of them are gaps in the genre word list (Vals, Konzert, Etüden,
-# Konzertetüden, Fantasiestücke). The user's instruction for that case: keep the rule off and only list the hits.
-GENRE_CHECK_ENABLED = False
-GENRE_CHECK_MAX_HITS = 25
+# in its parent work's name; a mismatch is not auto-accepted (review_reason = source_label_conflict).
+# 2026-11-15 it stayed off (26 hits, several of them gaps in the genre word list). 2026-11-16 (user): genre words are compared
+# as contained strings and vals / konzert are added (stage2_title_parser.genre_check, contained_genres); the rule is switched
+# on with no cap on the number of hits.
+GENRE_CHECK_ENABLED = True
 GENRE_CHECK_METHODS = {"exact_catalog", "exact_catalog_dedup"}
 # user request 2026-11-15 (E.3, only counted): titles written as "a movement from a whole work"
+# one-off log of the 2026-11-16 import of the user's review decisions (written by Claude's import step, read here for the summary)
+OVERRIDE_IMPORT_LOG = BASE_DIR / "out" / "stage2_work" / "override_import_maestro.csv"
 FROM_TITLE = re.compile(r"\bfrom\b")
 
 # ---- collection name -> catalogue (user decision: tiny table, max 10 entries, every entry listed in the summary)
@@ -231,6 +233,22 @@ def fetch_pool(person_gids: list[str], extra_work_gids: list[str]) -> dict[str, 
         if work_id in works:
             works[work_id]["parent"], works[work_id]["link_order"] = whole, order
     return {"link_ids": link_ids, "person_works": person_works, "works": works, "orchestrator_only": orchestrator_only}
+
+
+def fetch_composer_years(work_ids: list[int], composer_link: int) -> set[int]:
+    """User request 2026-11-16 (E, only counted): works that carry a composer relation with a begin or end year."""
+    if not work_ids:
+        return set()
+    connection = psycopg2.connect(**DB_CONFIG)
+    connection.set_session(readonly=True)
+    try:
+        with connection.cursor() as cur:
+            cur.execute("""SELECT DISTINCT law.entity1 FROM musicbrainz.l_artist_work law JOIN musicbrainz.link l ON l.id = law.link
+                           WHERE l.link_type = %s AND law.entity1 = ANY(%s)
+                             AND (l.begin_date_year IS NOT NULL OR l.end_date_year IS NOT NULL)""", (composer_link, work_ids))
+            return {int(r[0]) for r in cur.fetchall()}
+    finally:
+        connection.close()
 
 
 # ============================================================================ matching
@@ -549,10 +567,28 @@ def read_overrides() -> list[dict[str, str]]:
         raise SystemExit(f"{OVERRIDES_PATH} 缺少列 {missing}")
     rows = []
     for index, record in enumerate(frame.to_dict("records")):
-        record = {c: unicodedata.normalize("NFC", str(record[c]).strip()) for c in OVERRIDE_COLUMNS}
+        record = {c: unicodedata.normalize("NFC", str(record[c]).strip()) if c in frame.columns else ""
+                  for c in OVERRIDE_COLUMNS + OPTIONAL_OVERRIDE_COLUMNS}
         if any(record.values()):
-            rows.append({**record, "row_no": str(index + 2), "status": "pending", "reason": ""})
+            rows.append({**record, "row_no": str(index + 2), "n_combos": "0", "status": "pending", "reason": ""})
     return rows
+
+
+def override_key(composer: object, title: object) -> tuple[str, str]:
+    """User decision 2026-11-16: overrides are matched with leading and trailing spaces removed on both sides (inner spaces are
+    kept) and in NFC form. Two pairs of MAESTRO titles differ only by trailing spaces (Bach BWV 854, Beethoven WoO 80); they are
+    the same title, and one override applies to every combo with the same key."""
+    return unicodedata.normalize("NFC", str(composer).strip()), unicodedata.normalize("NFC", str(title).strip())
+
+
+def override_key_tests() -> list[tuple[str, bool]]:
+    return [
+        ("末尾空格去掉后相同（Janáček）", override_key("Leoš Janáček", "In the Mists, I. Andante  ") == override_key("Leoš Janáček", "In the Mists, I. Andante")),
+        ("开头空格也去掉", override_key(" Franz Liszt", " Widmung") == override_key("Franz Liszt", "Widmung")),
+        ("中间的两个空格不合并", override_key("X", "Sonata in C  Minor") != override_key("X", "Sonata in C Minor")),
+        ("composer 两边也去空格", override_key("Franz Schubert ", "Erlkoenig") == override_key("Franz Schubert", "Erlkoenig")),
+        ("NFC：分解写法的 é 和合成写法相同", override_key("Frédéric Chopin", "x") == override_key("Frédéric Chopin", "x")),
+    ]
 
 
 def md_table(columns: list[str], rows: list[list[object]]) -> list[str]:
@@ -578,6 +614,11 @@ def main() -> None:
     print(f"Collection rule tests: {len(rule_tests) - len(rule_failed)}/{len(rule_tests)} passed")
     if rule_failed:
         raise SystemExit("合集规则自检没有全部通过，停止：" + "；".join(rule_failed))
+    key_tests = override_key_tests()
+    key_failed = [name for name, ok in key_tests if not ok]
+    print(f"Override key tests: {len(key_tests) - len(key_failed)}/{len(key_tests)} passed")
+    if key_failed:
+        raise SystemExit("override 键的单元测试没有全部通过，停止：" + "；".join(key_failed))
     if not PREVIOUS_MAP.exists():  # user rule 2026-11-15: never skip the before/after comparison silently
         raise SystemExit(f"找不到上一轮的结果 {PREVIOUS_MAP}，停止。请先确认备份位置，再改脚本开头的 PREVIOUS_MAP。")
 
@@ -707,39 +748,49 @@ def main() -> None:
 
     # ---- overrides (priority over automatic rules)
     index = {(r["canonical_composer"], r["canonical_title"]): r for r in results}
-    seen = Counter((o["canonical_composer"], o["canonical_title"]) for o in overrides)
+    # overrides are matched by override_key (no leading / trailing spaces, NFC); one key may cover several combos (user 2026-11-16)
+    override_index: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for r in results:
+        override_index[override_key(r["canonical_composer"], r["canonical_title"])].append(r)
+    shared_keys = {k: v for k, v in override_index.items() if len(v) > 1}
+    seen = Counter(override_key(o["canonical_composer"], o["canonical_title"]) for o in overrides)
     for row in results:
         row["auto_method"], row["auto_mb_work_gid"] = row["match_method"], works[row["_pick"]]["gid"] if row["_pick"] else ""
-        row["override_decision"], row["override_note"] = "", ""
+        row["override_decision"], row["override_note"], row["_override_is_arrangement"] = "", "", ""
     for o in overrides:
-        key = (o["canonical_composer"], o["canonical_title"])
+        key = override_key(o["canonical_composer"], o["canonical_title"])
         decision = o["decision"].casefold()
-        target = index.get(key)
+        targets = override_index.get(key, [])
+        o["n_combos"] = str(len(targets))
         if o["source"].casefold() != "maestro":
             o.update(status="not_applied", reason="目前只处理 source = MAESTRO")
         elif decision not in {"accept", "reject", "use_work_gid"}:
             o.update(status="not_applied", reason=f"decision 无法识别：{o['decision']!r}")
+        elif o["is_arrangement"] not in {"", "yes"}:
+            o.update(status="not_applied", reason=f"is_arrangement 只能是 yes 或空：{o['is_arrangement']!r}")
         elif seen[key] > 1:
             o.update(status="not_applied", reason="同一组合有多条记录，全部不应用")
-        elif target is None:
-            o.update(status="not_applied", reason="找不到这个 canonical_composer 加 canonical_title 的组合")
-        elif decision == "accept" and not target["auto_mb_work_gid"]:
+        elif not targets:
+            o.update(status="not_applied", reason="找不到这个 canonical_composer 加 canonical_title 的组合（已去掉首尾空格再比）")
+        elif decision == "accept" and not all(t["auto_mb_work_gid"] for t in targets):
             o.update(status="not_applied", reason="自动结果没有选出作品，accept 无对象；请用 use_work_gid")
-        elif decision == "accept" and o["mb_work_gid"] and o["mb_work_gid"] != target["auto_mb_work_gid"]:
+        elif decision == "accept" and o["mb_work_gid"] and any(o["mb_work_gid"] != t["auto_mb_work_gid"] for t in targets):
             o.update(status="not_applied", reason="mb_work_gid 与当前自动结果不一致，未应用")
         elif decision == "use_work_gid" and o["mb_work_gid"] not in by_gid:
             o.update(status="not_applied", reason="MB 里找不到这个作品 gid")
         else:
-            if decision == "reject":
-                target["_pick"] = None
-            elif decision == "use_work_gid":
-                target["_pick"] = by_gid[o["mb_work_gid"]]
-            target.update(match_method=f"override_{decision}", override_decision=decision, override_note=o["note"], _flags=[])
+            for target in targets:
+                if decision == "reject":
+                    target["_pick"] = None
+                elif decision == "use_work_gid":
+                    target["_pick"] = by_gid[o["mb_work_gid"]]
+                target.update(match_method=f"override_{decision}", override_decision=decision, override_note=o["note"], _flags=[],
+                              _override_is_arrangement=o["is_arrangement"])
             o.update(status="applied")
-    write_csv(OUT_DIR / "work_overrides_log.csv", overrides, ["row_no"] + OVERRIDE_COLUMNS + ["status", "reason"])
+    write_csv(OUT_DIR / "work_overrides_log.csv", overrides,
+              ["row_no"] + OVERRIDE_COLUMNS + OPTIONAL_OVERRIDE_COLUMNS + ["n_combos", "status", "reason"])
 
-    # ---- genre check (user rule 2026-11-15, E.1): computed for every exact-catalogue match first, so that the number of hits
-    # decides whether the rule is applied (more than GENRE_CHECK_MAX_HITS hits: the rule stays off and the hits are only listed)
+    # ---- genre check (user rule 2026-11-15, E.1; contained genre words and no cap since 2026-11-16)
     genre_info: dict[tuple[str, str], tuple[set, set]] = {}
     genre_hits_overridden = []  # the automatic result would be hit, but the combination is decided by an override
     for row in results:
@@ -755,9 +806,9 @@ def main() -> None:
             names = [works[row["_pick"]]["name"]] + ([works[chain[0]]["name"]] if chain else [])
             row["genre_check"] = genre_check(row["_source"], names)
             genre_info[(row["canonical_composer"], row["canonical_title"])] = (
-                set(row["_source"].genres), set().union(*(parse_title(n).genres for n in names)))
+                contained_genres(row["_source"].text), set().union(*(contained_genres(n) for n in names)))
     genre_hits = [r for r in results if r["genre_check"] == "mismatch"]
-    genre_rule_on = GENRE_CHECK_ENABLED and len(genre_hits) <= GENRE_CHECK_MAX_HITS
+    genre_rule_on = GENRE_CHECK_ENABLED  # no cap on the number of hits (user 2026-11-16)
     print("genre check:", dict(Counter(r["genre_check"] for r in results if r["genre_check"])), "| rule on:", genre_rule_on)
 
     # ---- finish rows: work fields, granularity, flags, checks, suggestions
@@ -798,6 +849,9 @@ def main() -> None:
                 is_arrangement = True  # point A: the person only arranged this work
             # user rule 2026-11-15: a use_work_gid override pointing at a work arranged by somebody other than composer_main
             if row["override_decision"] == "use_work_gid" and any(g != main_gid for g, _, _ in work["arrangers"]):
+                is_arrangement = True
+            # user rule 2026-11-16: the override itself says is_arrangement = yes
+            if row["override_decision"] and row["_override_is_arrangement"] == "yes":
                 is_arrangement = True
             if not rels and not row["override_decision"]:
                 violations.append(row)
@@ -985,7 +1039,9 @@ def main() -> None:
     orch = pool["orchestrator_only"]
     orch_affected = [r for r in unmatched if orch.get(r["composer_mb_gid"], 0) > 0]
     arrangement_rows = [r for r in results if r["row_type"] == "arrangement"]
-    accepted_arr_bad = [r for r in arrangement_rows if is_accepted(r) and r["arranger_in_work_relations"] not in ARRANGER_PRESENT]
+    # only auto-accepted rows (2026-11-16: manual decisions are not "auto-accepted"; is_accepted() also counts override rows)
+    accepted_ids = {id(r) for r in accepted}
+    accepted_arr_bad = [r for r in arrangement_rows if id(r) in accepted_ids and r["arranger_in_work_relations"] not in ARRANGER_PRESENT]
     same_catalog_changed = [r for r in results if r["match_basis"] == "fuzzy_same_catalog_dedup"]
     by_rule = Counter(r["collection_rule"] for r in results if r["match_method"] == "collection_map")
     conflicts = [r for r in results if "source_label_conflict" in r["review_reason"]]
@@ -995,7 +1051,7 @@ def main() -> None:
     still_open_titles = [norm_title(r["canonical_title"]) for r in review if not r["mb_work_gid"]]
     with_suggestion = Counter(s[0].split(" ")[0] for k, s in suggestions.items() if s[0] and k in review_keys)
 
-    # ---- before / after (previous run = archive/stage2_r4, the fourth run)
+    # ---- before / after (previous run = archive/stage2_r5, the fifth run)
     old = read_csv(PREVIOUS_MAP)  # its existence is checked at the start of main() (user rule 2026-11-15)
     compare_lines, changed, lost_accept, gid_changed = [], [], [], []
     old_index = {}
@@ -1009,7 +1065,7 @@ def main() -> None:
                  ["需要人工核对的行数", int(old.loc[old["needs_review"] == "yes", "n_rows"].astype(int).sum()), rows_of(review)]]
         for m in sorted(set(old_methods) | set(methods)):
             table.append([f"match_method = {m}", old_methods.get(m, 0), methods.get(m, 0)])
-        compare_lines = md_table(["项目", "第四轮（archive/stage2_r4）", "这一轮"], table)
+        compare_lines = md_table(["项目", "第五轮（archive/stage2_r5）", "这一轮"], table)
         for r in results:
             o = old_index[(r["canonical_composer"], r["canonical_title"])]
             was = bool(o.mb_work_gid) and o.needs_review == "no"
@@ -1081,11 +1137,53 @@ def main() -> None:
     applied_overrides = [o for o in overrides if o.get("status") == "applied"]
 
     def override_state(o: dict[str, str]) -> list[str]:
-        r = index.get((o["canonical_composer"], o["canonical_title"]))
+        hits = override_index.get(override_key(o["canonical_composer"], o["canonical_title"]), [])
+        r = hits[0] if hits else None
         if o.get("status") != "applied" or r is None:
             return ["", "", "", ""]
         return [r["is_arrangement"], r["relation_used"] or "（没有关系）", r["arranger_in_work_relations"] or "（不是改编行）",
                 r["work_other_arrangers"] or "（没有）"]
+
+    # ---- round 6 (2026-11-16): overrides import, composition years, remaining review list
+    multi_combo_overrides = [o for o in overrides if int(o["n_combos"]) > 1]
+    not_applied = [o for o in overrides if o["status"] != "applied"]
+    arrangement_required = [(o, t) for o in overrides if o["status"] == "applied" and o["is_arrangement"] == "yes"
+                            for t in override_index.get(override_key(o["canonical_composer"], o["canonical_title"]), [])]
+    arrangement_required_bad = [(o, t) for o, t in arrangement_required if t["is_arrangement"] != "yes"]
+    no_relation_overrides = [r for r in results if r["override_decision"] == "use_work_gid" and not r["relation_used"]]
+    import_rows = read_csv(OVERRIDE_IMPORT_LOG).to_dict("records") if OVERRIDE_IMPORT_LOG.exists() else None
+    import_lookups = [e for e in (import_rows or []) if e["lookup_instruction"]]
+    import_not_written = [e for e in (import_rows or []) if e["written"] != "yes"]
+    import_not_in_map = [e for e in (import_rows or []) if "在 work_map 里找到" in e["reason"]]
+
+    matched_ids = sorted({by_gid[r["mb_work_gid"]] for r in results if r["mb_work_gid"]})
+    year_ids = fetch_composer_years(sorted(set(matched_ids) | {a for w in matched_ids for a in matcher.ancestors(w)}), pool["link_ids"]["composer"])
+
+    def year_state(r: dict[str, Any]) -> str:
+        w = by_gid[r["mb_work_gid"]]
+        if w in year_ids:
+            return "work"
+        return "parent" if any(a in year_ids for a in matcher.ancestors(w)) else "none"
+
+    year_rows = []
+    matched_rows = [r for r in results if r["mb_work_gid"]]
+    for m in sorted({r["match_method"] for r in matched_rows}, key=lambda m: -sum(1 for r in matched_rows if r["match_method"] == m)):
+        group = [r for r in matched_rows if r["match_method"] == m]
+        cells = []
+        for state in ("work", "parent", "none"):
+            sub = [r for r in group if year_state(r) == state]
+            cells += [len(sub), rows_of(sub)]
+        year_rows.append([m, len(group), rows_of(group), *cells])
+    totals = [sum(row[i] for row in year_rows) for i in range(1, 9)]
+    year_rows.append(["合计", *totals])
+
+    def why_still_in_review(r: dict[str, Any]) -> str:
+        meaning = "；".join(reason_text.get(x, x) for x in r["review_reason"].split("; ") if x)
+        if r["genre_check"] == "mismatch" and "source_label_conflict" in r["review_reason"]:
+            meaning += f"。这一个是体裁检查拦下的：标题读到 {genres_of(r, 0)}，所配作品名和上级名里读到 {genres_of(r, 1)}"
+        o = old_index.get((r["canonical_composer"], r["canonical_title"]))
+        before = "第五轮也在核对" if o is not None and o.needs_review == "yes" else "第五轮不在核对，这一轮新进来"
+        return f"{meaning}（{before}；work_overrides 里没有这个组合的决定）"
 
     rach = [o for o in overrides if "Rachmaninoff's transcription" in o["note"]]
     rach_gids = sorted({o["mb_work_gid"] for o in rach})
@@ -1098,13 +1196,14 @@ def main() -> None:
                                for g in rach_gids if g in by_gid) + "。", ""] if rach else [])
 
     lines = [
-        "# 阶段 2（MAESTRO 作品层对齐）摘要：第五次运行（2026-11-15 修订）",
+        "# 阶段 2（MAESTRO 作品层对齐）摘要：第六次运行（2026-11-16，MAESTRO 作品层收尾）",
         "",
         "这次运行用的脚本：",
         "",
         *md_table(["脚本", "修改时间", "SHA-256 前 8 位"], script_info),
         "",
-        f"单元测试：解析函数 {len(tests) - len(failed)}/{len(tests)} 条通过，合集规则自检 {len(rule_tests) - len(rule_failed)}/{len(rule_tests)} 条通过。",
+        f"单元测试：解析函数 {len(tests) - len(failed)}/{len(tests)} 条通过，合集规则自检 {len(rule_tests) - len(rule_failed)}/{len(rule_tests)} 条通过，"
+        f"override 键 {len(key_tests) - len(key_failed)}/{len(key_tests)} 条通过。",
         "",
         f"生成时间：{datetime.now():%Y-%m-%d %H:%M}。由 stage2_work_alignment.py 自动生成。数据库连接是只读的。第四次运行的自动接受结果已经人工验收（见第 7 节）；这一轮的结果没有另外验收。",
         "",
@@ -1120,21 +1219,21 @@ def main() -> None:
             ["由 work_overrides 决定", len(overridden), f"{rows_of(overridden):,}"],
         ]),
         "",
-        "### 这次修改前后（和第四轮比）",
+        "### 这次修改前后（和第五轮比）",
         "",
         *compare_lines,
         "",
-        f"和第四轮相比，match_method、所配作品、是否核对或核对原因有变化的组合：{len(changed)} 个，全部列出。",
+        f"和第五轮相比，match_method、所配作品、是否核对或核对原因有变化的组合：{len(changed)} 个，全部列出。",
         "",
-        *(md_table(["composer_main", "arranger", "MAESTRO 标题", "行数", "第四轮", "这一轮", "第四轮配到的作品", "这一轮配到的作品"],
+        *(md_table(["composer_main", "arranger", "MAESTRO 标题", "行数", "第五轮", "这一轮", "第五轮配到的作品", "这一轮配到的作品"],
                    [[r["composer_main"], r["arranger"], r["canonical_title"], r["n_rows"],
                      f"{o.match_method}，核对={o.needs_review}" + (f"（{o.review_reason}）" if o.review_reason else ""),
                      f"{r['match_method']}，核对={r['needs_review']}" + (f"（{r['review_reason']}）" if r["review_reason"] else ""),
                      o.mb_work_name, r["mb_work_name"]] for r, o in changed]) if changed else ["没有。"]),
         "",
-        f"- 第四轮自动接受、这一轮不再自动接受的：{len(lost_accept)} 个"
+        f"- 第五轮自动接受、这一轮不再自动接受的：{len(lost_accept)} 个"
         + ("（" + "；".join(r["canonical_title"] for r, _ in lost_accept) + "）。" if lost_accept else "。"),
-        f"- 第四轮自动接受、这一轮所配作品变了的：{len(gid_changed)} 个"
+        f"- 第五轮自动接受、这一轮所配作品变了的：{len(gid_changed)} 个"
         + ("（" + "；".join(r["canonical_title"] for r, _ in gid_changed) + "）。" if gid_changed else "。"),
         "",
         "### review_reason 的分布",
@@ -1150,19 +1249,16 @@ def main() -> None:
         "",
         "## 1. 这次修改的逐项结果",
         "",
-        "### 1.1 体裁检查（E.1）",
+        "### 1.1 体裁检查（C，规则已启用）",
         "",
-        "规则：只检查 match_method 是 exact_catalog 或 exact_catalog_dedup 的组合。标题里读到体裁词时（用解析函数已有的体裁词表 GENRES，"
-        "也就是 key_genre 这一步用的那张表，包括 sonate、walzer、fuge、variationen 等写法），所配作品的名字或它上级作品的名字里至少要有一个相同的体裁。"
-        "不一致的不自动接受，review_reason = source_label_conflict。新增列 genre_check：agree、mismatch、no_title_genre；不在检查范围内的组合留空。"
-        f"命中超过 {GENRE_CHECK_MAX_HITS} 个时这条规则保持关闭，只列清单。",
+        "规则：只检查 match_method 是 exact_catalog 或 exact_catalog_dedup 的组合。标题里读到体裁词时，所配作品的名字或它上级作品的名字里"
+        "至少要有一个相同的体裁；不一致的不自动接受，review_reason = source_label_conflict。列 genre_check：agree、mismatch、no_title_genre；"
+        "不在检查范围内的组合留空。2026-11-16 起（你的决定）：体裁词按\"包含\"来比，不要求是独立的词（Konzertetüden 里有 etude，Fantasiestücke 里有 fantasie），"
+        "并补上 vals（waltz）、konzert（concerto）；规则打开，不设命中数量的上限。"
+        "这两处只用于体裁检查；key_genre 那一步找候选用的整词词表没有改（有单元测试确认）。",
         "",
-        (f"本次命中 {len(genre_hits)} 个，不超过 {GENRE_CHECK_MAX_HITS} 个，**规则已启用**。" if genre_rule_on else
-         f"本次命中 {len(genre_hits)} 个，超过 {GENRE_CHECK_MAX_HITS} 个，多半是体裁词表有漏洞，**规则保持关闭**：下面只列清单，结果没有因此改变。"
-         if GENRE_CHECK_ENABLED else
-         "开关 GENRE_CHECK_ENABLED 是关的：2026-11-15 加这条规则时，写入 overrides 之前的试运行命中 26 个，超过 "
-         f"{GENRE_CHECK_MAX_HITS} 个，按你的指示保持关闭。下面只列清单，结果没有因此改变。"
-         f"这一轮命中 {len(genre_hits)} 个，另有 {len(genre_hits_overridden)} 个组合的自动结果命中、但已由 overrides 决定（列在表后）。"),
+        ("**规则已启用。**" if genre_rule_on else "**开关 GENRE_CHECK_ENABLED 是关的**，下面只列清单，结果没有因此改变。")
+        + f"这一轮检查范围内命中 {len(genre_hits)} 个；另有 {len(genre_hits_overridden)} 个组合的自动结果会命中，但已由 overrides 决定（列在表后）。",
         "",
         *md_table(["检查范围内的组合", "组合数"],
                   [["标题没有体裁词，不检查（no_title_genre）", genre_counts.get("no_title_genre", 0)],
@@ -1172,7 +1268,7 @@ def main() -> None:
         f"不一致的全部组合（{len(genre_hits)} 个）：",
         "",
         *(md_table(["composer_main", "MAESTRO 标题", "行数", "标题的体裁", "所配作品", "上级作品", "作品名和上级名里的体裁", "match_method",
-                    "第四轮自动接受", "这一轮核对"],
+                    "第五轮自动接受", "这一轮核对"],
                    [[r["composer_main"], r["canonical_title"], r["n_rows"], genres_of(r, 0), r["mb_work_name"], r["mb_parent_work_name"] or "（没有）",
                      genres_of(r, 1), r["match_method"], old_state(r)[1], r["needs_review"]] for r in genre_hits]) if genre_hits else ["没有。"]),
         "",
@@ -1183,78 +1279,71 @@ def main() -> None:
         f"- 自动检查：自动接受的组合里体裁不一致的：**{len(accepted_genre_mismatch)}** 个"
         + ("（规则启用，必须是 0）。" if genre_rule_on else "（规则关闭，只统计）。"),
         "",
-        "### 1.2 用罗马数字或序数列出几个乐章（E.2）",
+        "### 1.2 人工决定（D，overrides/work_overrides.csv）",
         "",
-        "规则：标题用罗马数字（每个都带句点，例如 \"I. and II.\"）或序数（例如 \"2nd & 3rd\"）列出几个乐章的，和 \"Nos. 4 & 5\" 同样处理："
-        "配整首，granularity = partial_movements，列出的乐章记在 parsed_listed。\"Book II, III\"（第二册第 3 首）、\"Books I and II\" 这类不带句点的不算。"
-        "解析函数为此新增 10 条单元测试，另有 5 条是 1.1 的体裁检查。",
+        f"读到 {len(overrides)} 条，应用 {len(overrides) - len(not_applied)} 条，没应用 {len(not_applied)} 条（每条的结果在 out/stage2_work/work_overrides_log.csv，"
+        "列 n_combos 是这条决定作用到了几个组合）。决定：" + "，".join(f"{d} {n} 条" for d, n in Counter(o["decision"] for o in overrides).most_common()) + "。",
+        "2026-11-16 起：匹配 override 时两边都去掉首尾空格（并统一成 NFC）再比，对上几个组合就作用于几个；可选列 is_arrangement 写着 yes 的，结果记 yes。",
         "",
-        f"标题里有这种列举的组合共 {len(listing_rows)} 个，所配作品或粒度和第四轮不同的 {len(listing_changed)} 个：",
+        "没应用的：" + ("；".join(f"第 {o['row_no']} 行 {o['canonical_composer']}《{o['canonical_title']}》：{o['reason']}" for o in not_applied) + "。"
+                     if not_applied else "没有。"),
         "",
-        *(md_table(["composer_main", "MAESTRO 标题", "行数", "列出的乐章", "match_method", "配到的作品", "粒度", "核对",
-                    "第四轮配到的作品", "第四轮粒度", "结果有变化"],
-                   [[r["composer_main"], r["canonical_title"], r["n_rows"], r["parsed_listed"], r["match_method"], r["mb_work_name"] or "（没有配）",
-                     r["granularity"], r["needs_review"], old_work(r)[0] or "（没有配）", old_work(r)[1],
-                     "是" if any(r is c for c in listing_changed) else "否"] for r in listing_rows]) if listing_rows else ["没有。"]),
+        f"作用到不止一个组合的（{len(multi_combo_overrides)} 条）："
+        + ("；".join(f"第 {o['row_no']} 行《{o['canonical_title']}》作用到 {o['n_combos']} 个组合" for o in multi_combo_overrides) + "。"
+           if multi_combo_overrides else "没有。"),
         "",
-        "### 1.3 标题是\"某个乐章 from 整部作品\"、却配到整部作品的组合（E.3，只统计）",
+        f"- 自动检查：override 写着 is_arrangement = yes 的组合 {len(arrangement_required)} 个，结果不是 yes 的：**{len(arrangement_required_bad)}** 个（必须是 0）。",
         "",
-        f"标题里有 from 的组合共 {len(from_titles)} 个；其中配到的作品是整部作品或整套（MB 里它下面挂着乐章或单曲）的 {len(from_whole)} 个，全部列出。"
-        "只统计，不改结果。判断用的是\"所配作品下面有没有下级作品\"，不看它自己有没有上级，所以挂在 \"English Suites, BWV 806-811\" 下面的单部组曲也算。"
-        "标题里的 from 也可能是指素材来源（例如 \"Concert Suite from the Nutcracker\"），这种也会被列出。",
+        f"composer_main 和所配作品没有 composer、arranger、instrument arranger 关系的人工决定（{len(no_relation_overrides)} 个，照你的决定仍然写入并应用，单独列出）：",
         "",
-        *(md_table(["composer_main", "arranger", "MAESTRO 标题", "行数", "match_method", "配到的作品", "所配作品的上级", "粒度", "核对", "原因"],
-                   [[r["composer_main"], r["arranger"], r["canonical_title"], r["n_rows"], r["match_method"], r["mb_work_name"],
-                     r["mb_parent_work_name"] or "（没有）", r["granularity"], r["needs_review"], r["review_reason"]] for r in from_whole])
-          if from_whole else ["没有。"]),
+        *(md_table(["composer_main", "arranger", "MAESTRO 标题", "行数", "所配作品", "作品的 composer", "作品上的改编关系", "is_arrangement", "note"],
+                   [[r["composer_main"], r["arranger"], r["canonical_title"], r["n_rows"], r["mb_work_name"], r["mb_work_composer_name"] or "（没有）",
+                     "；".join(f"{n}（{rel}）" for _, n, rel in works[by_gid[r["mb_work_gid"]]]["arrangers"]) or "（没有）",
+                     r["is_arrangement"], r["override_note"]] for r in no_relation_overrides]) if no_relation_overrides else ["没有。"]),
         "",
-        "### 1.4 第 12 条的词表加上 arrangement（E.4）",
+        *(["导入记录 out/stage2_work/override_import_maestro.csv 不存在，下面两项没有生成。"] if import_rows is None else [
+            f"2026-11-16 从 work_overrides_proposed_maestro.csv（已移到 archive/stage2_r5/）导入 {len(import_rows)} 行，写入 "
+            f"{len(import_rows) - len(import_not_written)} 行，没写入 {len(import_not_written)} 行；组合在 work_map 里找不到的 {len(import_not_in_map)} 行"
+            + ("：" + "；".join(f"{e['canonical_composer']}《{e['canonical_title']}》" for e in import_not_in_map) if import_not_in_map else "") + "。",
+            "",
+            f"没有 gid、按 lookup_instruction 在 MB 里查找的 {len(import_lookups)} 行（\"查找条件\"是 Claude 照指示写成的条件；"
+            "找到多个的按那一行的备用做法或你 2026-11-16 的指定处理）：",
+            "",
+            *md_table(["proposed 行号", "canonical_composer", "canonical_title", "查找条件", "找到几个", "找到的作品（gid、名字、备注）",
+                       "备用做法或你的指定", "写入的 gid", "写入的作品", "is_arrangement"],
+                      [[e["proposed_row"], e["canonical_composer"], e["canonical_title"], e["lookup_rule"], e["lookup_found_n"],
+                        e["lookup_found"].replace(" || ", "；"), e["fallback_used"] or "（不需要）", e["written_gid"], e["written_work_name"],
+                        e["is_arrangement"] or "（空）"] for e in import_lookups]),
+        ]),
         "",
-        "规则：单个作曲家的行（canonical_composer 里没有 \" / \"），标题里有 arr.、arranged、arrangement、transcription、transcribed（不分大小写）的，"
-        "照常配作品，但标 is_arrangement = yes，不自动接受，review_reason = title_suggests_arrangement。人工决定过（overrides）的组合不套用这条。",
+        "### 1.3 所配作品有没有创作年份（E，只统计）",
         "",
-        f"命中的全部组合（{len(title_arranged)} 个）：",
+        "看所配作品在 MB 的 composer 关系上有没有起止日期的年份（link 表的 begin_date_year 或 end_date_year）。作品自己没有、但上级作品有的另外计数。"
+        "范围是这一轮配到作品的全部组合（自动接受、人工决定、配到了但还在核对的都算）。只统计，不改结果。",
         "",
-        *(md_table(["composer_main", "MAESTRO 标题", "行数", "match_method", "配到的作品", "作品备注", "第四轮 match_method", "第四轮自动接受"],
-                   [[r["composer_main"], r["canonical_title"], r["n_rows"], r["match_method"], r["mb_work_name"] or "（没有配）",
-                     r["mb_work_comment"], *old_state(r)] for r in title_arranged]) if title_arranged else ["没有。"]),
+        *md_table(["match_method", "组合数", "行数", "作品自己有年份：组合", "行", "只有上级作品有：组合", "行", "都没有：组合", "行"], year_rows),
         "",
-        f"标题里有 edition、version 的单个作曲家行，只统计、不改结果（{len(title_edition)} 个）：",
+        "### 1.4 还留在\"需要人工核对\"里的组合（F）",
         "",
-        *(md_table(["composer_main", "MAESTRO 标题", "行数", "match_method", "配到的作品", "核对", "原因"],
-                   [[r["composer_main"], r["canonical_title"], r["n_rows"], r["match_method"], r["mb_work_name"] or "（没有配）",
-                     r["needs_review"], r["review_reason"]] for r in title_edition]) if title_edition else ["没有。"]),
+        f"共 {len(review)} 个组合（{rows_of(review)} 行），全部列出。",
         "",
-        "### 1.5 上一轮的结果找不到时报错（E.5）",
+        *(md_table(["composer_main", "arranger", "MAESTRO 标题", "行数", "match_method", "配到的作品", "review_reason", "为什么还在"],
+                   [[r["composer_main"], r["arranger"], r["canonical_title"], r["n_rows"], r["match_method"], r["mb_work_name"] or "（没有配）",
+                     r["review_reason"], why_still_in_review(r)] for r in sorted(review, key=lambda r: (-int(r["n_rows"]), r["composer_main"], r["canonical_title"]))])
+          if review else ["没有。"]),
         "",
-        f"脚本一开始就检查 PREVIOUS_MAP（现在是 {PREVIOUS_MAP.relative_to(BASE_DIR).as_posix()}）。文件不存在时报错停下，不再静默跳过第 0 节的对比。"
-        "这次文件存在，第 0 节正常比较。",
-        "",
-        "### 1.6 人工决定（overrides/work_overrides.csv）",
-        "",
-        f"读到 {len(overrides)} 条，应用 {len(applied_overrides)} 条，没应用 {len(overrides) - len(applied_overrides)} 条"
-        "（每条的处理结果也在 out/stage2_work/work_overrides_log.csv）。use_work_gid 指到的作品如果挂着不是 composer_main 的人的 arranger 或 "
-        "instrument arranger 关系，is_arrangement 记 yes（2026-11-15 起），work_other_arrangers 照常填。",
-        "",
-        *(md_table(["行号", "canonical_composer", "canonical_title", "decision", "mb_work_gid", "MB 作品名", "状态", "没应用的原因", "is_arrangement",
-                    "composer_main 和作品的关系", "改编者在关系里", "别人的改编关系", "note"],
-                   [[o["row_no"], o["canonical_composer"], o["canonical_title"], o["decision"], o["mb_work_gid"],
-                     works[by_gid[o["mb_work_gid"]]]["name"] if o["mb_work_gid"] in by_gid else "（MB 里没有）", o.get("status", ""), o.get("reason", ""),
-                     *override_state(o), o["note"]] for o in overrides]) if overrides else ["没有。"]),
-        "",
-        *rach_lines,
-        "### 1.7 全部列出：自动接受的 collection_map、key_genre、fuzzy",
+        "### 1.5 全部列出：自动接受的 collection_map、key_genre、fuzzy",
         "",
         f"一共 {len(listed_all)} 个组合：" + "，".join(f"{m} {sum(1 for r in listed_all if r['match_method'] == m)} 个" for m in listed_methods)
         + "。\"规则或依据\"一列：collection_map 写 collection_rule，其余写 match_basis（fuzzy_same_catalog_dedup 是同目录号规则，空白表示没有特别依据）。",
         "",
         *md_table(["composer_main", "arranger", "MAESTRO 标题", "行数", "match_method", "配到的作品", "作品备注", "上级作品", "规则或依据",
-                   "第一名", "第二名", "第四轮 match_method", "第四轮自动接受"],
+                   "第一名", "第二名", "第五轮 match_method", "第五轮自动接受"],
                   [[r["composer_main"], r["arranger"], r["canonical_title"], r["n_rows"], r["match_method"], r["mb_work_name"], r["mb_work_comment"],
                     r["mb_parent_work_name"], r["collection_rule"] if r["match_method"] == "collection_map" else r["match_basis"],
                     "" if r["score_1"] is None else r["score_1"], "" if r["score_2"] is None else r["score_2"], *old_state(r)] for r in listed_all]),
         "",
-        "### 1.8 合集对照表的现状",
+        "### 1.6 合集对照表的现状",
         "",
         *md_table(["规则", "换成", "用上的组合", "配上（collection_map）", "其中自动接受"],
                   [[n_, to, sum(1 for r in results if r["collection_rule"] == n_),
@@ -1262,7 +1351,7 @@ def main() -> None:
                     sum(1 for r in accepted if r["collection_rule"] == n_ and r["match_method"] == "collection_map")]
                    for n_, _, to in COLLECTION_RULES]),
         "",
-        "### 1.9 全部改编行的现状",
+        "### 1.7 全部改编行的现状",
         "",
         *md_table(["composer_main", "arranger", "标题", "配到的作品", "备注", "改编者在关系里", "match_method", "核对", "原因"],
                   [[r["composer_main"], r["arranger"], r["canonical_title"], r["mb_work_name"], r["mb_work_comment"],
@@ -1271,7 +1360,7 @@ def main() -> None:
         f"- 自动检查：自动接受的改编行里，改编者不在所配作品（或上级）关系里的：**{len(accepted_arr_bad)}** 个（必须是 0）。",
         f"- 自动检查：original_work_of_arrangement 的作品上挂着别人改编关系的：**{len(original_with_other_arrangement)}** 个（必须是 0）。",
         "",
-        "### 1.10 标题自相矛盾（source_label_conflict）的现状",
+        "### 1.8 标题自相矛盾（source_label_conflict）的现状",
         "",
         "两种情况：作品号和调性对不上（没有配，按作品号和按调性找到的候选都列出）；作品号配到的作品和标题的体裁对不上（见 1.1，已配上，等你确认）。",
         "",
@@ -1283,7 +1372,7 @@ def main() -> None:
                     "；".join(c["mb_work_name"] for c in cand_by_key[(r["canonical_composer"], r["canonical_title"])] if c["candidate_basis"] == "by_key")[:160] or "（没有）",
                     suggestions[(r["canonical_composer"], r["canonical_title"])][1] or "（留空）"] for r in conflicts]),
         "",
-        "### 1.11 前几轮规则的现状（只计数）",
+        "### 1.9 前几轮规则的现状（只计数）",
         "",
         *md_table(["项目", "组合数"], [
             ["编号检查：配到作品、标题没有编号", check_counts.get("no_title_number", 0)],
@@ -1313,7 +1402,7 @@ def main() -> None:
         "",
         "- exact_catalog：作品号（以及编号、调性）一致，只有一个候选。",
         "- exact_catalog_dedup：作品号一致的候选有多个，按\"目录号归属、粒度、comment、是否挂在 parts 结构里、录音数\"选出一个。",
-        "- collection_map：用 1.8 的对照表把合集名换成作品号后配上。",
+        "- collection_map：用 1.6 的对照表把合集名换成作品号后配上。",
         "- key_genre：标题没有作品号，体裁和调性（以及编号）一致，且只有一个候选。",
         f"- fuzzy：模糊兜底，第一名 >= {FUZZY_MIN} 且比第二名高出 >= {FUZZY_GAP}。",
         "- original_work_of_arrangement：改编行配到的作品上没有改编者，算作原作，全部进人工核对；挂着别人改编关系的作品不能当原作。",
@@ -1393,14 +1482,18 @@ def main() -> None:
         "- out/stage2_work/work_acceptance_sample_maestro.csv：验收抽样。",
         "- out/stage2_work/work_overrides_log.csv：作品层 overrides 的处理结果。",
         "- out/stage2_work/acceptance_report_maestro.md：第四次运行的验收报告，由 stage2_acceptance_report.py 生成（本脚本不写这个文件）。",
-        "- 第四轮的结果备份在 archive/stage2_r4/，第三轮在 archive/stage2_r3/，第二轮在 archive/stage2_r2/，第一轮在 archive/stage2_r1/。",
+        "- out/stage2_work/override_import_maestro.csv：2026-11-16 导入你的核对决定时的逐行记录（Claude 的导入步骤写的，本脚本只读）。",
+        "- 第五轮的结果备份在 archive/stage2_r5/（还有你的 work_overrides_proposed_maestro.csv），第四轮在 archive/stage2_r4/，"
+        "第三轮在 archive/stage2_r3/，第二轮在 archive/stage2_r2/，第一轮在 archive/stage2_r1/。",
         "",
     ]
     (OUT_DIR / "stage2_maestro_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"combos {len(results)} | accepted {len(accepted)} | review {len(review)} | violations {len(violations)} | accepted arrangement without arranger {len(accepted_arr_bad)}")
     print("methods:", dict(methods))
     print("reasons:", dict(reason_counter))
-    print("changed vs round 4", len(changed), "| gid changed", len(gid_changed), "| lost accept", len(lost_accept),
+    print("changed vs round 5", len(changed), "| overrides", f"{len(overrides) - len(not_applied)}/{len(overrides)} applied",
+          "| multi-combo", len(multi_combo_overrides), "| is_arrangement required but not yes", len(arrangement_required_bad),
+          "| overrides without composer_main relation", len(no_relation_overrides), "| lookups", len(import_lookups), "| gid changed", len(gid_changed), "| lost accept", len(lost_accept),
           "| genre checks", dict(genre_counts), "| genre rule on", genre_rule_on, "| accepted genre mismatch", len(accepted_genre_mismatch),
           "| listings", len(listing_rows), "changed", len(listing_changed), "| from-whole", len(from_whole),
           "| title arranged", len(title_arranged), "| overrides applied", f"{len(applied_overrides)}/{len(overrides)}",

@@ -51,7 +51,7 @@
 
 ## 4. 项目目录与脚本现状
 
-先列目录，确认下面哪些文件真实存在，不要假设。以下是 2026-11-14 整理文件夹之后的清单 [已核对：2026-11-14 整理后列目录；移动清单、脚本改动和验证结果在 archive/pre_reorg_2026-11-14/reorg_report.md]。2026-11-15 新增 validation/、stage2_acceptance_report.py、archive/stage2_r4/ 和 out/stage2_work/acceptance_report_maestro.md [已核对：2026-11-15 列目录]。给用户看的简要说明在项目根目录的 README.md。
+先列目录，确认下面哪些文件真实存在，不要假设。以下是 2026-11-14 整理文件夹之后的清单 [已核对：2026-11-14 整理后列目录；移动清单、脚本改动和验证结果在 archive/pre_reorg_2026-11-14/reorg_report.md]。2026-11-15 新增 validation/、stage2_acceptance_report.py、archive/stage2_r4/ 和 out/stage2_work/acceptance_report_maestro.md [已核对：2026-11-15 列目录]。2026-11-16 新增 archive/stage2_r5/ 和 out/stage2_work/override_import_maestro.csv [已核对：2026-11-16 列目录]。给用户看的简要说明在项目根目录的 README.md。
 
 **原始数据 raw/（只读）：**
 - imslp_piano_solo.csv
@@ -61,7 +61,7 @@
 
 **人工决定 overrides/（用户的输入文件，脚本只读，永远不得覆盖）：**
 - composer_overrides.csv：作曲家层的人工决定，格式见第 8.4 节。1d 时新建，只有表头。之后经用户授权，分两次写入了 MAESTRO 的 28 条 set_roles，写入前的版本分别在 archive/out_stage1d_r2/ 和 archive/out_stage1d_r3/。
-- work_overrides.csv：作品层的人工决定，格式见第 10 节"阶段 2 的已定规则"第 8 条。2026-11-13 经用户授权创建，只有表头；2026-11-15 经用户授权追加 11 条 use_work_gid（写入前的版本在 archive/stage2_r4/），内容见第 10 节"第五次运行"。
+- work_overrides.csv：作品层的人工决定，格式见第 10 节"阶段 2 的已定规则"第 8 条。2026-11-13 经用户授权创建，只有表头；2026-11-15 经用户授权追加 11 条 use_work_gid（写入前的版本在 archive/stage2_r4/）；2026-11-16 经用户授权加了可选列 is_arrangement（原有 11 行各补一个空值，其余不变），并追加 177 条（use_work_gid 154、reject 23，来自用户的 work_overrides_proposed_maestro.csv，写入前的版本在 archive/stage2_r5/）。现在共 188 条，见第 10 节"第六次运行"。
 
 **人工验收 validation/（用户亲手填的验收判断，2026-11-15 新建；脚本只读，永远不得覆盖）：**
 - maestro_work_acceptance_run4.csv：第四次运行的 100 个验收样本，用户填了 correct_yes_no 和 note（97 个 yes、3 个 unsure）。2026-11-15 按用户要求由 Claude 用 shell 的 mv 从 overrides/work_acceptance_sample_maestro.csv 移到这里。sample_no 32 的 correct_yes_no 是用户自己改成 unsure 的；它 note 末尾的 "Changed from yes to unsure by the user on 2026-11-15: version cannot be determined from the title." 是经用户授权由 Claude 按字节追加的，其他单元格没动。
@@ -73,7 +73,7 @@
 - 上面三个摘要和基线脚本 2026-11-14 只改了路径，之后没有运行过。
 - stage2_title_parser.py、stage2_work_alignment.py：阶段 2 作品层对齐（目前只做 MAESTRO），规则和现状见第 10 节。计划在 out/stage2_work/stage2_plan.md。
   - stage2_work_alignment.py 从 out/stage1_composer/ 读阶段 1 的两个结果（常量 STAGE1_DIR），输出写到 out/stage2_work/（常量 OUT_DIR）。
-  - 和上一轮比较时读 archive/stage2_r4/work_map_maestro.csv（常量 PREVIOUS_MAP）。2026-11-15 起这个文件不存在时脚本报错停下（以前会静默跳过第 0 节的对比）。以后每做一轮新备份，都要同步改这个常量。
+  - 和上一轮比较时读 archive/stage2_r5/work_map_maestro.csv（常量 PREVIOUS_MAP）。2026-11-15 起这个文件不存在时脚本报错停下（以前会静默跳过第 0 节的对比）。以后每做一轮新备份，都要同步改这个常量。
 - stage2_acceptance_report.py（2026-11-15 新建）：只读。读 validation/maestro_work_acceptance_run4.csv 和第四次运行的 work_map（archive/pre_reorg_2026-11-14/out/work_map_maestro.csv），写 out/stage2_work/acceptance_report_maestro.md。口径：yes 算正确，unsure 和 no 不算，判断标准是"是不是同一首曲子"。
 
 **当前输出 out/（每次运行覆盖同名文件，按阶段分子文件夹）：**
@@ -83,9 +83,10 @@
   - 阶段 1d 及其修订，由 stage1d_summary.py 生成：stage1d_summary.md、composer_changes_1d.csv。
   - overrides 机制的测试证据：stage1d_overrides_test_input.csv、stage1d_overrides_test_log.csv。
   - stage1c_summary.md 和 stage1d_summary.md 是整理前生成的，里面的说明文字仍写着 V1/ 和 out/。没有手改，读的时候分别换成 archive/ 和 out/stage1_composer/。
-- out/stage2_work/（10 个文件）：
+- out/stage2_work/（11 个文件）：
   - 阶段 2 脚本写的：work_map_maestro.csv、maestro_aligned.csv、work_candidates_maestro.csv、work_review_queue_maestro.csv、work_acceptance_sample_maestro.csv、work_overrides_log.csv、stage2_maestro_summary.md。其中 work_acceptance_sample_maestro.csv 是每轮新抽的样本，第五轮这一份不需要填。
   - stage2_acceptance_report.py 写的：acceptance_report_maestro.md（第四次运行的验收报告）。
+  - override_import_maestro.csv：2026-11-16 把用户的核对决定导入 work_overrides.csv 时的逐行记录（包括 31 行 lookup 各自找到了什么），由 Claude 的一次性导入步骤写，阶段 2 脚本只读它来写摘要。
   - 计划：stage2_plan.md。
   - 2026-11-14 的只读查询：stage2_maestro_lookup.md（Gretchen、Venezia e Napoli、Symphonic Etudes）。
 - out/ 根下现在没有文件。
@@ -101,6 +102,7 @@
 - archive/stage2_r2/：阶段 2 的 MAESTRO 第二次运行的脚本、CLAUDE.md、work_overrides.csv、stage2_plan.md 和输出（第三次运行前的备份）。
 - archive/stage2_r3/：阶段 2 的 MAESTRO 第三次运行的脚本、CLAUDE.md、work_overrides.csv、stage2_plan.md 和输出（第四次运行前的备份）。
 - archive/stage2_r4/：阶段 2 的 MAESTRO 第四次运行的两个脚本（f2e77ccb、bdfa722f）、CLAUDE.md、work_overrides.csv（只有表头）和 out/stage2_work/ 当时的 10 个文件（第五次运行前的备份，2026-11-15，14 个文件；按用户要求没有再做整个 out/ 的快照）。
+- archive/stage2_r5/：阶段 2 的 MAESTRO 第五次运行的三个阶段 2 脚本（42407153、be1b9482、stage2_acceptance_report.py）、CLAUDE.md、work_overrides.csv（11 条）和 out/stage2_work/ 当时的 10 个文件（第六次运行前的备份，2026-11-16，15 个文件）；另有用户的 work_overrides_proposed_maestro.csv（导入后用 mv 移进来）。
 - archive/pre_reorg_2026-11-14/：2026-11-14 整理文件夹之前的快照。
   - 根目录全部 9 个 .py、CLAUDE.md、overrides/、out/（整理前的平铺结构，即第四次运行的结果）。
   - manifest.csv：整理前 raw/、overrides/、out/、V1/ 每个文件的路径、大小、SHA-256。
@@ -539,8 +541,9 @@ MAESTRO 的 suggested_roles：27 个字符串里，10 个有建议，1 个不同
 6. 模糊兜底用"第一名 >= 90、比第二名高出 >= 8"。用户 2026-11-13 第二次表态：暂时保持这个值，最终值仍未定。
 7. 同名重复作品按"粒度、comment 是否为空、是否挂在 parts 结构里、录音数"的顺序选，仍然并列就进人工核对。
 8. 作品层的 overrides 文件是 overrides/work_overrides.csv。
-   - 列：source、canonical_composer、canonical_title、decision、mb_work_gid、note。
+   - 列：source、canonical_composer、canonical_title、decision、mb_work_gid、note，加可选列 is_arrangement（2026-11-16 起：写 yes 的，结果 is_arrangement 记 yes；空的按现有规则算；只能是 yes 或空）。
    - decision：accept、reject、use_work_gid。
+   - 匹配组合时，canonical_composer 和 canonical_title 两边都去掉首尾空格（并统一成 NFC）再比，中间的空格不动；去掉后对上几个组合就作用于几个（2026-11-16 用户决定）。MAESTRO 有 2 对标题只差末尾空格（Bach "Prelude and Fugue in E Major, WTC I, BWV 854"、Beethoven "Thirty-Two Variations in C minor, WoO 80"），按同一个标题处理。work_overrides_log.csv 的 n_combos 列记每条作用到几个组合，大于 1 的列在摘要里。函数是 stage2_work_alignment.py 的 override_key，单元测试 override_key_tests（5 条）。
    - 2026-11-13 经用户授权创建，只有表头。脚本只读。
 9. 验收：抽 100 个自动接受的组合，按 match_method 分层（模糊匹配至少 15 个），报告按组合和按行加权的准确率，附 Wilson 95% 置信区间。
 10. 不建同义词词典，缩写和错拼的标题走模糊匹配或进人工核对。
@@ -619,7 +622,7 @@ MAESTRO 的 suggested_roles：27 个字符串里，10 个有建议，1 个不同
 
 14. **体裁检查**（只看 match_method 是 exact_catalog 或 exact_catalog_dedup 的组合）：标题里读到体裁词时（解析函数的 GENRES 词表，也就是 key_genre 用的那张），所配作品的名字或它上级作品的名字里至少要有一个相同的体裁；不一致的不自动接受，review_reason = source_label_conflict。列 genre_check（agree、mismatch、no_title_genre；范围外留空）。函数是 stage2_title_parser.py 的 genre_check。
    - 用户的条件：命中超过 25 个，多半是体裁词表有漏洞，这时规则保持关闭，只列清单。
-   - **现状：关闭**（开关 GENRE_CHECK_ENABLED = False）。写入 override 之前的试运行命中 26 个。按名字看（Claude 的判断）：约 13 个是 MAESTRO 作品号写错、配到了别的作品（Schubert 12 个奏鸣曲配到艺术歌曲、宗教作品或舞曲；Mozart "Nine variations on a minuet by Duport, K537" 配到第 26 号钢琴协奏曲）；11 个是词表漏洞（挪威语 Vals、德语 Konzert、德语复数 Etüden、复合词 Konzertetüden 和 Fantasiestücke），作品其实配对了；2 个是配到整套。
+   - **2026-11-16 起已启用**（见下面第 19、20 条）。以下是 2026-11-15 的情况：开关当时关着。写入 override 之前的试运行命中 26 个。按名字看（Claude 的判断）：约 13 个是 MAESTRO 作品号写错、配到了别的作品（Schubert 12 个奏鸣曲配到艺术歌曲、宗教作品或舞曲；Mozart "Nine variations on a minuet by Duport, K537" 配到第 26 号钢琴协奏曲）；11 个是词表漏洞（挪威语 Vals、德语 Konzert、德语复数 Etüden、复合词 Konzertetüden 和 Fantasiestücke），作品其实配对了；2 个是配到整套。
    - 写入 override 后检查范围内剩 21 个，低于 25，所以必须用开关关住，不能只靠 25 这条线自动判断。要不要补词表、再打开规则，等用户决定；不要自己补词表。
 15. **用罗马数字或序数列出几个乐章**（例如 "I. and II."、"2nd & 3rd"）：和 "Nos. 4 & 5" 同样处理，配整首，granularity = partial_movements，列出的乐章记在 parsed_listed。罗马数字每个都要带句点，所以 "Book II, III"（第二册第 3 首）、"Books I and II" 不算。
 16. **只统计，不改结果**：标题有 from、所配作品下面挂着乐章或单曲的组合，列在摘要 1.3 节。判断看所配作品"有没有下级"，不看"有没有上级"，否则挂在 "English Suites, BWV 806-811" 下的单部组曲会漏掉。from 指素材来源的（"Concert Suite from the Nutcracker"）也会被列出。
@@ -628,33 +631,61 @@ MAESTRO 的 suggested_roles：27 个字符串里，10 个有建议，1 个不同
 
 另外一条（用户 2026-11-15 在写 override 时定的）：use_work_gid 指到的作品如果挂着"不是 composer_main 的人"的 arranger 或 instrument arranger 关系，is_arrangement 记 yes，work_other_arrangers 照常填。
 
-### 阶段 2 的 MAESTRO 第五次运行（现行）[已核对：out/stage2_work/stage2_maestro_summary.md，2026-11-15]
+### 阶段 2 的第四次修订规则（用户 2026-11-16 定的，第 19 到 20 条**用户已确认（2026-11-16）**）
 
-- 第四轮的两个阶段 2 脚本、CLAUDE.md、work_overrides.csv 和 out/stage2_work/ 的 10 个文件备份在 archive/stage2_r4/（14 个文件，逐个 cmp 一致）。
-- 这次运行的脚本：stage2_title_parser.py（SHA-256 前 8 位 **42407153**）、stage2_work_alignment.py（**be1b9482**）。单元测试：解析函数 99 条（新增 15 条：乐章列举 10 条、体裁检查 5 条），合集规则自检 15 条，全部通过。**以后开工时核对 42407153 和 be1b9482，以及测试条数 99 和 15。**
-- **第四次运行的验收结果**（out/stage2_work/acceptance_report_maestro.md，用户亲手判断，口径 yes 算正确，unsure 和 no 不算）：
-  - 按组合 97/100 = 97.0%，Wilson 95% 区间 91.5% 到 99.0%；按行加权 136/141 = 96.5%；按层加权（各层在 690 个自动接受组合里的比例）97.2%。和用户手算的一致。
-  - 3 个 unsure：sample_no 32（Venezia e Napoli，版本无法从标题判断）、45（Sonata in C Major, D841 配到 2 Deutsche Tänze）、53（Sonata in B-flat Major D. 962 配到 Tantum ergo）。
-  - 注意：体裁检查的清单里还有 11 个同类错误（作品号写错、配到别的作品）第四轮也被自动接受了，只是没被抽中。
+19. **体裁检查按"包含"比较**：体裁词不要求是独立的词（Konzertetüden 里有 etude，Fantasiestücke 里有 fantasie，Etüden 里有 etude），词表补上 vals（waltz）、konzert（concerto）。实现在 stage2_title_parser.py 的 GENRES_CONTAINED 和 contained_genres，只用于体裁检查；key_genre 找候选用的整词词表 GENRES 没有改（有单元测试确认）。
+20. **体裁检查启用，不设命中数量的上限**（GENRE_CHECK_ENABLED = True）。
+
+同一轮用户定的做法：
+- override 匹配去首尾空格、可选列 is_arrangement，见上面"阶段 2 的已定规则"第 8 条。
+- 用户的核对决定里 leave_unmatched 写成 decision = reject；note 写成 "[confidence] 原来的 note"。
+
+Claude 2026-11-16 修的一处检查口径（没有改结果）："自动接受的改编行里，改编者不在所配作品关系里"原来把人工决定的行也算了进去，改成只看自动接受的行。
+
+**MAESTRO 作品层到此收尾（用户 2026-11-16）：不再加规则。**
+
+留到以后的两件事（用户 2026-11-16 记下，现在不做）：
+- MAESTRO 有 4 行作曲家标错了，作曲家层现在是错的，要等有"按标题改作曲家"的办法再改：
+  - Debussy 名下的 "Barcarolle, Op. 60" 是 Chopin 的；
+  - Chopin 名下的 "Variations and Fugue in E-flat Major, Op. 35, "Eroica"" 是 Beethoven 的；
+  - Chopin 名下的 "Preludes, Book II, L 123, VI. Général Lavine - eccentric" 是 Debussy 的；
+  - Scarlatti 名下的 "Sonata in D Major, K. 576" 是 Mozart 的。
+- 有些标题下面的几行其实是不同的曲子（例如 Schubert / Liszt 的 "Song Transcriptions: ..." 4 行是 4 首歌）。现在的 override 按标题整组指定，处理不了，需要按行指定的办法。
+
+### 阶段 2 的 MAESTRO 第六次运行（现行，MAESTRO 作品层收尾）[已核对：out/stage2_work/stage2_maestro_summary.md，2026-11-16]
+
+- 第五轮的三个阶段 2 脚本、CLAUDE.md、work_overrides.csv 和 out/stage2_work/ 的 10 个文件备份在 archive/stage2_r5/（15 个文件，逐个 cmp 一致）。
+- 这次运行的脚本：stage2_title_parser.py（SHA-256 前 8 位 **ceae626c**）、stage2_work_alignment.py（**db3d7dbf**）。单元测试：解析函数 108 条（新增 9 条体裁检查），合集规则自检 15 条，override 键 5 条，全部通过。**以后开工时核对 ceae626c 和 db3d7dbf，以及测试条数 108、15、5。**
+- 导入用户的核对决定（work_overrides_proposed_maestro.csv，177 行）：
+  - 177 行全部写入：use_work_gid 154、reject 23；逐行记录在 out/stage2_work/override_import_maestro.csv。
+  - 123 行带 gid：名字都和 target_work_name 一致；例外是 Pletnev 的 4 行，target_work_name 里的 "(Pletnev)" 是用户自己的注释，用户确认 gid 3d35ba21。
+  - 31 行按 lookup_instruction 查找：28 行恰好找到 1 个。另外 3 行找到多个，用户指定了钢琴原曲：Soirées de Vienne No. 6 → 1994b141，Moment Musical No. 3 → 07bd01cc，English Suite No. 6 的 Prelude → 304d28bc。Balakirev 那一行 Claude 一开始的条件太宽，改成指示里的两样都要有后，找到 3c8d52a7。全部列在摘要 1.2 节。
 - 856 个组合、1,276 行：
-  - 自动接受 683 个组合（1,050 行）；由 override 决定 11 个（17 行）；needs_review 162 个（209 行），其中 14 个已经配到作品等确认，148 个没有配到。
-  - 第四轮的 690 个自动接受里，有 7 个这一轮改由 override 决定，所以自动接受少了 7 个。
-- match_method：exact_catalog 376，exact_catalog_dedup 235，fuzzy 37，collection_map 35，key_genre 9，override_use_work_gid 11，original_work_of_arrangement 5，none 148。
-- review_reason：fuzzy_below_threshold 66，fuzzy_gap_too_small 49，source_label_conflict 14，key_genre_multiple 14，matched_work_comment_suggests_arrangement 6，original_work_of_arrangement 5，exact_multiple_tied 4，title_suggests_arrangement 2，dedup_among_different_pieces 1，only_other_arrangement_found 1，granularity_title_whole_matched_movement 1。
-- 五项自动检查都是 0。
-- 和第四轮比：有变化的组合 14 个，全部列在摘要第 0 节：11 个 override；Franck 的 "Arrangement Delle Vigne" 改由第 12 条拦下（第四轮它本来也没有被自动接受）；两个 "I. and II." 从第一乐章改成整首。第四轮自动接受、这一轮不再接受的 0 个；第四轮自动接受、所配作品变了的 9 个。
-- overrides：11 条全部 applied。
-  - Mendelssohn / Rachmaninoff 三条用的是 4c6f108a-fe6b-409d-ac99-8aad1da3099a，名字 "Scherzo in G minor, TN iii/7 (transcribed from Mendelssohn's Scherzo in "A Midsummer Night's Dream", op. 61)"。它是全库按名字开头找到的唯一一个，关系是 Mendelssohn（composer）和 Rachmaninoff（instrument arranger）。
-  - Gretchen 那条 is_arrangement = yes（Liszt 是 arranger）。
-  - 第四轮的两个已知问题（Symphonic Etudes 配到 Anhang；Mendelssohn 的 Scherzo 退回原作）由这些 override 解决。
-- 体裁检查（规则关闭）：这一轮命中 21 个，另 5 个被 override 盖住，全部列在摘要 1.1 节。21 个里 Schubert 12 个和 Mozart K537 是配错的，现在仍被自动接受。
-- E.3 只统计：9 个（摘要 1.3 节）。
-- 验收样本：这一轮新抽的 out/stage2_work/work_acceptance_sample_maestro.csv 不需要填；已验收的是 validation/ 里第四轮的样本。
-- 等用户做的事：
-  - 决定体裁检查的 13 个配错：补词表后打开规则（之后它们进核对），或者直接写 override；
-  - 处理核对队列（162 个组合），把决定写进 overrides/work_overrides.csv。
+  - 自动接受 667 个组合（1,033 行）；由 override 决定 188 个（242 行）；needs_review 1 个（1 行）。
+  - 第五轮自动接受、这一轮不再接受的 1 个。
+- match_method：exact_catalog 363，exact_catalog_dedup 229，override_use_work_gid 165，collection_map 34，fuzzy 33，override_reject 23，key_genre 9。
+- 留在核对里的 1 个：Brahms "Intermezzos Op. 119" → "Klavierstücke, op. 119"。体裁检查改成"包含"后，标题里的 "Intermezzos" 才读得出 intermezzo，作品名里没有，所以被拦下（第五轮它是自动接受）。作品本身没配错。没有为它改规则。
+- 体裁检查：范围内命中 1 个（上面这个）；另 15 个的自动结果会命中，已由 override 决定（摘要 1.1 节）。
+- 七项必须为 0 的检查都是 0：
+  - 原有五项；
+  - 自动接受里体裁不一致；
+  - override 写着 is_arrangement = yes、结果不是 yes。
+- 3 个人工决定的作品上没有 composer_main 的关系，照用户的决定仍然应用，摘要 1.2 节单独列出：
+  - Gounod / Liszt "Faust Waltz"；
+  - Schubert "Valse-Caprice No. 6 from Soirees de Vienne"；
+  - Paganini / Liszt "Etude No. 6"。
+  - 这 3 个作品的 composer 都是 Liszt。
+- 创作年份（只统计，摘要 1.3 节）：配到作品的 833 个组合里，635 个（1,007 行）作品自己的 composer 关系上有年份，65 个（83 行）只有上级作品有，133 个（151 行）都没有。
+- 验收：已验收的仍是第四轮的样本（validation/）；这一轮新抽的样本不需要填。准确率数字只适用于第四次运行。
 
   **用户确认之前不要进入 IMSLP 或 GiantMIDI 的作品层。**
+
+### 阶段 2 的 MAESTRO 第五次运行（已被第六次运行取代）[已核对：archive/stage2_r5/stage2_maestro_summary.md]
+
+- 脚本：stage2_title_parser.py（42407153）、stage2_work_alignment.py（be1b9482）；单元测试 99 条和 15 条。
+- 自动接受 683 个组合（1,050 行）；由 override 决定 11 个（17 行）；needs_review 162 个（209 行）。
+- 第四次运行的验收结果（用户亲手判断）：按组合 97/100 = 97.0%，Wilson 95% 区间 91.5% 到 99.0%；按行加权 136/141 = 96.5%；按层加权 97.2%（out/stage2_work/acceptance_report_maestro.md）。
+- 体裁检查当时关着，命中 21 个；其中 13 个是 MAESTRO 作品号写错（第六次运行已由用户的 override 改正）。
 
 ### 阶段 2 的 MAESTRO 第四次运行（已被第五次运行取代）[已核对：archive/stage2_r4/stage2_maestro_summary.md]
 
@@ -705,7 +736,7 @@ MAESTRO 的 suggested_roles：27 个字符串里，10 个有建议，1 个不同
 
 两条线：
 - **作曲家层复核**（随时可做）：用户填写 out/stage1_composer/composer_review_queue.csv 里的决定，写进 overrides/composer_overrides.csv（格式见第 8.4 节），再重跑 stage1_composer_alignment.py。重跑后看 out/stage1_composer/composer_overrides_log.csv，确认每条决定都已应用；没应用的，把原因告诉用户。作曲家层的结果变了以后，阶段 2 要跟着重跑。
-- **阶段 2（作品层）**：MAESTRO 已经跑过五次，第四次运行已经人工验收，现状和等用户做的事见第 10 节"阶段 2 的 MAESTRO 第五次运行（现行）"。IMSLP 和 GiantMIDI 的作品层要等 MAESTRO 验收后另写计划，先给用户计划，不要直接运行。
+- **阶段 2（作品层）**：MAESTRO 已经跑过六次，第四次运行已经人工验收；**MAESTRO 作品层 2026-11-16 收尾，不再加规则**，现状和留到以后的两件事见第 10 节"阶段 2 的 MAESTRO 第六次运行（现行）"和"第四次修订规则"。IMSLP 和 GiantMIDI 的作品层要等 MAESTRO 验收后另写计划，先给用户计划，不要直接运行。
 
 新会话开工时：
 1. 列出项目目录，对照第 4 节确认文件。

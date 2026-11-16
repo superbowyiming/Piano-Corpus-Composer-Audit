@@ -41,7 +41,7 @@ CATALOG_PATTERNS = [
 ]
 SCOPED = {"k", "l", "d", "s", "r", "m"}
 
-GENRES = {
+GENRE_PATTERNS = {
     "sonatina": r"\bsonatin[ae]s?\b",
     "sonata": r"\bsonat[ae]s?\b",
     "etude": r"\betudes?\b|\bstud(?:y|ies)\b",
@@ -76,7 +76,13 @@ GENRES = {
     "song without words": r"\bsongs? without words\b|\blied(?:er)? ohne worte\b",
     "transcendental": r"\btranscend\w+\b",
 }
-GENRES = {name: re.compile(pattern) for name, pattern in GENRES.items()}
+GENRES = {name: re.compile(pattern) for name, pattern in GENRE_PATTERNS.items()}  # whole words; used by key_genre
+# genre check only (user rule 2026-11-16): genre words are matched as contained strings, not whole words
+# (Konzertetüden contains etude, Fantasiestücke contains fantasie, Etüden contains etude), and two words are added:
+# vals (waltz) and konzert (concerto). key_genre keeps the whole-word table GENRES above.
+GENRE_CHECK_EXTRA = {"waltz": "vals", "concerto": "konzert"}
+GENRES_CONTAINED = {name: re.compile(pattern.replace(r"\b", "") + (f"|{GENRE_CHECK_EXTRA[name]}" if name in GENRE_CHECK_EXTRA else ""))
+                    for name, pattern in GENRE_PATTERNS.items()}
 GENRE_NUMBER = re.compile(
     r"\b(?:sonata|sonate|etude|prelude|ballade|scherzo|impromptu|nocturne|mazurka|polonaise|waltz|rhapsody|partita|"
     r"suite|invention|sinfonia|toccata|barcarolle|concerto)\s+(\d{1,2})\b(?!\s*(?:etudes|preludes|pieces|variations|\.))"
@@ -305,16 +311,27 @@ def number_check(title: Parsed, work_name: Parsed) -> str:
     return "agree" if title_numbers & work_numbers else "mismatch"
 
 
+def contained_genres(text: object) -> set:
+    """Genres for the genre check: genre words contained anywhere in the normalized text (GENRES_CONTAINED)."""
+    norm = norm_title(text)
+    found = {name for name, pattern in GENRES_CONTAINED.items() if pattern.search(norm)}
+    if "sonatina" in found:
+        found.discard("sonata")
+    return found
+
+
 def genre_check(title: Parsed, names: list) -> str:
     """User rule 2026-11-15 (exact catalogue matches): a genre read in the title must also be in the matched work's name or
-    in its parent work's name (at least one genre in common). Returns 'no_title_genre', 'agree' or 'mismatch'."""
-    if not title.genres:
+    in its parent work's name (at least one genre in common). Returns 'no_title_genre', 'agree' or 'mismatch'.
+    Since 2026-11-16 both sides are read with contained_genres (contained strings, plus vals and konzert)."""
+    title_genres = contained_genres(title.text)
+    if not title_genres:
         return "no_title_genre"
     found: set = set()
     for name in names:
         if name:
-            found |= parse_title(name).genres
-    return "agree" if title.genres & found else "mismatch"
+            found |= contained_genres(name)
+    return "agree" if title_genres & found else "mismatch"
 
 
 def exact_ok(source: Parsed, candidate: Parsed, check_key: bool = True) -> bool:
@@ -474,6 +491,20 @@ def run_tests() -> list[tuple[str, bool, str]]:
         ("体裁检查: 德语 'Sonate' 算 sonata", genre_check(P("Sonata in B-flat Major, Hob.XVI:41"), ["Sonate für Klavier Nr. 55 B-dur, Hob. XVI:41"]) == "agree"),
         ("体裁检查: 作品名没有体裁时看上级作品", genre_check(P("Etude Op. 10 No. 3"), ["No. 3 in E major", "12 Études, op. 10"]) == "agree"),
         ("体裁检查: 标题没有体裁不检查", genre_check(P("Kreisleriana, Op. 16"), ["Kreisleriana, op. 16"]) == "no_title_genre"),
+        # ---- genre check with contained words, vals and konzert (2026-11-16)
+        ("体裁检查（包含）: Konzertetüden 里有 etude", genre_check(P("Concert Etude No. 2, \"Gnomenreigen\", S. 145/2", lis),
+                                                    ["Zwei Konzertetüden, S. 145, Nr. 2: Gnomenreigen", "Zwei Konzertetüden, S. 145"]) == "agree"),
+        ("体裁检查（包含）: Fantasiestücke 里有 fantasie", genre_check(P("Fantasy Pieces, Op. 12"), ["Fantasiestücke, op. 12"]) == "agree"),
+        ("体裁检查（包含）: Symphonische Etüden 里有 etude", genre_check(P("Symphonic Etudes, Op. 13"), ["Symphonische Etüden, op. 13: Anhang"]) == "agree"),
+        ("体裁检查: 挪威语 Vals 算 waltz", genre_check(P("Lyric Piece in A Minor, “Waltz,” Op. 12 No. 2"),
+                                               ["Lyriske stykker, hefte I, op. 12: 2. Vals", "Lyriske stykker, hefte I, op. 12"]) == "agree"),
+        ("体裁检查: 德语 Konzert 算 concerto", genre_check(P("Italian Concerto, BWV 971"), ["Italienisches Konzert F-Dur, BWV 971"]) == "agree"),
+        ("体裁检查: 补词表后 D. 962 仍不一致", genre_check(P("Sonata in B-flat Major D. 962", sch), ["Tantum ergo, D. 962"]) == "mismatch"),
+        ("体裁检查: 补词表后 K537 仍不一致", genre_check(P("Nine variations on a minuet by Duport, K537", moz),
+                                              ["Concerto for Piano no. 26 in D major, K. 537 “Coronation”"]) == "mismatch"),
+        ("体裁检查: 名字里没有体裁词的整套仍不一致（Tchaikovsky op. 1）", genre_check(P("Russian Scherzo Op. 1"), ["2 Pieces, op. 1"]) == "mismatch"),
+        ("key_genre 用的整词词表没有变: Vals、Konzert、Etüden 仍读不到", P("Lyriske stykker, op. 12: 2. Vals").genres == set()
+         and P("Italienisches Konzert F-Dur, BWV 971").genres == set() and P("Symphonische Etüden, op. 13").genres == set()),
     ]
     return [(name, bool(ok), "") for name, ok in checks]
 
