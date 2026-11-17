@@ -20,6 +20,17 @@
 
 三个来源表：IMSLP 钢琴独奏表、MAESTRO、GiantMIDI 的 full_music_pieces.tsv。
 
+### 两个用途（2026-11-17 用户定的）
+
+这个项目有两个用途，以后所有工作都要分清是为哪一个：
+- **用途 A，语料库偏差分析**：会议论文，同时也是博士论文的语料库章节。主题是古典钢琴语料库的选曲偏差。需要作曲家层：每个来源里有哪些作曲家，国籍近似、生卒年，覆盖率，没配上的原因。有截稿日，现在优先。
+- **用途 B，选曲**：博士论文后面的研究要从全部曲子里筛选曲目。需要作品层：每一行是哪首曲子、是不是改编、创作年份，而且每一行都要保留来源自己的曲名，不管 MB 配没配上。MAESTRO 已完成并验收；IMSLP 有计划（out/stage2_work/stage2_imslp_plan.md），会议后执行；GiantMIDI 还没开始。
+
+规则：
+1. 现有的 out/stage1_composer/、out/stage2_work/、out/stage3_composer/ 是流水线的步骤，两个用途共用，不移动、不改名。
+2. 专为某个用途做的分析，放 out/bias_chapter/（用途 A）或 out/piece_selection/（用途 B，开始时再建）。
+3. 每个新的报告在开头写明服务于哪个用途。
+
 ---
 
 ## 2. 与用户协作的规则（很重要）
@@ -51,7 +62,7 @@
 
 ## 4. 项目目录与脚本现状
 
-先列目录，确认下面哪些文件真实存在，不要假设。以下是 2026-11-14 整理文件夹之后的清单 [已核对：2026-11-14 整理后列目录；移动清单、脚本改动和验证结果在 archive/pre_reorg_2026-11-14/reorg_report.md]。2026-11-15 新增 validation/、stage2_acceptance_report.py、archive/stage2_r4/ 和 out/stage2_work/acceptance_report_maestro.md [已核对：2026-11-15 列目录]。2026-11-16 新增 archive/stage2_r5/ 和 out/stage2_work/override_import_maestro.csv [已核对：2026-11-16 列目录]。给用户看的简要说明在项目根目录的 README.md。
+先列目录，确认下面哪些文件真实存在，不要假设。以下是 2026-11-14 整理文件夹之后的清单 [已核对：2026-11-14 整理后列目录；移动清单、脚本改动和验证结果在 archive/pre_reorg_2026-11-14/reorg_report.md]。2026-11-15 新增 validation/、stage2_acceptance_report.py、archive/stage2_r4/ 和 out/stage2_work/acceptance_report_maestro.md [已核对：2026-11-15 列目录]。2026-11-16 新增 archive/stage2_r5/ 和 out/stage2_work/override_import_maestro.csv [已核对：2026-11-16 列目录]。2026-11-16 晚些时候新增阶段 3（作曲家总表）：stage3_composer_master.py、out/stage3_composer/（4 个文件）、archive/stage3_pre/，以及 MAESTRO 作品层第七次运行前的备份 archive/stage2_r6/ [已核对：2026-11-16 列目录]。2026-11-17 新增 archive/stage3_r1/（总表 r1 修订前的备份）[已核对：2026-11-17 列目录]。2026-11-17 晚些时候新增用途 A 的文件夹 out/bias_chapter/、脚本 bias_unmatched_check.py，以及写"两个用途"之前的备份 archive/purpose_docs_pre/ [已核对：2026-11-17 列目录]。2026-11-18 新增脚本 bias_data_provenance.py、报告 out/bias_chapter/data_provenance.md，以及写来历之前的备份 archive/provenance_docs_pre/ [已核对：2026-11-18 列目录]。给用户看的简要说明在项目根目录的 README.md。
 
 **原始数据 raw/（只读）：**
 - imslp_piano_solo.csv
@@ -61,7 +72,7 @@
 
 **人工决定 overrides/（用户的输入文件，脚本只读，永远不得覆盖）：**
 - composer_overrides.csv：作曲家层的人工决定，格式见第 8.4 节。1d 时新建，只有表头。之后经用户授权，分两次写入了 MAESTRO 的 28 条 set_roles，写入前的版本分别在 archive/out_stage1d_r2/ 和 archive/out_stage1d_r3/。
-- work_overrides.csv：作品层的人工决定，格式见第 10 节"阶段 2 的已定规则"第 8 条。2026-11-13 经用户授权创建，只有表头；2026-11-15 经用户授权追加 11 条 use_work_gid（写入前的版本在 archive/stage2_r4/）；2026-11-16 经用户授权加了可选列 is_arrangement（原有 11 行各补一个空值，其余不变），并追加 177 条（use_work_gid 154、reject 23，来自用户的 work_overrides_proposed_maestro.csv，写入前的版本在 archive/stage2_r5/）。现在共 188 条，见第 10 节"第六次运行"。
+- work_overrides.csv：作品层的人工决定，格式见第 10 节"阶段 2 的已定规则"第 8 条。2026-11-13 经用户授权创建，只有表头；2026-11-15 经用户授权追加 11 条 use_work_gid（写入前的版本在 archive/stage2_r4/）；2026-11-16 经用户授权加了可选列 is_arrangement（原有 11 行各补一个空值，其余不变），并追加 177 条（use_work_gid 154、reject 23，来自用户的 work_overrides_proposed_maestro.csv，写入前的版本在 archive/stage2_r5/）。2026-11-16 晚些时候经用户授权追加 1 条 accept（Brahms "Intermezzos Op. 119"，写入前的版本在 archive/stage2_r6/）。现在共 189 条，见第 10 节"第七次运行"。
 
 **人工验收 validation/（用户亲手填的验收判断，2026-11-15 新建；脚本只读，永远不得覆盖）：**
 - maestro_work_acceptance_run4.csv：第四次运行的 100 个验收样本，用户填了 correct_yes_no 和 note（97 个 yes、3 个 unsure）。2026-11-15 按用户要求由 Claude 用 shell 的 mv 从 overrides/work_acceptance_sample_maestro.csv 移到这里。sample_no 32 的 correct_yes_no 是用户自己改成 unsure 的；它 note 末尾的 "Changed from yes to unsure by the user on 2026-11-15: version cannot be determined from the title." 是经用户授权由 Claude 按字节追加的，其他单元格没动。
@@ -73,8 +84,11 @@
 - 上面三个摘要和基线脚本 2026-11-14 只改了路径，之后没有运行过。
 - stage2_title_parser.py、stage2_work_alignment.py：阶段 2 作品层对齐（目前只做 MAESTRO），规则和现状见第 10 节。计划在 out/stage2_work/stage2_plan.md。
   - stage2_work_alignment.py 从 out/stage1_composer/ 读阶段 1 的两个结果（常量 STAGE1_DIR），输出写到 out/stage2_work/（常量 OUT_DIR）。
-  - 和上一轮比较时读 archive/stage2_r5/work_map_maestro.csv（常量 PREVIOUS_MAP）。2026-11-15 起这个文件不存在时脚本报错停下（以前会静默跳过第 0 节的对比）。以后每做一轮新备份，都要同步改这个常量。
+  - 和上一轮比较时读 archive/stage2_r6/work_map_maestro.csv（常量 PREVIOUS_MAP，2026-11-16 第七次运行时从 stage2_r5 改过来）。2026-11-15 起这个文件不存在时脚本报错停下（以前会静默跳过第 0 节的对比）。以后每做一轮新备份，都要同步改这个常量。
 - stage2_acceptance_report.py（2026-11-15 新建）：只读。读 validation/maestro_work_acceptance_run4.csv 和第四次运行的 work_map（archive/pre_reorg_2026-11-14/out/work_map_maestro.csv），写 out/stage2_work/acceptance_report_maestro.md。口径：yes 算正确，unsure 和 no 不算，判断标准是"是不是同一首曲子"。
+- stage3_composer_master.py（2026-11-16 新建）：阶段 3 的作曲家总表，规则和数字见第 10 节"阶段 3 作曲家总表"。只读三张 composer_map、out/stage2_work/maestro_aligned.csv（MAESTRO 改编行）、raw/full_music_pieces.tsv（GiantMIDI 自带的国籍和生卒年）和数据库；输出目录 OUT_DIR = out/stage3_composer/。脚本开头有一组 EXPECTED_ 常量（计划里的数字），任何一条对不上就停，而且所有断言都在写文件之前。还读 archive/stage3_r1/composer_master.csv（常量 PREVIOUS_MASTER）做新旧比较。SHA-256 前 8 位 6ba1bb63（2026-11-17 r1 修订；修订前是 80e4a95b）。
+- bias_unmatched_check.py（2026-11-17 新建，用途 A）：作曲家层的只读检查。回答两个问题：没配上 MB 的作曲家有多少是拼写或规则太严（no_artist 的相近名字、artist_without_works），有多少是 MB 真的没有；配上的和没配上的作曲家国籍是否不同。只读两张 composer_map（IMSLP、GiantMIDI）、out/stage3_composer/composer_master.csv、raw/imslp_piano_solo.csv、raw/full_music_pieces.tsv 和数据库；从 stage1_composer_alignment.py 导入 DB_CONFIG、normalize、flip_comma_name、first_year 和年份规则常量。只写 out/bias_chapter/unmatched_check.md（常量 OUT_FILE）；--out 可以把报告写到别处做测试。不采用任何匹配。SHA-256 前 8 位 98b2a895。
+- bias_data_provenance.py（2026-11-18 新建，用途 A）：原始表来历的只读检查。读 raw/ 四个文件、composer_map_giantmidi.csv、composer_master.csv；只读两个外部文件夹（第 5 节"来历和命名"）：作者候选表、人工核对表、代码文件、GiantMIDI 的少量缓存网页，以及加了 --no-optional-locks 的只读 git 命令；config.py 用 ast 读，不 import，外部文件夹里的脚本一个都不运行。从 bias_unmatched_check.py 导入 NATIONALITY_MAP、md_table、pct，从 stage1_composer_alignment.py 导入 normalize、flip_comma_name。只写 out/bias_chapter/data_provenance.md（常量 OUT_FILE）；--out 可以写到别处做测试。开头有一组 EXPECTED 常量（行数、SHA、British 错误数、dataset.py 的改动处数），对不上就停。SHA-256 前 8 位 a1d1aa9c。
 
 **当前输出 out/（每次运行覆盖同名文件，按阶段分子文件夹）：**
 - out/stage1_composer/（21 个文件）：
@@ -83,12 +97,20 @@
   - 阶段 1d 及其修订，由 stage1d_summary.py 生成：stage1d_summary.md、composer_changes_1d.csv。
   - overrides 机制的测试证据：stage1d_overrides_test_input.csv、stage1d_overrides_test_log.csv。
   - stage1c_summary.md 和 stage1d_summary.md 是整理前生成的，里面的说明文字仍写着 V1/ 和 out/。没有手改，读的时候分别换成 archive/ 和 out/stage1_composer/。
-- out/stage2_work/（11 个文件）：
-  - 阶段 2 脚本写的：work_map_maestro.csv、maestro_aligned.csv、work_candidates_maestro.csv、work_review_queue_maestro.csv、work_acceptance_sample_maestro.csv、work_overrides_log.csv、stage2_maestro_summary.md。其中 work_acceptance_sample_maestro.csv 是每轮新抽的样本，第五轮这一份不需要填。
+- out/stage2_work/（12 个文件；2026-11-18 改正，以前写的 11 个漏了 stage2_imslp_plan.md）：
+  - 阶段 2 脚本写的：work_map_maestro.csv、maestro_aligned.csv、work_candidates_maestro.csv、work_review_queue_maestro.csv、work_acceptance_sample_maestro.csv、work_overrides_log.csv、stage2_maestro_summary.md。其中 work_acceptance_sample_maestro.csv 是每轮新抽的样本，第五轮以后的这一份都不需要填。
   - stage2_acceptance_report.py 写的：acceptance_report_maestro.md（第四次运行的验收报告）。
   - override_import_maestro.csv：2026-11-16 把用户的核对决定导入 work_overrides.csv 时的逐行记录（包括 31 行 lookup 各自找到了什么），由 Claude 的一次性导入步骤写，阶段 2 脚本只读它来写摘要。
   - 计划：stage2_plan.md。
+  - IMSLP 作品层的计划：stage2_imslp_plan.md（2026-11-17 写，会议后执行；见第 1 节"两个用途"）。
   - 2026-11-14 的只读查询：stage2_maestro_lookup.md（Gretchen、Venezia e Napoli、Symphonic Etudes）。
+- out/stage3_composer/（4 个文件，2026-11-16 新建）：
+  - 计划：stage3_composer_plan.md（Claude 写、用户确认的计划，含只读统计的数字）。
+  - stage3_composer_master.py 写的：composer_master.csv（一个 MB 作曲家一行，7,930 行，35 列）、composer_master_report.md（覆盖率、国籍分布、清单、已知问题、稿子的局限说明草稿）、composer_not_in_master.csv（没进总表的 key，每个来源 key 一行，带原因）。
+- out/bias_chapter/（用途 A 专用，2026-11-17 新建；见第 1 节"两个用途"）：
+  - bias_unmatched_check.py 写的：unmatched_check.md（没配上的作曲家：拼写、artist_without_works、国籍对比；开头写明服务于用途 A）。
+  - bias_data_provenance.py 写的：data_provenance.md（2026-11-18；原始表的来历：文件清单、作者候选表和复现表的比较、关键词粗查、国籍和生卒年错误、两个生成脚本读代码的结果；开头写明服务于用途 A）。
+- out/piece_selection/（用途 B 专用）还没有建，开始用途 B 的分析时再建。
 - out/ 根下现在没有文件。
 
 **备份 archive/（2026-11-14 之前叫 V1/；不要修改）：**
@@ -103,6 +125,11 @@
 - archive/stage2_r3/：阶段 2 的 MAESTRO 第三次运行的脚本、CLAUDE.md、work_overrides.csv、stage2_plan.md 和输出（第四次运行前的备份）。
 - archive/stage2_r4/：阶段 2 的 MAESTRO 第四次运行的两个脚本（f2e77ccb、bdfa722f）、CLAUDE.md、work_overrides.csv（只有表头）和 out/stage2_work/ 当时的 10 个文件（第五次运行前的备份，2026-11-15，14 个文件；按用户要求没有再做整个 out/ 的快照）。
 - archive/stage2_r5/：阶段 2 的 MAESTRO 第五次运行的三个阶段 2 脚本（42407153、be1b9482、stage2_acceptance_report.py）、CLAUDE.md、work_overrides.csv（11 条）和 out/stage2_work/ 当时的 10 个文件（第六次运行前的备份，2026-11-16，15 个文件）；另有用户的 work_overrides_proposed_maestro.csv（导入后用 mv 移进来）。
+- archive/stage2_r6/：阶段 2 的 MAESTRO 第六次运行的三个阶段 2 脚本（ceae626c、db3d7dbf、stage2_acceptance_report.py）、CLAUDE.md（已写入阶段 3 作曲家总表的版本）、work_overrides.csv（188 条）和 out/stage2_work/ 当时的 11 个文件（第七次运行前的备份，2026-11-16，16 个文件，逐个 cmp 一致）。
+- archive/stage3_pre/：阶段 3 作曲家总表写进 CLAUDE.md 之前的 CLAUDE.md（2026-11-16，1 个文件）。
+- archive/stage3_r1/：阶段 3 作曲家总表 r1 修订（Subdivision 只保留 9 个）之前的 stage3_composer_master.py（80e4a95b）、composer_master.csv、composer_master_report.md、composer_not_in_master.csv（2026-11-17，4 个文件，逐个 cmp 一致）。
+- archive/purpose_docs_pre/：CLAUDE.md 加"两个用途"、README.md 加"按用途找文件"之前的这两个文件（2026-11-17，2 个文件，cmp 一致）。
+- archive/provenance_docs_pre/：CLAUDE.md 和 README.md 加原始表来历之前的这两个文件（2026-11-18，2 个文件，cmp 一致）。
 - archive/pre_reorg_2026-11-14/：2026-11-14 整理文件夹之前的快照。
   - 根目录全部 9 个 .py、CLAUDE.md、overrides/、out/（整理前的平铺结构，即第四次运行的结果）。
   - manifest.csv：整理前 raw/、overrides/、out/、V1/ 每个文件的路径、大小、SHA-256。
@@ -125,6 +152,18 @@
 
 ## 5. 三个来源表的事实 [已核对]
 
+### 来历和命名（2026-11-18 用户定的）
+
+来历的证据和数字在 out/bias_chapter/data_provenance.md（bias_data_provenance.py 写的）。两个外部项目文件夹不属于本项目，只能读：不运行里面的任何脚本（会联网抓取，要跑几十个小时），不修改、不移动、不复制进本项目，不执行会改动它们的 git 命令（fetch、pull、checkout、stash 等）：
+- GiantMIDI：E:\Github\GiantMIDI-Piano
+- IMSLP：D:\Uni of Auckland Dropbox\Li Yiming\Reportoire_Dictionary\imslp_dataset
+
+命名规则（报告和论文里）：
+- GiantMIDI 作者在仓库里发布的 resources/full_music_pieces.csv 叫"GiantMIDI 作者候选表（2022 年仓库发布）"，英文 "GiantMIDI candidate list (authors' release, 2022)"。
+- 用户的复现，也就是 raw/full_music_pieces.tsv，叫"GiantMIDI 候选表（2026 年复现）"，英文 "GiantMIDI candidate list (our 2026 re-run)"。
+- composers_manually_checked 叫"GiantMIDI 作者人工核对的作曲家表"。
+- 三样都不能叫 GiantMIDI-Piano。现有报告和总表里写 "GiantMIDI" 的地方都指 2026 年复现那份；已有的文件名、列名、报告字样不改。错误只能算到实际出现它的那张表头上。
+
 ### A. imslp_piano_solo.csv
 - 54,203 行，编码 utf-8-sig，列：Work Title、Composer、Year、URL。
 - Composer 是 "姓, 名" 格式，等于 IMSLP 的作曲家分类页名，也等于 URL 末尾括号里的名字（解码后全部 54,203 行 100% 一致）。保持原样，不要翻转。共 10,492 个不同的作曲家，极度长尾：Simpson, Cameron Lee 一人 987 行，Liszt 约 349 行，Czerny 约 317 行。
@@ -132,6 +171,9 @@
 - Work Title 丢了作品号。URL 解码后去掉末尾 "(作曲家)" 得到的标题更完整，例如 Work Title "Mazurka" 对 URL 标题 "Mazurka, Op.131"。按粗略正则统计，URL 标题含作品号的约占 41%，Work Title 列只有约 2.8%，有约 20,777 行是 URL 里有作品号而 Work Title 没有。后续作品匹配一律用 URL 标题，记为 src_title。
 - Year 是混合文本，不是干净的创作年份：约 23,140 行纯四位年份；约 10,830 行是"年份加文字"，其中既有 "1768 ca."、"1882 (December 13)" 这类创作时间的修饰，也有 "1830 Mainz: Schott" 这类出版信息；约 2,632 行是 "1857-61"、"ca.1907"、"1825?"、"2001, revised 2005 & 2015" 之类；16,288 行为空。处理方式：原样保留为 src_year_raw，另派生 src_year_first（用 (?<!\d)(1\d{3}|20[0-2]\d)(?!\d) 取第一个合法年份）。它既不是创作年份也不是出版年份，不得作为 composition_year 的兜底。
 - imslp_piano_solo_with_year.csv 是上表中 Year 非空的子集：37,915 行，URL 与 Year 完全相同，不单独对齐，需要时从总表筛选。
+- **来历**：
+  - 用户说明（2026-11-17）：imslp_piano_solo.csv 是用户参考 GiantMIDI 的程序自己抓的，没有用 GiantMIDI 的钢琴独奏判定和 YouTube 关联判定，没有国籍和生卒年。imslp_piano_solo_with_year.csv 是它 Year 非空的子集，不是另一次抓取。
+  - [已核对：out/bias_chapter/data_provenance.md 第 1、6.2 节] 两个文件和 IMSLP 外部文件夹里的同名文件逐字节相同。写 imslp_piano_solo.csv 的是那里的 imslp_crawler.py：用 IMSLP 的 API 取 Category:For_piano 的作品页，按 Instrumentation 字段过滤；Year 依次取 "Year/Date of Composition"、"First Publication"、"Year of First Publication"，所以 Year 混着创作和出版信息。with_year 的四列和总表 Year 非空的行集合完全相同；文件夹里没有写它的脚本。
 
 ### B. maestro-v3.0.0.csv
 - 1,276 行，列：canonical_composer、canonical_title、split、year、midi_filename、audio_filename、duration。
@@ -146,7 +188,13 @@
 - 213,556 行，tab 分隔，utf-8，列：surname、firstname、music、nationality、birth、death。
 - 作曲家 key = surname + ", " + firstname，与 IMSLP 分类页名同格式；IMSLP 的作曲家约 97% 能在 GiantMIDI 里精确对上。GiantMIDI 共 27,427 个不同作曲家，其中只有约 37% 在 IMSLP 钢琴独奏表里。
 - 每位作曲家最多 200 行（88 位恰好 200 行，没有超过的），所以这是封顶的列表，不是完整曲目。以后不能用行数代表曲目多寡。
-- nationality 约 51%、birth 和 death 约 49% 是字符串 "unknown"（不是空值）。自带的 nationality 不可靠：Chopin 的 127 行、Bach 的 200 行都标成 "British"。这些值原样保留为 src_nationality、src_birth、src_death，用于和 MB 对比，不作兜底，不删除。
+- nationality 约 51%、birth 和 death 约 49% 是字符串 "unknown"（不是空值）。自带的 nationality 不可靠：Chopin 的 127 行、Bach 的 200 行都标成 "British"。out/bias_chapter/unmatched_check.md 的 C.4 节给 IMSLP 作曲家借用了 2026 年复现表的国籍，所以错误会带过去；作曲家总表的国籍只用 MB，不受影响。这些值原样保留为 src_nationality、src_birth、src_death，用于和 MB 对比，不作兜底，不删除。
+- **来历**：
+  - [已核对：out/bias_chapter/data_provenance.md 第 1 节] 这份是用户 2026-09-15 在 Windows 上用改过的 dataset.py 重新跑出来的，和 GiantMIDI 外部文件夹里 demo_full 2026-09-16/full_music_pieces.csv 逐字节相同（SHA-256 前 8 位 88db2e21）。它是 GiantMIDI 流程里搜 YouTube 和判断钢琴独奏之前的那一步，所以是候选表，不是 GiantMIDI-Piano 语料库。
+  - [已核对：同上] GiantMIDI 作者在仓库里发布过一份候选表：resources/full_music_pieces.csv，上游提交 3d22a5d3（2022-01-21），SHA-256 前 8 位 d8c57ea3（这台电脑上检出后的文件，CRLF 换行）。raw/ 这份不是作者那份。
+  - [已核对：同上] 仓库里还有作者的 composers_manually_checked.csv：最早出现在 manual_labels/composers_manually_checked.csv（上游提交 f00c0723，2021-11-02）；提交 3d22a5d3 又放了一份 resources/composers_manually_checked.csv。两份 SHA-256 前 8 位都是 4841903e。
+  - 用户说明（2026-11-17）：用户记得作者回复说只提供了 dataset.py。仓库里有作者的表，两者怎么对上还没弄清。
+  - 国籍和生卒年错误、每人 200 行上限的原因（读代码和缓存网页查到的，分了已核对和推测），见 out/bias_chapter/data_provenance.md 第 6.1 节。
 
 ---
 
@@ -652,10 +700,23 @@ Claude 2026-11-16 修的一处检查口径（没有改结果）："自动接受�
   - Scarlatti 名下的 "Sonata in D Major, K. 576" 是 Mozart 的。
 - 有些标题下面的几行其实是不同的曲子（例如 Schubert / Liszt 的 "Song Transcriptions: ..." 4 行是 4 首歌）。现在的 override 按标题整组指定，处理不了，需要按行指定的办法。
 
-### 阶段 2 的 MAESTRO 第六次运行（现行，MAESTRO 作品层收尾）[已核对：out/stage2_work/stage2_maestro_summary.md，2026-11-16]
+### 阶段 2 的 MAESTRO 第七次运行（现行）[已核对：out/stage2_work/stage2_maestro_summary.md 和 work_overrides_log.csv，2026-11-16]
+
+只做了一件事：用户授权在 work_overrides.csv 追加 Brahms "Intermezzos Op. 119" 的 accept（mb_work_gid e7aa2f0b，"Klavierstücke, op. 119"），清掉第六次运行留下的唯一一个核对项。没有改规则。
+
+- 第六轮的三个阶段 2 脚本、CLAUDE.md、work_overrides.csv 和 out/stage2_work/ 的 11 个文件备份在 archive/stage2_r6/（16 个文件，逐个 cmp 一致）。
+- 脚本：stage2_title_parser.py **ceae626c**（没改）、stage2_work_alignment.py **dba15b06**（只改了 PREVIOUS_MAP 这一行）。单元测试 108、15、5，全部通过。**以后开工时核对 ceae626c 和 dba15b06，以及测试条数 108、15、5。**
+- 结果：自动接受 667 个组合（1,033 行）；override 决定 189 个（243 行）；needs_review 0。work_overrides_log.csv 189 条全部 applied，n_combos 都是 1。
+- match_method：exact_catalog 363，exact_catalog_dedup 228，override_use_work_gid 165，collection_map 34，fuzzy 33，override_reject 23，key_genre 9，override_accept 1。
+- 和第六次运行逐个比较：856 个组合里只有 Brahms 一个变了（match_method、confidence、needs_review、review_reason、genre_check、override 两列），所配作品没变。体裁检查范围内命中 0 个；自动结果会命中、已由 override 决定的 16 个。七项必须为 0 的检查都是 0。
+- 摘要的已知文字问题（用户没有授权改，没有改）：
+  - 标题和对比表的文字写死成"第六次运行""和第五轮比""第五轮（archive/stage2_r5）"，实际比较的是 PREVIOUS_MAP（现在是 r6）。读第七次运行的摘要时，"第五轮"一律指第六轮。
+  - 对比表"自动接受的组合"和"行数"两行口径不一：上一轮那一列按"有作品且不在核对里"算，包含 override（所以显示 832 = 667 + 165），这一轮那一列只算自动接受。第六次运行摘要里的 694 = 683 + 11 也是这个原因。
+
+### 阶段 2 的 MAESTRO 第六次运行（已被第七次运行取代，MAESTRO 作品层收尾）[已核对：archive/stage2_r6/stage2_maestro_summary.md]
 
 - 第五轮的三个阶段 2 脚本、CLAUDE.md、work_overrides.csv 和 out/stage2_work/ 的 10 个文件备份在 archive/stage2_r5/（15 个文件，逐个 cmp 一致）。
-- 这次运行的脚本：stage2_title_parser.py（SHA-256 前 8 位 **ceae626c**）、stage2_work_alignment.py（**db3d7dbf**）。单元测试：解析函数 108 条（新增 9 条体裁检查），合集规则自检 15 条，override 键 5 条，全部通过。**以后开工时核对 ceae626c 和 db3d7dbf，以及测试条数 108、15、5。**
+- 这次运行的脚本：stage2_title_parser.py（SHA-256 前 8 位 **ceae626c**）、stage2_work_alignment.py（**db3d7dbf**）。单元测试：解析函数 108 条（新增 9 条体裁检查），合集规则自检 15 条，override 键 5 条，全部通过。（第七次运行时 stage2_work_alignment.py 只改了 PREVIOUS_MAP，指纹变成 dba15b06。）
 - 导入用户的核对决定（work_overrides_proposed_maestro.csv，177 行）：
   - 177 行全部写入：use_work_gid 154、reject 23；逐行记录在 out/stage2_work/override_import_maestro.csv。
   - 123 行带 gid：名字都和 target_work_name 一致；例外是 Pletnev 的 4 行，target_work_name 里的 "(Pletnev)" 是用户自己的注释，用户确认 gid 3d35ba21。
@@ -720,6 +781,45 @@ Claude 2026-11-16 修的一处检查口径（没有改结果）："自动接受�
 - match_method：exact_catalog 359，exact_catalog_dedup 257，fuzzy 28，key_genre 11，original_work_of_arrangement 5，none 196。
 - 当时的单元测试是 59 条。
 
+### 阶段 3 作曲家总表（2026-11-16 完成，给会议稿用）[已核对：out/stage3_composer/composer_master_report.md]
+
+计划在 out/stage3_composer/stage3_composer_plan.md，用户 2026-11-16 确认。只做作曲家部分，不碰 IMSLP 和 GiantMIDI 的作品层。
+
+用户对计划第 10 节 8 个问题的决定：
+1. 三个输出文件：composer_master.csv（一个 mb_gid 一行）、composer_master_report.md、composer_not_in_master.csv。三张 composer_map 本身就是每个来源的表，不重复生成。不加跨来源的总行数列（三个来源一行的含义不同）。
+2. 国籍：用 MB 认定的、作曲家主要归属的国家或政治文化实体，不按今天的国界改写。两列：
+   - nationality_approx：mb_area 类型是 Country 的原样照抄（Soviet Union 也不改）；Subdivision 只有 9 个原样照抄（2026-11-17 用户修订，见下面"r1 修订"）；其他 Subdivision、City、Municipality 沿 part of（link_type 按名字查，area→area，entity0 整体、entity1 部分）上溯到最近的 Country；没有类型的（Europe）和 mb_area 为空的留空。不用出生地补。
+   - nationality_note：用 "; " 连接的标记：historical_state（area 是已不存在的国家）、subdivision（保留的 9 个之一）、subdivision_to_country（其他 Subdivision 上溯得到，2026-11-17 起）、city_to_country、no_country（Europe 这类上溯不到国家的）、birth_country_differs（出生地今天所属国家和 area 所属国家没有交集）。
+3. mb_area、mb_area_type、mb_area_ended 原样给；mb_area_country（上溯到今天的国家）和 mb_birth_country 也给，只作参考和标注，稿子不用它们当国籍。已不存在的国家不改。
+4. 加 mb_ended（MB 的 artist 已故标记）。卒年为空而 ended = yes 的，稿子写"已故，年份不详"，不推断年份。
+5. MAESTRO 标错作曲家的 5 行（第 10 节"留到以后的两件事"里的 4 行，加上 Schubert 名下的 "Valse-Caprice No. 6 from Soirees de Vienne"，是 Liszt 根据 Schubert 写的）：选方案 (b)，不改，在报告第 8.2 节列为已知错误。作曲家集合、国籍、生卒年不受影响，有关作曲家的 MAESTRO 行数最多差 2 行。
+6. 只当改编者的人不进总表（Pletnev 6 行、Petri 2 行、Cziffra 1 行、Gryaznov 1 行，加没有 gid 的 Myra Hess 1 行），列在报告里。改编行数作为 n_rows_maestro_arranger 挂在总表已有的作曲家上（37 行；37 加只当改编者的 10 行等于有 gid 的 47 行）。
+7. 一个 mb_gid 对应几个 key 的 9 组合并成一行（src_keys_ 列用 "; " 连接），列在报告里，这次不改。其中 Höller Georg / Karl 和 Legrant Guillaume / Johannes 可能是两个人配到同一个 MB 条目（Claude 的推测，没有查证），留给作曲家层复核。
+8. Brahms "Intermezzos Op. 119" 的 accept 放在总表之后单独做（见下面"阶段 2 的 MAESTRO 第七次运行"）。
+
+其他做法：
+- 只用 usable_for_corpus = yes 的匹配；year_conflict 的照常进，带 any_year_conflict = yes（29 位）。alias_unverified 不进（IMSLP 24 个 key、100 行；GiantMIDI 107 个、523 行）。
+- 标准列都只来自 MB；来源自己的值放在带来源后缀的列：src_nationality_giantmidi、src_birth_giantmidi、src_death_giantmidi（从 raw/ 取，"unknown" 原样保留）、src_year_first_min_imslp、src_year_first_max_imslp。
+- 遵守硬性规则第 4 条：各来源先按 mb_gid 汇总，再用 merge(validate="one_to_one") 接到 MB 部分；没有 pd.concat。
+- 覆盖率报两个分母：usable 的行；来源全部行（排除项不计入）。**稿子用第二个。**
+
+主要数字：
+- 7,930 位 MB 作曲家；n_rows 合计 IMSLP 25,969、MAESTRO 1,276、GiantMIDI 125,674。
+- nationality_approx 非空：IMSLP 24,952 行、MAESTRO 1,276 行、GiantMIDI 121,898 行；占来源全部行（排除项不计入）IMSLP 46.36%、MAESTRO 100%、GiantMIDI 57.33%；占 usable 的行 96.08%、100%、97.00%。按作曲家 7,280/7,930 有值。
+- 生卒年都有，占来源全部行：IMSLP 45.64%、MAESTRO 100%、GiantMIDI 55.38%。
+- 标记（r1 修订后）：historical_state 40 位（Soviet Union、Czechoslovakia、East Germany）、subdivision 239、subdivision_to_country 12、city_to_country 66、no_country 5、birth_country_differs 790。
+- 没配上的行里，no_artist（MB 里根本没有这个人）IMSLP 占 90.4%，GiantMIDI 占 86.5%。
+- 生于 1880 到 1960 年、area 是 Russia 的 49 位，Soviet Union 的 28 位（MB 的记法不统一，只列不改）。
+- 稿子的局限说明（中英文）在报告第 9 节；MB 对 area 的说明出处是 musicbrainz.org/doc/Artist（用户已查过）。
+
+r1 修订（用户 2026-11-17 定的，现行）[已核对：out/stage3_composer/composer_master_report.md 第 0、4、5.1 节]：
+- Subdivision 只原样保留 9 个（脚本常量 SUBDIVISIONS_KEPT）：Flanders、England、Scotland、Wales、Northern Ireland、Québec、Wallonie、País Vasco、Galicia。按 area 名字加类型 Subdivision 匹配，脚本断言这 9 个名字在总表里各自只对应一个 area。
+- 其他 Subdivision 和城市一样上溯到最近的 Country，标记 subdivision_to_country。现在是 12 个 area：Missouri、New York、New Jersey、Michigan、Louisiana、Georgia、Pennsylvania、Baden-Württemberg、Lancashire、Orkney Islands、Napoli、Verona。
+- subdivision：IMSLP 20 个 key、170 行；MAESTRO 1 个、6 行；GiantMIDI 239 个、3,417 行。subdivision_to_country：IMSLP 5 个、20 行；MAESTRO 0；GiantMIDI 10 个、71 行。nationality_approx 非空的行数不变。
+- 和修订前比：7,930 行不变，12 行（12 位作曲家）只有 nationality_approx、nationality_note 两列变了；composer_not_in_master.csv 逐字节不变。脚本用 PREVIOUS_MASTER（archive/stage3_r1/composer_master.csv）做这个比较，其他列变了就停；以后再改总表，先做新备份并同步改这个常量和 COLUMNS_ALLOWED_TO_CHANGE。
+- 报告新增：第 0 节（和上一版的差异）、5.1 分成两张表、8.6（MB 生年早于 1250 的 4 位、晚于 1999 的 4 位，只列不改；其中 GiantMIDI 的 Galileo Galilei 配到一位 MB 生年 2007 的 artist，可能配错，没有查证）。第 9 节局限说明改了两处：城市或普通行政区（例如美国的州）归到所在国家；Russia 和 Soviet Union 那句写明是"area 记为 Russia 或 Soviet Union、生于 1880 到 1960 年的作曲家中"。
+- 修订前的脚本（80e4a95b）和三个输出备份在 archive/stage3_r1/。现行脚本 SHA-256 前 8 位 6ba1bb63。
+
 ### 阶段 3：生成语料库层
 按上面的标准列和 origin 规则生成。作曲家属性只用 usable_for_corpus = yes 的匹配，并带上 confidence。完成后做合理性检查：composition_year 大于 death_year 的行数、composition_year 小于 birth_year + 5 的行数、各来源 composition_year 为空的比例。
 
@@ -736,7 +836,8 @@ Claude 2026-11-16 修的一处检查口径（没有改结果）："自动接受�
 
 两条线：
 - **作曲家层复核**（随时可做）：用户填写 out/stage1_composer/composer_review_queue.csv 里的决定，写进 overrides/composer_overrides.csv（格式见第 8.4 节），再重跑 stage1_composer_alignment.py。重跑后看 out/stage1_composer/composer_overrides_log.csv，确认每条决定都已应用；没应用的，把原因告诉用户。作曲家层的结果变了以后，阶段 2 要跟着重跑。
-- **阶段 2（作品层）**：MAESTRO 已经跑过六次，第四次运行已经人工验收；**MAESTRO 作品层 2026-11-16 收尾，不再加规则**，现状和留到以后的两件事见第 10 节"阶段 2 的 MAESTRO 第六次运行（现行）"和"第四次修订规则"。IMSLP 和 GiantMIDI 的作品层要等 MAESTRO 验收后另写计划，先给用户计划，不要直接运行。
+- **阶段 2（作品层）**：MAESTRO 已经跑过七次，第四次运行已经人工验收；**MAESTRO 作品层 2026-11-16 收尾，不再加规则**，核对队列已清零。现状见第 10 节"阶段 2 的 MAESTRO 第七次运行（现行）"，留到以后的两件事见"第四次修订规则"。IMSLP 和 GiantMIDI 的作品层要等 MAESTRO 验收后另写计划，先给用户计划，不要直接运行。
+- **阶段 3 作曲家总表**：2026-11-16 完成，见第 10 节"阶段 3 作曲家总表"。作曲家层（composer_map 或 composer_overrides.csv）变了以后要重跑 stage3_composer_master.py；它的 EXPECTED_ 常量是这一版的数字，结果变了会停下，改常量之前先把变化报告给用户。
 
 新会话开工时：
 1. 列出项目目录，对照第 4 节确认文件。

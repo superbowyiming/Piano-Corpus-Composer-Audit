@@ -187,3 +187,4 @@ MAESTRO,Franz Schubert,"Sonata in G Major, D. 896",use_work_gid,d0b81cac-8367-45
 MAESTRO,Wolfgang Amadeus Mozart,"Nine variations on a minuet by Duport, K537",use_work_gid,6445acb3-91f5-420b-8b6e-9ddc3e282a11,[sure] label says K537 (a piano concerto); the Duport Variations are K. 573,
 MAESTRO,Sergei Rachmaninoff,"Sonata No. 2 in B-flat Minor, Op. 36",use_work_gid,8d16c7ff-0db4-4512-8fa2-cb63a5dda29f,[version] version not stated; MB's unknown-revision entry (currently auto-matched to the 1931 revision),
 MAESTRO,Pyotr Ilyich Tchaikovsky,Russian Scherzo Op. 1,use_work_gid,71d49fb1-d61f-487c-b509-4e9a0f6a7b04,[sure],
+MAESTRO,Johannes Brahms,Intermezzos Op. 119,accept,e7aa2f0b-ebba-4809-98e2-253b5882cda1,[sure] Klavierstücke op. 119 contains the intermezzos; genre word not in the work name,

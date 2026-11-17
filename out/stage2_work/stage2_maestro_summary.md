@@ -5,11 +5,11 @@
 | 脚本 | 修改时间 | SHA-256 前 8 位 |
 |---|---|---|
 | stage2_title_parser.py | 2026-11-16 17:15:33 | ceae626c |
-| stage2_work_alignment.py | 2026-11-16 18:02:29 | db3d7dbf |
+| stage2_work_alignment.py | 2026-11-16 23:47:20 | dba15b06 |
 
 单元测试：解析函数 108/108 条通过，合集规则自检 15/15 条通过，override 键 5/5 条通过。
 
-生成时间：2026-11-16 18:03。由 stage2_work_alignment.py 自动生成。数据库连接是只读的。第四次运行的自动接受结果已经人工验收（见第 7 节）；这一轮的结果没有另外验收。
+生成时间：2026-11-16 23:48。由 stage2_work_alignment.py 自动生成。数据库连接是只读的。第四次运行的自动接受结果已经人工验收（见第 7 节）；这一轮的结果没有另外验收。
 
 ## 0. 先看这几个数
 
@@ -18,214 +18,36 @@ MAESTRO 共 856 个（canonical_composer, canonical_title）组合，1,276 行�
 | 类别 | 组合数 | 行数 |
 |---|---|---|
 | 自动接受（配到作品，不需要人工核对） | 667/856 (77.9%) | 1,033/1,276 (81.0%) |
-| needs_review（需要人工核对） | 1/856 (0.1%) | 1/1,276 (0.1%) |
-| 　其中：已经配到一个作品，等你确认 | 1 | 1 |
+| needs_review（需要人工核对） | 0/856 (0.0%) | 0/1,276 (0.0%) |
+| 　其中：已经配到一个作品，等你确认 | 0 | 0 |
 | 　其中：没有配到作品 | 0 | 0 |
-| 由 work_overrides 决定 | 188 | 242 |
+| 由 work_overrides 决定 | 189 | 243 |
 
 ### 这次修改前后（和第五轮比）
 
 | 项目 | 第五轮（archive/stage2_r5） | 这一轮 |
 |---|---|---|
-| 自动接受的组合 | 694 | 667 |
-| 自动接受的行数 | 1067 | 1033 |
-| 需要人工核对的组合 | 162 | 1 |
-| 需要人工核对的行数 | 209 | 1 |
-| match_method = collection_map | 35 | 34 |
-| match_method = exact_catalog | 376 | 363 |
-| match_method = exact_catalog_dedup | 235 | 229 |
-| match_method = fuzzy | 37 | 33 |
+| 自动接受的组合 | 832 | 667 |
+| 自动接受的行数 | 1240 | 1033 |
+| 需要人工核对的组合 | 1 | 0 |
+| 需要人工核对的行数 | 1 | 0 |
+| match_method = collection_map | 34 | 34 |
+| match_method = exact_catalog | 363 | 363 |
+| match_method = exact_catalog_dedup | 229 | 228 |
+| match_method = fuzzy | 33 | 33 |
 | match_method = key_genre | 9 | 9 |
-| match_method = none | 148 | 0 |
-| match_method = original_work_of_arrangement | 5 | 0 |
-| match_method = override_reject | 0 | 23 |
-| match_method = override_use_work_gid | 11 | 165 |
+| match_method = override_accept | 0 | 1 |
+| match_method = override_reject | 23 | 23 |
+| match_method = override_use_work_gid | 165 | 165 |
 
-和第五轮相比，match_method、所配作品、是否核对或核对原因有变化的组合：178 个，全部列出。
+和第五轮相比，match_method、所配作品、是否核对或核对原因有变化的组合：1 个，全部列出。
 
 | composer_main | arranger | MAESTRO 标题 | 行数 | 第五轮 | 这一轮 | 第五轮配到的作品 | 这一轮配到的作品 |
 |---|---|---|---|---|---|---|---|
-| Alexander Scriabin |  | Entragete, Op.63 | 1 | none，核对=yes（exact_multiple_tied） | override_use_work_gid，核对=no |  | 2 Poèmes, op. 63 |
-| Alexander Scriabin |  | Etude Op. 2 No.1;  Etudes Op. 8, Nos. 5, 11 and 12 | 1 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Alexander Scriabin |  | Etude Op. 8, No. 13 | 1 | none，核对=yes（fuzzy_gap_too_small） | override_reject，核对=no |  |  |
-| Alexander Scriabin |  | Fragilite, Op.51 | 1 | none，核对=yes（exact_multiple_tied） | override_use_work_gid，核对=no |  | Quatre morceaux, op. 51 |
-| Alexander Scriabin |  | Sonata No. 2 | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Piano Sonata no. 2 in G-sharp minor, op. 19 "Sonata-Fantasy" |
-| Alexander Scriabin |  | Sonata No. 9 | 2 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Piano Sonata no. 9, op. 68 "Messe noire". Moderato quasi andante |
-| Carl Maria von Weber |  | Sonata No. 1, 2nd, 3rd and 4th movements | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Sonata for Piano no. 1 in C major, op. 24 |
-| Charles Gounod | Franz Liszt | Faust Waltz | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Valse de l’opéra “Faust”, S. 407 |
-| Claude Debussy |  | "Feux d'artifice" from Book II | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Préludes, Livre II, L. 123: XII. Feux d’artifice. Modérément animé |
-| Claude Debussy |  | "Images", Series I | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Images, Livre 1, L. 110, CD 105 |
-| Claude Debussy |  | "Les collines d'Anacapri" from Preludes, Book I | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Préludes, Livre I, L. 117, CD 125: V. Les collines d'Anacapri. Très modéré |
-| Claude Debussy |  | "Ondine" from Book II | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Préludes, Livre II, L. 123: VIII. Ondine. Scherzando |
-| Claude Debussy |  | "Voiles" from Preludes, Book I | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Préludes, Livre I, L. 117, CD 125: II. Voiles. Modéré |
-| Claude Debussy |  | Barcarolle, Op. 60 | 1 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Claude Debussy |  | Bruyeres | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Préludes, Livre II, L. 123: V. Bruyères. Calme |
-| Claude Debussy |  | Estampes (Complete) | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Estampes, L. 100, CD 108 |
-| Claude Debussy |  | Etude "Pour le arpeges composes" | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Études, L. 136: XI. Pour les arpèges composés |
-| Claude Debussy |  | Etude "Pour les accords" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Études, L. 136: XII. Pour les accords |
-| Claude Debussy |  | Etude "Pour les huit doigts" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Études, L. 136: VI. Pour les huits doigts |
-| Claude Debussy |  | Etude No. 6, Book I, "Pour les huits doigts" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Études, L. 136: VI. Pour les huits doigts |
-| Claude Debussy |  | Etude No. 7 "Study in Chromatic Steps" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Études, L. 136: VII. Pour les degrés chromatiques |
-| Claude Debussy |  | Feux d'artifice | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Préludes, Livre II, L. 123: XII. Feux d’artifice. Modérément animé |
-| Claude Debussy |  | Four Preludes | 1 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Claude Debussy |  | Image (Book II) | 1 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Claude Debussy |  | Images Book II | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Images, Livre 2, L. 111, CD 120 |
-| Claude Debussy |  | Images, Book I | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Images, Livre 1, L. 110, CD 105 |
-| Claude Debussy |  | Images, Book II | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Images, Livre 2, L. 111, CD 120 |
-| Claude Debussy |  | Les Collines d'Anacapri from Book I | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Préludes, Livre I, L. 117, CD 125: V. Les collines d'Anacapri. Très modéré |
-| Claude Debussy |  | Pagodas from Estampes No. 1 | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Estampes, L. 100: I. Pagodes. Modérément animé |
-| Claude Debussy |  | Pour le piano (Complete) | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Pour le piano, L. 95, CD 95 |
-| Claude Debussy |  | Prelude No. 24 "Fireworks" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Préludes, Livre II, L. 123: XII. Feux d’artifice. Modérément animé |
-| Claude Debussy |  | Preludes No. 2, 6, 12 | 2 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Claude Debussy |  | Preludes, Book II, III - La puerta del vino | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Préludes, Livre II, L. 123: III. La puerta del Vino. Mouvement de Habanera |
-| Claude Debussy |  | Preludes, Book II, VII - La terasse des audiences du clair de lune | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Préludes, Livre II, L. 123: VII. La terrasse des audiences du clair de lune. Lent |
-| Claude Debussy |  | PreludesBII/7-12 | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Préludes, Livre II, L. 123 |
-| Claude Debussy |  | SuiteBergamasque | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Suite bergamasque, L. 75, CD 82 |
-| Claude Debussy |  | Three Etudes | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Douze Études, pour piano, L. 136, CD 143 |
-| César Franck |  | Prel./Chor./Fug. | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Prélude, choral et fugue FWV 21 |
-| César Franck |  | Prelude, Fugue et Variation, Op. 18, Arrangement Delle Vigne | 1 | exact_catalog_dedup，核对=yes（title_suggests_arrangement） | override_use_work_gid，核对=no | Prélude, Fugue et Variation, op. 18, FWV 30, CFF 30b | Prélude, Fugue et Variation, op. 18, FWV 30, CFF 30b |
-| César Franck |  | Prélude, chorale, et fugue, M. 21 | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Prélude, choral et fugue FWV 21 |
-| Domenico Scarlatti |  | Sonata in C Major, K. 179 | 1 | none，核对=yes（source_label_conflict） | override_reject，核对=no |  |  |
-| Domenico Scarlatti |  | Sonata in D Major, K. 576 | 1 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Domenico Scarlatti |  | Two Sonatas | 1 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Franz Liszt |  | "La Campanella" | 3 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Grandes études de Paganini, S. 141: No. 3. La campanella in G‐sharp minor |
-| Franz Liszt |  | Annes de Pelerinage III: Le jeux d'eau a la Villa d'Este | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Les Jeux d’eaux à la Villa d’Este, S. 163 no. 4 |
-| Franz Liszt |  | Au bord d'une source | 1 | fuzzy，核对=yes（matched_work_comment_suggests_arrangement） | override_use_work_gid，核对=no | Au bord d'une source, S. 160 no. 4 | Au bord d'une source, S. 160 no. 4 |
-| Franz Liszt |  | Concert Etude "Gnomenreigen" | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Zwei Konzertetüden, S. 145, Nr. 2: Gnomenreigen |
-| Franz Liszt |  | Concert Etude "La Leggierezza" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Trois études de concert, S. 144: II. "La leggierezza" in F minor |
-| Franz Liszt |  | Concert Etude "Un Sospiro" | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Trois études de concert, S. 144: III. "Un sospiro" in D-flat major |
-| Franz Liszt |  | Concert Etude "Waldesrauschen" | 2 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Zwei Konzertetüden, S. 145, Nr. 1: Waldesrauschen |
-| Franz Liszt |  | Concert Etude No. 2 "Gnomenreigen" | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Zwei Konzertetüden, S. 145, Nr. 2: Gnomenreigen |
-| Franz Liszt |  | Dante Sonata | 5 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Années de pèlerinage, Deuxième année; Italie, S. 161: Après une lecture de Dante: Fantasia quasi sonata, S. 161 no. 7 |
-| Franz Liszt |  | Hungarian Rhapsody | 1 | none，核对=yes（fuzzy_gap_too_small） | override_reject，核对=no |  |  |
-| Franz Liszt |  | Hungarian Rhapsody No. 10 in E-flat Major, S. 244/10 | 1 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | 19 Hungarian Rhapsodies, S. 244 / R. 106: No. 10 in E major |
-| Franz Liszt |  | Hungarian Rhapsody No. 13 (arr. Volodos) | 1 | collection_map，核对=yes（title_suggests_arrangement） | override_use_work_gid，核对=no | 19 Hungarian Rhapsodies, S. 244 / R. 106: No. 13 in A minor | 19 Hungarian Rhapsodies, S. 244 / R. 106: No. 13 in A minor |
-| Franz Liszt |  | Mephisto Waltz | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Mephisto Waltz no. 1, S. 514 “Der Tanz in der Dorfschenke” |
-| Franz Liszt |  | Rem. of Don Juan | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Réminiscences de Don Juan, S. 418 |
-| Franz Liszt |  | Rhapsody Esp. | 2 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Rhapsodie espagnole, S. 254, R. 90 |
-| Franz Liszt |  | Rigoletto Paraphrase | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Konzert-Paraphrase über Verdis "Rigoletto", S. 434 |
-| Franz Liszt |  | Sonetto 123 del Petrarca | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Années de pèlerinage, Deuxième année; Italie, S. 161: Sonetto 123 del Petrarca, S. 161 no. 6 |
-| Franz Liszt |  | Spanish Rhapsody | 2 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Rhapsodie espagnole, S. 254, R. 90 |
-| Franz Liszt |  | Tarantella | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Venezia e Napoli, S. 162: no. 3. Tarantella |
-| Franz Liszt |  | Tarantella from Annees de Pelerinage 2eme Annee | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Venezia e Napoli, S. 162: no. 3. Tarantella |
-| Franz Liszt |  | Tarantelle di Bravura, S. 386 | 1 | exact_catalog_dedup，核对=yes（dedup_among_different_pieces; matched_work_comment_suggests_arrangement） | override_use_work_gid，核对=no | Tarantelle di bravura d’après la tarantelle de La muette de Portici, S. 386/1 | Tarantelle di bravura d’après la tarantelle de La muette de Portici, S. 386/1 |
-| Franz Liszt | Vladimir Horowitz | Hungarian Rhapsody No. 15 (Horowitz edition) | 1 | original_work_of_arrangement，核对=yes（original_work_of_arrangement） | override_use_work_gid，核对=no | 19 Hungarian Rhapsodies, S. 244 / R. 106: No. 15 in A minor "Rákóczi March" | 19 Hungarian Rhapsodies, S. 244 / R. 106: No. 15 in A minor "Rákóczi March" |
-| Franz Schubert |  | "Der Mueller und der Bach" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Der Müller und der Bach, S. 565 no. 2 |
-| Franz Schubert |  | "Erlkoenig" | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Erlkönig, S. 558 Nr. 4 |
-| Franz Schubert |  | Son. in Bb D.961 | 3 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Sonata for Piano no. 21 in B-flat major, D. 960 |
-| Franz Schubert |  | Sonata in A D960 | 3 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | Sonata for Piano no. 20 in A major, D. 959 |
-| Franz Schubert |  | Sonata in A D961 | 3 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Sonata for Piano no. 20 in A major, D. 959 |
-| Franz Schubert |  | Sonata in A D962 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | Tantum ergo, D. 962 | Sonata for Piano no. 20 in A major, D. 959 |
-| Franz Schubert |  | Sonata in A Min. | 8 | none，核对=yes（key_genre_multiple） | override_reject，核对=no |  |  |
-| Franz Schubert |  | Sonata in A Minor, D. 846 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | Normans Gesang, D. 846 | Sonata for Piano no. 16 in A minor, op. 42, D. 845 |
-| Franz Schubert |  | Sonata in A Minor, D. 847 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | Trinklied aus dem 16 Jahrhundert, D. 847 | Sonata for Piano no. 16 in A minor, op. 42, D. 845 |
-| Franz Schubert |  | Sonata in A Minor, D. 848 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | Nachtmusik, D. 848 | Sonata for Piano no. 16 in A minor, op. 42, D. 845 |
-| Franz Schubert |  | Sonata in B-flat Major D. 961 | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Sonata for Piano no. 21 in B-flat major, D. 960 |
-| Franz Schubert |  | Sonata in B-flat Major D. 962 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | Tantum ergo, D. 962 | Sonata for Piano no. 21 in B-flat major, D. 960 |
-| Franz Schubert |  | Sonata in B-flat Major D. 963 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | Offertorium "Intende voci", D. 963 | Sonata for Piano no. 21 in B-flat major, D. 960 |
-| Franz Schubert |  | Sonata in B-flat Major, D. 961 | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Sonata for Piano no. 21 in B-flat major, D. 960 |
-| Franz Schubert |  | Sonata in B-flat Major, D. 962 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | Tantum ergo, D. 962 | Sonata for Piano no. 21 in B-flat major, D. 960 |
-| Franz Schubert |  | Sonata in B-flat Major, D. 963 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | Offertorium "Intende voci", D. 963 | Sonata for Piano no. 21 in B-flat major, D. 960 |
-| Franz Schubert |  | Sonata in C  Minor, D. 959 | 1 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | Sonata for Piano no. 19 in C minor, D. 958 |
-| Franz Schubert |  | Sonata in C  Minor, D. 960 | 1 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | Sonata for Piano no. 19 in C minor, D. 958 |
-| Franz Schubert |  | Sonata in C  Minor, D. 961 | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Sonata for Piano no. 19 in C minor, D. 958 |
-| Franz Schubert |  | Sonata in C Major, D841 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | 2 Deutsche Tänze, D. 841 | Sonata for Piano no. 15 in C major, D. 840 "Reliquie" |
-| Franz Schubert |  | Sonata in C Major, D842 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | Totengräbers Heimweh, D. 842 | Sonata for Piano no. 15 in C major, D. 840 "Reliquie" |
-| Franz Schubert |  | Sonata in C Major, D843 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | Lied des gefangenen Jägers, D. 843 | Sonata for Piano no. 15 in C major, D. 840 "Reliquie" |
-| Franz Schubert |  | Sonata in C Minor, D. 959 | 2 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | Sonata for Piano no. 19 in C minor, D. 958 |
-| Franz Schubert |  | Sonata in C Minor, D. 960 | 2 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | Sonata for Piano no. 19 in C minor, D. 958 |
-| Franz Schubert |  | Sonata in C Minor, D. 961 | 2 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Sonata for Piano no. 19 in C minor, D. 958 |
-| Franz Schubert |  | Sonata in G Major, D. 895 | 2 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | Sonata for Piano no. 18 in G major, op. 78, D. 894 |
-| Franz Schubert |  | Sonata in G Major, D. 896 | 2 | exact_catalog，核对=no | override_use_work_gid，核对=no | Fröhliches Scheiden, D. 896 | Sonata for Piano no. 18 in G major, op. 78, D. 894 |
-| Franz Schubert |  | Sonata in G Major, D. 897 | 2 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | Sonata for Piano no. 18 in G major, op. 78, D. 894 |
-| Franz Schubert |  | Valse-Caprice No. 6 from Soirees de Vienne | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Soirées de Vienne, S. 427: No. 6 in A minor. Allegro con strepito |
-| Franz Schubert |  | Wanderer Fantasy | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Fantasy in C major, D. 760 “Wanderer” |
-| Franz Schubert | Franz Liszt | Die Forelle | 1 | original_work_of_arrangement，核对=yes（original_work_of_arrangement） | override_use_work_gid，核对=no | Die Forelle, D. 550 | Die Forelle, S. 564 |
-| Franz Schubert | Franz Liszt | Fruelingsglaube, Die Junge Nonne | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | 12 Lieder von Franz Schubert, S. 558 |
-| Franz Schubert | Franz Liszt | Song Transcriptions: Aufenthalt, Gretchen am Spinnrade, Standchen von Shakespeare, Der Erlkonig | 4 | none，核对=yes（fuzzy_gap_too_small） | override_reject，核对=no |  |  |
-| Franz Schubert | Franz Liszt | Staendchen from Schwannengesang, R245/7 | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Schwanengesang, S. 560: No. 7. Ständchen |
-| Franz Schubert | Leopold Godowsky | Moment Musical Op. 94 No. 3 in F-sharp Minor | 1 | none，核对=yes（only_other_arrangement_found） | override_use_work_gid，核对=no |  | 6 Moments musicaux for Piano, op. 94, D. 780: No. 3 in F minor. Allegro moderato |
-| Frédéric Chopin |  | Barcarolle in F# | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Barcarolle in F‐sharp major, op. 60 |
-| Frédéric Chopin |  | Nocturne in C-Sharp Minor, Op. Posth. | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | Nocturne no. 20 in C‐sharp minor “Reminiscence”, op. posth. 1 no. 16, B. 49, KKIVa/16 |
-| Frédéric Chopin |  | Nocturne in Db | 2 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Nocturne no. 8 in D‐flat major, op. 27 no. 2: Lento sostenuto |
-| Frédéric Chopin |  | Preludes, Book II, L 123, VI. Général Lavine - eccentric | 1 | none，核对=yes（fuzzy_gap_too_small） | override_reject，核对=no |  |  |
-| Frédéric Chopin |  | Scherzo No. 2 in B-flat Major, Op. 31 | 3 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | Scherzo no. 2 in B‐flat minor, op. 31 |
-| Frédéric Chopin |  | Sonata No. 3 | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Sonata for Piano no. 3 in B minor, op. 58 |
-| Frédéric Chopin |  | Variations and Fugue in E-flat Major, Op. 35, "Eroica" | 1 | none，核对=yes（source_label_conflict） | override_reject，核对=no |  |  |
-| George Frideric Handel |  | Chaconne in G | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Suite de pièce in G major, Vol. 2 no. 2, HWV 435 |
-| George Frideric Handel |  | Suite No. 3 in D Minor | 2 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | Suite de pièce in D minor, Vol. 1 no. 3, HWV 428 |
-| Georges Bizet | Moritz Moszkowski | Chanson Boheme de l'Opera "Carmen" by Georges Bizet | 1 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Vladimir Horowitz |  | Carmen Variations | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Variations on a Theme from Carmen |
-| Henry Purcell |  | Suite in C Major, Z. 666 (Complete) | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | Harpsichord Suite no. 5 in C major, Z. 666 |
-| Isaac Albéniz |  | Evocacion from "Iberia" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Iberia, B. 47: Book I: I. Evocación |
-| Isaac Albéniz |  | Iberia Book II | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Iberia, B. 47 |
-| Isaac Albéniz |  | Iberia, Evocation, Triana | 2 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Iberia, B. 47 |
-| Isaac Albéniz |  | Triana from 'Iberia' | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Iberia, B. 47: Book II: III. Triana |
-| Jean-Philippe Rameau |  | RameauSelections | 1 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Wolfgang Amadeus Mozart |  | 12 Variations on a Theme from a Menuet by Fischer | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | 12 Variations on J. C. Fischer: Minuet for Piano in C major, K. 189a/179 |
-| Johann Sebastian Bach |  | English Suite no. 3 in G Minor, Prelude | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | Englische Suite Nr. 3 g-Moll, BWV 808: I. Prélude |
-| Johann Sebastian Bach |  | French Suite No. 5 in G Major | 3 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | Französische Suite Nr. 5 G-dur, BWV 816 |
-| Johann Sebastian Bach |  | Partita No. 6 in E Minor | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | Partita no. 6 in E minor, BWV 830 |
-| Johann Sebastian Bach |  | Prelude & Fugue | 2 | none，核对=yes（fuzzy_gap_too_small） | override_reject，核对=no |  |  |
-| Johann Sebastian Bach |  | Prelude & Fugue in G Minor, WTK II | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | The Well-Tempered Clavier, Book II: Prelude and Fugue no. 16 in G minor, BWV 885 |
-| Johann Sebastian Bach |  | Prelude and Fugue in A Minor, WTC II, BWV 847 | 1 | none，核对=yes（source_label_conflict） | override_reject，核对=no |  |  |
-| Johann Sebastian Bach |  | Prelude and Fugue in B-Moll, No. 22 WTKII | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | The Well-Tempered Clavier, Book II: Prelude and Fugue no. 22 in B-flat minor, BWV 891 |
-| Johann Sebastian Bach |  | Prelude and Fugue in D Major, Book II | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | The Well-Tempered Clavier, Book II: Prelude and Fugue no. 5 in D major, BWV 874 |
-| Johann Sebastian Bach |  | Prelude and Fugue in D Minor, Book II | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | The Well-Tempered Clavier, Book II: Prelude and Fugue no. 6 in D minor, BWV 875 |
-| Johann Sebastian Bach |  | Prelude and Fugue in D-flat Major, WTC I, BWV 848 | 2 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | The Well-Tempered Clavier, Book I: Prelude and Fugue no. 3 in C-sharp major, BWV 848.2/848 |
-| Johann Sebastian Bach |  | Prelude from English Suite No. 3 in G Major | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Englische Suite Nr. 3 g-Moll, BWV 808: I. Prélude |
-| Johann Sebastian Bach |  | Prelude from the English Suite No. 6 | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Englische Suite Nr. 6 d-Moll, BWV 811: I. Prélude |
-| Johann Sebastian Bach |  | Toccata from Partita No. 6 in E Minor, Missing Opening!!!! | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | Partita no. 6 in E minor, BWV 830: I. Toccata |
-| Johann Sebastian Bach | Ferruccio Busoni | Chaconne in D Minor | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Chaconne, BWV 1004, BV B24 |
-| Franz Liszt |  | Var. on BACH | 1 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Johann Sebastian Bach | Myra Hess | Jesu, Joy of Man’s Desiring, BWV 147 | 1 | original_work_of_arrangement，核对=yes（original_work_of_arrangement） | override_use_work_gid，核对=no | Kantate, BWV 147 „Herz und Mund und Tat und Leben“ | Jesu, Joy of Man’s Desire, from BWV 147 |
-| Johannes Brahms |  | 16 Waltzes, Op. 39 | 1 | none，核对=yes（exact_multiple_tied） | override_use_work_gid，核对=no |  | 16 Walzer, op. 39 |
-| Johannes Brahms |  | Intermezzos Op. 119 | 1 | exact_catalog_dedup，核对=no | exact_catalog_dedup，核对=yes（source_label_conflict） | Klavierstücke, op. 119 | Klavierstücke, op. 119 |
-| Johannes Brahms |  | Sonata No. 1 | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Sonata for Piano no. 1 in C major, op. 1 |
-| Joseph Haydn |  | Andante w/Var. | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Andante con variazioni in F-moll, Hob. XVII:6 "Un piccolo divertimento" |
-| Joseph Haydn |  | Sonata in B-flat Major, Hob.XVI:41 | 2 | none，核对=yes（exact_multiple_tied） | override_use_work_gid，核对=no |  | Sonate für Klavier Nr. 55 B-dur, Hob. XVI:41 |
-| Leoš Janáček |  | In the Mists, I. Andante   | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | V mlhách: I. Andante - Poco mosso |
-| Leoš Janáček |  | Piano Sonata 1. X. 1905 "From the Street" | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Sonata 1. X. 1905 |
-| Leoš Janáček |  | Sonata 1.x.1905 "On the Streets" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Sonata 1. X. 1905 |
-| Ludwig van Beethoven |  | Sonata No. 11 in E-flat Major, Op. 22 (Complete) | 1 | none，核对=yes（source_label_conflict） | override_use_work_gid，核对=no |  | Sonata for Piano no. 11 in B-flat major, op. 22 |
-| Ludwig van Beethoven |  | Sonata Op. 81 No. 26, 'Les Adieux' | 2 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Sonata for Piano no. 26 in E‐flat major, op. 81a “Les Adieux” |
-| Mily Balakirev |  | In the Garden, Etude-Idyll | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Etude-Idyll in D-flat major, "In the Garden" |
-| Mily Balakirev |  | Islamei | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | “Islamey, Oriental Fantasy”, op. 18 |
-| Mily Balakirev |  | Islamey | 1 | fuzzy，核对=yes（matched_work_comment_suggests_arrangement） | override_use_work_gid，核对=no | Oriental Fantasy, op. 18 “Islamey” | “Islamey, Oriental Fantasy”, op. 18 |
-| Mily Balakirev |  | Oriental Fantasy "Islamey" | 1 | fuzzy，核对=yes（matched_work_comment_suggests_arrangement） | override_use_work_gid，核对=no | “Islamey, Oriental Fantasy”, op. 18 | “Islamey, Oriental Fantasy”, op. 18 |
-| Modest Mussorgsky |  | Pictures at an E | 2 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Pictures at an Exhibition |
-| Modest Mussorgsky |  | Pictures at an Exhibition | 4 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Pictures at an Exhibition |
-| Niccolò Paganini | Franz Liszt | Etude No. 6 in A Minor | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Grandes études de Paganini, S. 141: No. 6. Variations in A minor |
-| Nikolai Medtner |  | Fairy Tales Op. 51 No. 1, 2 and No. 3 | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | 6 Fairy Tales, op. 51 |
-| Nikolai Medtner |  | Two Fairy Tales | 1 | none，核对=yes（fuzzy_below_threshold） | override_reject，核对=no |  |  |
-| Orlando Gibbons |  | Pavan | 1 | none，核对=yes（fuzzy_gap_too_small） | override_reject，核对=no |  |  |
-| Percy Grainger |  | Ramble on the Last Love - Duet | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Ramble on the Love-Duet from Strauss's "Der Rosenkavalier" |
-| Pyotr Ilyich Tchaikovsky |  | Meditation | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | 18 Pieces, op. 72: V. Méditation |
-| Pyotr Ilyich Tchaikovsky |  | Russian Scherzo Op. 1 | 1 | exact_catalog，核对=no | override_use_work_gid，核对=no | 2 Pieces, op. 1 | Scherzo à la russe, op. 1 no. 1 |
-| Pyotr Ilyich Tchaikovsky | Mikhail Pletnev | Andante Maestoso from "Nutcracker Suite" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Klaviersuite aus “Nussknacker” |
-| Pyotr Ilyich Tchaikovsky | Mikhail Pletnev | Intermezzo from "Nutcracker Suite" | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Klaviersuite aus “Nussknacker” |
-| Pyotr Ilyich Tchaikovsky | Mikhail Pletnev | March from "Nutcracker Suite | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Klaviersuite aus “Nussknacker” |
-| Pyotr Ilyich Tchaikovsky | Mikhail Pletnev | Nutcracker Suite | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Klaviersuite aus “Nussknacker” |
-| Richard Wagner | Franz Liszt | IsoldasLiebestod | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Isoldens Liebestod, S. 447 |
-| Robert Schumann | Franz Liszt | Widmung | 1 | original_work_of_arrangement，核对=yes（original_work_of_arrangement） | override_use_work_gid，核对=no | Myrthen, op. 25: Nr. 1. Widmung | Widmung (Liebeslied), S. 566 |
-| Sergei Rachmaninoff |  | Etudes-Tableaux | 1 | none，核对=yes（fuzzy_gap_too_small） | override_reject，核对=no |  |  |
-| Sergei Rachmaninoff |  | Humoresque Op. 10, No. 5 | 1 | exact_catalog_dedup，核对=yes（matched_work_comment_suggests_arrangement） | override_use_work_gid，核对=no | Morceaux de salon, op. 10: No. 5. Humoresque in G major | Morceaux de salon, op. 10: No. 5. Humoresque in G major |
-| Sergei Rachmaninoff |  | Lilac | 1 | fuzzy，核对=yes（matched_work_comment_suggests_arrangement） | override_use_work_gid，核对=no | 12 Romances, op. 21: no. 5 Lilacs | 12 Romances, op. 21: no. 5 Lilacs |
-| Sergei Rachmaninoff |  | Moments Musicaux | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | 6 moments musicaux, op. 16 |
-| Sergei Rachmaninoff |  | Polka de "W.R." | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Polka de W.R., TN ii/18 |
-| Sergei Rachmaninoff |  | Polka de W. R. | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Polka de W.R., TN ii/18 |
-| Sergei Rachmaninoff |  | Polka de W.R. | 1 | none，核对=yes（fuzzy_gap_too_small） | override_use_work_gid，核对=no |  | Polka de W.R., TN ii/18 |
-| Sergei Rachmaninoff |  | Sonata No. 2 in B-flat Minor | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | Piano Sonata no. 2 in B-flat minor, op. 36 |
-| Sergei Rachmaninoff |  | Sonata No. 2 in B-flat Minor, Op. 36 | 1 | exact_catalog_dedup，核对=no | override_use_work_gid，核对=no | Piano Sonata no. 2 in B-flat minor, op. 36 | Piano Sonata no. 2 in B-flat minor, op. 36 |
-| Nikolai Rimsky-Korsakov | György Cziffra | Flight of B.B. | 1 | none，核对=yes（fuzzy_below_threshold） | override_use_work_gid，核对=no |  | Flight of the Bumblebee |
-| Sergei Rachmaninoff | Vyacheslav Gryaznov | Italian Polka | 1 | original_work_of_arrangement，核对=yes（original_work_of_arrangement） | override_use_work_gid，核对=no | Polka italienne in E-flat major, TN ii/21 | Polka italienne in E-flat major, TN ii/21 |
-| Wolfgang Amadeus Mozart |  | Fantasy in C Min | 1 | none，核对=yes（key_genre_multiple） | override_use_work_gid，核对=no |  | Fantasia no. 4 in C minor, K. 475 |
-| Wolfgang Amadeus Mozart |  | Nine variations on a minuet by Duport, K537 | 1 | exact_catalog_dedup，核对=no | override_use_work_gid，核对=no | Concerto for Piano no. 26 in D major, K. 537 “Coronation” | 9 Variations for Piano in D major on a Menuet by Duport, K. 573 |
-| Wolfgang Amadeus Mozart |  | Sonata in F | 1 | none，核对=yes（fuzzy_gap_too_small） | override_reject，核对=no |  |  |
-| Wolfgang Amadeus Mozart |  | Sonata in F Major, K533/K494 | 1 | exact_catalog_dedup，核对=yes（granularity_title_whole_matched_movement） | override_use_work_gid，核对=no | Sonata for Piano no. 15 in F major, K. 533: I. Allegro | Sonata for Piano no. 15 in F major, K. 533 |
+| Johannes Brahms |  | Intermezzos Op. 119 | 1 | exact_catalog_dedup，核对=yes（source_label_conflict） | override_accept，核对=no | Klavierstücke, op. 119 | Klavierstücke, op. 119 |
 
-- 第五轮自动接受、这一轮不再自动接受的：1 个（Intermezzos Op. 119）。
-- 第五轮自动接受、这一轮所配作品变了的：15 个（Sonata in A D962；Sonata in A Minor, D. 846；Sonata in A Minor, D. 847；Sonata in A Minor, D. 848；Sonata in B-flat Major D. 962；Sonata in B-flat Major D. 963；Sonata in B-flat Major, D. 962；Sonata in B-flat Major, D. 963；Sonata in C Major, D841；Sonata in C Major, D842；Sonata in C Major, D843；Sonata in G Major, D. 896；Russian Scherzo Op. 1；Sonata No. 2 in B-flat Minor, Op. 36；Nine variations on a minuet by Duport, K537）。
+- 第五轮自动接受、这一轮不再自动接受的：0 个。
+- 第五轮自动接受、这一轮所配作品变了的：0 个。
 
 ### review_reason 的分布
 
@@ -233,7 +55,6 @@ MAESTRO 共 856 个（canonical_composer, canonical_title）组合，1,276 行�
 
 | review_reason | 含义 | 组合数 | 行数 |
 |---|---|---|---|
-| source_label_conflict | 标题自相矛盾：作品号和调性对不上（没有配，两种候选都列出），或作品号配到的作品和标题的体裁对不上（已配上，2026-11-15 起），由你判断 | 1 | 1 |
 
 人工核对的文件：out/stage2_work/work_review_queue_maestro.csv，按行数从多到少排，每个候选一行。新增 suggested_decision 列：我有把握的给了建议（accept 0 个，reject 0 个），其余留空。建议只是建议，没有自动应用。决定请写进 overrides/work_overrides.csv。
 
@@ -243,27 +64,25 @@ MAESTRO 共 856 个（canonical_composer, canonical_title）组合，1,276 行�
 
 规则：只检查 match_method 是 exact_catalog 或 exact_catalog_dedup 的组合。标题里读到体裁词时，所配作品的名字或它上级作品的名字里至少要有一个相同的体裁；不一致的不自动接受，review_reason = source_label_conflict。列 genre_check：agree、mismatch、no_title_genre；不在检查范围内的组合留空。2026-11-16 起（你的决定）：体裁词按"包含"来比，不要求是独立的词（Konzertetüden 里有 etude，Fantasiestücke 里有 fantasie），并补上 vals（waltz）、konzert（concerto）；规则打开，不设命中数量的上限。这两处只用于体裁检查；key_genre 那一步找候选用的整词词表没有改（有单元测试确认）。
 
-**规则已启用。**这一轮检查范围内命中 1 个；另有 15 个组合的自动结果会命中，但已由 overrides 决定（列在表后）。
+**规则已启用。**这一轮检查范围内命中 0 个；另有 16 个组合的自动结果会命中，但已由 overrides 决定（列在表后）。
 
 | 检查范围内的组合 | 组合数 |
 |---|---|
 | 标题没有体裁词，不检查（no_title_genre） | 44 |
 | 一致（agree） | 547 |
-| 不一致（mismatch） | 1 |
+| 不一致（mismatch） | 0 |
 
-不一致的全部组合（1 个）：
+不一致的全部组合（0 个）：
 
-| composer_main | MAESTRO 标题 | 行数 | 标题的体裁 | 所配作品 | 上级作品 | 作品名和上级名里的体裁 | match_method | 第五轮自动接受 | 这一轮核对 |
-|---|---|---|---|---|---|---|---|---|---|
-| Johannes Brahms | Intermezzos Op. 119 | 1 | intermezzo | Klavierstücke, op. 119 | （没有） | （没有） | exact_catalog_dedup | 是 | yes |
+没有。
 
-自动结果命中、但已由 overrides 决定的组合（15 个）：Franz Liszt《Tarantella, Venezia e Napoli in G Minor, S.159》（1 行）的自动结果是 Venezia e Napoli, S. 159；Franz Schubert《Sonata in A D962》（1 行）的自动结果是 Tantum ergo, D. 962；Franz Schubert《Sonata in A Minor, D. 846》（1 行）的自动结果是 Normans Gesang, D. 846；Franz Schubert《Sonata in A Minor, D. 847》（1 行）的自动结果是 Trinklied aus dem 16 Jahrhundert, D. 847；Franz Schubert《Sonata in A Minor, D. 848》（1 行）的自动结果是 Nachtmusik, D. 848；Franz Schubert《Sonata in B-flat Major D. 962》（1 行）的自动结果是 Tantum ergo, D. 962；Franz Schubert《Sonata in B-flat Major D. 963》（1 行）的自动结果是 Offertorium "Intende voci", D. 963；Franz Schubert《Sonata in B-flat Major, D. 962》（1 行）的自动结果是 Tantum ergo, D. 962；Franz Schubert《Sonata in B-flat Major, D. 963》（1 行）的自动结果是 Offertorium "Intende voci", D. 963；Franz Schubert《Sonata in C Major, D841》（1 行）的自动结果是 2 Deutsche Tänze, D. 841；Franz Schubert《Sonata in C Major, D842》（1 行）的自动结果是 Totengräbers Heimweh, D. 842；Franz Schubert《Sonata in C Major, D843》（1 行）的自动结果是 Lied des gefangenen Jägers, D. 843；Franz Schubert《Sonata in G Major, D. 896》（2 行）的自动结果是 Fröhliches Scheiden, D. 896；Pyotr Ilyich Tchaikovsky《Russian Scherzo Op. 1》（1 行）的自动结果是 2 Pieces, op. 1；Wolfgang Amadeus Mozart《Nine variations on a minuet by Duport, K537》（1 行）的自动结果是 Concerto for Piano no. 26 in D major, K. 537 “Coronation”。
+自动结果命中、但已由 overrides 决定的组合（16 个）：Franz Liszt《Tarantella, Venezia e Napoli in G Minor, S.159》（1 行）的自动结果是 Venezia e Napoli, S. 159；Franz Schubert《Sonata in A D962》（1 行）的自动结果是 Tantum ergo, D. 962；Franz Schubert《Sonata in A Minor, D. 846》（1 行）的自动结果是 Normans Gesang, D. 846；Franz Schubert《Sonata in A Minor, D. 847》（1 行）的自动结果是 Trinklied aus dem 16 Jahrhundert, D. 847；Franz Schubert《Sonata in A Minor, D. 848》（1 行）的自动结果是 Nachtmusik, D. 848；Franz Schubert《Sonata in B-flat Major D. 962》（1 行）的自动结果是 Tantum ergo, D. 962；Franz Schubert《Sonata in B-flat Major D. 963》（1 行）的自动结果是 Offertorium "Intende voci", D. 963；Franz Schubert《Sonata in B-flat Major, D. 962》（1 行）的自动结果是 Tantum ergo, D. 962；Franz Schubert《Sonata in B-flat Major, D. 963》（1 行）的自动结果是 Offertorium "Intende voci", D. 963；Franz Schubert《Sonata in C Major, D841》（1 行）的自动结果是 2 Deutsche Tänze, D. 841；Franz Schubert《Sonata in C Major, D842》（1 行）的自动结果是 Totengräbers Heimweh, D. 842；Franz Schubert《Sonata in C Major, D843》（1 行）的自动结果是 Lied des gefangenen Jägers, D. 843；Franz Schubert《Sonata in G Major, D. 896》（2 行）的自动结果是 Fröhliches Scheiden, D. 896；Johannes Brahms《Intermezzos Op. 119》（1 行）的自动结果是 Klavierstücke, op. 119；Pyotr Ilyich Tchaikovsky《Russian Scherzo Op. 1》（1 行）的自动结果是 2 Pieces, op. 1；Wolfgang Amadeus Mozart《Nine variations on a minuet by Duport, K537》（1 行）的自动结果是 Concerto for Piano no. 26 in D major, K. 537 “Coronation”。
 
 - 自动检查：自动接受的组合里体裁不一致的：**0** 个（规则启用，必须是 0）。
 
 ### 1.2 人工决定（D，overrides/work_overrides.csv）
 
-读到 188 条，应用 188 条，没应用 0 条（每条的结果在 out/stage2_work/work_overrides_log.csv，列 n_combos 是这条决定作用到了几个组合）。决定：use_work_gid 165 条，reject 23 条。
+读到 189 条，应用 189 条，没应用 0 条（每条的结果在 out/stage2_work/work_overrides_log.csv，列 n_combos 是这条决定作用到了几个组合）。决定：use_work_gid 165 条，reject 23 条，accept 1 条。
 2026-11-16 起：匹配 override 时两边都去掉首尾空格（并统一成 NFC）再比，对上几个组合就作用于几个；可选列 is_arrangement 写着 yes 的，结果记 yes。
 
 没应用的：没有。
@@ -325,20 +144,19 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 | match_method | 组合数 | 行数 | 作品自己有年份：组合 | 行 | 只有上级作品有：组合 | 行 | 都没有：组合 | 行 |
 |---|---|---|---|---|---|---|---|---|
 | exact_catalog | 363 | 556 | 281 | 460 | 29 | 38 | 53 | 58 |
-| exact_catalog_dedup | 229 | 381 | 189 | 326 | 16 | 20 | 24 | 35 |
+| exact_catalog_dedup | 228 | 380 | 188 | 325 | 16 | 20 | 24 | 35 |
 | override_use_work_gid | 165 | 207 | 113 | 150 | 14 | 18 | 38 | 39 |
 | collection_map | 34 | 43 | 30 | 39 | 3 | 3 | 1 | 1 |
 | fuzzy | 33 | 44 | 17 | 26 | 2 | 3 | 14 | 15 |
 | key_genre | 9 | 10 | 5 | 6 | 1 | 1 | 3 | 3 |
+| override_accept | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | 合计 | 833 | 1241 | 635 | 1007 | 65 | 83 | 133 | 151 |
 
 ### 1.4 还留在"需要人工核对"里的组合（F）
 
-共 1 个组合（1 行），全部列出。
+共 0 个组合（0 行），全部列出。
 
-| composer_main | arranger | MAESTRO 标题 | 行数 | match_method | 配到的作品 | review_reason | 为什么还在 |
-|---|---|---|---|---|---|---|---|
-| Johannes Brahms |  | Intermezzos Op. 119 | 1 | exact_catalog_dedup | Klavierstücke, op. 119 | source_label_conflict | 标题自相矛盾：作品号和调性对不上（没有配，两种候选都列出），或作品号配到的作品和标题的体裁对不上（已配上，2026-11-15 起），由你判断。这一个是体裁检查拦下的：标题读到 intermezzo，所配作品名和上级名里读到 （没有）（第五轮不在核对，这一轮新进来；work_overrides 里没有这个组合的决定） |
+没有。
 
 ### 1.5 全部列出：自动接受的 collection_map、key_genre、fuzzy
 
@@ -492,7 +310,6 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 
 | composer_main | MAESTRO 标题 | 行数 | 类型 | 已配上的作品 | 按作品号找到的 | 按调性找到的 | 我的建议 |
 |---|---|---|---|---|---|---|---|
-| Johannes Brahms | Intermezzos Op. 119 | 1 | 体裁对不上 | Klavierstücke, op. 119 | （没有） | （没有） | （留空） |
 
 ### 1.9 前几轮规则的现状（只计数）
 
@@ -514,19 +331,20 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 - 合集规则自检：15/15 通过（stage2_work_alignment.py 的 collection_rule_tests，不过脚本会停）。
 - link_type 按（名字, 两端类型）查到并断言唯一：{'composer': 168, 'arranger': 293, 'instrument arranger': 282, 'orchestrator': 164, 'parts': 281}。
 - 候选池：50 个人（作曲家和改编者），载入 56,966 个作品（含上级作品）。
-- work_overrides：读到 188 条，应用 188 条。
+- work_overrides：读到 189 条，应用 189 条。
 
 ## 3. 匹配方式的分布
 
 | match_method | 组合数 | 行数 | 其中自动接受的组合 |
 |---|---|---|---|
 | exact_catalog | 363 | 556 | 363 |
-| exact_catalog_dedup | 229 | 381 | 228 |
+| exact_catalog_dedup | 228 | 380 | 228 |
 | override_use_work_gid | 165 | 207 | 0 |
 | collection_map | 34 | 43 | 34 |
 | fuzzy | 33 | 44 | 33 |
 | override_reject | 23 | 35 | 0 |
 | key_genre | 9 | 10 | 9 |
+| override_accept | 1 | 1 | 0 |
 
 - exact_catalog：作品号（以及编号、调性）一致，只有一个候选。
 - exact_catalog_dedup：作品号一致的候选有多个，按"目录号归属、粒度、comment、是否挂在 parts 结构里、录音数"选出一个。
