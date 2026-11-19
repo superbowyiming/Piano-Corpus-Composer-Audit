@@ -324,3 +324,74 @@
 - 没有改现有脚本（指纹 0fcf0982、ceae626c、dba15b06、6ba1bb63、98b2a895 不变）、raw/、overrides/、validation/、out/ 已有文件。GiantMIDI 的 .git 修改时间仍是 2026-11-17 18:41。
 - A2 到 A5 完成：CLAUDE.md 第 5 节开头加"来历和命名"（两个外部文件夹路径、三样表的名字），A、C 各加一段"来历"，C 的 nationality 那句后面加了 C.4 借用国籍的说明；第 4 节 out/stage2_work/ 改成 12 个文件并列出 stage2_imslp_plan.md，加了 bias_data_provenance.py、data_provenance.md、archive/provenance_docs_pre/。README.md 用途 A 表加 data_provenance.md 一行，表后加一句原始文件的来历。和备份 diff：除了第 4 节"（11 个文件）"那一行按要求改成 12 个，其余都是新增。MAESTRO 的来历用户没有给，没写。
 - 停下等用户确认。
+
+## 2026-11-18 作者候选表和 GiantMIDI-Piano 曲目清单（用途 A）
+
+- 开工核对：脚本指纹 0fcf0982、ceae626c、dba15b06、6ba1bb63、98b2a895、a1d1aa9c 和 CLAUDE.md 一致。
+- A 探查（scratchpad，只读）：resources/ 的 split 表 143,701 行；giant_midi_piano = 1 的 10,855 行、2,786 位，精选子集（surname_in_youtube_title = 1）7,236 行、1,787 位，和预期相同。
+- A 完成：新脚本 bias_giantmidi_corpus.py，报告 out/bias_chapter/giantmidi_corpus.md。按作者代码的规则（相似度 > 0.6、钢琴独奏概率 >= 0.5，标记列 giant_midi_piano = 1 完全一致）得到 10,855 首、2,786 位；精选子集 7,236 首、1,787 位。作者候选表比匹配表多 378 行 = 只在候选表 407 行减只在匹配表 29 行。清单 10,850/10,855 行能在作者候选表找到；人工核对表 2,785/2,786 个名字一对一连上，剩下一行名字栏写的是 "British"。复现表写出时带重音首字母的扩展还没生效（扩展专抓的 13 位 0 位在复现表里）。
+- B 完成：新脚本 stage1_giantmidi_authors.py，输出 out/stage1_composer/composer_map_giantmidi_authors2022.csv（18,067 行）和同名 _check.md。自检：两表共有 16,525 个 key，生卒年相同的 14,865 个结果和 composer_map_giantmidi.csv 完全相同；生卒年不同的 1,660 个里 20 个结果不同，配到的 mb_gid 都相同。composer_overrides.csv 里 GiantMIDI 的 override 0 条。分母：作者候选表排除 35 个 key、587 行，分母 143,492 行（规则是 CLAUDE.md 第 8.7 节第 4 条的非人名排除）。
+- C 完成：新脚本 stage3_composer_master_authors2022.py，输出 out/stage3_composer_authors2022/（composer_master.csv 7,312 行、composer_not_in_master.csv、composer_master_report.md）。自检：IMSLP 2,903 位、MAESTRO 44 位的行数和国籍都和旧总表相同；新旧都有的 6,954 位 MB 列全部相同。覆盖率（usable，按行）：复现表 59.11%，作者候选表 66.76%，曲目清单 75.09%。British 但 MB 不是英国或爱尔兰：曲目清单 18 位 413 行，作者候选表 33 位 2,777 行，人工核对表 13 位。人工核对表国籍和 MB 一致 1,299/1,428（90.97%）。
+- D1 完成：CLAUDE.md、README.md 备份到 archive/authors2022_docs_pre/，cmp 一致。
+- D2 到 D4 完成：CLAUDE.md 第 5 节"来历和命名"加了曲目清单的命名和 2026-11-18 的决定；第 5 节 C"来历"第一条拆成用户说明、已核对、dataset.py 版本结论；第 4 节登记了 3 个新脚本和新输出（out/stage1_composer/ 改成 23 个文件）。README.md 用途 A 表加了 2 行。
+- 发现、没有处理：raw/ 里多了一个 composers_manually_checked.csv（102,790 字节，和作者的 resources/composers_manually_checked.csv 逐字节相同，文件修改时间 2026-06-04，raw/ 文件夹修改时间 2026-11-18 17:27:11）。这次的脚本都不写 raw/，也不读这个文件。CLAUDE.md 第 4 节列的 raw/ 是 4 个文件，没有它。没有删、没有动，等用户说明。
+- 停下等用户确认。
+
+## 2026-11-18 下午：论文用的国籍对比表（用途 A）
+
+- 按用户下午的决定开工：论文里 GiantMIDI 这一侧只用 2026 年复现表和作者人工核对的作曲家表。
+- A 完成：新脚本 bias_nationality_comparison.py，报告 out/bias_chapter/nationality_comparison.md，没有连数据库。自检全部通过：IMSLP、MAESTRO 两列（作曲家数和行数）和 composer_master_report.md 第 3 节逐行相同；复现表 27,386 个 key、usable 7,878 个；人工核对表这一列和"曲目清单 作曲家"逐行相同，分母 2,783（去掉 3 个 Folk Songs）；和 MB 一致 1,299、不一致 129，和第 5 节相同。
+- 重叠（按 mb_gid，只算 usable）：复现表 7,872 位里 1,574 位在人工核对表里（19.99%）；IMSLP 2,903 位里 1,210 位（41.68%）；人工核对表 1,584 位里 10 位不在复现表里。
+- B1 完成：CLAUDE.md、README.md 备份到 archive/manual_table_docs_pre/，cmp 一致。
+- B2、B3 完成：CLAUDE.md 第 5 节上午的决定标"已被取代"（原文保留），写入下午的决定；第 5 节加 D（raw/composers_manually_checked.csv，和外部文件夹那份逐字节相同，4841903e，raw/ 现在 5 个文件）；"不复制进本项目"的规则旁注明这一份是用户自己复制的；第 4 节登记新脚本、新报告、新备份；out/stage3_composer_authors2022/ 那一行的"论文里 GiantMIDI 的数字从这里取"改成"只作参考"。README.md 用途 A 表改了新总表报告那一行，加了 nationality_comparison.md 一行。
+- 现有脚本和现有输出都没有改。停下等用户确认。
+
+## 2026-11-18 晚上：国籍表加分类（用途 A），停在国籍原则的冲突上
+
+- A1 完成：现在的报告备份到 archive/nationality_review_docs_pre/nationality_comparison.md，cmp 一致。
+- A2、A3 的只读核对通过：只算有国籍的分母 IMSLP 2,700、MAESTRO 44、复现表 7,234、人工核对表 1,525；分类表 129 行，名字、人工核对表的国籍、MB 的国家和报告附录 A 逐行相同；category 错误 18（高 9、中 9）、移民或出生地 67、历史疆域 31、可能不是同一个人 4、存疑 9；era_entity、modern_location、follows_principle 只在历史疆域 31 行有值；follows_principle：MB 11、人工核对表 6、两边都行 10、两边都不对 4。
+- B2 查到冲突，按要求停下：新原则写"nationality_approx 照 MB 的 area 原样记"，现有规则（CLAUDE.md 第 10 节阶段 3 第 2 条和 r1 修订）是城市和其他行政区上溯到国家。composer_master.csv 7,930 行里 7,847 行和 mb_area 相同，83 行不同：78 行上溯到国家（city_to_country 66、subdivision_to_country 12），5 行 area 是 Europe、留空。
+- 没有改 bias_nationality_comparison.py、报告、CLAUDE.md、README.md。A2、A4、A5、B1、B3、B4 都没有做，等用户决定这句话怎么写。
+
+## 2026-11-18 晚上（续）：用户同意建议的措辞，继续
+
+- A2、A4、A5 完成：bias_nationality_comparison.py 改好并重跑（SHA-256 前 8 位 32ad3559），报告 out/bias_chapter/nationality_comparison.md 新加 0.1、2.1、第 6 节，附录 A 加三列。脚本断言并经独立比较核对：除新加部分、脚本指纹和运行时间外，旧报告 539 行逐行相同；故意改一个字、删一行，断言都会停。
+- B1 完成：CLAUDE.md、README.md 备份到 archive/nationality_review_docs_pre/，cmp 一致。
+- B2 到 B4 完成：CLAUDE.md 第 10 节阶段 3 第 2 条下加国籍原则（用户同意的措辞）；第 5 节下午的决定改了 200 行上限的原因和"反映 2026 年的 IMSLP"的缺口；第 5 节 D 加 Charles Collin；第 4 节登记分类表、新备份和脚本新指纹 32ad3559。README.md 改了用途 A 表的报告一行和 validation/ 一行。out/stage3_composer/composer_master_report.md 第 9 节没有改，阶段 3 没有重跑。
+- 停下等用户确认。
+
+## 2026-11-18 晚上（再续）：报告开头那行改成新措辞
+
+- 按用户同意，out/bias_chapter/nationality_comparison.md 开头那行的 200 行上限改成 CLAUDE.md 第 5 节的新措辞。bias_nationality_comparison.py 的逐行比较只放行这一处措辞，其余照旧断言；脚本新指纹 7682bf09，CLAUDE.md 第 4 节已更新。
+- 停下等用户确认。
+
+## 2026-11-18 晚上：没配上 MB 的作曲家随机抽样检查（用途 A）
+
+- 新脚本 bias_unmatched_audit.py（0434513b），报告 out/bias_chapter/unmatched_audit.md。总数和预期相同：IMSLP 7,579、复现表 19,508。各抽 100 个，种子 20261118。pg_trgm 没有启用，没有安装，用 rapidfuzz 预筛加 difflib。
+- 结果：有候选的 key IMSLP 78、复现表 73；候选名字完全相同的 key IMSLP 9、复现表 14，no_artist 的样本里都是 0。没有判断候选是不是同一个人。
+- 独立核对：重新抽样得到相同的 200 个 key；打印的 375 个候选的名字、类型、年份、area、作品数、录音数重新查库，0 处不同。
+- CLAUDE.md 备份到 archive/unmatched_audit_docs_pre/，第 4 节登记脚本、报告、备份，第 5 节记 MuseScore 的决定。README.md 没有改。
+- 停下等用户确认。
+
+## 2026-11-18 深夜：阶段 1 的两条新规则 r2（用途 A）
+
+- D1 完成：CLAUDE.md、README.md 备份到 archive/stage1_r2_docs_pre/，cmp 一致。
+- A 完成：新脚本 stage1_composer_alignment_r2.py（3e5e57f0），25 条已知答案通过；用阶段 1 现有函数重算两张旧对照表全部 key，结果和旧表相同。
+- B 完成：composer_map_imslp_r2.csv（新接受 208 个 key、1,062 行）、composer_map_giantmidi_r2.csv（321 个 key、1,898 行）、composer_map_manual_checked.csv（自己的名字，阶段 1 规则 1,575 位，加两条新规则 1,627 位）。和借桥结果比：相同 1,576 位，配到不同的 0 位，只有借桥配上 8 位，只有这次配上 51 位。
+- C 完成：out/stage1_composer/stage1_r2_report.md。判断表"是、很可能"的 17 个 key：配上且 gid 相同 7 个，没配上 10 个；判断为"MB 里没有"的 166 个 key，新规则配上 0 个。独立复查（只用 SQL 和原始文件）：旧列没有变，新接受的配对没有违反规则。
+- D 完成：CLAUDE.md 写入原则、判断表、新脚本、新对照表、新报告和"还没验收"。README.md 没有改。阶段 3 和 nationality_comparison.md 没有改。
+- 年份口径用户这次没有选，按 prompt 原文用阶段 1 现有规则；方案 A 会少接受 7 个，见报告第 6 节。停下等用户确认。
+
+## 2026-11-19：阶段 1 修订 r3（用途 A）
+
+- A 完成：stage1_composer_alignment_r3.py（d72b5794）由 r2 脚本复制后改 4 处（年份方案 A、规则二不再生成 drop_suffix、IMSLP 上限、同一来源一位 MB 作曲家只给一个 key）。33 条已知答案通过。输出 composer_map_imslp_r3.csv（新接受 196 个 key、1,025 行）、composer_map_giantmidi_r3.csv（314 个 key、1,885 行）、composer_map_manual_checked_r3.csv（51 位）。
+- B 完成：out/stage1_composer/stage1_r3_report.md（46,099 字节）。r2 接受、r3 不接受 20 个（IMSLP 12、复现表 7、人工核对表 1），r2 没接受、r3 接受 0 个。预期核对：第 1 处去掉的正好是 r2 报告第 6 节的 7 个；第 2 处去掉的正好是 IMSLP 的 3 个。独立复查（只用 SQL 和原始文件）：r2、r3 都接受或都不接受的行完全相同，新接受的行没有违反 4 处改动。r2 脚本、r2 输出、旧对照表、阶段 3、nationality_comparison.md 的指纹都没变。
+- C 完成：CLAUDE.md 备份到 archive/stage1_r3_docs_pre/，cmp 一致。第 4 节脚本清单、输出清单、备份清单和第 11 节写入 r3，r2 的条目各加"已被 r3 取代，只作比较"。阶段 3 和国籍对比表没有重跑。停下等用户确认。
+
+## 2026-11-19：r3 验收后重跑总表和国籍对比（用途 A）
+
+- 用户决定：r3 对照表加复核修正表验收通过，第 3、4 处改动保留。
+- A 完成：新建 validation/stage1_r3_review.csv（utf-8-sig，按用户给的内容一字不改，SHA-256 前 8 位 0f822980）。其中 4 行 evidence 网址里有没加引号的英文逗号，标准 CSV 读成 7 列；共用函数把第 6 列以后拼回 evidence。共用函数在新脚本 stage1_r3_review.py（load_reviewed_map），不另存对照表。检查全部通过：5 个 key 都在 IMSLP r3 对照表里；reject 3 个（Müller, Carl Friedrich、Stith, David Joseph、Teixeira, Antonio Borges）现在是 r3 规则二接受、gid 相同；accept 2 个（Szopski, Felicjan、Droste-Hülshoff, Annette von）r3 不接受、r2 规则一接受、gid 相同。套用后 IMSLP usable 3,101 个、26,992 行；复现表 8,192 个、127,559 行；人工核对表 1,626 位，和预期相同。
+- B 完成：新脚本 stage3_composer_master_r3.py（f5bc2ee0），国籍判断照抄阶段 3（函数 build_mb_part，C 也用它）。输出 out/stage3_composer_r3/（composer_master.csv 8,368 行、composer_master_report.md、composer_not_in_master.csv）。旧总表 7,930 位，新总表 8,368 位，多 438 位（IMSLP 新 usable 195 个 key、复现表 314 个，都配到旧总表没有的作曲家），少 0 位；旧总表的 7,930 行在新总表里逐列相同（脚本自检，加独立复查）。上溯到国家 78 → 95 位（城市 66 → 81，行政区 12 → 14，新多出 Cornwall、İstanbul），Europe 留空 5 → 5 位。旧总表三个文件指纹没变（cc568f88、306036b4、e18cfdb7）。
+- C 完成：新脚本 bias_nationality_comparison_r3.py（8631c0d0），输出 out/bias_chapter/nationality_comparison_r3.md（69,553 字节，SHA-256 前 8 位 21965feb）。旧脚本和旧报告没动（7682bf09、6ed4db4c）。人工核对表改用自己直接对齐的结果（r3 对照表套用复核修正表），国籍用 stage3_composer_master_r3.py 的 build_mb_part 从 MB 取，也在新总表里的 1,610 位 MB 的列和总表逐个相同。旧版数字用旧脚本的函数重算，和旧脚本的断言相同。有国籍的作曲家：IMSLP 2,700 → 2,865，复现表 7,234 → 7,527，人工核对表 1,525 → 1,558，MAESTRO 44 不变。人工核对表和 MB 一致的比例 90.97% → 91.03%（1,299/1,428 → 1,329/1,460）；标 British、MB 不是英国或爱尔兰的 13 → 13 位。旧分类表 129 行：沿用 127 行，列出 2 行（François Le Cocq、Louis XIII King of France，直接对齐没配上），新出现的不一致 4 位（未分类）。
+- D 完成：CLAUDE.md 备份到 archive/stage3_r3_docs_pre/，cmp 一致。改了 9 处：第 4 节开头按日期的记录（补 r3 和这次的新文件）、validation 清单（复核修正表）、脚本清单（r3 条目写验收决定，新加 3 个脚本）、输出清单（r3 对照表条目写验收，新加 out/stage3_composer_r3/ 和 nationality_comparison_r3.md）、备份清单（archive/stage3_r3_docs_pre/）、第 5 节 D（改成指向人工核对表 r3 对照表和复核修正表）、第 11 节（r3 已验收，nationality_comparison_r3.md 等审）。README.md 没有改。停下等用户确认。
