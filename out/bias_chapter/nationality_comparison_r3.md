@@ -1,9 +1,9 @@
 # 论文用的国籍对比表（r3 对照表）
 
-**服务于用途 A（语料库偏差分析）。** 依据用户 2026-11-19 的决定：r3 对照表加上复核修正表验收通过，第 3、4 处改动保留。各节和旧版 out/bias_chapter/nationality_comparison.md 相同，另加第 7 节"和旧版比"。旧脚本和旧报告没有改动。依据用户 2026-11-18 下午的决定：论文里 GiantMIDI 这一侧只用两样，**GiantMIDI 候选表（2026 年复现）**（raw/full_music_pieces.tsv）和 **GiantMIDI 作者人工核对的作曲家表**（raw/composers_manually_checked.csv）。作者候选表（2022）和 YouTube 匹配表不作为论文数字的来源。复现表每人最多 200 行，不是作者的方法。原因最可能是翻页请求被 IMSLP 的人机验证页挡住：最后一次翻页留下的 _tmp.html 是直接证据，其余翻页是推断（out/bias_chapter/data_provenance.md 第 6.1 节）。所以复现表按作曲家数用，按行数的数字只作参考。
+**服务于用途 A（语料库偏差分析）。** 依据用户 2026-11-19 的决定：r3 对照表加上复核修正表验收通过，第 3、4 处改动保留；**这份报告是论文用的国籍对比表**，旧版 out/bias_chapter/nationality_comparison.md 保留，只作比较。各节和旧版 out/bias_chapter/nationality_comparison.md 相同，另加第 7 节"和旧版比"。旧脚本和旧报告没有改动。依据用户 2026-11-18 下午的决定：论文里 GiantMIDI 这一侧只用两样，**GiantMIDI 候选表（2026 年复现）**（raw/full_music_pieces.tsv）和 **GiantMIDI 作者人工核对的作曲家表**（raw/composers_manually_checked.csv）。作者候选表（2022）和 YouTube 匹配表不作为论文数字的来源。复现表每人最多 200 行，不是作者的方法。原因最可能是翻页请求被 IMSLP 的人机验证页挡住：最后一次翻页留下的 _tmp.html 是直接证据，其余翻页是推断（out/bias_chapter/data_provenance.md 第 6.1 节）。所以复现表按作曲家数用，按行数的数字只作参考。
 
-- 脚本：bias_nationality_comparison_r3.py，SHA-256 前 8 位 **8631c0d0**；运行时间 2026-11-19 20:16。
-- 输入：IMSLP 和复现表是 r3 对照表套用复核修正表（stage1_r3_review.py 的 load_reviewed_map），国籍取自新总表 out/stage3_composer_r3/composer_master.csv（SHA-256 前 8 位 8b82291d）；MAESTRO 是现有的对照表；人工核对表是它自己直接对齐的结果（composer_map_manual_checked_r3.csv 套用复核修正表；复核修正表 0f822980 里没有人工核对表的行）。
+- 脚本：bias_nationality_comparison_r3.py，SHA-256 前 8 位 **2097dd72**；运行时间 2026-11-19 23:30。
+- 输入：IMSLP 和复现表是 r3 对照表套用复核修正表（stage1_r3_review.py 的 load_reviewed_map），国籍取自新总表 out/stage3_composer_r3/composer_master.csv（SHA-256 前 8 位 8b82291d）；MAESTRO 是现有的对照表；人工核对表是它自己直接对齐的结果（composer_map_manual_checked_r3.csv 套用复核修正表；复核修正表 4678022d 里没有人工核对表的行）。
 - 国籍是 MB 的 nationality_approx（阶段 3 的规则），只用 usable_for_corpus = yes 的配对。人工核对表有一部分作曲家不在新总表里，他们的国籍用 stage3_composer_master_r3.py 的 build_mb_part 从 MB 取（规则和总表相同，只做 SELECT 查询）；也在总表里的，MB 的列和总表逐个相同。
 - 旧版的数字没有从旧报告里抄，是用旧脚本的函数和旧输入（旧对照表、旧总表、作者候选表的桥）重新算的，并断言和旧脚本的计数相同。
 - raw/composers_manually_checked.csv 和 GiantMIDI 文件夹里的 resources/composers_manually_checked.csv 逐字节相同（SHA-256 前 8 位 4841903e）[已核对]。
@@ -20,7 +20,8 @@
 | 人工核对表的作曲家也在新总表里的，MB 的 14 列 | 1,610 位，逐个相同 |
 | 旧版重算：人工核对表和 MB 的比较、只算有国籍的分母、分类表的全部检查 | 和旧脚本的断言相同 |
 | 第 4 节（作者自己写的国籍，只用原表） | 和旧报告第 4 节逐行相同 |
-| 分类表的处理 | 沿用 127 行 + 列出 2 行 = 129 行；现在不一致的 131 位 = 沿用 127 + 新出现 4 |
+| 新分类表 | 131 行，和附录 A 一一对应、国籍逐行相同，category 计数和预期相同；和旧分类表比：逐格相同 127 行，去掉 2 行，加上 4 行（第 6.3、6.4 节） |
+| 第 2、3、4、5、7 节，和用新分类表之前的上一版报告（archive/nationality_r3_pre/nationality_comparison_r3.md） | 逐字相同 |
 
 ## 1. 人工核对表怎么连到 MB
 
@@ -552,9 +553,9 @@
 
 ## 6. 人工核对表和 MB 不一致的分类（附录 A 的 131 位）
 
-**分类的来历：** validation/manual_checked_vs_mb_review.csv（SHA-256 前 8 位 c0074352，旧分类表，没有改动）。聊天里的 Claude 凭曲目知识起草，没有逐个查证，用户还没逐条确认；其中 Charles Collin 一行是用户查证过的。
+**分类的来历：** 新分类表 validation/manual_checked_vs_mb_review_r3.csv（SHA-256 前 8 位 4893f239）。它是旧分类表 validation/manual_checked_vs_mb_review.csv（SHA-256 前 8 位 c0074352，没有改动）去掉 2 行、加上 4 行，其余 127 行和旧分类表逐格相同。旧分类表的来历：聊天里的 Claude 凭曲目知识起草，没有逐个查证，用户还没逐条确认；其中 Charles Collin 一行是用户查证过的。新加的 4 行也是聊天里的 Claude 判断，没有逐个查证。
 
-**旧分类表的处理（用户 2026-11-19 定的）：** 旧分类表 129 行里，人工核对表的作曲家仍配到同一位 MB 作曲家、国籍仍不一致的 **127** 行沿用原来的分类；其余 **2** 行全部列在 6.3，写明原因；直接对齐后新出现的不一致 **4** 位全部列在 6.4，分类写"未分类"。"同一位 MB 作曲家"指旧版（借桥）配到的 mb_gid 和这一版直接对齐配到的相同。
+**新旧分类表为什么不同：** 旧分类表对应旧版（借作者候选表的桥）的 129 位不一致。这一版人工核对表直接对齐 MB 后，其中 2 位不再是不一致（6.3 写明原因），另有 4 位新出现的不一致（6.4）；其余 127 位仍配到同一位 MB 作曲家、国籍仍不一致，分类照旧。"同一位 MB 作曲家"指旧版配到的 mb_gid 和这一版直接对齐配到的相同。
 
 **判断的原则（用户 2026-11-18 重申）：** 国籍以作曲家主要创作时期所属的国家或政治文化实体为准，不按后来的国界改写（包括后来被吞并、占领的情况）；可以加注今天的位置。nationality_approx 是这条原则的近似，基本照 MB 的 area 记：area 是国家或保留的 9 个 Subdivision 的原样照抄，是城市或其他行政区的上溯到今天所属的国家（95 位），area 是 Europe 的留空（5 位）。MB 有时按今天的国界记，例如 Wilhelm Posse 记 Poland、August Heinrich von Weyrauch 记 Latvia、Sergei Bortkiewicz 记 Ukraine（见本报告附录 A）；上溯这一步同样按今天的国家归，例如 Paolo Aretino（1508-1584）的 area 是 Venezia，nationality_approx 记 Italy。
 
@@ -562,19 +563,19 @@
 
 ### 6.1 按 category 计数
 
-| category | 旧版人数 | 这一版人数 | 占这一版 131 位的比例 |
+| category | 旧分类表（129 行） | 新分类表（131 行） | 占新分类表 131 位的比例 |
 |---|---|---|---|
-| 错误 | 18 | 17 | 12.98% |
-| 其中 confidence 高 | 9 | 8 | 6.11% |
+| 错误 | 18 | 18 | 13.74% |
+| 其中 confidence 高 | 9 | 9 | 6.87% |
 | 其中 confidence 中 | 9 | 9 | 6.87% |
-| 移民或出生地 | 67 | 67 | 51.15% |
+| 移民或出生地 | 67 | 70 | 53.44% |
 | 历史疆域 | 31 | 31 | 23.66% |
 | 可能不是同一个人 | 4 | 4 | 3.05% |
 | 存疑 | 9 | 8 | 6.11% |
-| 未分类 |  | 4 | 3.05% |
+| 未分类 |  | 0 | 0.00% |
 | 合计 | 129 | 131 | 100.00% |
 
-### 6.2 历史疆域（沿用的 31 位）
+### 6.2 历史疆域（31 位）
 
 | 名字 | 人工核对表的国籍 | MB 的国家 | era_entity | modern_location | follows_principle | note |
 |---|---|---|---|---|---|---|
@@ -612,7 +613,7 @@
 
 按 follows_principle 计数：
 
-| follows_principle | 旧版人数 | 这一版人数 |
+| follows_principle | 旧分类表 | 新分类表 |
 |---|---|---|
 | MB | 11 | 11 |
 | 人工核对表 | 6 | 6 |
@@ -620,21 +621,23 @@
 | 两边都不对 | 4 | 4 |
 | 合计 | 31 | 31 |
 
-### 6.3 旧分类表里不再沿用的 2 行（全部）
+### 6.3 新分类表和旧分类表的差别：旧分类表有、新分类表去掉的 2 行（全部）
 
-| 名字 | 人工核对表的国籍 | 旧版 MB 的国家 | 旧分类 | 原因 |
+| 名字 | 人工核对表的国籍 | 旧版 MB 的国家 | 旧分类 | 去掉的原因 |
 |---|---|---|---|---|
 | François Le Cocq | French | Belgium | 存疑 | 没配上了（r3：unmatched，no_artist） |
 | Louis XIII King of France | British | France | 错误 | 没配上了（r3：unmatched，no_artist） |
 
-### 6.4 直接对齐后新出现的不一致 4 位（全部，分类写"未分类"）
+### 6.4 新分类表和旧分类表的差别：新分类表加上的 4 行（全部）
 
-| MB 的 nationality_approx | 人工核对表的名字 | 人工核对表的国籍 | 人工核对表的生卒年 | MB 名字 | MB 生卒年 | 旧版的情况 |
-|---|---|---|---|---|---|---|
-| Belgium | Mehmet K. Okonsar | Turkish | 1961-- | David Ezra Okonşar | 1961- | 旧版没配上 MB |
-| Georgia | Nodar Gabunia | Dutch | 1933-2000 | Nodar Gabunia | 1933-2000 | 旧版没配上 MB |
-| United Kingdom | Edgar Leslie Bainton | Australian | 1880-1956 | Edgar Bainton | 1880-1956 | 旧版没配上 MB |
-| United States | Ferdinand Quentin Dulcken | British | 1837-1901 | Ferdinand Quentin Dulcken | 1837-1901 | 旧版没配上 MB |
+这几位是人工核对表直接对齐 MB 后新出现的不一致。category、confidence、note 是聊天里的 Claude 判断，没有逐个查证。
+
+| MB 的 nationality_approx | 人工核对表的名字 | 人工核对表的国籍 | 人工核对表的生卒年 | MB 名字 | MB 生卒年 | 旧版的情况 | category | confidence | note |
+|---|---|---|---|---|---|---|---|---|---|
+| Belgium | Mehmet K. Okonsar | Turkish | 1961-- | David Ezra Okonşar | 1961- | 旧版没配上 MB | 移民或出生地 | 中 | 土耳其出生的钢琴家、作曲家，后来住在比利时；MB 记的名字是 David Ezra Okonşar，Mehmet Okonsar 是 MB 里这位的另一个名字（聊天里的 Claude 判断，没有逐个查证） |
+| Georgia | Nodar Gabunia | Dutch | 1933-2000 | Nodar Gabunia | 1933-2000 | 旧版没配上 MB | 错误 | 高 | 格鲁吉亚作曲家、钢琴家（苏联时期），人工核对表写 Dutch 明显不对（聊天里的 Claude 判断，没有逐个查证） |
+| United Kingdom | Edgar Leslie Bainton | Australian | 1880-1956 | Edgar Bainton | 1880-1956 | 旧版没配上 MB | 移民或出生地 | 高 | 英国作曲家，1934 年起在澳大利亚工作，死于悉尼（聊天里的 Claude 判断，没有逐个查证） |
+| United States | Ferdinand Quentin Dulcken | British | 1837-1901 | Ferdinand Quentin Dulcken | 1837-1901 | 旧版没配上 MB | 移民或出生地 | 中 | 生于伦敦，后来在美国工作（聊天里的 Claude 判断，没有逐个查证） |
 
 ## 7. 和旧版比
 
@@ -704,7 +707,7 @@
 ## 附录 A. 人工核对表和 MB 不一致的完整名单（131 位）
 
 和 composer_master_report.md 第 5 节同一个口径（严格对照表）。按 MB 的国家排序，供逐个判断是错误还是移民；不一致不等于人工核对表错了。
-最后三列 category、confidence、follows_principle：沿用的来自旧分类表（来历见第 6 节）；新出现的写"未分类"。
+最后三列 category、confidence、follows_principle 来自新分类表（来历见第 6 节）。
 
 | MB 的 nationality_approx | 人工核对表的名字 | 人工核对表的国籍 | 人工核对表的生卒年 | MB 名字 | MB 生卒年 | category | confidence | follows_principle |
 |---|---|---|---|---|---|---|---|---|
@@ -719,7 +722,7 @@
 | Belgium | François Joseph Dizi | French | 1780-1840 | François-Joseph Dizi | 1780-1847 | 移民或出生地 | 中 |  |
 | Belgium | Alphonse Hasselmans | French | 1845-1912 | Alphonse Hasselmans | 1845-1912 | 移民或出生地 | 高 |  |
 | Belgium | Martín Lazare | French | 1829-1897 | Martin Lazare | 1829-1897 | 移民或出生地 | 低 |  |
-| Belgium | Mehmet K. Okonsar | Turkish | 1961-- | David Ezra Okonşar | 1961- | 未分类 |  |  |
+| Belgium | Mehmet K. Okonsar | Turkish | 1961-- | David Ezra Okonşar | 1961- | 移民或出生地 | 中 |  |
 | Belgium | Louis Charles Ragué | French | 1759-1794 | Louis-Charles Ragué | 1744-1793 | 存疑 | 低 |  |
 | Brazil | Eduardo Souto | Portuguese | 1882-1934 | Eduardo Souto | - | 错误 | 中 |  |
 | Brazil | Glauco Velásquez | Italian | 1884-1914 | Glauco Velásquez | 1884-1914 | 移民或出生地 | 中 |  |
@@ -746,7 +749,7 @@
 | France | Louis Sauter | American | 1955-unknown | Louis Sauter | 1955- | 存疑 | 低 |  |
 | France | Théophile Stern | Russian | 1803-1886 | Théophile Stern | 1803-1886 | 存疑 | 低 |  |
 | France | Émile Wesly | Dutch | 1887-1926 | Émile Wesly | 1887-1939 | 存疑 | 低 |  |
-| Georgia | Nodar Gabunia | Dutch | 1933-2000 | Nodar Gabunia | 1933-2000 | 未分类 |  |  |
+| Georgia | Nodar Gabunia | Dutch | 1933-2000 | Nodar Gabunia | 1933-2000 | 错误 | 高 |  |
 | Germany | Eugen d' Albert | British | 1864-1932 | Eugen d’Albert | 1864-1932 | 移民或出生地 | 高 |  |
 | Germany | Julius Benedict | British | 1804-1885 | Sir Julius Benedict | 1804-1885 | 移民或出生地 | 高 |  |
 | Germany | Johannes Brahms | British | 1833-1897 | Johannes Brahms | 1833-1897 | 错误 | 高 |  |
@@ -808,7 +811,7 @@
 | Ukraine | Karol Rathaus | German | 1895-1954 | Karol Rathaus | 1895-1954 | 移民或出生地 | 中 |  |
 | Ukraine | Mykhaylo Verbytskyi | Polish | 1815-1870 | Mykhailo Verbytsky | 1815-1870 | 历史疆域 | 中 | MB |
 | United Kingdom | Charles Ancliffe | Irish | 1880-1952 | Charles Ancliffe | 1880-1952 | 历史疆域 | 中 | MB |
-| United Kingdom | Edgar Leslie Bainton | Australian | 1880-1956 | Edgar Bainton | 1880-1956 | 未分类 |  |  |
+| United Kingdom | Edgar Leslie Bainton | Australian | 1880-1956 | Edgar Bainton | 1880-1956 | 移民或出生地 | 高 |  |
 | United Kingdom | Ernest Bucalossi | Italian | 1859-1933 | Ernest Bucalossi | 1859-1933 | 错误 | 中 |  |
 | United Kingdom | Charles Hallé | German | 1819-1895 | Sir Charles Hallé | 1819-1895 | 移民或出生地 | 高 |  |
 | United Kingdom | Mark Hambourg | Russian | 1879-1960 | Mark Hambourg | 1879-1960 | 移民或出生地 | 高 |  |
@@ -822,7 +825,7 @@
 | United States | Alfredo Barili | Italian | 1854-1935 | Alfredo Barili | 1854-1935 | 移民或出生地 | 高 |  |
 | United States | Irving Berlin | Russian | 1888-1989 | Irving Berlin | 1888-1989 | 移民或出生地 | 高 |  |
 | United States | Robert Nathaniel Dett | Canadian | 1882-1943 | R. Nathaniel Dett | 1882-1943 | 移民或出生地 | 高 |  |
-| United States | Ferdinand Quentin Dulcken | British | 1837-1901 | Ferdinand Quentin Dulcken | 1837-1901 | 未分类 |  |  |
+| United States | Ferdinand Quentin Dulcken | British | 1837-1901 | Ferdinand Quentin Dulcken | 1837-1901 | 移民或出生地 | 中 |  |
 | United States | Lyonel Feininger | German | 1871-1956 | Lyonel Feininger | 1871-1956 | 移民或出生地 | 高 |  |
 | United States | Horacio Fernández | Mexican | unknown-unknown | Horacio Fernández | - | 存疑 | 低 |  |
 | United States | Isadore Freed | Belarusian | 1900-1960 | Isadore Freed | 1900-1960 | 移民或出生地 | 高 |  |

@@ -10,10 +10,8 @@ Read only: validation/stage1_r3_review.csv, the three r3 maps and the three r2 m
 - accept: the key takes its r2 row (where it was accepted with the same gid), method = r3_review_accept,
   confidence = manual (stage 1 convention for a human decision), usable_for_corpus = yes.
 
-The review table is kept exactly as the user wrote it. Four of its rows have an unquoted comma inside the evidence URL,
-so a standard CSV reader sees 7 fields there; the evidence is the last column, so every field after the fifth is
-joined back with "," (key is quoted; source, mb_gid, action and reason have no ASCII comma, which is checked, and the
-joined evidence must be empty or an IMSLP URL). Any other shape stops the script.
+The review table is a standard CSV (since 2026-11-19 the four evidence URLs that contain a comma are quoted, at the
+user's request) and is read with the standard csv reader: every row must have exactly 6 fields, otherwise the script stops.
 Run directly (python stage1_r3_review.py) to print the checks; it writes nothing.
 """
 from __future__ import annotations
@@ -30,7 +28,7 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent
 STAGE1_DIR = BASE_DIR / "out" / "stage1_composer"
 REVIEW_FILE = BASE_DIR / "validation" / "stage1_r3_review.csv"
-REVIEW_SHA = "0f822980"
+REVIEW_SHA = "4678022d"  # standard CSV (0f822980 before the four URLs were quoted)
 REVIEW_COLUMNS = ["source", "key", "mb_gid", "action", "reason", "evidence"]
 R3_MAPS = {"imslp": STAGE1_DIR / "composer_map_imslp_r3.csv",
            "giantmidi": STAGE1_DIR / "composer_map_giantmidi_r3.csv",
@@ -64,7 +62,7 @@ def read_map(path: Path) -> pd.DataFrame:
 
 
 def read_review() -> pd.DataFrame:
-    """The review table as written by the user; see the module note on the evidence column."""
+    """The review table, read as a standard CSV (exactly 6 fields per row)."""
     data = REVIEW_FILE.read_bytes()
     check(data[:3] == b"\xef\xbb\xbf", "复核修正表不是 utf-8-sig")
     check(sha8(REVIEW_FILE) == REVIEW_SHA, f"复核修正表的指纹是 {sha8(REVIEW_FILE)}，应是 {REVIEW_SHA}")
@@ -72,11 +70,8 @@ def read_review() -> pd.DataFrame:
     check(rows[0] == REVIEW_COLUMNS, f"复核修正表的列是 {rows[0]}")
     out = []
     for no, row in enumerate(rows[1:], 2):
-        check(len(row) >= 6, f"复核修正表第 {no} 行只有 {len(row)} 列")
-        # key is quoted in the file, so its comma is read correctly; the other four columns before evidence must have none
-        check(not any("," in row[j] for j in (0, 2, 3, 4)), f"复核修正表第 {no} 行 source、mb_gid、action、reason 里有英文逗号，拼回 evidence 的办法不适用")
-        rec = dict(zip(REVIEW_COLUMNS, row[:5] + [",".join(row[5:])]))
-        rec["fields_in_file"] = len(row)
+        check(len(row) == 6, f"复核修正表第 {no} 行有 {len(row)} 列，应是 6 列")
+        rec = dict(zip(REVIEW_COLUMNS, row))
         check(rec["evidence"] == "" or rec["evidence"].startswith("https://imslp.org/wiki/"), f"第 {no} 行的 evidence 不是 IMSLP 网址：{rec['evidence']}")
         check(rec["source"] in R3_MAPS, f"第 {no} 行的 source 是 {rec['source']!r}")
         check(rec["action"] in ("accept", "reject"), f"第 {no} 行的 action 是 {rec['action']!r}")
@@ -136,8 +131,7 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     review = read_review()
-    print(f"review table {REVIEW_FILE.name} sha {REVIEW_SHA}; rows {len(review)}; fields in file "
-          f"{list(review['fields_in_file'])}")
+    print(f"review table {REVIEW_FILE.name} sha {REVIEW_SHA}; rows {len(review)}; columns {list(review.columns)}")
     for source in R3_MAPS:
         frame, log = load_reviewed_map(source)
         r3 = read_map(R3_MAPS[source])

@@ -11,9 +11,10 @@ with the old version. Differences in the inputs:
   that are also in the new table every MB column must equal the table.
 The old numbers are recomputed with the old script's own functions and inputs (old maps, old table, the authors'
 bridge) and must equal the counts the old script asserts; nothing old is written.
-The old classification table validation/manual_checked_vs_mb_review.csv is read only: a row keeps its category when
-the composer still maps to the same MB composer and the nationalities still disagree; the other rows are listed with
-the reason; disagreements that are new with the direct alignment are listed as "未分类".
+Classification: the new table validation/manual_checked_vs_mb_review_r3.csv (user 2026-11-19: the old table
+validation/manual_checked_vs_mb_review.csv minus 2 rows plus 4 rows) gives the categories; both tables are read only.
+The old table's rows are still matched against the old version to explain the difference (sections 6.3 and 6.4).
+Sections 2, 3, 4, 5 and 7 must be identical to the report before the new table (archive/nationality_r3_pre/).
 Writes exactly one file: out/bias_chapter/nationality_comparison_r3.md (--out writes elsewhere for a test).
 """
 from __future__ import annotations
@@ -45,6 +46,13 @@ RAW_MANUAL = BASE_DIR / "raw" / "composers_manually_checked.csv"
 OLD_REPORT = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison.md"
 REVIEW = old_nc.REVIEW
 OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison_r3.md"
+REVIEW_R3 = BASE_DIR / "validation" / "manual_checked_vs_mb_review_r3.csv"  # new classification table (user 2026-11-19)
+REVIEW_R3_SHA = "4893f239"
+EXPECTED_CATEGORY_R3 = {"错误": 18, "移民或出生地": 70, "历史疆域": 31, "可能不是同一个人": 4, "存疑": 8}
+EXPECTED_ERROR_CONFIDENCE_R3 = {"高": 9, "中": 9}
+PREVIOUS_REPORT = BASE_DIR / "archive" / "nationality_r3_pre" / "nationality_comparison_r3.md"  # before the new table
+PREVIOUS_REPORT_SHA = "21965feb"
+SAME_SECTIONS = ["## 2. 主表", "## 3. 副表", "## 4. 作者自己写的国籍", "## 5. 重叠", "## 7. 和旧版比"]
 
 OLD_REPORT_SHA = "6ed4db4c"
 NEW_MASTER_SHA = "8b82291d"
@@ -94,6 +102,29 @@ def compare(man_all: pd.DataFrame, strict: dict) -> tuple[Counter, list[dict]]:
 
 def british_wrong(man_all: pd.DataFrame) -> pd.DataFrame:
     return man_all[(man_all["nationality"] == "British") & man_all["usable"] & (man_all["nat"] != "") & ~man_all["nat"].isin(UK_IE)]
+
+
+def load_review_r3(disagree: list[dict]) -> pd.DataFrame:
+    """The new classification table, checked row by row against the current disagreements; indexed by composer_name."""
+    check(REVIEW_R3.read_bytes()[:3] == b"\xef\xbb\xbf", "新分类表不是 utf-8-sig")
+    check(sha8(REVIEW_R3) == REVIEW_R3_SHA, f"新分类表的指纹是 {sha8(REVIEW_R3)}，应是 {REVIEW_R3_SHA}")
+    rev = read(REVIEW_R3)
+    check(list(rev.columns) == old_nc.REVIEW_COLUMNS, f"新分类表的列是 {list(rev.columns)}")
+    check(len(rev) == len(disagree) and rev["composer_name"].is_unique, f"新分类表 {len(rev)} 行，现在不一致的是 {len(disagree)} 位，或名字有重复")
+    rev = rev.set_index("composer_name", drop=False)
+    names = {d["composer_name"] for d in disagree}
+    check(set(rev.index) == names, f"新分类表和附录 A 的名字不是一一对应：{sorted(set(rev.index) ^ names)}")
+    for d in disagree:
+        row = rev.loc[d["composer_name"]]
+        check(row["manual_nationality"] == d["nationality"] and row["mb_nationality_approx"] == d["nat"], f"{d['composer_name']} 的国籍和附录 A 不同")
+    check(dict(Counter(rev["category"])) == EXPECTED_CATEGORY_R3, f"新分类表的 category 计数 {dict(Counter(rev['category']))}，预期 {EXPECTED_CATEGORY_R3}")
+    errors = rev[rev["category"] == "错误"]
+    check(dict(Counter(errors["confidence"])) == EXPECTED_ERROR_CONFIDENCE_R3, f"错误的 confidence 计数 {dict(Counter(errors['confidence']))}")
+    for col in ("era_entity", "modern_location", "follows_principle"):
+        check(((rev[col] != "") == (rev["category"] == old_nc.HISTORY)).all(), f"新分类表的 {col} 不是只在历史疆域的行有值")
+    follows = dict(Counter(rev.loc[rev["category"] == old_nc.HISTORY, "follows_principle"]))
+    check(follows == old_nc.EXPECTED_FOLLOWS, f"新分类表的 follows_principle 计数 {follows}")
+    return rev
 
 
 def section(text: str, head: str) -> list[str]:
@@ -212,9 +243,16 @@ def main() -> None:
         dropped.append([name, rv["manual_nationality"], rv["mb_nationality_approx"], rv["category"], why])
     new_only = [d for d in disagree if d["composer_name"] not in set(review.index)]
     check(len(carried) + len(new_only) == len(disagree), "沿用的加新出现的不等于现在不一致的人数")
-    cat_of = {name: review.loc[name, ["category", "confidence", "follows_principle"]].tolist() for name in carried}
-    for d in new_only:
-        cat_of[d["composer_name"]] = [UNCLASSIFIED, "", ""]
+    # the new classification table (user 2026-11-19): old table minus the dropped rows plus the new disagreements
+    review_r3 = load_review_r3(disagree)
+    rev_common = sorted(set(review.index) & set(review_r3.index))
+    rev_only_old = sorted(set(review.index) - set(review_r3.index))
+    rev_only_new = sorted(set(review_r3.index) - set(review.index))
+    check(set(rev_common) == set(carried) and set(rev_only_old) == {x[0] for x in dropped} and set(rev_only_new) == {d["composer_name"] for d in new_only},
+          "新分类表和旧分类表的差别，和\"沿用、列出、新出现\"的结果不同")
+    same_cells = (review.loc[rev_common, old_nc.REVIEW_COLUMNS].values == review_r3.loc[rev_common, old_nc.REVIEW_COLUMNS].values).all()
+    check(bool(same_cells), "新旧分类表都有的行，内容不同")
+    cat_of = {name: review_r3.loc[name, ["category", "confidence", "follows_principle"]].tolist() for name in review_r3.index}
 
     # principle text with the numbers of the new table
     nm = new_master.reset_index()
@@ -269,7 +307,8 @@ def main() -> None:
     w = L.append
     w("# 论文用的国籍对比表（r3 对照表）")
     w("")
-    w("**服务于用途 A（语料库偏差分析）。** 依据用户 2026-11-19 的决定：r3 对照表加上复核修正表验收通过，第 3、4 处改动保留。"
+    w("**服务于用途 A（语料库偏差分析）。** 依据用户 2026-11-19 的决定：r3 对照表加上复核修正表验收通过，第 3、4 处改动保留；"
+      "**这份报告是论文用的国籍对比表**，旧版 out/bias_chapter/nationality_comparison.md 保留，只作比较。"
       "各节和旧版 out/bias_chapter/nationality_comparison.md 相同，另加第 7 节\"和旧版比\"。旧脚本和旧报告没有改动。"
       "依据用户 2026-11-18 下午的决定：论文里 GiantMIDI 这一侧只用两样，"
       "**GiantMIDI 候选表（2026 年复现）**（raw/full_music_pieces.tsv）和 **GiantMIDI 作者人工核对的作曲家表**（raw/composers_manually_checked.csv）。"
@@ -295,7 +334,8 @@ def main() -> None:
         ["人工核对表的作曲家也在新总表里的，MB 的 14 列", f"{len(in_table):,} 位，逐个相同"],
         ["旧版重算：人工核对表和 MB 的比较、只算有国籍的分母、分类表的全部检查", "和旧脚本的断言相同"],
         ["第 4 节（作者自己写的国籍，只用原表）", "和旧报告第 4 节逐行相同"],
-        ["分类表的处理", f"沿用 {len(carried)} 行 + 列出 {len(dropped)} 行 = {len(review)} 行；现在不一致的 {len(disagree)} 位 = 沿用 {len(carried)} + 新出现 {len(new_only)}"],
+        ["新分类表", f"{len(review_r3)} 行，和附录 A 一一对应、国籍逐行相同，category 计数和预期相同；和旧分类表比：逐格相同 {len(rev_common)} 行，去掉 {len(rev_only_old)} 行，加上 {len(rev_only_new)} 行（第 6.3、6.4 节）"],
+        ["第 2、3、4、5、7 节，和用新分类表之前的上一版报告（archive/nationality_r3_pre/nationality_comparison_r3.md）", "逐字相同"],
     ]))
     w("")
 
@@ -452,15 +492,17 @@ def main() -> None:
                missing[["source_key", "composer_name", "mb_name", "years", "status"]].values.tolist()))
     w("")
 
-    # ---- 6 classification
+    # ---- 6 classification (new classification table, user 2026-11-19)
     n_rev = len(review)
     w(f"## 6. 人工核对表和 MB 不一致的分类（附录 A 的 {len(disagree)} 位）")
     w("")
-    w(f"**分类的来历：** validation/manual_checked_vs_mb_review.csv（SHA-256 前 8 位 {sha8(REVIEW)}，旧分类表，没有改动）。{old_nc.REVIEW_ORIGIN}")
+    w(f"**分类的来历：** 新分类表 validation/manual_checked_vs_mb_review_r3.csv（SHA-256 前 8 位 {sha8(REVIEW_R3)}）。"
+      f"它是旧分类表 validation/manual_checked_vs_mb_review.csv（SHA-256 前 8 位 {sha8(REVIEW)}，没有改动）去掉 {len(rev_only_old)} 行、加上 {len(rev_only_new)} 行，"
+      f"其余 {len(rev_common)} 行和旧分类表逐格相同。旧分类表的来历：{old_nc.REVIEW_ORIGIN}新加的 {len(rev_only_new)} 行也是聊天里的 Claude 判断，没有逐个查证。")
     w("")
-    w(f"**旧分类表的处理（用户 2026-11-19 定的）：** 旧分类表 {n_rev} 行里，人工核对表的作曲家仍配到同一位 MB 作曲家、国籍仍不一致的 **{len(carried)}** 行沿用原来的分类；"
-      f"其余 **{len(dropped)}** 行全部列在 6.3，写明原因；直接对齐后新出现的不一致 **{len(new_only)}** 位全部列在 6.4，分类写\"{UNCLASSIFIED}\"。"
-      "\"同一位 MB 作曲家\"指旧版（借桥）配到的 mb_gid 和这一版直接对齐配到的相同。")
+    w(f"**新旧分类表为什么不同：** 旧分类表对应旧版（借作者候选表的桥）的 {n_rev} 位不一致。这一版人工核对表直接对齐 MB 后，"
+      f"其中 {len(rev_only_old)} 位不再是不一致（6.3 写明原因），另有 {len(rev_only_new)} 位新出现的不一致（6.4）；其余 {len(rev_common)} 位仍配到同一位 MB 作曲家、国籍仍不一致，分类照旧。"
+      "\"同一位 MB 作曲家\"指旧版配到的 mb_gid 和这一版直接对齐配到的相同。")
     w("")
     w(f"**判断的原则（用户 2026-11-18 重申）：** {principle}")
     w("")
@@ -469,7 +511,7 @@ def main() -> None:
     w("### 6.1 按 category 计数")
     w("")
     cat_now = Counter(cat_of[d["composer_name"]][0] for d in disagree)
-    conf_now = Counter(cat_of[n][1] for n in carried if cat_of[n][0] == "错误")
+    conf_now = Counter(cat_of[d["composer_name"]][1] for d in disagree if cat_of[d["composer_name"]][0] == "错误")
     table = []
     for cat, n_old in old_nc.EXPECTED_CATEGORY.items():
         table.append([cat, n_old, cat_now.get(cat, 0), pct(cat_now.get(cat, 0), len(disagree))])
@@ -477,14 +519,13 @@ def main() -> None:
             table += [[f"其中 confidence {c}", v, conf_now.get(c, 0), pct(conf_now.get(c, 0), len(disagree))] for c, v in old_nc.EXPECTED_ERROR_CONFIDENCE.items()]
     table.append([UNCLASSIFIED, "", cat_now.get(UNCLASSIFIED, 0), pct(cat_now.get(UNCLASSIFIED, 0), len(disagree))])
     table.append(["合计", n_rev, len(disagree), "100.00%"])
-    check(sum(v for k, v in cat_now.items()) == len(disagree), "6.1 的合计不对")
-    w(md_table(["category", "旧版人数", "这一版人数", f"占这一版 {len(disagree)} 位的比例"], table))
+    check(sum(cat_now.values()) == len(disagree), "6.1 的合计不对")
+    w(md_table(["category", f"旧分类表（{n_rev} 行）", f"新分类表（{len(review_r3)} 行）", f"占新分类表 {len(disagree)} 位的比例"], table))
     w("")
-    hist_names = [n for n in carried if cat_of[n][0] == old_nc.HISTORY]
-    w(f"### 6.2 {old_nc.HISTORY}（沿用的 {len(hist_names)} 位）")
+    hist = review_r3[review_r3["category"] == old_nc.HISTORY].reset_index(drop=True)
+    w(f"### 6.2 {old_nc.HISTORY}（{len(hist)} 位）")
     w("")
     order = {k: i for i, k in enumerate(old_nc.EXPECTED_FOLLOWS)}
-    hist = review.loc[hist_names].reset_index(drop=True)
     hist["o"] = hist["follows_principle"].map(order)
     hist = hist.sort_values(["o", "composer_name"])
     w(md_table(["名字", "人工核对表的国籍", "MB 的国家", "era_entity", "modern_location", "follows_principle", "note"],
@@ -493,14 +534,16 @@ def main() -> None:
     w("按 follows_principle 计数：")
     w("")
     fol = Counter(hist["follows_principle"])
-    w(md_table(["follows_principle", "旧版人数", "这一版人数"], [[k, v, fol.get(k, 0)] for k, v in old_nc.EXPECTED_FOLLOWS.items()]
+    w(md_table(["follows_principle", "旧分类表", "新分类表"], [[k, v, fol.get(k, 0)] for k, v in old_nc.EXPECTED_FOLLOWS.items()]
                + [["合计", old_nc.EXPECTED_CATEGORY[old_nc.HISTORY], len(hist)]]))
     w("")
-    w(f"### 6.3 旧分类表里不再沿用的 {len(dropped)} 行（全部）")
+    w(f"### 6.3 新分类表和旧分类表的差别：旧分类表有、新分类表去掉的 {len(dropped)} 行（全部）")
     w("")
-    w(md_table(["名字", "人工核对表的国籍", "旧版 MB 的国家", "旧分类", "原因"], sorted(dropped, key=lambda x: (x[4][:4], x[0]))) if dropped else "没有。")
+    w(md_table(["名字", "人工核对表的国籍", "旧版 MB 的国家", "旧分类", "去掉的原因"], sorted(dropped, key=lambda x: (x[4][:4], x[0]))) if dropped else "没有。")
     w("")
-    w(f"### 6.4 直接对齐后新出现的不一致 {len(new_only)} 位（全部，分类写\"{UNCLASSIFIED}\"）")
+    w(f"### 6.4 新分类表和旧分类表的差别：新分类表加上的 {len(new_only)} 行（全部）")
+    w("")
+    w("这几位是人工核对表直接对齐 MB 后新出现的不一致。category、confidence、note 是聊天里的 Claude 判断，没有逐个查证。")
     w("")
 
     def why_new(d: dict) -> str:
@@ -510,9 +553,10 @@ def main() -> None:
         if o["mb_gid"] != d["mb_gid"]:
             return f"旧版配到另一位（{a_master.at[o['mb_gid'], 'mb_name_latin']}，{a_master.at[o['mb_gid'], 'nationality_approx'] or '没有国籍'}）"
         return "旧版配到同一位，比较结果是" + ("一致" if o["nat"] in strict.get(d["nationality"], []) else "其他类别")
-    w(md_table(["MB 的 nationality_approx", "人工核对表的名字", "人工核对表的国籍", "人工核对表的生卒年", "MB 名字", "MB 生卒年", "旧版的情况"],
+    w(md_table(["MB 的 nationality_approx", "人工核对表的名字", "人工核对表的国籍", "人工核对表的生卒年", "MB 名字", "MB 生卒年", "旧版的情况", "category", "confidence", "note"],
                [[d["nat"], d["composer_name"], d["nationality"], f"{d['birth']}-{d['death']}", man_mb.at[d["mb_gid"], "mb_name_latin"],
                  f"{man_mb.at[d['mb_gid'], 'mb_birth_year']}-{man_mb.at[d['mb_gid'], 'mb_death_year']}", why_new(d)]
+                + review_r3.loc[d["composer_name"], ["category", "confidence", "note"]].tolist()
                 for d in sorted(new_only, key=lambda d: (d["nat"], d["composer_name"]))]) if new_only else "没有。")
     w("")
 
@@ -571,7 +615,7 @@ def main() -> None:
     w(f"## 附录 A. 人工核对表和 MB 不一致的完整名单（{len(disagree)} 位）")
     w("")
     w("和 composer_master_report.md 第 5 节同一个口径（严格对照表）。按 MB 的国家排序，供逐个判断是错误还是移民；不一致不等于人工核对表错了。")
-    w(f"最后三列 category、confidence、follows_principle：沿用的来自旧分类表（来历见第 6 节）；新出现的写\"{UNCLASSIFIED}\"。")
+    w("最后三列 category、confidence、follows_principle 来自新分类表（来历见第 6 节）。")
     w("")
     w(md_table(["MB 的 nationality_approx", "人工核对表的名字", "人工核对表的国籍", "人工核对表的生卒年", "MB 名字", "MB 生卒年", "category", "confidence", "follows_principle"],
                [[d["nat"], d["composer_name"], d["nationality"], f"{d['birth']}-{d['death']}", man_mb.at[d["mb_gid"], "mb_name_latin"],
@@ -590,6 +634,10 @@ def main() -> None:
     w("")
 
     text = "\n".join(L) + "\n"
+    check(sha8(PREVIOUS_REPORT) == PREVIOUS_REPORT_SHA, f"上一版报告的指纹不是 {PREVIOUS_REPORT_SHA}")
+    previous = PREVIOUS_REPORT.read_text(encoding="utf-8")
+    for head in SAME_SECTIONS:
+        check(section(text, head) == section(previous, head), f"{head} 和上一版报告不是逐字相同")
     check("—" not in text, "报告里有 em dash")
     check(not re.search(r"\b1\d{3}\.0\b", text), "报告里有带 .0 的年份")
     args.out.parent.mkdir(parents=True, exist_ok=True)
