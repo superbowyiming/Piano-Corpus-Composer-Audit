@@ -105,7 +105,7 @@ James Hewitt,American,United Kingdom,移民或出生地,高,,,,英国出生，�
 Charles Ingle,French,United Kingdom,存疑,低,,,,不认识这位
 Emanuel Moór,Hungarian,United Kingdom,移民或出生地,低,,,,匈牙利出生，在英国和瑞士生活过；MB 的国家可能有问题
 Charles Hubert Hastings Parry,Spanish,United Kingdom,错误,高,,,,英国作曲家
-Gerald Tyrwhitt,Indian,United Kingdom,可能不是同一个人,中,,,,人工核对表 1767-1848，MB 是 Lord Berners（1883-1950）
+Gerald Tyrwhitt,Indian,United Kingdom,错误,高,,,,IMSLP 上这个 key 的作品是 1915-1916 年的，正是 Lord Berners 的；人工核对表的 1767-1848 和 Indian 都不对（聊天里的 Claude 判断，没有逐个查证）
 Amy Woodforde-Finden,Chilean,United Kingdom,移民或出生地,高,,,,英国父母，生于智利瓦尔帕莱索
 Alfredo Barili,Italian,United States,移民或出生地,高,,,,意大利出生，移居亚特兰大
 Irving Berlin,Russian,United States,移民或出生地,高,,,,俄罗斯帝国出生，移居美国
@@ -116,7 +116,6 @@ Isadore Freed,Belarusian,United States,移民或出生地,高,,,,生于布列斯
 Rudolf Friml,Czech,United States,移民或出生地,高,,,,布拉格出生，移居美国
 Percy Grainger,Australian,United States,移民或出生地,高,,,,澳大利亚出生，入美国籍
 Helen Hopekirk,British,United States,移民或出生地,高,,,,生于爱丁堡，移居波士顿
-Nils Larsen,Norwegian,United States,可能不是同一个人,中,,,,人工核对表 1888-1937，MB 1907-1973；可能是 MB 那边配到了另一个人
 Mischa Levitzki,Russian,United States,移民或出生地,高,,,,俄罗斯帝国出生，移居美国
 George Washbourne Morgan,British,United States,移民或出生地,高,,,,生于格洛斯特，移居美国
 William Conrad Polla,German,United States,存疑,低,,,,不确定是否生于德国

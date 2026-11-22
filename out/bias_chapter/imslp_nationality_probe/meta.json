@@ -1,0 +1,10 @@
+{
+ "complete": true,
+ "api": "https://imslp.org/api.php",
+ "user_agent": "PianoCorpusBiasProbe/0.1 (academic research on classical piano corpus metadata; read-only, one-off probe of IMSLP nationality categories)",
+ "interval_seconds": 1.5,
+ "started_utc": "2026-11-21T09:25:54+00:00",
+ "ended_utc": "2026-11-21T09:34:58+00:00",
+ "n_requests": 227,
+ "n_failed": 0
+}

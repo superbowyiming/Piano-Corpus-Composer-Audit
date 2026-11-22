@@ -1,0 +1,10 @@
+{
+ "name": "main",
+ "query": "SELECT ?item ?imslp ?dob ?cit ?citLabel WHERE {\n  ?item wdt:P839 ?imslp ;\n        wdt:P31 wd:Q5 .\n  OPTIONAL { ?item wdt:P569 ?dob . }\n  OPTIONAL {\n    ?item wdt:P27 ?cit .\n    OPTIONAL { ?cit rdfs:label ?citLabel . FILTER(LANG(?citLabel) = \"en\") }\n  }\n}",
+ "endpoint": "https://query.wikidata.org/sparql",
+ "user_agent": "PianoCorpusBiasProbe/0.1 (academic research on classical piano corpus metadata; read-only, one-off probe)",
+ "started_utc": "2026-11-20T10:32:18+00:00",
+ "status": 200,
+ "seconds": 9.5,
+ "rows": 21200
+}

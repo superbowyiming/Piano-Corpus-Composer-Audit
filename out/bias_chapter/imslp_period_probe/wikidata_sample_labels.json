@@ -1,0 +1,458 @@
+{
+  "head" : {
+    "vars" : [ "item", "label", "desc" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112651"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Azerbaijani singer, actor and politician"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Polad Bulbuloghlu"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q119432"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Composer and pianist (1813–1887)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Delphine von Schauroth"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122277"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "German pianist, composer and co-founder of the Stuttgart Music School (1826-1899)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wilhelm Speidel"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q167399"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "American composer (1893–1979)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Milton Ager"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q174178"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "German composer and choral conductor (1819–1885)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Franz Abt"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q213556"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "German composer and conductor (1748–1789)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Christian Gottlob Neefe"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q315879"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French organist and composer (1886–1971)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Marcel Dupré"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q350845"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dutch conductor (1825–1904)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Richard Hol"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q367717"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "English composer, writer, and poet (1879–1970)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cyril Scott"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q368147"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Russian composer (1866–1900)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vasily Kalinnikov"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q445852"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French pianist and composer (1850-1909)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Francis Thomé"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q454226"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "German clarinetist, composer and painter"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Johann Georg Heinrich Backofen"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q460110"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "German composer and conductor (1863-1932)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hugo Kaun"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q505045"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Russian composer and music teacher (1873–1964)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vasily Zolotarev"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q553384"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French musician (1896–1982)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jean Wiener"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q581273"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Czech conductor, composer and choirmaster (1850-1905)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Karel Komzák"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q589090"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Austrian composer, teacher and pianist (1765-1807)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Anton Eberl"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q935718"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chilean composer and musician (1883–1958)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "María Luisa Sepúlveda"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1167343"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "German composer (1859-1935)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hermann Bendix"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1462495"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Swiss composer (1803–1836)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Friedrich Theodor Fröhlich"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1605937"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French composer (1842–1924)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Henri Maréchal"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1681637"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belgian composer, pianist and teacher (1851–1912)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jan Blockx"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3048577"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Welsh musician, born 1752 (1752–1824)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Edward Jones"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3932619"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Italian musician and composer (1873–1924)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Renato Brogi"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4993231"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "American composer (1913-2000)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vivian Fine"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5311819"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "American composer and organist (1839–1909)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dudley Buck"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5727813"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "English pianist, baritone singer and composer (1812–1900)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Henry Russell"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15429225"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Polish composer and pianist"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Julian Klemczyński"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49352416"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French pianist and composer"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alexis-Henri Fissot"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q94908212"
+      },
+      "desc" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French composer (1835-1906)"
+      },
+      "label" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alfred le Beau"
+      }
+    } ]
+  }
+}

@@ -37,8 +37,8 @@ RAW_REPRO = BASE_DIR / "raw" / "full_music_pieces.tsv"
 RAW_MANUAL = BASE_DIR / "raw" / "composers_manually_checked.csv"
 OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "era_comparison.md"
 
-NEW_MASTER_SHA = "8b82291d"
-EXPECTED_USABLE = {"IMSLP": 3101, "MAESTRO": 44, "repro": 8192, "manual": 1626}  # same as nationality_comparison_r3.md
+NEW_MASTER_SHA = "acaf0568"  # 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
+EXPECTED_USABLE = {"IMSLP": 3066, "MAESTRO": 44, "repro": 8112, "manual": 1625}  # 2026-11-21 (before: 3069, 44, 8119, 1625; then 3088, 44, 8170, 1625; first: 3101, 44, 8192, 1626); same as nationality_comparison_r3.md
 EXPECTED_DEN = {"IMSLP": 10485, "MAESTRO": 44, "repro": 27386, "manual": 2783}
 EXPECTED_DEN_ROWS = {"IMSLP": 53825, "MAESTRO": 1276, "repro": 212614}
 LABELS = {"IMSLP": "IMSLP", "MAESTRO": "MAESTRO", "repro": "GiantMIDI 候选表（2026 年复现）", "manual": "GiantMIDI 作者人工核对的作曲家表"}
@@ -49,6 +49,10 @@ NO_SRC_BIRTH, UNPARSED, NO_WORK_YEAR = "来源没有出生年", "解析不了", 
 YEAR = re.compile(r"\d{4}")
 OR_YEARS = re.compile(r"(\d{4}) or (\d{4})")
 N_FAR = 30
+# section 7: hit rate by n_rows, first reported in the stage-1b report (same buckets and same eligible keys)
+STAGE1B_REPORT = BASE_DIR / "archive" / "out_stage1b" / "composer_report.md"
+STAGE1B_SECTIONS = {"IMSLP": "## IMSLP", "repro": "## GiantMIDI"}
+BUCKETS = [("1", lambda n: n == 1), ("2 到 9", lambda n: 2 <= n <= 9), ("10 到 99", lambda n: 10 <= n <= 99), ("100 以上", lambda n: n >= 100)]
 
 
 def stop(message: str) -> None:
@@ -98,6 +102,20 @@ def tally(values: pd.Series, weight: pd.Series, extra: dict[str, pd.Series]) -> 
 
 def cell(t: dict[str, int], k: str, d: int) -> str:
     return f"{t.get(k, 0):,}（{pct(t.get(k, 0), d)}）"
+
+
+def stage1b_strata() -> dict[str, dict[str, tuple[int, int]]]:
+    """The 'n_rows 分层命中率' lines of the stage-1b report: source -> bucket -> (hits, keys)."""
+    text = STAGE1B_REPORT.read_text(encoding="utf-8")
+    out = {}
+    for s, head in STAGE1B_SECTIONS.items():
+        part = text.split(head + "\n", 1)[1].split("\n## ", 1)[0].split("### n_rows 分层命中率", 1)[1]
+        out[s] = {}
+        for name, _ in BUCKETS:
+            m = re.search(rf"^- {re.escape(name)}：([\d,]+)/([\d,]+) \(", part, re.M)
+            check(m is not None, f"阶段 1b 报告 {head} 里找不到分层 {name}")
+            out[s][name] = (int(m.group(1).replace(",", "")), int(m.group(2).replace(",", "")))
+    return out
 
 
 def main() -> None:
@@ -214,7 +232,7 @@ def main() -> None:
     w = L.append
     w("# 作曲家的年代对比表")
     w("")
-    w("**服务于用途 A（语料库偏差分析）。** 四个来源、对照表和分母都和论文用的国籍对比表 out/bias_chapter/nationality_comparison_r3.md 相同："
+    w("**服务于用途 A（语料库偏差分析）。** 用户 2026-11-20 决定复核修正表再加 36 行 reject，同一天又加 70 行 reject（IMSLP 19、复现表 51、人工核对表 0，来自聊天里的 Claude 对 out/bias_chapter/risky_matches.md 的审阅）；2026-11-21 再加 10 行 reject（IMSLP 3、复现表 7、人工核对表 0，来自 Wikidata 出生年核对后聊天里的 Claude 上 IMSLP 逐个查证的结果）。重跑后的这一版是论文用的最终版本，重新冻结。四个来源、对照表和分母都和论文用的国籍对比表 out/bias_chapter/nationality_comparison_r3.md 相同："
       "IMSLP 和 GiantMIDI 候选表（2026 年复现）用 r3 对照表套用复核修正表；MAESTRO 用现有对照表；GiantMIDI 作者人工核对的作曲家表用它自己直接对齐 MB 的结果；"
       "单位是作曲家 key，排除非人名。复现表每人最多 200 行，不是作者的方法，所以复现表按作曲家数用，按行数的数字只作参考。")
     w("")
@@ -233,6 +251,10 @@ def main() -> None:
         ["对照表里的 MB 出生年和总表（或库里）相同", "相同"],
         ["IMSLP 用 first_year 重算的最早作品年份，和对照表的 src_year_first_min", "逐个相同"],
         ["复现表原表里同一个 key 的出生年、卒年只有一个值", "是"],
+        ["第 7 节每组的作曲家数，和阶段 1b 报告逐组相同", "相同"],
+        ["2026-11-20 按新数字改了的自检", "配上 MB 的 key 3,101、44、8,192、1,626 → 3,088、44、8,170、1,625；新总表指纹 8b82291d → 2a690e30"],
+        ["最后一轮（2026-11-20）按新数字改了的自检", "配上 MB 的 key 3,088、44、8,170、1,625 → 3,069、44、8,119、1,625；新总表指纹 2a690e30 → 0940acdb"],
+        ["2026-11-21 按新数字改了的自检", "配上 MB 的 key 3,069、44、8,119、1,625 → 3,066、44、8,112、1,625；新总表指纹 0940acdb → acaf0568"],
     ]))
     w("")
 
@@ -322,6 +344,37 @@ def main() -> None:
     w(md_table(["MB 出生年", "IMSLP 行", "MAESTRO 行", "复现表行（下限）"],
                [[g] + [cell(rows_t[s], g, den_r[s]) for s in rows_t] for g in GROUPS + [NO_MB_BIRTH, UNMATCHED]]
                + [[TOTAL] + [f"{den_r[s]:,}" for s in rows_t]]))
+    w("")
+
+    # ---- 7 hit rate by n_rows (the 18% / 68% figures of the stage-1b report, recomputed on the current maps)
+    old_strata = stage1b_strata()
+    w("## 7. 按作曲家在来源里的行数分层：配上 MB 的比例")
+    w("")
+    w("**出处：** \"IMSLP 只有 1 首作品的作曲家配上 18%，100 首以上的 68%\" 这组数最早出自阶段 1b 的报告 archive/out_stage1b/composer_report.md（\"n_rows 分层命中率\"一节，"
+      "脚本 archive/out_stage1b/stage1_composer_alignment_stage1b.py 的 report_section），CLAUDE.md 第 7 节\"第二版报告（阶段 1b）的结果\"引用的就是它："
+      "IMSLP 1 行 18.72%、100 行以上 67.57%。")
+    w("")
+    w("**分组口径（和阶段 1b 相同）：** 按作曲家在来源里的行数 n_rows 分 4 组：1、2 到 9、10 到 99、100 以上；IMSLP 的一行是一首作品，复现表的一行是候选表里的一行（每人最多 200 行）。"
+      "分母是排除非人名之后的全部 key（阶段 1b 的 eligible）。**\"配上\"的口径不同：** 阶段 1b 是 method 不是 unmatched（包括后来降级的 alias、平手的 ambiguous、年份冲突）；"
+      "这里用现在论文的口径 usable_for_corpus = yes（r3 对照表套用复核修正表）。")
+    w("")
+    for s in ("IMSLP", "repro"):
+        f = frames[s]
+        rows, tot, tot_u = [], 0, 0
+        for name, pred in BUCKETS:
+            sel = f[f["n"].map(pred)]
+            n, nu = len(sel), int(sel["usable"].sum())
+            ob_hit, ob_n = old_strata[s][name]
+            check(n == ob_n, f"{s} 分层 {name} 的作曲家数 {n}，和阶段 1b 的 {ob_n} 不同")
+            tot, tot_u = tot + n, tot_u + nu
+            rows.append([name, f"{n:,}", f"{ob_hit:,}（{pct(ob_hit, ob_n)}）", f"{nu:,}（{pct(nu, n)}）"])
+        check(tot == EXPECTED_DEN[s] and tot_u == EXPECTED_USABLE[s], f"{s} 分层合计 {tot}、{tot_u}，应是 {EXPECTED_DEN[s]}、{EXPECTED_USABLE[s]}")
+        rows.append(["合计", f"{tot:,}", f"{sum(v[0] for v in old_strata[s].values()):,}（{pct(sum(v[0] for v in old_strata[s].values()), tot)}）", f"{tot_u:,}（{pct(tot_u, tot)}）"])
+        w(f"### 7.{1 if s == 'IMSLP' else 2} {LABELS[s]}")
+        w("")
+        w(md_table(["n_rows", "作曲家", "阶段 1b 配上（method 不是 unmatched）", "现在配上（usable，r3 加复核修正表）"], rows))
+        w("")
+    w("自检：每组的作曲家数和阶段 1b 报告逐组相同（两次都排除同样的非人名、用同一份原表），合计等于分母，配上的合计等于 usable 数。")
     w("")
 
     text = "\n".join(L) + "\n"

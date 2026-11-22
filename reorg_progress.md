@@ -408,3 +408,116 @@
 - A 完成：新脚本 bias_era_year_mismatch.py，输出 out/bias_chapter/era_year_mismatch.md。只列清单、只做统计，不改任何配对，除报告外没有写任何文件。出生年相差超过 10 年：复现表 98 位、人工核对表 28 位，和年代对比第 5 节相同（脚本自检）。IMSLP（method 不是 imslp_url、MB 有出生年、作品有年份的 543 位里）最早作品年份早于 MB 出生年加 10 的 16 位、晚于 MB 卒年加 50 的 1 位，共 17 位，全部列出。每行写了 MB 作品数、录音数、IMSLP 链接是否指向这个 key、同一位 MB 作曲家在别的来源里的 key 和年份。
 - B 完成：同一报告第 5 节，各年代配上 MB 的比例（人工核对表、复现表按自己的出生年，IMSLP 按最早作品年份）。自检通过：作曲家数加起来等于 10,485、27,386、2,783，配上的加起来等于 3,101、8,192、1,626。
 - C 完成：CLAUDE.md 备份到 archive/era_mismatch_docs_pre/，cmp 一致。第 4 节脚本清单、输出清单、备份清单各加一条，第 11 节 r3 条目加一句"era_year_mismatch.md 等聊天里的 Claude 审，审完会往复核修正表加 reject，然后重跑阶段 3、国籍对比 r3 和年代对比"。停下等用户确认。
+
+## 2026-11-20：复核修正表加 36 行 reject，重跑论文用的最终版本（用途 A）
+
+- 用户决定：清单 era_year_mismatch.md 里 36 个配对加进复核修正表并 reject；Gerald Tyrwhitt 的国籍分类改成"错误"；然后重跑阶段 3、国籍对比和年代对比，作为论文的最终版本。
+- 备份：archive/review_r4_pre/（11 个文件，逐个 cmp 一致）：复核修正表（4678022d）、新分类表（4893f239）、out/stage3_composer_r3/ 的 3 个文件、nationality_comparison_r3.md、era_comparison.md，以及这次要改的 4 个脚本（stage1_r3_review.py 0a8f9aef、stage3_composer_master_r3.py f5bc2ee0、bias_nationality_comparison_r3.py 2097dd72、bias_era_comparison.py b8afb67a）。
+- A 完成：复核修正表末尾加 36 行 reject（IMSLP 13、复现表 10 加 12、人工核对表 1），source 写 imslp、giantmidi、manual_checked，key、reason、evidence 加英文双引号；原来 5 行逐字节不变。新指纹 b052d3e4。标准 CSV 读出 41 行、每行 6 列。stage1_r3_review.py 改了三处：reject 不再要求是 r3 规则新接受的 key，只要现在 usable、配到所写的 gid（这次有 26 行是阶段 1 配上的）；evidence 可以是文字说明，是网址的必须是 IMSLP 的；EXPECTED_USABLE 改成新数字。检查全部通过：36 行的 key 都在对应 r3 对照表里、usable、gid 相同；套用后 IMSLP 3,088 个（26,927 行）、复现表 8,170 个（127,445 行）、人工核对表 1,625 位，和预期相同。新指纹 7c20ddf9。
+- B 完成：新分类表去掉 Nils Larsen 一行；Gerald Tyrwhitt 一行的 category 改成"错误"、confidence 改成"高"、note 按用户给的改；其余 129 行逐字节不变，仍是 CRLF。130 行，新指纹 72a9d82d。
+- C 完成（覆盖前的文件在 archive/review_r4_pre/）：
+  - 阶段 3：stage3_composer_master_r3.py 改了自检（n_rows 合计换新数字；旧 key 仍 usable、新旧作曲家逐列相同两条把 reject 的 key 和它们配到的作曲家除外；新加和上一版 r3 总表的比较：不涉及 reject 的作曲家逐列相同，消失的必须都在 reject 里），报告第 1 节对复核修正表的描述改成现在的，第 4 节列出去掉的作曲家，新加 4.1 节，第 0 节写明改了哪些自检。重跑：总表 8,346 位，比上一版去掉 22 位（全部在 7,930 位的旧总表里，没有别的 key 再用到），和预期相同。脚本 9aa36484；composer_master.csv 2a690e30、composer_master_report.md 5cac89cc、composer_not_in_master.csv 03cbd521。
+  - 国籍对比：bias_nationality_comparison_r3.py 换新数字（usable、有国籍、新分类表计数和指纹、新总表指纹），新旧分类表比较允许 Gerald Tyrwhitt 一行不同，新加人工核对表有国籍、一致、不一致的断言，和上一版逐字相同的检查缩小到第 4 节；新加 6.5 节，第 0 节写明改了哪些自检。第 6.1 节：错误 19（高 10、中 9）、移民或出生地 70、历史疆域 31、可能不是同一个人 2、存疑 8，合计 130；人工核对表有国籍 1,557、一致 1,329、不一致 130，都和预期相同。脚本 44729e98，报告 736bf401。
+  - 年代对比：bias_era_comparison.py 换新数字，新加第 7 节"按作曲家在来源里的行数分层"：18% 和 68% 最早出自 archive/out_stage1b/composer_report.md 的"n_rows 分层命中率"；同样的 4 组（1、2 到 9、10 到 99、100 以上，排除非人名），每组作曲家数和阶段 1b 逐组相同。IMSLP 现在 19.51%、34.84%、56.72%、67.57%（阶段 1b 18.72%、32.89%、55.18%、67.57%，阶段 1b 的"配上"是 method 不是 unmatched，现在是 usable）。脚本 11fa33cb，报告 76882615。
+- D 完成：新脚本 bias_unverified_sample.py（307b6207），输出 out/bias_chapter/unverified_matches_sample.md（12ab57bc）。只列不改。范围（usable、method 不是 imslp_url 也不是 r3_review_accept、年份无法核对）：IMSLP 285 个（sort_name 266、name 18、alias 1）、复现表 1,144 个（sort_name 1,077、name 57、imslp_url_ambiguous 10）、人工核对表 27 个（sort_name 26、name 1）。每个来源随机抽 30 个（种子 20261121）。imslp_url_ambiguous 按字面不是 imslp_url，留在范围里，单独计数。
+- E 完成：CLAUDE.md 备份到 archive/review_r4_pre/，cmp 一致。改了：第 4 节开头按日期的记录（2026-11-20 的新文件和备份）；validation 清单（复核修正表加 36 行 reject 和新指纹 b052d3e4，其中 12 行复现表用 IMSLP 作品年份作证据、用户同意；新分类表的两处改动和新指纹 72a9d82d）；脚本清单（4 个脚本的改动和新指纹；bias_era_year_mismatch.py 注明没有重跑；新加 bias_unverified_sample.py）；输出清单（新总表、国籍对比、年代对比是论文用的最终版本和新指纹；era_year_mismatch.md 已审；新加 unverified_matches_sample.md 等审）；备份清单（archive/review_r4_pre/）；第 5 节 D（usable 1,625、复核修正表里有 1 行人工核对表的）；第 11 节 r3 条目。README.md 没有改。停下等用户确认。
+
+## 2026-11-20：四类有风险的配对，完整清单（用途 A）
+
+背景：聊天里的 Claude 审了 unverified_matches_sample.md，复现表 30 个样本里有 3 个配错（Carroll, Earl；Moss, John；Galilei, Galileo）。这一步只列清单、只做统计，不改任何配对。
+
+- A 完成：新脚本 bias_risky_matches.py（7ab40960），输出 out/bias_chapter/risky_matches.md（2314046b）。按 MB 作曲家（gid）每位一行，四个来源（包括 MAESTRO）的 key、method、来源年份、n_rows 写在同一行。对照表同国籍对比 r3（三张 r3 对照表套用复核修正表 b052d3e4，MAESTRO 用现有对照表），只看 usable。自检：分母和 usable（3,088、44、8,170、1,625）；新总表 2a690e30 的 8,346 位等于 IMSLP、MAESTRO、复现表 usable 的 gid；人工核对表 1,609 位也在总表、国籍逐个相同，另 16 位用 build_mb_part 取；抽样报告的范围重算后按 method 的人数和它第 1 节相同（285、1,144、27）。
+  - 第一类（抽样报告范围里、MB 出生年 >= 1930）94 位：IMSLP 11、复现表 93、人工核对表 1。
+  - 第二类（MB 类型不是 Person 也不是空）1 位：Galileo Galilei（Group，日本摇滚乐队）。
+  - 第三类（nationality_approx 不是欧洲、美加澳新，且没有 imslp_url 的 key）156 位，26 个取值。"欧洲"用联合国 M49，加已不存在的欧洲国家和阶段 3 保留的欧洲 Subdivision；Türkiye、Azerbaijan、Georgia、Kazakhstan、Greenland 按 M49 算欧洲以外。nationality_approx 为空的不算进第三类（为空且没有 imslp_url 的有 459 位，报告里写了人数，没有列出）。imslp_url_ambiguous、r3_review_accept 按字面不是 imslp_url。
+  - 第四类（同一来源两个以上 key 配到同一位，至少一个不是 imslp_url）9 位：IMSLP 3、复现表 6。
+  - 四类合计去重 248 位。抽样里查出的 3 个配错都在第一类。
+- B 完成：CLAUDE.md 备份到 archive/risky_docs_pre/（1 个文件，cmp 一致）。第 4 节脚本清单加 bias_risky_matches.py，输出清单加 risky_matches.md（等审），备份清单加 archive/risky_docs_pre/；第 11 节 r3 条目末尾加一句：risky_matches.md 等聊天里的 Claude 审，审完连同抽样里查出的 3 个配错一起加进复核修正表，再重跑阶段 3、国籍对比和年代对比，作为最后一轮。别的地方没改。停下等用户确认。
+
+## 2026-11-20：最后一轮，风险清单的审查结果加进复核修正表，重跑并冻结（用途 A）
+
+- A 完成：11 个文件的 SHA-256 前 8 位和 CLAUDE.md 一致（复核修正表 b052d3e4、复核脚本 7c20ddf9、stage3_composer_master_r3.py 9aa36484、bias_nationality_comparison_r3.py 44729e98、bias_era_comparison.py 11fa33cb、新总表 2a690e30、5cac89cc、03cbd521、国籍对比 736bf401、年代对比 76882615、新分类表 72a9d82d）。除新分类表外的 10 个文件和 CLAUDE.md 复制到 archive/review_r5_pre/（11 个文件），逐个 cmp 一致。
+- B 完成：70 行先写到 scratchpad，SHA-256 前 8 位 d7777edd（每行 LF、UTF-8、无 BOM），和预期相同；原样追加到复核修正表末尾（原来的行是 LF、文件开头有 BOM，末尾已有换行）。检查：新文件逐字节等于旧文件加这 70 行；标准 CSV 读法 111 行、每行 6 列；reject 109、accept 2；imslp 37（reject 35、accept 2）、giantmidi 73、manual_checked 1；(source, key) 没有重复；新 70 行的 source、key、mb_gid 和给的逐个相同（imslp 19、giantmidi 51，全是 reject）。新指纹 76042586。
+- C 完成：stage1_r3_review.py 改了 REVIEW_SHA（b052d3e4 → 76042586）和 EXPECTED_USABLE（IMSLP 3,069 个、26,888 行；复现表 8,119 个、127,253 行；人工核对表 1,625 位）。直接运行通过：111 行全部检查通过（70 行新 reject 都是现在 usable、配到所写的 gid），套用后 usable 和上面相同。脚本新指纹 811412f6。
+- D 完成：stage3_composer_master_r3.py 改了 EXPECTED_USABLE_ROWS（IMSLP 26,888、MAESTRO 1,276、GiantMIDI 127,253）和 PREVIOUS_R3_MASTER（archive/review_r5_pre/composer_master.csv，2a690e30）；"和上一版比"改成只把这一轮 70 行 reject 配到的作曲家除外（上一版的复核修正表 archive/review_r5_pre/stage1_r3_review.csv 用来分出这一轮的行，前 41 行必须和它相同）；消失人数 51 和总人数 8,295 改成对不上就停；新加 6 位只去掉一个 key 的检查（MB 的列不变，只许和来源 key 有关的列变）。重跑通过：8,295 位，消失 51 位，都是这一轮 reject 配到的；6 位正是 Guillaume Legrant、Johann Strauss II、Jules Massenet、Carl Møller、Henry Smart（a67de740）、Karl Höller；其余作曲家和上一版逐列相同。报告新加 4.2 节。脚本 69b025e0；输出 composer_master.csv 0940acdb、composer_master_report.md 26a01ec6、composer_not_in_master.csv e360dd50。D.3（上一版 → 这一版，脚本外用 pandas 在两张 composer_master.csv 上数的，和报告第 5 节一致）：city_to_country 80 → 76，subdivision_to_country 12 → 11，合计 92 → 87；Europe 留空 5 → 5；historical_state 44 → 44；一个 mb_gid 对应几个 key 的组 9 → 3（IMSLP 3 → 1，复现表 6 → 2）。
+- E 完成：bias_nationality_comparison_r3.py 改了新总表指纹（2a690e30 → 0940acdb）、EXPECTED_NEW_USABLE（3,069、44、8,119、1,625）、EXPECTED_NEW_NAT_DEN（取自新总表报告第 6 节：2,833、44、7,459），上一版报告换成 archive/review_r5_pre/nationality_comparison_r3.md（736bf401）。逐字相同的检查原来只查第 4 节，第一次改成第 4、6 节和附录 A、B，运行时在写文件之前停了：第 6 节开头国籍原则那段引用新总表"上溯到国家"的人数（92 → 87），随新总表变。在 scratchpad 试跑核对过：第 1、4 节、第 6.1 到 6.5 节、附录 A、B 都逐字相同，只有那一段的两个数不同。于是比较范围改成第 1、4 节、第 6.1 到 6.5 节、附录 A、B。人工核对表有国籍 1,557、一致 1,329、不一致 130，分类计数不变，新分类表没改。另把开头一句过时的话改了：原来写"复核修正表里没有人工核对表的行"，现在写"只有 1 行：Nils Larsen reject"。脚本 9e02b4d9，报告 c36297d3。
+- F 完成：bias_era_comparison.py 改了新总表指纹（2a690e30 → 0940acdb）和 EXPECTED_USABLE（3,069、44、8,119、1,625），第 0 节加一行写明。重跑通过：第 7 节每组作曲家数仍和阶段 1b 报告逐组相同。有 MB 出生年的作曲家 IMSLP 2,903、MAESTRO 44、复现表 7,337、人工核对表 1,589。第 7 节 IMSLP 1 行 19.28%、100 行以上 67.57%。脚本 db95b5b6，报告 90ad12e9。
+- G：bias_era_year_mismatch.py、bias_unverified_sample.py、bias_risky_matches.py 没有重跑，写死的数字是这一轮 reject 之前的，在 CLAUDE.md 里注明（见 I）。
+- H 第 1 项完成：最终版 14 个文件复制到 archive/frozen_2026-11-20/（平放，文件名不重复），逐个 cmp 一致：复核修正表 76042586、三张 r3 对照表（imslp 9156533d、giantmidi f7c38c42、manual_checked 2506ccd9；这三张本身没变，读时套用复核修正表）、新总表 0940acdb、26a01ec6、e360dd50、国籍对比 c36297d3、年代对比 90ad12e9、新分类表 72a9d82d、4 个脚本（stage1_r3_review.py 811412f6、stage3_composer_master_r3.py 69b025e0、bias_nationality_comparison_r3.py 9e02b4d9、bias_era_comparison.py db95b5b6）。
+- H 第 2 项和 I 完成：CLAUDE.md（改之前的版本在 archive/review_r5_pre/）新加"## 0. 冻结：论文用的最终数据（2026-11-20）"，列出 14 个文件的路径和 SHA-256 前 8 位，写明以后论文数字以它们为准、改任何一个都要先问用户。第 4 节：开头的目录说明补上 risky 和最后一轮的文件和目录；复核修正表一条写入 70 行（IMSLP 19、复现表 51、人工核对表 0，reason 注明把握程度）和新指纹 76042586；4 个脚本的新指纹和改了的常量；bias_era_year_mismatch.py、bias_unverified_sample.py、bias_risky_matches.py 注明最后一轮之后没有重跑（bias_unverified_sample.py 重跑不会停、会覆盖已审的报告，所以注明不要重跑）；新总表、国籍对比、年代对比的新指纹和"已冻结"；抽样报告、风险清单两条改成"已审"并写上审查结果；备份清单加 archive/review_r5_pre/ 和 archive/frozen_2026-11-20/。第 11 节 r3 条目改成最后一轮已完成、数据已冻结、下一步是写稿，删掉过时的"等聊天里的 Claude 审"（全文已没有这句）。冻结目录 14 个文件在改完 CLAUDE.md 后再次 cmp，全部一致。停下等用户确认。
+
+## 2026-11-20 深夜：Wikidata 公民身份试探（用途 A，只读、只数、只抽查，不进论文数字）
+
+- A 完成：14 个冻结文件的 SHA-256 前 8 位和 CLAUDE.md 第 0 节逐个相同（脚本开头断言）。
+- B 完成：新脚本 bias_wikidata_probe.py。写脚本之前发过一次 LIMIT 5 的测试查询，看 P839 的写法，结果没存盘、不进数字。主查询（P839、P31 = Q5、P569、P27 和它的英文名）第一次就成功：2026-11-20T10:32:18 UTC，9.5 秒，21,200 行，17,794 个条目，17,849 个不同的 P839 值；没有用到去掉英文名的备用查询。原始结果存在 out/bias_chapter/wikidata_probe/（main.json、main_meta.json）。User-Agent 只写通用的研究用途，没有个人信息。
+- C 完成：整理办法是网址解码、下划线换空格、去掉 "Category:"；逐字和 key 比较，不按名字猜。IMSLP 对上 3,972 个 key，复现表 10,666 个。一个 P839 值对应多个条目的 0 个（整理后一个 key 对应多个条目的 2 个）；有多个公民身份的条目 2,062 个。
+- D 完成：分母 10,485、27,386，MB 有国籍 2,833、7,459，和预期相同。补充组（MB 没有、Wikidata 有）IMSLP 1,026 个 key（9.79%），复现表 2,834 个（10.35%）；IMSLP 按行 5,794 行（10.76%）。
+- E 完成：两个来源各两组的前 20 个公民身份，英文名原样。
+- F 完成：种子 20261122，IMSLP 30 个、复现表 30 个（复现表先去掉和 IMSLP 样本同名的 key），60 个条目；样本查询 2026-11-20T10:32:37 UTC 一次成功，60 行。样本表 out/bias_chapter/wikidata_probe_sample.md。
+- G 完成：报告 out/bias_chapter/wikidata_probe.md。运行结束时 14 个冻结文件的指纹和开始时逐个相同（脚本断言）。改了一处报告标题编号后重跑过一次，重跑读的是存盘结果，没有再查询 Wikidata。文件指纹：脚本 ac8d2847、报告 6e1d9e7f、样本表 b7984e31、main.json e8f72d8c、sample_labels.json 944655f2。CLAUDE.md 没有改（用户这次只允许追加 reorg_progress.md）。停下等用户确认。
+
+## 2026-11-21：Wikidata 试探记进 CLAUDE.md；用存盘结果核对 MB 配对的出生年（用途 A，只读，不联网）
+
+- A 完成：14 个冻结文件的指纹和 CLAUDE.md 第 0 节逐个相同；5 个试探文件 bias_wikidata_probe.py ac8d2847、wikidata_probe.md 6e1d9e7f、wikidata_probe_sample.md b7984e31、main.json e8f72d8c、sample_labels.json 944655f2，和给的相同。
+- B 完成：CLAUDE.md 复制到 archive/wikidata_probe_pre/，cmp 一致；在第 0 节末尾加小节"Wikidata 试探（2026-11-20）"：用途 A；用户同意后联网查过，3 次查询；5 个试探文件和指纹；存盘结果在就不再联网；主要结果（补充组 IMSLP 1,026、复现表 2,834；两边合计 36.80%、37.58%）；用户决定只作稳健性检验、不并进国籍对比、冻结数据不变；这次的新脚本和新报告。
+- C 到 F 完成：新脚本 bias_wikidata_birthcheck.py（4d9613bd），报告 out/bias_chapter/wikidata_birthcheck.md（1f3521da）。不联网，只读存盘的 main.json（行数 21,200、条目 17,794 和试探相同，脚本断言）。C：usable IMSLP 3,069、复现表 8,119（和预期相同）；能比较的 IMSLP 2,433（相同 2,365、差 1 到 2 年 41、差 3 到 10 年 20、差 10 年以上 7），复现表 5,980（5,704、122、122、32）；Wikidata 有出生年、MB 没有的 46、285；没对上或 Wikidata 没有出生年的 590、1,854。D：reject IMSLP 35、复现表 73（和预期相同）；能比较的 IMSLP 7（全部差 10 年以上），复现表 12（差 10 年以上 11、相同 1：Höller, Georg）。E：第 3.1 节 39 个，第 3.2 节 1 个；MB comment 来自数据库只读查询，连接已关闭。F：结束时 14 个冻结文件的指纹和开始时逐个相同（脚本断言，跑完又在 shell 里算了一遍）。重跑过一次：加了一句"imslp_url 配对和 Wikidata 一致不算独立旁证"的说明，修了一处空格；数字没变。CLAUDE.md 那一小节补上了新脚本和报告的指纹和主要结果。停下等用户确认。
+
+## 2026-11-21：复核修正表加 10 行 reject（Wikidata 出生年核对加 IMSLP 查证），重跑并重新冻结（用途 A，不联网）
+
+- A 完成：14 个冻结文件的指纹和 CLAUDE.md 第 0 节逐个相同，出生年核对报告 1f3521da 也相同。这一轮要改的 11 个文件（复核修正表、4 个脚本、新总表 3 个文件、国籍对比、年代对比、CLAUDE.md）复制到 archive/review_r6_pre/，逐个 cmp 一致。
+- B 完成：10 行的 gid 取自现在套用复核修正表后的对照表；每行的 key 在对照表里逐字节相同（都已是 NFC），现在 usable，gid 那位的 mb_name_latin 和生卒年和出生年核对报告第 3.1 节对应行相同。7 位 MB 作曲家：Thomas Carter 37bb0fed、Antoine Gilis 2eae8855、Émile Wesly dde230c6、Francisco Delgado 35b97765、Robert Emmerich 2bf41e59、Oliver King 7895a916、William Marshall a5969d99。写法同原表（key、reason、evidence 加双引号，LF，UTF-8 无 BOM），追加后新文件逐字节等于旧文件加这 10 行。121 行：reject 119（imslp 38、giantmidi 80、manual_checked 1）、accept 2，(source, key) 没有重复。新指纹 076255a0。
+- C 完成：stage1_r3_review.py 改了 REVIEW_SHA（076255a0）和 EXPECTED_USABLE（IMSLP 3,066 个、26,877 行；复现表 8,112 个、127,208 行；人工核对表 1,625），直接运行通过，10 行都是现在 usable、配到所写的 gid。usable 和推算相同。脚本 36a2b040。
+- D 完成：stage3_composer_master_r3.py 改了 EXPECTED_USABLE_ROWS（26,877、1,276、127,208）、PREVIOUS_R3_MASTER（archive/review_r6_pre/composer_master.csv，0940acdb）、PREVIOUS_REVIEW（archive/review_r6_pre/stage1_r3_review.csv，76042586）；消失人数不再写死，改成检查"这一版人数 = 8,295 - 消失的人数"，并检查这一轮 reject 配到的作曲家在不在总表里和还有没有别的 usable key 一致；保留的作曲家改成列出剩下的 key 和 method。结果：7 位都没有别的 IMSLP、MAESTRO、复现表 usable key，全部消失；保留 0 位；8,288 = 8,295 - 7；其余作曲家和上一版逐列相同。上溯到国家 87（city_to_country 76、subdivision_to_country 11）、Europe 留空 5、historical_state 44，都和上一版相同。脚本 54a06c2d；composer_master.csv acaf0568、composer_master_report.md 9595cdd6、composer_not_in_master.csv 428ffa5f。（第一次运行时 4.2 节会多出一张空表头，改成没有保留的作曲家时不出表，重跑一次，数字不变。）
+- E 完成：bias_nationality_comparison_r3.py 改了新总表指纹（acaf0568）、EXPECTED_NEW_USABLE（3,066、44、8,112、1,625）、EXPECTED_NEW_NAT_DEN（取自新总表报告第 6 节：2,830、44、7,454），上一版报告换成 archive/review_r6_pre/nationality_comparison_r3.md（c36297d3）。新加检查：每个来源有国籍的人数 = 上一版减这一轮 reject 里 MB 那位在上一版总表有国籍的 key 数（IMSLP 3、MAESTRO 0、复现表 5、人工核对表 0）。重跑通过：人工核对表 1,557、1,329、130 和分类表不变，第 1、4 节、第 6.1 到 6.5 节、附录 A、B 和上一版逐字相同，MAESTRO 不变。脚本 2cb75fbd，报告 ae9da0e7。
+- F 完成：bias_era_comparison.py 改了新总表指纹（acaf0568）和 EXPECTED_USABLE（3,066、44、8,112、1,625）。先写到 scratchpad 试跑，第 2 节和第 7 节和推算逐格比较全部相同（IMSLP 1700-1749 100 → 99、1750-1799 264 → 263、1850-1899 1,468 → 1,467、合计 2,903 → 2,900；复现表 523 → 520、679 → 677、2,870 → 2,869、368 → 367、合计 7,337 → 7,330；第 7 节 IMSLP 1,031 → 1,030、1,384 → 1,382，复现表 1,758 → 1,757、3,582 → 3,578、2,559 → 2,557），第 1、2 节的 MAESTRO 和人工核对表两列不变，然后正式运行（和试跑只差运行时间一行）。第 7 节每组作曲家数仍和阶段 1b 相同（脚本断言）。脚本 2e20a47d，报告 81199dc0。
+- G 完成：在 scratchpad 写了只读重算脚本（导入 bias_wikidata_probe.py、bias_wikidata_birthcheck.py 的函数，计数逻辑照抄，不联网，不写文件；两个脚本和它们的报告都没动）。试探 D 步四类（key）：IMSLP 2,250、580、1,028、6,627；复现表 5,233、2,221、2,837、17,095；IMSLP 按行 22,879、2,832、5,803、22,311。出生年核对 C 步：能比较的 IMSLP 2,430（相同 2,365、1 到 2 年 41、3 到 10 年 20、10 年以上 4），复现表 5,973（5,704、122、122、25），和推算相同。
+- H 完成：最终版 14 个文件复制到 archive/frozen_2026-11-21/，逐个 cmp 一致。CLAUDE.md（改之前的版本在 archive/review_r6_pre/）第 0 节改成新指纹（括号里是 2026-11-20 冻结时的旧值）和新数字，写明这一轮的来历；"Wikidata 试探"小节原来的数字保留并注明是这一轮之前的口径，另加 G 的新数；第 4 节复核修正表、4 个脚本、新总表、国籍对比、年代对比各条补上这一轮的改动和新指纹，备份清单加 archive/wikidata_probe_pre/、archive/review_r6_pre/、archive/frozen_2026-11-21/，archive/frozen_2026-11-20/ 注明已被取代、保留不动；第 11 节 r3 条目改成重新冻结。
+- I 完成：archive/frozen_2026-11-21/ 的 14 个文件和原文件再次逐个 cmp，全部一致。没有授权改的文件（5 个试探文件、出生年核对脚本和报告、bias_unverified_sample.py、bias_era_year_mismatch.py、bias_risky_matches.py）指纹不变；旧冻结目录仍是 14 个文件。停下等用户确认。
+
+## 2026-11-21：重算脚本放进项目；查 MB dump 日期和 IMSLP 抓取日期（用途 A，只读，不联网）
+
+- A 完成：14 个冻结文件的 SHA-256 和 CLAUDE.md 第 0 节的前 8 位逐个相同，也和 archive/frozen_2026-11-21/ 里的副本逐个相同。完整值存在 scratchpad 的 sha_A.txt。
+- B 完成：scratchpad 的 recount_wikidata_r6.py 还在，复制成项目根目录的 bias_wikidata_recount.py。只改了两处：sys.path 那一行从写死的项目路径改成脚本所在目录；文档字符串加一句来历。计数逻辑一行没动（diff 只有这两处；换行保持原来的 LF）。跑一次，结果和上一轮 G 相同：补充组 IMSLP 1,028、复现表 2,837；四类 IMSLP 2,250、580、1,028、6,627，复现表 5,233、2,221、2,837、17,095；IMSLP 按行 22,879、2,832、5,803、22,311；至少一边有国籍 3,858、10,291；出生年能比较的 IMSLP 2,430（相同 2,365、41、20、4），复现表 5,973（5,704、122、122、25）；按 method 的各行也相同。脚本只打印，不写文件，不联网。SHA-256 前 8 位 f72fcc4b。
+- C 进行中：CLAUDE.md、README.md、reorg_progress.md 里没有记 dump 的下载或导入日期（grep dump、replication、导入、下载、mbdump）。musicbrainz-docker/ 只读看了文件时间和 git log（--no-optional-locks），没有运行任何 docker 命令。
+- C 完成：只读查询（scratchpad 的 mb_dump_date.py；只 SELECT，会话设为 readonly，DB_CONFIG 从 stage1_composer_alignment.py 导入，连接已 close）。musicbrainz.replication_control 一行：id 1、current_schema_sequence 31、current_replication_sequence 190240、last_replication_date 2026-11-04 00:22:23.592249+00。各表 last_updated 的最大值都在 2026-11-04 00:16 到 00:22 UTC 之间（artist 00:21:40）；artist 每天约 1,500 到 1,800 行有更新，2026-11-04 只有 15 行；statistics.statistic 的 date_collected 最大 2026-11-04；musicbrainz.edit 0 行；dbmirror2 的两张 pending 表和 dbmirror_pending 都是 0 行。musicbrainz-docker/ 的 git log 最新提交 7536deb（2026-09-21，Upgrade Server to v-2026-09-21.0），大部分文件修改时间 2026-11-06 17:34，docker-compose.yml 2026-11-06 20:24（加了 5432 端口映射）。
+- D 完成：raw/imslp_piano_solo.csv 修改时间 2026-10-14 18:08:21 +1300（创建时间 2026-11-09 18:05:51，是复制进项目的时间）；with_year 修改时间 2026-10-14 18:26:06。外部 IMSLP 项目（只读，没有运行任何脚本）：imslp_piano_solo.csv 修改 2026-10-14 18:08:21、创建 2026-10-14 10:30:20；imslp_piano_solo_with_year.csv 修改 18:26:06、创建 18:26:05；imslp_crawler.py 修改 17:18:54、创建 13:20:23；__pycache__/imslp_crawler.cpython-313.pyc 17:18:56。文件夹里没有日志文件：imslp_crawler.py 的 logging.basicConfig 没有 filename，日志只打到终端；没有 .git（git rev-parse 报 not a git repository），所以没有 git log。CSV 本身四列，不含日期。
+- CLAUDE.md：改之前的版本复制到 archive/dates_docs_pre/（cmp 一致）。改了 6 处：第 0 节"Wikidata 试探"两处写上重算脚本 bias_wikidata_recount.py（f72fcc4b）；第 4 节脚本清单加这个脚本一条；备份清单加 archive/dates_docs_pre/；第 5 节 A 的来历加抓取日期（已核对的文件时间和推测分开写）；第 6 节开头加本地库的数据时间（replication_control 等，已核对和推测分开写）。
+- E 完成：14 个冻结文件的 SHA-256 和 A 逐个相同（全长比较），和 archive/frozen_2026-11-21/ 的副本逐个 cmp 一致。bias_wikidata_probe.py ac8d2847、bias_wikidata_birthcheck.py 4d9613bd、main.json e8f72d8c 不变。停下等用户确认。
+
+## 2026-11-21：试探 IMSLP 自己的国籍分类（用途 A，只读、只数、只抽查；联网访问 IMSLP 的 MediaWiki API，用户已同意）
+
+- A 完成：14 个冻结文件的 SHA-256 和上一个任务 A、E 的全长值逐个相同（和 CLAUDE.md 第 0 节的前 8 位一致）。
+- 新脚本 bias_imslp_nationality_probe.py 写好（入口和 imslp_crawler.py 相同，只读参考了它的翻页办法；User-Agent 只写通用的研究用途；请求间隔 1.5 秒；不是 JSON 立刻停，连续两次出错停）。开始联网取数据。
+- B 完成：联网 2026-11-21 09:25:54 到 09:34:58 UTC，请求 227 次（categorymembers 224、categoryinfo 3），失败 0，没有收到非 JSON。国籍分类 130 个（不含未分类），人 46,816 人次、42,715 个不同的；未分类 11,250 个。IMSLP 的 API 从不返回 continue，翻页全部用 imslp_crawler.py 的 sortkey 办法（92 次）。categoryinfo 核对：130 个国籍分类全部一致，未分类 categoryinfo 写 11,252、取到 11,250，差 2，原因没查清，写进报告，没有停。原始响应存在 out/bias_chapter/imslp_nationality_probe/（responses.json a3f498a6、meta.json 58a84449）。
+- C 完成：分母 10,485、27,386。有至少一个国籍分类 IMSLP 8,300、复现表 21,554；未分类 2,096、5,549；两边都在 1、2；两边都不在 90、285；多个国籍分类 1,044、2,464；NFC 后才对上的 0、0。
+- D 完成：8 格加起来等于分母（脚本断言）。三边至少一边：IMSLP 8,372（79.85%），复现表 21,907（79.99%），IMSLP 按行 49,951/53,825（92.80%）。
+- E 完成：两组前 25 和交叉表（MB 前 12 乘 IMSLP 前 12，IMSLP 和复现表各一张）。
+- F 完成：只有 IMSLP 国籍分类的组 IMSLP 4,514、复现表 11,616；种子 20261123 各抽 30 个，样本表 out/bias_chapter/imslp_nationality_probe_sample.md（259485c9）。
+- G 完成：报告 out/bias_chapter/imslp_nationality_probe.md（6063aada），脚本 bias_imslp_nationality_probe.py（bc4f8c6d）。CLAUDE.md 备份到 archive/imslp_nat_probe_pre/（cmp 一致），第 0 节加小节"IMSLP 国籍分类试探（2026-11-21）"，备份清单加一条。14 个冻结文件运行开始、结束（脚本断言）和最后在 shell 里全长比较都和 A 相同，和 archive/frozen_2026-11-21/ 逐个 cmp 一致。停下等用户确认。
+
+## 2026-11-22：IMSLP 试探第二步：时期分类、四个名单的 IMSLP 国籍分类完整分布、准确度抽样证据（用途 A，只读；联网访问 IMSLP API 和一次 Wikidata 小查询，用户已同意）
+
+- A 完成：14 个冻结文件的 SHA-256 和 CLAUDE.md 第 0 节相同；国籍试探 5 个文件 bias_imslp_nationality_probe.py bc4f8c6d、imslp_nationality_probe.md 6063aada、imslp_nationality_probe_sample.md 259485c9、responses.json a3f498a6、meta.json 58a84449，和给的相同；另 wikidata_probe/main.json e8f72d8c、bias_wikidata_recount.py f72fcc4b 也相同。
+- 新脚本 bias_imslp_nationality_full.py 写好：导入国籍试探的 Fetcher（只把中途停下时的存盘位置改到新目录 out/bias_chapter/imslp_period_probe/）；抽样在联网之前用已存盘的数据算好；开始联网取时期分类和 60 个作曲家页原文。
+- B 完成：联网 2026-11-22 04:30:14 到 04:35:00 UTC，请求 116 次（分类成员 113、categoryinfo 1、作曲家页原文 2），失败 0，没有收到非 JSON。Category:People by time period 正好 8 个子分类，人数和 categoryinfo 全部一致：Ancient 50、Medieval 247、Renaissance 2,087、Baroque 3,195、Classical 3,606、Romantic 21,251、Early 20th century 13,587、Modern 9,171。存盘在 out/bias_chapter/imslp_period_probe/（responses.json 73c5f137、meta.json 0ae1001b）。国籍试探的旧目录没有多出文件。
+- C 完成：GiantMIDI 作者作曲家表（分母 2,783）逐字对 IMSLP key 对上 2,676；第 1 步没对上、配上 MB 的 38 个经 MB 作曲家的 IMSLP 链接（link_type IMSLP，artist→url，id 754，按名字查到唯一）对上 33、没有分类页链接 5、多个 0；对上的 key 里不在已取分类成员里的 8 个；没配上 MB 的 69 个接不上；合计还剩 74 个。MAESTRO 44 个全部经 MB 作曲家的 IMSLP 链接对上。数据库只读，连接已 close。
+- D 完成：有至少一个 IMSLP 国籍分类：IMSLP 钢琴曲表 8,300/10,485、GiantMIDI 候选表 21,554/27,386、GiantMIDI 作者作曲家表 2,489/2,783、MAESTRO 44/44；有多个分类 1,044、2,464、416、13。按 (b) 的合计等于有分类的人数（脚本断言）。
+- E 完成：只有 IMSLP 国籍分类的组：IMSLP 钢琴曲表 4,514（1945 年以前 3,636、只有 Modern 871、没有时期 7），GiantMIDI 候选表 11,616（9,694、1,904、18）。带 Brazilian people 的 882、1,095 人，全部有时期分类。
+- F 完成：样本 1（三个都有的 2,234 人里抽 30）、样本 2（只有 IMSLP 国籍分类的 4,514 人里抽 30），random.Random(20261124)。60 个作曲家页原文全部取到；页面里没有 Miscellaneous 字段，用 Extra Information 代替（写明了）。第一次运行摘取字段名猜错（生年只摘到 2 个），看了原文后改成 Born Year/Month/Day 等，读存盘重跑，没有再联网。Wikidata 小查询一次成功（30 行）。证据表 out/bias_chapter/nationality_accuracy_sample.md（0c46cc6b），判断栏空白。
+- G 完成：报告 out/bias_chapter/imslp_nationality_full.md（fb65ef95），脚本 bias_imslp_nationality_full.py（d7a106e1）。CLAUDE.md 备份到 archive/imslp_full_pre/（cmp 一致）；第 0 节加小节"IMSLP 试探第二步"，第 5 节命名规则加简称说明，备份清单加一条。14 个冻结文件和 7 个试探及存盘文件最后全长比较和 A 相同，冻结副本逐个 cmp 一致。停下等用户确认。
+
+## 2026-11-22：判断表写进 validation/；GiantMIDI 作者候选表（2022）的 IMSLP 国籍分类分布（用途 A，只读，不联网）
+
+- A 完成：14 个冻结文件的 SHA-256 和上一轮全长相同；上一轮 4 个文件 bias_imslp_nationality_full.py d7a106e1、imslp_nationality_full.md fb65ef95、nationality_accuracy_sample.md 0c46cc6b、imslp_period_probe/responses.json 73c5f137，和给的相同。
+- B：开工时 validation/nationality_accuracy_judgments.csv 已经存在（修改时间 2026-11-22 18:06:41，不是这次会话里 Claude 写的），SHA-256 前 8 位正好是 9629124e，所以没有重写，也没有改动。回读检查：UTF-8 无 BOM、LF、最后一行后有换行；表头 8 列，60 行数据，每行 8 列；样本号、样本、key 和 out/bias_chapter/nationality_accuracy_sample.md 第 2 节逐行一致。统计：样本 1 MB 国籍判断 符合 30；Wikidata 公民身份判断 符合 27、标准不同 2、判断不了 1；IMSLP 国籍分类判断 符合 30；证据强弱 强 30。样本 2 MB、Wikidata 都是 无 30；IMSLP 国籍分类判断 符合 27、判断不了 2、标准不同 1；证据强弱 强 21、弱 7、空 2。
+- C、D 完成：新脚本 bias_imslp_nationality_2022.py（b5d27e56），报告 out/bias_chapter/imslp_nationality_2022.md（deb35b66）。GiantMIDI 作者候选表（2022）用项目里 composer_map_giantmidi_authors2022.csv 的 key（18,067，去掉 35 个非人名后 18,032），逐字对 IMSLP key；有至少一个 IMSLP 国籍分类 14,836（82.28%）。GiantMIDI 作者作曲家表和 MAESTRO 按上一轮的办法重算，计数和上一轮相同（2,489：逐字 2,464、经链接 25；44）。数据库只读，连接已 close。六个拉美分类都在 130 个 IMSLP 国籍分类里。Brazilian people 重叠：复现表 1,095 人里 188 在作者候选表（2022）、907 不在（其中 854 带 1945 年以前时期分类）；作者候选表（2022）190 人里 33 在 GiantMIDI 作者作曲家表；IMSLP 钢琴曲表 882 人里 88 在作者候选表（2022）。
+- E 完成：CLAUDE.md 备份到 archive/imslp_2022_pre/（cmp 一致）；第 0 节加小节"准确度判断表和 GiantMIDI 作者候选表（2022）的 IMSLP 国籍分类分布"（含判断表的判断人和口径），第 4 节 validation/ 清单加判断表一条，备份清单加一条。14 个冻结文件和上一轮 4 个文件最后全长比较和 A 相同，冻结副本逐个 cmp 一致；判断表仍是 9629124e。停下等用户确认。
+
+## 2026-11-22：核实"带 Brazilian people 的作曲家多是 IMSLP 后来才收进的"：取 IMSLP 作曲家页的创建时间（用途 A，试探；联网访问 IMSLP API，用户已同意）
+
+- A 完成：14 个冻结文件的 SHA-256 和上一轮全长相同；上一轮 2 个文件 bias_imslp_nationality_2022.py b5d27e56、imslp_nationality_2022.md deb35b66，和给的相同。
+- 新脚本 bias_imslp_page_dates.py 写好（导入国籍试探的 Fetcher，只把中途停下时的存盘位置改到新目录 out/bias_chapter/imslp_page_dates/；抽样在联网之前算好）。开始运行（B 不联网，C 联网 80 次）。
+- B 完成（不联网）：复现表 27,386 位里 10,893 位（39.78%）不在作者候选表（2022）里（逐字对 key）；有 IMSLP 国籍分类的 21,554 位里 7,826 位（36.31%），没有的 5,832 位里 3,067 位（52.59%）。人数最多的 15 个 IMSLP 国籍分类里，不在 2022 表的比例 Brazilian people 82.83% 最高。
+- C 完成：联网 2026-11-22 05:50:03 到 05:53:06 UTC，请求 80 次，失败 0，没有收到非 JSON；80 页都取到，没有"不存在"。新增组 907、对照组 188 和上一轮相同（脚本断言）；random.Random(20261125) 各抽 40。存盘 out/bias_chapter/imslp_page_dates/（responses.json 39064d04、meta.json 4c9f9c4c）。
+- D 完成：阈值日以前创建：新增组 36/40、对照组 40/40；以后：4、0。新增组 2020-04-11 到 2023-02-24，对照组 2009-03-28 到 2020-01-26，两组范围不重叠。看到结果后在报告里加了一节"两组创建时间的范围"（最早、中位、最晚），读存盘重跑一次，没有再联网。
+- E 完成：报告 out/bias_chapter/imslp_page_dates.md（6d809fc4），脚本 bias_imslp_page_dates.py（9f9fc13e）。CLAUDE.md 备份到 archive/imslp_page_dates_pre/（cmp 一致），第 0 节加小节"IMSLP 作曲家页的创建时间"，备份清单加一条。14 个冻结文件和上一轮 2 个文件最后全长比较和 A 相同，冻结副本逐个 cmp 一致。停下等用户确认。

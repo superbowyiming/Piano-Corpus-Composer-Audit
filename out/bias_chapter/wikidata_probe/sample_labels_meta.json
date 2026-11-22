@@ -1,0 +1,10 @@
+{
+ "name": "sample_labels",
+ "query": "SELECT ?item ?label ?desc WHERE {\n  VALUES ?item { wd:Q108653 wd:Q110960 wd:Q362885 wd:Q433197 wd:Q1119331 wd:Q1225488 wd:Q1289711 wd:Q1300895 wd:Q1644428 wd:Q1733677 wd:Q1819845 wd:Q1874501 wd:Q1990995 wd:Q3107241 wd:Q3662442 wd:Q4482545 wd:Q4499004 wd:Q4533797 wd:Q5040960 wd:Q5074784 wd:Q5905061 wd:Q5915266 wd:Q6170231 wd:Q6232174 wd:Q6696630 wd:Q8012120 wd:Q8033936 wd:Q9354347 wd:Q11450644 wd:Q11718866 wd:Q11736221 wd:Q11912358 wd:Q13560089 wd:Q13593199 wd:Q15454321 wd:Q16010334 wd:Q16058478 wd:Q16669598 wd:Q19997737 wd:Q20006658 wd:Q20055167 wd:Q21005820 wd:Q29068395 wd:Q40332724 wd:Q51669676 wd:Q52270401 wd:Q53405806 wd:Q55672816 wd:Q55837887 wd:Q57584185 wd:Q62057084 wd:Q87276899 wd:Q91947993 wd:Q94367958 wd:Q94945308 wd:Q96181140 wd:Q107160401 wd:Q107232443 wd:Q109854136 wd:Q134494011 }\n  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n  OPTIONAL { ?item schema:description ?desc . FILTER(LANG(?desc) = \"en\") }\n}",
+ "endpoint": "https://query.wikidata.org/sparql",
+ "user_agent": "PianoCorpusBiasProbe/0.1 (academic research on classical piano corpus metadata; read-only, one-off probe)",
+ "started_utc": "2026-11-20T10:32:37+00:00",
+ "status": 200,
+ "seconds": 1.7,
+ "rows": 60
+}
