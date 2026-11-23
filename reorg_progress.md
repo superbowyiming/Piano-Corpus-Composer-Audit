@@ -521,3 +521,60 @@
 - C 完成：联网 2026-11-22 05:50:03 到 05:53:06 UTC，请求 80 次，失败 0，没有收到非 JSON；80 页都取到，没有"不存在"。新增组 907、对照组 188 和上一轮相同（脚本断言）；random.Random(20261125) 各抽 40。存盘 out/bias_chapter/imslp_page_dates/（responses.json 39064d04、meta.json 4c9f9c4c）。
 - D 完成：阈值日以前创建：新增组 36/40、对照组 40/40；以后：4、0。新增组 2020-04-11 到 2023-02-24，对照组 2009-03-28 到 2020-01-26，两组范围不重叠。看到结果后在报告里加了一节"两组创建时间的范围"（最早、中位、最晚），读存盘重跑一次，没有再联网。
 - E 完成：报告 out/bias_chapter/imslp_page_dates.md（6d809fc4），脚本 bias_imslp_page_dates.py（9f9fc13e）。CLAUDE.md 备份到 archive/imslp_page_dates_pre/（cmp 一致），第 0 节加小节"IMSLP 作曲家页的创建时间"，备份清单加一条。14 个冻结文件和上一轮 2 个文件最后全长比较和 A 相同，冻结副本逐个 cmp 一致。停下等用户确认。
+
+## 2026-11-22：无国籍组的其他国籍来源试探（用途 A，试探；联网访问 IMSLP、lobid-gnd、VIAF、Wikidata，用户已同意，最多 500 次）
+
+- A 完成：14 个冻结文件的 SHA-256 和 CLAUDE.md 第 0 节相同；上一轮 2 个文件 bias_imslp_page_dates.py 9f9fc13e、imslp_page_dates.md 6d809fc4，和给的相同；另外存盘的 imslp_nationality_probe/responses.json a3f498a6、imslp_period_probe/responses.json 73c5f137、wikidata_probe/main.json e8f72d8c 也相同（新脚本 bias_authority_probe.py 开头断言）。
+- B 完成（不联网）：IMSLP 钢琴曲表 10,485 个 key 里三个国籍来源至少一个有的 8,372（和 bias_imslp_nationality_full.py 相同，脚本断言），无国籍组 2,113 个（3,874 行；配上 MB 的 34，在 IMSLP 未分类里的 2,039）。random.Random(20261126) 抽 50。
+- 试请求（每个来源 1 次，第 1 个样本 Adams, C. C.）：IMSLP、lobid-gnd、Wikidata 格式对。VIAF 检索返回 JSON（键带会变的命名空间前缀，按看到的结构改了解析）；VIAF 完整记录 https://viaf.org/viaf/<编号>/viaf.json 两次 HTTP 404（"no Route matched"；取数函数照前几轮出错重发一次），按"连续两次出错"停掉 VIAF，只有第 1 人的检索结果。
+- C、D 完成：2026-11-22 07:00:42 到 07:07:24 UTC，一共 124 次（上限 500）。IMSLP 50 次、lobid-gnd 50 次，都做完，失败 0。Wikidata 第 21 次请求（第 16 人 Giers, Jean Joseph 的搜索）HTTP 429，停掉；只查了 15 人，P27 英文标签没取。存盘 out/bias_chapter/authority_probe/（每个来源一个 .json、一个 _meta.json）。
+- E 完成：报告 out/bias_chapter/authority_probe.md（7ce6e0c1），脚本 bias_authority_probe.py（626412dc）。看了第一版报告后改了 4 处写法（表格竖线重复转义、Wikidata 只查了几人、P27 没标签时只写 QID、停掉原因压成一行并列出出错的请求网址），每次都读存盘重跑，总请求数一直是 124，没有再联网。50 人：IMSLP 页写了生卒 17、有外部规范档链接 18（viaf.org 17）；lobid-gnd 有候选 27、带 geographicAreaCode 26；VIAF 1 人；Wikidata 15 人里有 Q5 候选 5、带 P27 4。没有判断候选是不是同一个人。
+- F 完成：CLAUDE.md 备份到 archive/authority_probe_pre/（cmp 一致）；第 1 节"会议论文"改"会议报告"（全文只有这 1 处）；第 0 节创建时间小节末尾加 arXiv 2010.07061 那句（用存盘核对：新增组严格早于 2020-10-11 的 21 人，另 2 人当天）；第 0 节加小节"无国籍组的其他国籍来源试探"；备份清单加一条。14 个冻结文件最后全长比较和 A 相同，和 archive/frozen_2026-11-21/ 逐个 cmp 一致；上一轮 2 个文件也相同。停下等用户确认。
+
+## 2026-11-22：跟着 IMSLP 作曲家页自己挂的规范档链接取记录（用途 A，试探；联网访问 VIAF、id.loc.gov、Wikidata 查询服务、RISM Online，用户已同意，最多 60 次）
+
+- A 完成：14 个冻结文件的 SHA-256 和 CLAUDE.md 第 0 节相同（076255a0、9156533d、f7c38c42、2506ccd9、acaf0568、9595cdd6、428ffa5f、ae9da0e7、81199dc0、72a9d82d、36a2b040、54a06c2d、2cb75fbd、2e20a47d）；上一轮 3 个文件 bias_authority_probe.py 626412dc、authority_probe.md 7ce6e0c1、authority_probe/imslp.json 8dd7bb76，和给的相同。
+- B 完成（不联网，读 imslp.json，用上一轮的 parse_imslp）：链接组 18 人，VIAF 17、id.loc.gov 5、RISM 5、ISNI 1，和预期相同；VIAF 编号 18 个（Strobl, Heinrich 两个）。
+- C 前查说明：用户给的 https://oclc.org/developer/api/oclc-apis/viaf/authority-cluster.en.html 和 www.oclc.org 下同一路径都是 HTTP 404（网页抓取工具 2 次、curl 1 次）。从上级页 https://www.oclc.org/developer/api/oclc-apis/viaf.en.html 找到 https://developer.api.oclc.org/viaf-api，它读的接口说明文件是 https://developer.api.oclc.org/docs/viaf/openapi-external-prod.yaml（VIAF API 1.22.1）：GET https://viaf.org/viaf/{id}，Accept 请求头必填（application/json 等），security 里有空项（匿名可用）。这几次只取说明文档，不算四个数据来源的请求。定下 VIAF 3 种写法：A 这个地址加 Accept: application/json；B 末尾加斜杠；C 改用 application/ld+json。
+- 试请求：VIAF 写法 A 第 1 次就是 JSON（B、C 没有发）；id.loc.gov https://id.loc.gov/authorities/names/<编号>.json 返回 JSON-LD；RISM Online https://rism.online/people/<编号>（Accept: application/ld+json）返回 JSON-LD。都是 200。
+- C、D、E、F 取数完成：2026-11-22 10:13:29 到 10:15:02 UTC，一共 29 次（上限 60）：VIAF 18（每个编号 1 次）、id.loc.gov 5、RISM Online 5、Wikidata 查询服务 1（SPARQL，只按 P214 和 VIAF 里的 WKP QID 查），全部 HTTP 200，没有停掉的来源。存盘 out/bias_chapter/authority_links/（每个来源一个 .json、一个 _meta.json）。
+- 解析时发现 VIAF 18 条里 4 条是已废弃记录（abandoned_viaf_record）：2 条跳转（Judex 的 267152742937827732081 → 177174410877108501596，不在 IMSLP 页上，没有取；Strobl 的 288350401 → 302871482，即同页另一个编号，已取到），2 条 scavenged（Killian、Liehmann，里面是废弃前的旧聚类内容，照列，汇总里不算"取到"）。没有为此多发请求。
+- G 完成：报告 out/bias_chapter/authority_links.md（9f6c9dc5），脚本 bias_authority_links.py（c9133953）；存盘 viaf.json 9ad29ffc、loc.json 086c2bf0、rism.json 5d138252、wikidata.json aa5b243e。看第一版报告后改了 2 处（废弃记录的两种结构、MARC 对应关系的措辞），每次都读存盘重跑，总请求数一直是 29，没有再联网。取到记录：VIAF 14/17 人（带 nationalityOfEntity 6，其中只有 XX 的 1）、id.loc.gov 5/5（国家或地点字段 0）、Wikidata 2 个条目（P27 0）、RISM 5/5（地点字段 1）；18 人里至少一个来源带国籍或国家字段 6 人（不算只有 XX 的 5，算上 RISM 地点 7）。没有判断是不是同一个人。
+- H 完成：CLAUDE.md 备份到 archive/authority_links_pre/（cmp 一致）；第 0 节加小节"跟着 IMSLP 作曲家页自己挂的规范档链接取记录"，第 4 节备份清单加一条。14 个冻结文件最后全长比较和 A 相同，和 archive/frozen_2026-11-21/ 逐个 cmp 一致（14/14）；上一轮 3 个文件也和 A 相同。停下等用户确认。
+
+## 2026-11-23：报告用表索引 out/bias_chapter/presentation_index.md（用途 A，只读，不联网，只新建这一个文件）
+
+- A 完成：14 个冻结文件的 SHA-256 和 CLAUDE.md 第 0 节相同。
+- B 完成：候选文件全部存在。CLAUDE.md 记过指纹的全部对上（authority_links.md 9f6c9dc5、authority_probe.md 7ce6e0c1、imslp_nationality_2022.md deb35b66、imslp_nationality_full.md fb65ef95、imslp_nationality_probe.md 6063aada、imslp_nationality_probe_sample.md 259485c9、imslp_page_dates.md 6d809fc4、nationality_accuracy_sample.md 0c46cc6b、risky_matches.md 2314046b、unverified_matches_sample.md 12ab57bc、wikidata_birthcheck.md 1f3521da、wikidata_probe.md 6e1d9e7f、wikidata_probe_sample.md b7984e31、validation/nationality_accuracy_judgments.csv 9629124e，以及冻结的 10 个数据文件）。CLAUDE.md、README.md、reorg_progress.md 都没记过指纹、没法比对的 7 个：data_provenance.md 18a45014、era_year_mismatch.md bc9a12b3、giantmidi_corpus.md 8f7d0737、unmatched_audit.md a3b55c95、unmatched_check.md be1a2980、validation/unmatched_audit_judgments.csv c0ecf5a2、out/stage1_composer/stage1_r3_report.md bb2f5417（这次第一次记）。
+- C 完成：写 out/bias_chapter/presentation_index.md（af37d9cc，Claude 手写，没有脚本）：六组 36 个不同的相对路径链接逐条检查都指向存在的文件；没有绝对路径，没有破折号。数字照报告原文抄，注明出处；总表里 GiantMIDI 作者作曲家表和 MAESTRO 的"加上 Wikidata 公民身份后"和"三个国籍来源至少一个有"写"没算过"，MB 出生年覆盖率和 GiantMIDI 作者作曲家表的 MB 配上率写"报告没写百分比"，没有补算。
+- D 完成：CLAUDE.md 备份到 archive/presentation_index_pre/（cmp 一致）；第 0 节末尾加一行记索引文件和指纹，第 4 节备份清单加一条。14 个冻结文件最后全长比较和 A 相同，和 archive/frozen_2026-11-21/ 逐个 cmp 一致（14/14）。停下等用户确认。
+
+## 2026-11-23：记录用户对试探结果进不进会议报告的决定（用途 A，只改 CLAUDE.md 和 presentation_index.md 的状态说明，不联网）
+
+- A 完成：14 个冻结文件的 SHA-256 和 CLAUDE.md 第 0 节相同（076255a0、9156533d、f7c38c42、2506ccd9、acaf0568、9595cdd6、428ffa5f、ae9da0e7、81199dc0、72a9d82d、36a2b040、54a06c2d、2cb75fbd、2e20a47d）。CLAUDE.md（80aa427e）备份到 archive/report_status_pre/（cmp 一致）。
+- B 完成：CLAUDE.md 第 0 节 6 处状态说明改了（IMSLP 国籍分类试探、IMSLP 试探第二步、准确度判断表和作者候选表（2022）、IMSLP 作曲家页的创建时间这 4 个小节改成"可以用进会议报告……"；第二步和 2022 那两个小节同时含有不在决定清单里的 nationality_accuracy_sample.md 和 validation/nationality_accuracy_judgments.csv，括号里写明它们仍是"数字暂时不进论文"；无国籍组试探和规范档链接两个小节改成"数字不进会议报告，报告里只用一句话说明"）。第 5 节命名规则列表加一条措辞规则（作曲家页、作品页，不说乐谱）。和备份 diff 只有这 7 处。CLAUDE.md 里别处没有"暂时不进"的字样。
+- C 完成：out/bias_chapter/presentation_index.md 改 8 处：总表下"试探数字"说明；imslp_nationality_probe.md、imslp_nationality_full.md、imslp_nationality_2022.md、imslp_page_dates.md 的状态（可以用进会议报告，须标明 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并）；authority_probe.md、authority_links.md 的状态（数字不进会议报告，只用一句话说明）；"等用户确认或决定的事"第 3 条改成"已决定（2026-11-23）"并写明决定内容。"试探数字"说明里记了一个没定的问题："三个国籍来源至少一个有"那一行算不算和 MB 国籍合并。链接逐条检查都存在，没有破折号。新指纹 ad9d1477（改之前 af37d9cc，副本在 scratchpad）。CLAUDE.md 第 0 节"报告用表索引"那一行的指纹跟着改。
+- D 完成：14 个冻结文件最后全长比较和 A 完全相同，和 archive/frozen_2026-11-21/ 逐个 cmp 一致（14/14）。CLAUDE.md 和备份 diff 一共 8 处（第 0 节 6 处状态、"报告用表索引"一行的指纹、第 5 节一条措辞规则）；按"别的不动"，这次没有在第 4 节备份清单里加 archive/report_status_pre/。停下等用户确认。
+
+## 2026-11-23：盘点 MAPS（用途 A，只读，不联网，不解压，不复制、不移动、不改 MAPS 文件夹，不运行里面的程序）
+
+- A 完成：14 个冻结文件的 SHA-256 和 CLAUDE.md 第 0 节相同（076255a0、9156533d、f7c38c42、2506ccd9、acaf0568、9595cdd6、428ffa5f、ae9da0e7、81199dc0、72a9d82d、36a2b040、54a06c2d、2cb75fbd、2e20a47d）。out/corpora/ 和 corpora_maps_inventory.py 开工前都不存在。
+- B 完成：MAPS 文件夹（D:\Uni of Auckland Dropbox\Li Yiming\Reportoire_Dictionary\MAPS）没有子文件夹，19 个文件：18 个 .zip（9 种录音条件各 _1、_2 两个）和 MAPS_doc.pdf（572,527 字节）。
+
+## 2026-11-23：加入三个新语料库 SMD、MAPS（MUS 子集）、PBSCR（用途 A，只读，不联网）
+
+- 之前停下的 MAPS 盘点：用户要求删掉了 out/corpora/、corpora_maps_inventory.py 和 archive/permissions_pre/，上面"盘点 MAPS"一节的 A、B 两条只是当时的记录。
+- A 完成：14 个冻结文件和 CLAUDE.md 第 0 节相同。三个原始文件各找到一个：raw/SMD_files.csv 86aba93c、raw/maps_mus_pieces.csv 7dd0d6a8、raw/PBSCR_all_metadata.json cc32a24d。
+- B 到 E 完成：脚本 bias_new_corpora.py（8f151532），报告 out/bias_chapter/new_corpora.md（5465ee2b），out/bias_chapter/new_corpora/ 下 3 个 CSV。实际数和参考数相同（SMD 50 行；MAPS 270 行、piece_code 160、piano_code 9；PBSCR 3,729 个 key、17,785 首）。raw/ 里没有 PBSCR 标签文件，也没有 MAPS 说明文件。SMD 11 人、MAPS 18 人（不含待核对前缀 bk、br）、PBSCR 3,726 人（去掉 3 个非人名），MB 对照全部待核对。
+- E、F、G 完成：presentation_index.md 加"新语料库"一节，并按用户两个决定改 5 处（新指纹 d3cb65e1，之前 ad9d1477）；链接逐条检查都存在。CLAUDE.md 备份到 archive/new_corpora_pre/（cmp 一致），第 0 节两处括号改成决定 1，"报告用表索引"一行的指纹更新，加小节"三个新语料库"。
+- 最后：14 个冻结文件全长比较和 A 相同，和 archive/frozen_2026-11-21/ 逐个 cmp 一致（14/14）；三个原始文件指纹不变。停下等用户确认。
+
+## 2026-11-24：新语料库第二步（用途 A；MAPS 前缀核实、PBSCR 100 位名单；可能联网 GitHub 最多 5 次、piano-midi.de 最多 10 次，用户已同意）
+
+- A 完成：14 个冻结文件和 CLAUDE.md 第 0 节相同；上一轮 bias_new_corpora.py 8f151532、out/bias_chapter/new_corpora.md 5465ee2b，和给的相同。
+- B1 完成：在内存里读了 bk、br 开头的 21 个 MUS .mid（zipfile，没有解压到硬盘），meta 事件只有 0x51（tempo）和 0x2F（轨道结束），没有任何文字事件（曲名、作曲家、版权、轨道名都没有）；chpn-p14 也一样，所以 MAPS 的 MIDI 本来就不带文字。
+- B2：piano-midi.de 第 1 次请求（http://www.piano-midi.de/midicoll.htm）返回 HTTP 418、空内容，判为拒绝自动请求，停掉，不换写法再试；bk、br 维持待核对。存盘 out/bias_chapter/new_corpora_step2/net/pmd_responses.json。
+- D 完成：GitHub 3 次请求（commits/HEAD、git/trees 递归、raw 原文件），全部 200。仓库 HMC-MIR/PBSCR 提交 16fbe00f530e3651eee4c8779ef271d5f55f20f0（2024-09-12T21:37:10Z）；100_class_list.txt 在仓库根目录，1,931 字节，git blob 03b31838 和树里的相同；原样存到 raw/pbscr/100_class_list.txt，SHA-256 600c61ff（全长 600c61ffbdf7fee0c86e16209f04cc950c2ab42885be57af516d622e5e923d2b），100 行。树里 Metadata/all_metadata.json 也是 18,470,528 字节（和 raw/PBSCR_all_metadata.json 大小相同，没有下载比对）。存盘 out/bias_chapter/new_corpora_step2/net/gh_responses.json。
+- B4 完成：.txt 音符表在内存里比较，chpn-p11 和 chpn-p11-format0、chpn-e01 和 chpn_op10_e01 判为同一首（音符数、音高多重集合相同，至少一组音高序列全同）；没有删行。
+- C、E、F 完成：脚本 bias_new_corpora_step2.py（fe17dcb0），报告 out/bias_chapter/new_corpora_step2.md（2d4ef46a），CSV maps_midi_check.csv 4fc91d85、pbscr_layers.csv 775e80e4。MAPS 去重后 18 人、150 首、249 行。PBSCR 100 位全部原样对上 key；Haydn 在 9 位不在 100 位。presentation_index.md 在"新语料库"加链接（098288bc）。CLAUDE.md 备份到 archive/new_corpora_step2_pre/（cmp 一致），第 0 节加小节、索引那一行指纹更新。联网：GitHub 3 次、piano-midi.de 1 次。
+- 最后：14 个冻结文件全长和 A 相同，和 archive/frozen_2026-11-21/ 逐个 cmp 一致（14/14）；上一轮 2 个文件不变。停下等用户确认。

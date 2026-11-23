@@ -57,7 +57,7 @@
 
 ### IMSLP 国籍分类试探（2026-11-21）
 
-- **用途 A。** 只读、只数、只抽查；没有改冻结数据和任何现有文件；数字暂时不进论文。
+- **用途 A。** 只读、只数、只抽查；没有改冻结数据和任何现有文件；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并。
 - **联网：** 用户同意后访问 IMSLP 的 MediaWiki API（https://imslp.org/api.php，和外部 imslp_crawler.py 的入口相同；那个脚本只读了调用方式，没有运行）。2026-11-21 09:25:54 到 09:34:58 UTC，请求 227 次（categorymembers 224、categoryinfo 3），失败 0；间隔 1.5 秒；User-Agent 只写通用的研究用途，没有个人信息。IMSLP 的 API 从不返回 continue，翻页全部照 imslp_crawler.py 的办法用最后一个 sortkey（92 次）。
 - **文件和指纹：** bias_imslp_nationality_probe.py bc4f8c6d、out/bias_chapter/imslp_nationality_probe.md 6063aada、out/bias_chapter/imslp_nationality_probe_sample.md 259485c9、out/bias_chapter/imslp_nationality_probe/responses.json a3f498a6（全部原始响应）、meta.json 58a84449。usable 和 MB 国籍导入 bias_nationality_comparison_r3.frame_from，Wikidata 公民身份导入 bias_wikidata_recount.py 的结果。
 - **不再联网：** 存盘结果完整（meta.json 的 complete 为 true）就直接读；有没跑完的存盘结果就停。不要删这些存盘结果。
@@ -66,7 +66,7 @@
 
 ### IMSLP 试探第二步：时期分类、完整分布、准确度抽样（2026-11-22）
 
-- **用途 A。** 只读、只数；没有改冻结数据和任何现有文件；数字暂时不进论文。名字按用户 2026-11-22 的规则：四个"名单"（IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表、MAESTRO）；三个"国籍来源"（MB 国籍（nationality_approx）、Wikidata 公民身份（P27）、IMSLP 国籍分类）加 IMSLP 时期分类；不同来源的标签不合并、不改名、不互相翻译；每份新报告开头有"数据来源说明"。
+- **用途 A。** 只读、只数；没有改冻结数据和任何现有文件；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并（决定的清单里是 out/bias_chapter/imslp_nationality_full.md；同一小节的准确度抽样证据 out/bias_chapter/nationality_accuracy_sample.md：用户 2026-11-23 决定可以用进会议报告，用一句话说明三个国籍来源在抽样里都标得准，须写明判断人是聊天里的 Claude，用户同意使用，没有逐条确认）。名字按用户 2026-11-22 的规则：四个"名单"（IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表、MAESTRO）；三个"国籍来源"（MB 国籍（nationality_approx）、Wikidata 公民身份（P27）、IMSLP 国籍分类）加 IMSLP 时期分类；不同来源的标签不合并、不改名、不互相翻译；每份新报告开头有"数据来源说明"。
 - **联网：** 用户同意后访问 IMSLP 的 MediaWiki API（导入 bias_imslp_nationality_probe.py 的 Fetcher，间隔 1.5 秒，同一个 User-Agent，只把中途停下时的存盘位置改到新目录）：2026-11-22 04:30:14 到 04:35:00 UTC，请求 116 次（分类成员 113、categoryinfo 1、作曲家页原文 2），失败 0。另一次 Wikidata 小查询（2026-11-22 04:35:01 UTC，样本 1 的英文名和描述，30 行）。IMSLP 国籍分类读国籍试探的存盘，没有再取。
 - **文件和指纹：** bias_imslp_nationality_full.py d7a106e1、out/bias_chapter/imslp_nationality_full.md fb65ef95、out/bias_chapter/nationality_accuracy_sample.md 0c46cc6b、out/bias_chapter/imslp_period_probe/responses.json 73c5f137（时期分类和 60 个作曲家页的原始响应）、meta.json 0ae1001b、wikidata_sample_labels.json 17734641、wikidata_sample_labels_meta.json 508ec0d9。存盘在就不再联网；存盘的作曲家页和抽样对不上、或有没跑完的存盘，就停。
 - **时期分类：** Category:People by time period 正好 8 个子分类，人数和 categoryinfo 全部一致：Ancient 50、Medieval 247、Renaissance 2,087、Baroque 3,195、Classical 3,606、Romantic 21,251、Early 20th century 13,587、Modern 9,171（不同的人 52,958）。
@@ -77,7 +77,7 @@
 
 ### 准确度判断表和 GiantMIDI 作者候选表（2022）的 IMSLP 国籍分类分布（2026-11-22）
 
-- **用途 A。** 只读、不联网；没有改冻结数据；数字暂时不进论文。
+- **用途 A。** 只读、不联网；没有改冻结数据；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并（决定的清单里是 out/bias_chapter/imslp_nationality_2022.md；同一小节的判断表 validation/nationality_accuracy_judgments.csv：用户 2026-11-23 决定可以用进会议报告，用一句话说明三个国籍来源在抽样里都标得准，须写明判断人是聊天里的 Claude，用户同意使用，没有逐条确认）。
 - **判断表 validation/nationality_accuracy_judgments.csv**（SHA-256 前 8 位 9629124e；UTF-8 无 BOM、LF；8 列：样本号、样本、key、MB国籍判断、Wikidata公民身份判断、IMSLP国籍分类判断、IMSLP证据强弱、说明；60 行）：out/bias_chapter/nationality_accuracy_sample.md 那 60 个样本的判断。**判断人是聊天里的 Claude，用户没有逐条确认。** 判断口径："符合"指向主要创作时期所在的国家或作曲家所属的民族文化区（用今天的国名指同一民族文化区也算）；"标准不同"是记了生平里真实的另一面（例如出生地），而主要在别处创作；"错"是人或国家不对；"判断不了"；"无"是这个来源没有标签。用户授权只新建这一个文件；Claude 开工时它已经在 validation/ 里（2026-11-22 18:06:41 写入），指纹正好是 9629124e，所以没有重写；回读检查样本号、样本、key 和证据表逐行一致。统计：样本 1（三个国籍来源都有）MB 国籍 符合 30；Wikidata 公民身份 符合 27、标准不同 2、判断不了 1；IMSLP 国籍分类 符合 30（证据强 30）。样本 2（只有 IMSLP 国籍分类）IMSLP 国籍分类 符合 27、判断不了 2、标准不同 1（证据强 21、弱 7、空 2）；MB、Wikidata 都是 无。
 - **文件和指纹：** bias_imslp_nationality_2022.py b5d27e56、out/bias_chapter/imslp_nationality_2022.md deb35b66。GiantMIDI 作者候选表（2022）的作曲家 key 用项目里的 out/stage1_composer/composer_map_giantmidi_authors2022.csv（没有再读外部文件夹）。GiantMIDI 作者作曲家表和 MAESTRO 的对上办法同上一轮，脚本重算后和上一轮的计数相同（自检）。
 - **主要结果：** GiantMIDI 作者候选表（2022）去掉 35 个非人名后 18,032 位，有至少一个 IMSLP 国籍分类的 14,836（82.28%）；按 (b) 前五 German people 2,715.58、French people 2,258.33、Italian people 1,987.00、American people 1,625.17、English people 1,240.67，Brazilian people 185.83（1.25%，(a) 190 人）。Brazilian people 按 (b) 占有分类者：IMSLP 钢琴曲表 10.51%、GiantMIDI 候选表（2026 年复现）5.01%、GiantMIDI 作者候选表（2022）1.25%、GiantMIDI 作者作曲家表 1.31%、MAESTRO 0。重叠（逐字对 key）：GiantMIDI 候选表（2026 年复现）带 Brazilian people 的 1,095 人里，188 人也在作者候选表（2022）里，907 人不在，不在的里 854 人带 1945 年以前的 IMSLP 时期分类；作者候选表（2022）带 Brazilian people 的 190 人里 33 人在 GiantMIDI 作者作曲家表里；IMSLP 钢琴曲表带 Brazilian people 的 882 人里 88 人在作者候选表（2022）里。
@@ -85,12 +85,56 @@
 
 ### IMSLP 作曲家页的创建时间（2026-11-22）
 
-- **用途 A。** 试探，只读、只数；没有改冻结数据和任何现有文件；数字暂时不进论文。目的：核实"带 Brazilian people 的作曲家多是 IMSLP 后来才收进的"这个推测。
+- **用途 A。** 试探，只读、只数；没有改冻结数据和任何现有文件；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并。目的：核实"带 Brazilian people 的作曲家多是 IMSLP 后来才收进的"这个推测。
 - **联网：** 用户同意后访问 IMSLP 的 MediaWiki API（导入 bias_imslp_nationality_probe.py 的 Fetcher，间隔 1.5 秒，同一个 User-Agent），2026-11-22 05:50:03 到 05:53:06 UTC，请求 80 次，失败 0，80 页都取到。每次一页，取 "Category:<key>" 最早一个版本的时间（prop=revisions、rvdir=newer、rvlimit=1、rvprop=timestamp），不取编辑者。
 - **文件和指纹：** bias_imslp_page_dates.py 9f9fc13e、out/bias_chapter/imslp_page_dates.md 6d809fc4、out/bias_chapter/imslp_page_dates/responses.json 39064d04、meta.json 4c9f9c4c。存盘在就不再联网；存盘的页面和抽样对不上就停。
 - **组：** GiantMIDI 候选表（2026 年复现）里带 Brazilian people 的，不在 GiantMIDI 作者候选表（2022）里的 907 人（新增组），在里面的 188 人（对照组），逐字对 key。random.Random(20261125) 各抽 40。阈值日 2021-11-02（GiantMIDI 作者作曲家表最早出现在作者仓库的日期，提交 f00c0723）。
 - **主要结果：** 不联网部分：复现表 27,386 位里 10,893 位（39.78%）不在作者候选表（2022）里；复现表人数最多的 15 个 IMSLP 国籍分类里，不在 2022 表里的比例 Brazilian people 最高（907/1,095，82.83%），其次 British people 51.14%、American people 50.37%，German people 25.91%、Italian people 19.75%。创建时间：阈值日以前创建的新增组 36/40、对照组 40/40；新增组最早 2020-04-11、最晚 2023-02-24（2020 年 29 人、2021 年 7、2022 年 3、2023 年 1）；对照组 2009-03-28 到 2020-01-26。两组的范围不重叠，但按阈值日分，新增组大多在阈值日以前创建，所以光凭阈值日不能证实这个推测；作者抓取的实际日期没有查证。
+- 补充（2026-11-22）：arXiv 2010.07061 第一版 2020-10-11 提交，摘要已写 2,786 位作曲家，所以作者的抓取不晚于 2020-10-11（聊天里的 Claude 查证）；新增组 40 人里仍有 21 人早于这一天（按 UTC 日期，另有 2 人是当天创建；用存盘的 responses.json 核对过），这个上限也分不开两组；两组之间的空档（2020-01-26 到 2020-04-11）是推测抓取时间的依据，没有直接证据。
 - 备份：加这一节之前的 CLAUDE.md 在 archive/imslp_page_dates_pre/。
+
+### 无国籍组的其他国籍来源试探（2026-11-22）
+
+- **用途 A。** 试探：只抽样，不全量配对；没有改冻结数据和任何现有数据文件；用户 2026-11-23 决定：数字不进会议报告，报告里只用一句话说明。只列候选，没有判断哪个候选是同一个人（留给聊天里的 Claude）。
+- **无国籍组：** IMSLP 钢琴曲表（去掉非人名 10,485 个 key）里 MB 国籍（nationality_approx）、Wikidata 公民身份（P27）、IMSLP 国籍分类都没有的 2,113 个 key（3,874 行；口径和 bias_imslp_nationality_full.py 相同，导入它的函数、读存盘，脚本断言三个至少一个有的是 8,372）。行数 1 行 1,564、2 到 9 行 512、10 到 99 行 37、100 以上 0；IMSLP 时期分类 Renaissance 1、Classical 30、Romantic 1,227、Early 20th century 562、Modern 216、没有时期分类 78。random.Random(20261126) 按 key 排序后抽 50。
+- **联网：** 用户同意，2026-11-22 07:00:42 到 07:07:24 UTC，一共 124 次（上限 500），任意两次之间至少 1.5 秒；User-Agent 照前几轮（IMSLP 用 IMSLP 那个，lobid-gnd、VIAF、Wikidata 用 Wikidata 那个），没有个人信息。每个来源先发 1 次试请求（第 1 个样本，回应就是它的结果）。IMSLP API 50 次（每人一次 prop=revisions|extlinks，做完）；lobid-gnd 50 次（q 用 key 原样、filter=type:Person，做完）；VIAF 3 次：SRU 检索 1 次成功（返回 JSON，键带会变的命名空间前缀，检索结果已带 nationalityOfEntity），完整记录 https://viaf.org/viaf/<编号>/viaf.json 两次 HTTP 404（"no Route matched"），按"连续两次出错"停掉，只查了 1 人；Wikidata 21 次（wbsearchentities 用"名 姓"写法，再 wbgetentities），第 21 次 HTTP 429（"too many requests"），停掉，只查了 15 人，P27 英文标签没取。
+- **文件和指纹：** bias_authority_probe.py 626412dc、out/bias_chapter/authority_probe.md 7ce6e0c1；out/bias_chapter/authority_probe/ 里每个来源一个原始回应和一个 meta：imslp.json 8dd7bb76、imslp_meta.json 4cb96b80、lobid.json c880742b、lobid_meta.json b9923b6f、viaf.json fb03295e、viaf_meta.json 5e308a4a、wikidata.json 3d079d2d、wikidata_meta.json 2bda66d4。存盘的请求不再发；meta 写着做完或停掉的来源不再联网。
+- **主要结果（50 人）：** IMSLP 页 50 页都取到，页上写了生卒的 17，Nationality 字段非空的 0；有外部规范档链接的 18（viaf.org 17、id.loc.gov 5、rism 5、isni.org 1，d-nb.info、wikidata.org、wikipedia.org 0）。lobid-gnd 至少 1 个候选 27 人，候选带 geographicAreaCode 26 人。VIAF 只查了 1 人（3 个候选，检索结果带 nationalityOfEntity）。Wikidata 查的 15 人里有 P31 = Q5 候选 5 人，候选带 P27 的 4 人，没有候选带 P839。候选只按名字查到，很多明显年代不对（例如生于 1966 年），没有判断。
+- 备份：改这一轮之前的 CLAUDE.md（"会议论文"改"会议报告"、创建时间小节的补充、这一小节，三处一起）在 archive/authority_probe_pre/。
+
+### 跟着 IMSLP 作曲家页自己挂的规范档链接取记录（2026-11-22）
+
+- **用途 A。** 试探：只读、只列；没有改冻结数据和任何现有数据文件；用户 2026-11-23 决定：数字不进会议报告，报告里只用一句话说明。只按 IMSLP 页上链接里的编号取，不按名字查；没有判断各来源的记录是不是同一个人（留给聊天里的 Claude）。
+- **链接组：** 上一轮无国籍组 50 个样本里，IMSLP 页外部链接含 viaf.org、id.loc.gov、isni.org 或 rism 的 18 人（VIAF 17、id.loc.gov 5、RISM 5、ISNI 1；VIAF 编号 18 个，Strobl, Heinrich 两个），从上一轮存盘 authority_probe/imslp.json 读，没有重新取 IMSLP。
+- **联网：** 用户同意，2026-11-22 10:13:29 到 10:15:02 UTC，一共 29 次（上限 60），全部 HTTP 200、JSON，没有停掉的来源。VIAF 18 次（GET https://viaf.org/viaf/<编号>，Accept: application/json；用户给的 OCLC 说明页 authority-cluster.en.html 在 oclc.org 和 www.oclc.org 下都是 404，改读 https://developer.api.oclc.org/docs/viaf/openapi-external-prod.yaml（VIAF API 1.22.1），3 种写法里第 1 种就成功）；id.loc.gov 5 次（https://id.loc.gov/authorities/names/<编号>.json）；RISM Online 5 次（https://rism.online/people/<编号>，Accept: application/ld+json）；Wikidata 查询服务 1 次 SPARQL（P214 等于 18 个 VIAF 编号之一，加 VIAF 聚类里 WKP 的 QID）。间隔 1.5 秒，Wikidata 前 5 秒；User-Agent 照前几轮 Wikidata 那个，没有个人信息。查说明文档的几次不算在 29 次里。
+- **文件和指纹：** bias_authority_links.py c9133953、out/bias_chapter/authority_links.md 9f6c9dc5；out/bias_chapter/authority_links/ 里每个来源一个原始回应和一个 meta：viaf.json 9ad29ffc、viaf_meta.json 8f02c610、loc.json 086c2bf0、loc_meta.json ca848b75、rism.json 5d138252、rism_meta.json 1252607a、wikidata.json aa5b243e、wikidata_meta.json 09003785。存盘的请求不再发（失败的也不重发）；做完或停掉的来源不再联网。
+- **主要结果（18 人）：** VIAF 17 人里取到现行聚类 14 人；另有 4 个编号是已废弃记录（abandoned_viaf_record）：Judex 的 267152742937827732081 跳转到 177174410877108501596（不在 IMSLP 页上，没有取），Strobl 的 288350401 跳转到 302871482（同页另一个编号，已取到），Killian、Liehmann 的是 scavenged 旧内容（照列，不算取到）。带 nationalityOfEntity 的 6 人（其中只有 XX 的 1 人：Beck, Louis）。id.loc.gov 5/5 取到，生卒和国家或地点字段都没有（只有 2 条有 fieldOfActivity 或 occupation）。Wikidata 只对上 2 个条目（Strobl Q109877321、Petrák Q112428403），都没有 P27。RISM 5/5 取到，地点字段（Place active）1 人（Liehmann：Praha, Česká republika）。18 人里至少一个来源带国籍或国家字段 6 人（不算只有 XX 的 5 人，算上 RISM 地点 7 人）。VIAF 另有 countries 字段（含义没有核对，不算国籍）。
+- 备份：加这一小节之前的 CLAUDE.md 在 archive/authority_links_pre/。
+
+**报告用表索引（2026-11-23，用途 A）：** out/bias_chapter/presentation_index.md（SHA-256 前 8 位 098288bc；2026-11-24 在"新语料库"一节加了第二步的链接，之前是 d3cb65e1、ad9d1477、af37d9cc），Claude 手写、只读、不联网，按六组列出会议报告可能用到的表和报告（相对路径链接、数字照原文抄并注明出处、指纹），附四个名单的覆盖率总表和"等用户确认或决定的事"；加这一行之前的 CLAUDE.md 在 archive/presentation_index_pre/。
+
+### 三个新语料库：SMD、MAPS（MUS 子集）、PBSCR（2026-11-23）
+
+- **用途 A。** 只读、不联网；没有改冻结数据和任何现有数据文件。新名单的固定名称：SMD；MAPS（MUS 子集）；PBSCR 元数据全集。
+- **原始文件和指纹：** raw/SMD_files.csv 86aba93c（50 行：序号、文件名、扩展名）；raw/maps_mus_pieces.csv 7dd0d6a8（270 行：zip_name、piece_code、piano_code、extensions、original_filename、unparsed_filename；piece_code 160、piano_code 9）；raw/PBSCR_all_metadata.json cc32a24d（3,729 个作曲家 key、17,785 首作品，路径前缀 imslp_bootleg_dir-v1.1）。
+- **来历：** SMD 和 MAPS 的 CSV 是用户手工从数据集文件夹整理的；PBSCR 的 JSON 是作者发布的原文件。raw/ 里没有 PBSCR 的作曲家分类标签文件（9 位、100 位作曲家子集），也没有 MAPS 的说明文件。
+- **文件和指纹：** bias_new_corpora.py 8f151532、out/bias_chapter/new_corpora.md 5465ee2b；out/bias_chapter/new_corpora/ 下 smd_composers.csv 26db15fb、maps_prefixes.csv d14619e3、pbscr_composers.csv f0512145。IMSLP 国籍分类、时期分类读前几轮存盘的成员名单；SMD、MAPS 的 IMSLP 分类经 MB 作曲家的 IMSLP 链接（查本地 MB 库，只读）。
+- **待核对：** SMD 11 位、MAPS 18 位的 MB 作曲家是 Claude 的建议（Rachmaninoff 和 Rachmaninov 建议算同一人）；MAPS 前缀对照全部是推测，bk、br（8 个 piece_code、21 行录音）待核对、没算进国籍和年代表；chpn-p11 和 chpn-p11-format0、chpn-e01 和 chpn_op10_e01 可能是同一首曲子，没有去重。
+- **主要结果：** 分母 SMD 11 人、MAPS 18 人（不含待核对前缀）、PBSCR 3,726 人（去掉 3 个非人名）。SMD、MAPS 全部有 MB 国籍、MB 出生年和 IMSLP 国籍分类。PBSCR：key 在 IMSLP 钢琴曲表 2,975（79.78%），在 GiantMIDI 候选表（2026 年复现）3,563（95.55%），两边都没对上 138（3.70%）；MB 配上 1,708（45.84%），MB 国籍 1,623（43.56%），MB 出生年 1,656（44.44%），IMSLP 国籍分类 3,114（83.57%），IMSLP 时期分类 3,648（97.91%）。
+- **用户 2026-11-23 的两个决定：** (1) nationality_accuracy_sample.md 和 validation/nationality_accuracy_judgments.csv 可以用进会议报告（见上面两处括号）。(2) 覆盖率总表里"三个国籍来源至少一个有"那一行不算和 MB 国籍合并：它只数至少有一个来源带标签的人，各来源的标签没有合并；只能作覆盖率报，不能用来做国籍分布。
+- 备份：改这一轮之前的 CLAUDE.md 在 archive/new_corpora_pre/。
+
+### 新语料库第二步：MAPS 前缀核实、PBSCR 100 位作曲家名单（2026-11-24）
+
+- **用途 A。** 没有改冻结数据和任何现有数据文件；上一轮 new_corpora.md 不改。新名称：PBSCR 100 位作曲家名单（作者仓库 HMC-MIR/PBSCR 的 100_class_list.txt；论文写明先按 IMSLP 上可用的 bootleg score 数据总量排序，人工检查后取前 100，并去掉主要不是作曲家的人）；PBSCR 9 位作曲家名单（论文正文的 Bach、Beethoven、Chopin、Haydn、Liszt、Mozart、Schubert、Schumann、Scriabin，沿用 Tsai and Ji 2020，不是按数据量选的）。
+- **MAPS_doc.pdf 的要点**（聊天里的 Claude 读过，本项目脚本没有读；第 3.4 节和脚注 3）：MUS 的曲子取自 B. Krueger 的 piano-midi.de 上手工制作的 MIDI 文件；建库时约有 238 首"古典和传统音乐"可用；每种录音条件从中随机抽 30 首。文档里没有曲目和作曲家的对照。
+- **maps_mus_pieces.csv 的来历：** 用户整理，可能借助另一个项目里的 Claude Code 生成；和本项目之前删掉的盘点输出列相同，原因没有查。
+- **MIDI 核对：** 在内存里读 MAPS 文件夹（D:/Uni of Auckland Dropbox/Li Yiming/Reportoire_Dictionary/MAPS，只读，不解压到硬盘）的 bk、br 开头的 21 个 MUS .mid：只有 Set Tempo 和 End of Track 两种 meta 事件，没有任何文字事件（曲名、作曲家、版权、轨道名）。piano-midi.de 第 1 次请求（midicoll.htm）返回 HTTP 418、空内容，停掉，没有换写法再试。bk、br 维持待核对，不算进作曲家统计（bk 没有确认是传统歌曲，没有按非人名处理）。.txt 音符表比较：chpn-p11 和 chpn-p11-format0（同在 AkPnCGdD，321 个音符，全部相同）、chpn-e01 和 chpn_op10_e01（1,337 个音符，音高多重集合相同，三组里两组全部音高序列相同）判为同一首；原表没有删行。
+- **聊天里的 Claude 的核对**（凭曲目知识，没有逐个上网查证）：SMD 11 位 MB 对照全部判为对，Rachmaninoff 和 Rachmaninov 合并为同一人；MAPS 已填的 18 位全部判为对，schu、schuim、schumm、scn、ty、alb、deb、bor、gra、mos 的把握提高为"高"，burg、hay、muss 维持"中"。
+- **下载：** GitHub 3 次请求（上限 5），全部 HTTP 200：commits/HEAD 得提交 16fbe00f530e3651eee4c8779ef271d5f55f20f0（2024-09-12T21:37:10Z），git/trees 递归找到仓库根目录的 100_class_list.txt，raw.githubusercontent.com 按这个提交下载。原样存到 raw/pbscr/100_class_list.txt（1,931 字节、100 行，SHA-256 600c61ff，全长 600c61ffbdf7fee0c86e16209f04cc950c2ab42885be57af516d622e5e923d2b；git blob 03b31838 和树里相同），下载时间 2026-11-23T11:16:41Z。piano-midi.de 1 次（上限 10）。User-Agent 只写通用的研究用途。存盘的回应在 out/bias_chapter/new_corpora_step2/net/（gh_responses.json dc7221b0、pmd_responses.json 24920daa），存盘的请求不再发。
+- **文件和指纹：** bias_new_corpora_step2.py fe17dcb0、out/bias_chapter/new_corpora_step2.md 2d4ef46a、out/bias_chapter/new_corpora_step2/maps_midi_check.csv 4fc91d85、pbscr_layers.csv 775e80e4。
+- **主要结果：** MAPS 去重后（不含 bk、br）18 人、150 首、249 行录音；全部 MAPS 去重后 158 首（去重前 160）。PBSCR 100 位全部原样对上元数据 key；9 位的名字到 key 是建议、待核对，其中 Haydn 不在 100 位里。三层（全集 3,726、100 位、9 位）的 MB 国籍 Germany 9.02%、33.00%、33.33%；没配 MB 54.16%、6.00%、0。IMSLP 国籍分类入选率全部 2.68%，Belgian、Canadian、Scottish、Australian、Brazilian、Soviet 等为 0。全集里至少带一个拉美分类的 57 人（占有分类者 1.83%，Brazilian people 14 人），100 位里 1 人（Cuban）。全集里作品多、不在 IMSLP 钢琴曲表里的前 10 位多是管风琴作品（Pachelbel、Buxtehude 在 100 位里）。
+- 备份：改这一轮之前的 CLAUDE.md 在 archive/new_corpora_step2_pre/。
 
 ---
 
@@ -108,7 +152,7 @@
 ### 两个用途（2026-11-17 用户定的）
 
 这个项目有两个用途，以后所有工作都要分清是为哪一个：
-- **用途 A，语料库偏差分析**：会议论文，同时也是博士论文的语料库章节。主题是古典钢琴语料库的选曲偏差。需要作曲家层：每个来源里有哪些作曲家，国籍近似、生卒年，覆盖率，没配上的原因。有截稿日，现在优先。
+- **用途 A，语料库偏差分析**：会议报告，同时也是博士论文的语料库章节。主题是古典钢琴语料库的选曲偏差。需要作曲家层：每个来源里有哪些作曲家，国籍近似、生卒年，覆盖率，没配上的原因。有截稿日，现在优先。
 - **用途 B，选曲**：博士论文后面的研究要从全部曲子里筛选曲目。需要作品层：每一行是哪首曲子、是不是改编、创作年份，而且每一行都要保留来源自己的曲名，不管 MB 配没配上。MAESTRO 已完成并验收；IMSLP 有计划（out/stage2_work/stage2_imslp_plan.md），会议后执行；GiantMIDI 还没开始。
 
 规则：
@@ -272,6 +316,9 @@
 - archive/imslp_full_pre/：CLAUDE.md 加"IMSLP 试探第二步"小节和简称说明之前的版本（2026-11-22，1 个文件，cmp 一致）。
 - archive/imslp_2022_pre/：CLAUDE.md 加"准确度判断表和 GiantMIDI 作者候选表（2022）"小节之前的版本（2026-11-22，1 个文件，cmp 一致）。
 - archive/imslp_page_dates_pre/：CLAUDE.md 加"IMSLP 作曲家页的创建时间"小节之前的版本（2026-11-22，1 个文件，cmp 一致）。
+- archive/authority_probe_pre/：CLAUDE.md 改"会议报告"、补创建时间小节、加"无国籍组的其他国籍来源试探"小节之前的版本（2026-11-22，1 个文件，cmp 一致）。
+- archive/authority_links_pre/：CLAUDE.md 加"跟着 IMSLP 作曲家页自己挂的规范档链接取记录"小节之前的版本（2026-11-22，1 个文件，cmp 一致）。
+- archive/presentation_index_pre/：CLAUDE.md 第 0 节加"报告用表索引"一行之前的版本（2026-11-23，1 个文件，cmp 一致）。
 - archive/pre_reorg_2026-11-14/：2026-11-14 整理文件夹之前的快照。
   - 根目录全部 9 个 .py、CLAUDE.md、overrides/、out/（整理前的平铺结构，即第四次运行的结果）。
   - manifest.csv：整理前 raw/、overrides/、out/、V1/ 每个文件的路径、大小、SHA-256。
@@ -306,6 +353,7 @@
 - composers_manually_checked 叫"GiantMIDI 作者人工核对的作曲家表"。
 - 简称说明（用户 2026-11-22 定的）：本文件里的旧简称"人工核对表"指 GiantMIDI 作者作曲家表（raw/composers_manually_checked.csv，即上面的"GiantMIDI 作者人工核对的作曲家表"）。"人工核对"是作者论文的说法，本项目没有核对过这张表，并已发现明显错误（例如 Brahms、Poulenc 标成 British）。从 2026-11-22 起，新报告和回复一律叫"GiantMIDI 作者作曲家表"，提到"人工核对"都写成"作者论文称人工核对过"；冻结的旧文件名和旧报告不改。这张表自带的国籍列以后如果要用，叫"GiantMIDI 作者标注的国籍"。
 - 三样都不能叫 GiantMIDI-Piano。现有报告和总表里写 "GiantMIDI" 的地方都指 2026 年复现那份；已有的文件名、列名、报告字样不改。错误只能算到实际出现它的那张表头上。
+- 措辞规则（用户 2026-11-23 定的）：讲 IMSLP 上有多少作曲家、作品时，说"作曲家页""作品页"，不说"乐谱"。本项目没有查过 IMSLP 的乐谱文件能不能下载（用户发现不少巴西作品页的乐谱因版权被撤）；这一点对 GiantMIDI 和 MAESTRO 的分析没有影响，因为它们都不用 IMSLP 的乐谱文件。
 - 据作者发布的 YouTube 匹配表（resources/full_music_pieces_youtube_similarity_pianosoloprob_split.csv）重建的清单叫"GiantMIDI-Piano 曲目清单（据作者发布的 YouTube 匹配表重建）"，英文 "GiantMIDI-Piano piece list (reconstructed from the authors' released metadata)"。这个名字的依据 [已核对：out/bias_chapter/giantmidi_corpus.md 第 3 节]：按作者代码的规则得到 10,855 首、2,786 位，和仓库 README 的数字相同。它只是清单，不含 MIDI 文件；清单每次在内存里重建，不复制进本项目。
 
 **已被 2026-11-18 下午的决定取代：** 用户 2026-11-18 的决定：从 2026-11-18 起，论文里 GiantMIDI 的数字用 GiantMIDI 作者候选表（2022 年仓库发布）和这份曲目清单（结果在 out/stage3_composer_authors2022/），2026 年复现表只作可复现性的证据。

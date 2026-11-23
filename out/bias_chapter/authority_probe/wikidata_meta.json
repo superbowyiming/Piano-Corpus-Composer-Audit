@@ -1,0 +1,8 @@
+{
+ "state": "stopped",
+ "first_utc": "2026-11-22T07:01:53+00:00",
+ "last_utc": "2026-11-22T07:07:21+00:00",
+ "reason": "HTTP 429",
+ "body_head_300": "You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure how to get the access you need, contact bot-traffic@wikimedia.org.\n\nrequest-id: a88cfd89-43e0-4a74-ab5a-235b4a984757",
+ "stopped_utc": "2026-11-22T07:07:24+00:00"
+}

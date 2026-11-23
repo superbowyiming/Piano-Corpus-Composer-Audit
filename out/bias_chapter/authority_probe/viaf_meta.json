@@ -1,0 +1,8 @@
+{
+ "state": "stopped",
+ "first_utc": "2026-11-22T07:00:59+00:00",
+ "last_utc": "2026-11-22T07:01:32+00:00",
+ "reason": "连续两次出错，最后一次：RuntimeError: HTTP 404; {\n  \"message\":\"no Route matched with those values\",\n  \"request_id\":\"7e8d3b758d28202db185f5473734ea7d\"\n}",
+ "body_head_300": "RuntimeError: HTTP 404; {\n  \"message\":\"no Route matched with those values\",\n  \"request_id\":\"7e8d3b758d28202db185f5473734ea7d\"\n}",
+ "stopped_utc": "2026-11-22T07:01:32+00:00"
+}
