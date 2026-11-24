@@ -578,3 +578,33 @@
 - B4 完成：.txt 音符表在内存里比较，chpn-p11 和 chpn-p11-format0、chpn-e01 和 chpn_op10_e01 判为同一首（音符数、音高多重集合相同，至少一组音高序列全同）；没有删行。
 - C、E、F 完成：脚本 bias_new_corpora_step2.py（fe17dcb0），报告 out/bias_chapter/new_corpora_step2.md（2d4ef46a），CSV maps_midi_check.csv 4fc91d85、pbscr_layers.csv 775e80e4。MAPS 去重后 18 人、150 首、249 行。PBSCR 100 位全部原样对上 key；Haydn 在 9 位不在 100 位。presentation_index.md 在"新语料库"加链接（098288bc）。CLAUDE.md 备份到 archive/new_corpora_step2_pre/（cmp 一致），第 0 节加小节、索引那一行指纹更新。联网：GitHub 3 次、piano-midi.de 1 次。
 - 最后：14 个冻结文件全长和 A 相同，和 archive/frozen_2026-11-21/ 逐个 cmp 一致（14/14）；上一轮 2 个文件不变。停下等用户确认。
+
+## 2026-11-24：收尾整理第一步，只盘点（用途 A；只读，只写 out/cleanup_inventory_2026-11-24.md 和本文件）
+
+- A 完成：14 个冻结文件的当前文件和 archive/frozen_2026-11-21/ 里的快照各算一遍，28 个指纹都和 CLAUDE.md 第 0 节相同。
+- B 到 F 完成：盘点报告 out/cleanup_inventory_2026-11-24.md（9e30e7b5），由 scratchpad 里的一次性脚本生成，脚本没放进项目。B：162 个文件（不含 raw/、archive/、.git/；__pycache__ 30 个 1.5 MB、musicbrainz-docker 106 个 46.2 MB 只报总大小），建议移 12 个（1.7 MB），已被取代但还被在用脚本提到、不建议移 17 个。C：archive/ 228.8 MB，E 盘剩余 11.5 GB。D：CLAUDE.md 可整段移走的历史段落 12 处、18,267 字节，移完约 171.6 KB；创建时间小节有 arXiv 2020-10-11 上限。E：密码和用户名相同、是常见单词，按"同一行有 password 字样"找到 16 个文件（archive 9、musicbrainz-docker 6、stage1_composer_alignment.py 1），另 13 个 .pyc；git 全部 9 个提交都含 10 个这样的文件。F：HEAD 是 097595c（2026-11-24 00:53，"z"），不是 b0d97c0；有远程 origin（GitHub），本地记录 origin/main 也在 097595c；没提交的只有这一轮写的 2 个文件；.gitignore 只有 musicbrainz-docker/；没有大于 50 MB 的未忽略文件。没有删除、移动、改名任何文件。
+
+## 2026-11-24：收尾整理第二步，只读（用途 A；只追加本文件）
+
+- A 完成：数据库容器 musicbrainz-docker-db-1 的端口映射 HostIp 为空、HostPort 5432（docker ps 显示 0.0.0.0:5432->5432/tcp、[::]:5432->5432/tcp），主机上 com.docker.backend.exe 在 0.0.0.0:5432 和 [::]:5432 监听，wslrelay.exe 在 [::1]:5432 监听。容器的 compose 标签只有 musicbrainz-docker/docker-compose.yml 一个文件；musicbrainz-docker/ 下没有 .env，环境里也没有 COMPOSE_* 变量。这个 docker-compose.yml 在本地被改过（git diff：db 服务加了 ports "5432:5432"，没写主机地址），compose/publishing-db-port.yml 没有用上。项目脚本的 DB_CONFIG 是 host localhost、port 5432（16 个脚本引用 DB_CONFIG，没有脚本自己另写连接参数）。Windows 防火墙三个配置文件都开着，现在的 WLAN 是 Public 网络，com.docker.backend.exe 有 Public 配置的入站允许规则。没有从别的机器测试能不能连上。没有显示密码，没有改任何配置。
+- B 完成（只列不动）：CLAUDE.md 现在 195,024 字节（190.5 KB，按文件实际字节含 CRLF；上一轮盘点报告写的 189.4 KB 没算回车符）。建议整段移到 docs/history.md 的 13 段、35,871 字节，移完约 155 KB（加 13 行指向约再多 1 KB）；拿不准、建议拆开再移的 17 段、64,704 字节，都移的话约剩 92 KB。没有改任何文件。
+
+## 2026-11-24：数据库端口改成只对本机开放（用途 A 收尾整理；只写本文件和 archive/docker_compose_pre_2026-11-24/）
+
+- A 完成：数据库容器 musicbrainz-docker-db-1 挂的数据卷是 musicbrainz-docker_pgdata（挂到 /var/lib/postgresql）。只读查询 musicbrainz.artist 3,032,671 行；replication_control 190240、2026-11-04 00:22:23 UTC。运行中的容器只有 db、search、valkey（musicbrainz 容器没在运行，只有一个两周前退出的 musicbrainz-run 临时容器）；docker top 里没有 LoadReplicationChanges 或复制相关的 cron，db 里只有 PostgreSQL 自带的 logical replication launcher；pg_stat_activity 里没有复制相关的查询。compose 文件复制到 archive/docker_compose_pre_2026-11-24/docker-compose.yml（cmp 一致）。
+- B 完成：musicbrainz-docker/docker-compose.yml 第 31 行 "5432:5432" 改成 "127.0.0.1:5432:5432"。和备份 diff 只有这一行；在 musicbrainz-docker/ 里 git diff（相对上游提交）显示的是 db 服务那两行 ports（本地早先加的，现在带 127.0.0.1），另有 .gitignore 一行是这一步之前就有的本地改动，没有动。
+- C 完成：在 musicbrainz-docker/ 里运行 docker compose up -d db，只重建了 musicbrainz-docker-db-1（Recreate、Started）。Docker 提示有孤儿容器 musicbrainz-docker-musicbrainz-run-9c86981400ad（两周前退出），没有加 --remove-orphans，没有动它。没有运行 docker compose down。
+- D 完成：容器名仍是 musicbrainz-docker-db-1（新建于 2026-11-24 03:50:12 UTC）；docker ps 显示 127.0.0.1:5432->5432/tcp，PortBindings 的 HostIp 是 127.0.0.1；主机上监听 5432 的只剩 127.0.0.1:5432（com.docker.backend.exe），原来的 0.0.0.0、[::] 和 wslrelay 的 [::1] 都没有了；数据卷仍是 musicbrainz-docker_pgdata；用项目的 DB_CONFIG（localhost:5432）第一次就连上，musicbrainz.artist 3,032,671 行，和 A 相同；search、valkey 两个容器仍是 Up 47 minutes。
+
+## 2026-11-24：拆分 CLAUDE.md（用途 A 收尾整理；只改 CLAUDE.md，只新建 docs/history.md 和备份）
+
+- A 完成：CLAUDE.md 复制到 archive/claude_md_pre_2026-11-24/CLAUDE.md（cmp 一致），SHA-256 055e17e3（全长见下一行检查），195,024 字节、1,064 行。docs/ 开工前不存在。
+- D1 前的核对：raw/maps_mus_pieces.csv 里 bk 开头 5 首、15 行，br 开头 3 首、6 行，合计 8 首、21 行（共 270 行），和之前报告的相同。
+- B、C、D 完成（一次性脚本在 scratchpad，没放进项目）：第一张表 13 段原样移到 docs/history.md，原位各留一行指向（archive/ 那一行点名 11 个被脚本读、不能动的备份）；第二张表 17 段原样移到 docs/history.md，原位写精简版，末尾写"原文见 docs/history.md 的'<节名>'"。D1 写进"新语料库第二步"一段（bk 5 首、br 3 首，共 8 首、21 行，和 A 后的核对相同）；D2 写在第 3 节第 6 条下面。
+- E 完成：E1 备份里的非空行在新 CLAUDE.md 或历史文件里都找得到，按次数算缺 0 行；E2 17 段精简版里的数字和十六进制指纹都在对应原文里出现过，不在的 0 个；E3 14 个冻结文件加索引链到的文件共 40 个，当前指纹在备份里出现过的 32 个，新 CLAUDE.md 里都还在（缺 0 个）；E4 14 个冻结文件和第 0 节相同；E5 新 CLAUDE.md 142,806 字节（原 195,024），docs/history.md 104,523 字节。两个文件都没有破折号。
+
+## 2026-11-24：改 CLAUDE.md 里 4 处过时内容，本地提交（用途 A 收尾整理；只改 CLAUDE.md，不推送）
+
+- A 到 D 完成（一次性脚本在 scratchpad，每处先断言原文只出现一次）：8.1 精简版整段换成新文字；第 11 节标题下到"阶段 1 修订 r3"之前的 10 行换成新文字（其中原来指向 r2 原文的那一行也在被换掉的范围里，r2 原文仍在 docs/history.md）；"三个新语料库"的"待核对"一条换成"核对状态"；"新语料库第二步"里"bk、br 维持待核对"改成新说法；"阶段 3 作曲家总表"标题下加一行说明。新文字照抄用户给的。
+- E 完成：新文字里的 10 个路径都存在；19 个数字都能在备份 archive/claude_md_pre_2026-11-24/CLAUDE.md 里找到；14 个冻结文件和第 0 节相同；新 CLAUDE.md 141,991 字节，SHA-256 前 8 位 324f0ef5，没有破折号。D 里说的两个 reject 在 validation/stage1_r3_review.csv 里查到：giantmidi 的 Höller, Georg 和 Legrant, Johannes，action 都是 reject。
+- F：提交前 git status 只有预期的 6 项（CLAUDE.md、reorg_progress.md 修改；archive/claude_md_pre_2026-11-24/CLAUDE.md、archive/docker_compose_pre_2026-11-24/docker-compose.yml、docs/history.md、out/cleanup_inventory_2026-11-24.md 新增），没有 __pycache__ 改动。全部在本地提交一次（这一行随提交一起提交，提交号见 git log），没有推送。
