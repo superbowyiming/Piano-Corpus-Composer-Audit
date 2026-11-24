@@ -608,3 +608,23 @@
 - A 到 D 完成（一次性脚本在 scratchpad，每处先断言原文只出现一次）：8.1 精简版整段换成新文字；第 11 节标题下到"阶段 1 修订 r3"之前的 10 行换成新文字（其中原来指向 r2 原文的那一行也在被换掉的范围里，r2 原文仍在 docs/history.md）；"三个新语料库"的"待核对"一条换成"核对状态"；"新语料库第二步"里"bk、br 维持待核对"改成新说法；"阶段 3 作曲家总表"标题下加一行说明。新文字照抄用户给的。
 - E 完成：新文字里的 10 个路径都存在；19 个数字都能在备份 archive/claude_md_pre_2026-11-24/CLAUDE.md 里找到；14 个冻结文件和第 0 节相同；新 CLAUDE.md 141,991 字节，SHA-256 前 8 位 324f0ef5，没有破折号。D 里说的两个 reject 在 validation/stage1_r3_review.csv 里查到：giantmidi 的 Höller, Georg 和 Legrant, Johannes，action 都是 reject。
 - F：提交前 git status 只有预期的 6 项（CLAUDE.md、reorg_progress.md 修改；archive/claude_md_pre_2026-11-24/CLAUDE.md、archive/docker_compose_pre_2026-11-24/docker-compose.yml、docs/history.md、out/cleanup_inventory_2026-11-24.md 新增），没有 __pycache__ 改动。全部在本地提交一次（这一行随提交一起提交，提交号见 git log），没有推送。
+
+## 2026-11-24：合并国籍分布的准备（只读）和 README（用途 A；只新建 out/bias_chapter/imslp_category_counts.csv 和 README.md，不提交）
+
+- A、B 完成（一次性脚本在 scratchpad，只读；本地 MB 库只做 SELECT，用来接 GiantMIDI 作者作曲家表的 MB 国籍和 IMSLP 链接，口径照 bias_nationality_comparison_r3.py 和 bias_imslp_nationality_full.py）：分母和 MB 国籍、IMSLP 国籍分类人数都和以前相同（脚本断言）。三组（MB 有国籍；MB 没有、有 IMSLP 国籍分类；两边都没有）：IMSLP 钢琴曲表 2,830、5,507、2,148（10,485）；GiantMIDI 候选表（2026 年复现）7,454、14,281、5,651（27,386）；GiantMIDI 作者作曲家表 1,557、952、274（2,783）；PBSCR 元数据全集 1,623、1,508、595（3,726）。计数表 out/bias_chapter/imslp_category_counts.csv：130 个分类，113 个至少一个名单非零。
+- C 完成：分类报告 imslp_nationality_full.md 里没有"和 MB 国籍一致"的部分，脚本也没有 IMSLP 分类到 MB 国家的对照表或规则；只有 imslp_nationality_probe.md D 节一张 MB 国籍前 12 乘 IMSLP 国籍分类前 12 的交叉表，并写明"没有对到国家，也没有判断对错"。D 跳过。
+- E 完成：README.md 原来存在（中文，93 行，SHA-256 前 8 位 33e8363f，写到 2026-11-18），先复制到 archive/readme_pre_2026-11-24/README.md（cmp 一致），再改写成英文。只用 CLAUDE.md、索引和盘点报告里的事实；没有密码（没有"password 字样加密码值"的行），没有破折号。没有提交。
+
+## 2026-11-24：合并国籍分布（MB 为主，MB 没有时用 IMSLP 国籍分类）（用途 A；不联网，只读存盘结果和本地 MB 库，不提交）
+
+- A 完成：validation/imslp_category_map.csv（130 行，由 scratchpad 里的一次性脚本按用户的五条规则写出）：规则 1 共 104 行、规则 2 共 9 行、规则 3 共 9 行、规则 4 共 2 行（Unaffiliated people、Other nationality people，留空）、规则 5 共 6 行（Friulian、Gascon、Hong Konger、Korean、Roman、Slovincian，保留原标签）。规则 1 到 3 的目标名逐个断言是 MB area 里 type 为 Country 的名字或 nationality_approx 里保留的 Subdivision。拿不准的写在 note 里（Dominican、Macedonian、Galician 等）。
+- B 完成：bias_nationality_merged.py 生成 out/bias_chapter/nationality_merged_persons.csv 和 out/bias_chapter/nationality_merged.md。七个名单的三组人数和预期相同（脚本断言）；只用 MB 的分布：IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表、MAESTRO 和 nationality_comparison_r3.md 2.1 节逐行相同（人数和百分比），PBSCR 和 new_corpora_step2.md E.2a 全集一栏的人数逐行相同；每个名单分摊后的合计等于有国籍的人数。合并后有国籍：IMSLP 钢琴曲表 8,329（79.44%）、GiantMIDI 候选表 21,717（79.30%）、GiantMIDI 作者作曲家表 2,508（90.12%）、PBSCR 3,131（84.03%），MAESTRO、SMD、MAPS 全部。只有规则 4 分类的人算没有国籍（8、18、1、0 人）。不一致最多的是 MB United Kingdom 对 IMSLP English people（标签逐字比较，England 是单独保留的 Subdivision）。
+- C 完成：CLAUDE.md 第 0 节末尾加'MB 国籍为主、IMSLP 国籍分类补充的合并国籍分布（2026-11-24）'一小节；第 59、68、78、86 行和'用户 2026-11-23 的两个决定'那一行原文不动，行末加'2026-11-24 被取代'的注。改前备份 archive/merged_pre_2026-11-24/CLAUDE.md（324f0ef5），改后 5f8c5276。
+- D 完成：README.md 四处改动（conference report 改成 conference presentation，含小节标题 Files used for the presentation 和 authority 一行的 report；validation/ 一行；manual_checked_vs_mb_review_r3.csv 一行；'不合并'的说法改写，Files used for the presentation 表加三行）。改前备份 archive/merged_pre_2026-11-24/README.md（e892c5fe），改后 510415f1。
+- E 完成：冻结的 14 个文件指纹和第 0 节相同；git status 只有允许的文件（CLAUDE.md、README.md、reorg_progress.md 改动，新文件 archive/merged_pre_2026-11-24/、bias_nationality_merged.py、out/bias_chapter/nationality_merged.md、nationality_merged_persons.csv、validation/imslp_category_map.csv），另有上一轮没提交的 archive/readme_pre_2026-11-24/、out/bias_chapter/imslp_category_counts.csv。没有提交。
+- 2026-11-25 收尾轮：合并报告、合并脚本、逐人表、CLAUDE.md 复制到 archive/merged_grouping_pre_2026-11-24/，cmp 一致（ceaaf030、121ed8e8、3b50fc19、5f8c5276）。
+- A（只查，不改）：GiantMIDI 候选表（2026 年复现）MB 有国籍、IMSLP 原标签非空的 7,273 人里，Parker, Danny（mb_gid 7e1a3988，MB United States）只有 Unaffiliated people（规则 4），对照后没有标签，所以第 4 部分的'两边都有'是 7,272。其他三个主要名单两种算法相同（2,793、1,537、1,606）。
+- B 完成：合并脚本加'图用的分组'一节（九个地区并进今天的国家，四个主要名单各前 15 行，按分组后的标签重算不一致）。重跑后 diff：旧报告只有第 5 行（脚本指纹和运行时间）变了，其余是新加的这一节（第 430-575 行）；逐人表和备份 cmp 一致。按分组后的标签不一致：IMSLP 钢琴曲表 95、GiantMIDI 候选表 246、GiantMIDI 作者作曲家表 34、PBSCR 36（原标签 287、888、154、160）。
+- C 完成：CLAUDE.md 合并分布那一小节加'图用的分组'一行（规则、重算的不一致人数、新指纹 67eb357e、91aee19f，逐人表 3b50fc19 不变）。CLAUDE.md 5f8c5276 → 26d5373e。
+- D 完成：14 个冻结文件指纹和第 0 节相同；git status 只有这两轮允许的文件（CLAUDE.md、README.md、reorg_progress.md 改动；新文件 bias_nationality_merged.py、validation/imslp_category_map.csv、out/bias_chapter/imslp_category_counts.csv、nationality_merged.md、nationality_merged_persons.csv，备份 archive/readme_pre_2026-11-24/、archive/merged_pre_2026-11-24/、archive/merged_grouping_pre_2026-11-24/）。
+- E：本地提交以上全部文件，提交信息'用途 A：MB 国籍为主、IMSLP 国籍分类补充的合并国籍分布；README 更新'，不推送（提交号见 git log）。

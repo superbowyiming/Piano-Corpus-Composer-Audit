@@ -56,7 +56,7 @@
 
 ### IMSLP 国籍分类试探（2026-11-21）
 
-- **用途 A。** 只读、只数、只抽查；没有改冻结数据和任何现有文件；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并。
+- **用途 A。** 只读、只数、只抽查；没有改冻结数据和任何现有文件；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并。（2026-11-24 被取代："不和 MB 国籍合并"这一条被取代，见本节'MB 国籍为主、IMSLP 国籍分类补充的合并国籍分布（2026-11-24）'；可以用进会议报告、须标明来源的部分不变。）
 - **文件和指纹：** bias_imslp_nationality_probe.py bc4f8c6d、out/bias_chapter/imslp_nationality_probe.md 6063aada、out/bias_chapter/imslp_nationality_probe_sample.md 259485c9、out/bias_chapter/imslp_nationality_probe/responses.json a3f498a6（全部原始响应）、meta.json 58a84449。usable 和 MB 国籍导入 bias_nationality_comparison_r3.frame_from，Wikidata 公民身份导入 bias_wikidata_recount.py 的结果。
 - **不再联网：** 存盘结果完整（meta.json 的 complete 为 true）就直接读；有没跑完的存盘结果就停。不要删这些存盘结果。
 - **取到的：** Category:People by nationality 下 130 个国籍分类（不含未分类）；Category:People unclassified by nationality 11,250 个。categoryinfo 核对：130 个国籍分类全部一致；未分类 categoryinfo 写 11,252，取到 11,250，差 2，原因没查清。嵌套：Korean people 里有 North Korean people、South Korean people，没有往下展开。
@@ -65,7 +65,7 @@
 
 ### IMSLP 试探第二步：时期分类、完整分布、准确度抽样（2026-11-22）
 
-- **用途 A。** 只读、只数；没有改冻结数据和任何现有文件；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并（决定的清单里是 out/bias_chapter/imslp_nationality_full.md；同一小节的准确度抽样证据 out/bias_chapter/nationality_accuracy_sample.md：用户 2026-11-23 决定可以用进会议报告，用一句话说明三个国籍来源在抽样里都标得准，须写明判断人是聊天里的 Claude，用户同意使用，没有逐条确认）。名字按用户 2026-11-22 的规则：四个"名单"（IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表、MAESTRO）；三个"国籍来源"（MB 国籍（nationality_approx）、Wikidata 公民身份（P27）、IMSLP 国籍分类）加 IMSLP 时期分类；不同来源的标签不合并、不改名、不互相翻译；每份新报告开头有"数据来源说明"。
+- **用途 A。** 只读、只数；没有改冻结数据和任何现有文件；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并（决定的清单里是 out/bias_chapter/imslp_nationality_full.md；同一小节的准确度抽样证据 out/bias_chapter/nationality_accuracy_sample.md：用户 2026-11-23 决定可以用进会议报告，用一句话说明三个国籍来源在抽样里都标得准，须写明判断人是聊天里的 Claude，用户同意使用，没有逐条确认）。名字按用户 2026-11-22 的规则：四个"名单"（IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表、MAESTRO）；三个"国籍来源"（MB 国籍（nationality_approx）、Wikidata 公民身份（P27）、IMSLP 国籍分类）加 IMSLP 时期分类；不同来源的标签不合并、不改名、不互相翻译；每份新报告开头有"数据来源说明"。（2026-11-24 被取代："不和 MB 国籍合并"这一条被取代，见本节'MB 国籍为主、IMSLP 国籍分类补充的合并国籍分布（2026-11-24）'；可以用进会议报告、须标明来源的部分不变。）
 - **文件和指纹：** bias_imslp_nationality_full.py d7a106e1、out/bias_chapter/imslp_nationality_full.md fb65ef95、out/bias_chapter/nationality_accuracy_sample.md 0c46cc6b、out/bias_chapter/imslp_period_probe/responses.json 73c5f137（时期分类和 60 个作曲家页的原始响应）、meta.json 0ae1001b、wikidata_sample_labels.json 17734641、wikidata_sample_labels_meta.json 508ec0d9。存盘在就不再联网；存盘的作曲家页和抽样对不上、或有没跑完的存盘，就停。
 - **时期分类：** Category:People by time period 正好 8 个子分类，人数和 categoryinfo 全部一致：Ancient 50、Medieval 247、Renaissance 2,087、Baroque 3,195、Classical 3,606、Romantic 21,251、Early 20th century 13,587、Modern 9,171（不同的人 52,958）。
 - **接上 IMSLP 分类：** GiantMIDI 作者作曲家表（分母 2,783）用 r3 对照表的 source_split_key 逐字对 IMSLP key 对上 2,676；剩下配上 MB 的 38 个经 MB 作曲家的 IMSLP 链接（link_type IMSLP，artist→url，只认正好一个分类页）对上 33；还剩 74 个没对上。MAESTRO 44 位全部经 MB 作曲家的 IMSLP 链接对上。
@@ -75,7 +75,7 @@
 
 ### 准确度判断表和 GiantMIDI 作者候选表（2022）的 IMSLP 国籍分类分布（2026-11-22）
 
-- **用途 A。** 只读、不联网；没有改冻结数据；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并（决定的清单里是 out/bias_chapter/imslp_nationality_2022.md；同一小节的判断表 validation/nationality_accuracy_judgments.csv：用户 2026-11-23 决定可以用进会议报告，用一句话说明三个国籍来源在抽样里都标得准，须写明判断人是聊天里的 Claude，用户同意使用，没有逐条确认）。
+- **用途 A。** 只读、不联网；没有改冻结数据；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并（决定的清单里是 out/bias_chapter/imslp_nationality_2022.md；同一小节的判断表 validation/nationality_accuracy_judgments.csv：用户 2026-11-23 决定可以用进会议报告，用一句话说明三个国籍来源在抽样里都标得准，须写明判断人是聊天里的 Claude，用户同意使用，没有逐条确认）。（2026-11-24 被取代："不和 MB 国籍合并"这一条被取代，见本节'MB 国籍为主、IMSLP 国籍分类补充的合并国籍分布（2026-11-24）'；可以用进会议报告、须标明来源的部分不变。）
 - **判断表 validation/nationality_accuracy_judgments.csv**（SHA-256 前 8 位 9629124e；UTF-8 无 BOM、LF；8 列：样本号、样本、key、MB国籍判断、Wikidata公民身份判断、IMSLP国籍分类判断、IMSLP证据强弱、说明；60 行）：out/bias_chapter/nationality_accuracy_sample.md 那 60 个样本的判断。**判断人是聊天里的 Claude，用户没有逐条确认。** 判断口径："符合"指向主要创作时期所在的国家或作曲家所属的民族文化区（用今天的国名指同一民族文化区也算）；"标准不同"是记了生平里真实的另一面（例如出生地），而主要在别处创作；"错"是人或国家不对；"判断不了"；"无"是这个来源没有标签。统计：样本 1（三个国籍来源都有）MB 国籍 符合 30；Wikidata 公民身份 符合 27、标准不同 2、判断不了 1；IMSLP 国籍分类 符合 30（证据强 30）。样本 2（只有 IMSLP 国籍分类）IMSLP 国籍分类 符合 27、判断不了 2、标准不同 1（证据强 21、弱 7、空 2）；MB、Wikidata 都是 无。
 - **文件和指纹：** bias_imslp_nationality_2022.py b5d27e56、out/bias_chapter/imslp_nationality_2022.md deb35b66。GiantMIDI 作者候选表（2022）的作曲家 key 用项目里的 out/stage1_composer/composer_map_giantmidi_authors2022.csv（没有再读外部文件夹）。GiantMIDI 作者作曲家表和 MAESTRO 的对上办法同上一轮，脚本重算后和上一轮的计数相同（自检）。
 - **主要结果：** GiantMIDI 作者候选表（2022）去掉 35 个非人名后 18,032 位，有至少一个 IMSLP 国籍分类的 14,836（82.28%）；按 (b) 前五 German people 2,715.58、French people 2,258.33、Italian people 1,987.00、American people 1,625.17、English people 1,240.67，Brazilian people 185.83（1.25%，(a) 190 人）。Brazilian people 按 (b) 占有分类者：IMSLP 钢琴曲表 10.51%、GiantMIDI 候选表（2026 年复现）5.01%、GiantMIDI 作者候选表（2022）1.25%、GiantMIDI 作者作曲家表 1.31%、MAESTRO 0。重叠（逐字对 key）：GiantMIDI 候选表（2026 年复现）带 Brazilian people 的 1,095 人里，188 人也在作者候选表（2022）里，907 人不在，不在的里 854 人带 1945 年以前的 IMSLP 时期分类；作者候选表（2022）带 Brazilian people 的 190 人里 33 人在 GiantMIDI 作者作曲家表里；IMSLP 钢琴曲表带 Brazilian people 的 882 人里 88 人在作者候选表（2022）里。
@@ -83,7 +83,7 @@
 
 ### IMSLP 作曲家页的创建时间（2026-11-22）
 
-- **用途 A。** 试探，只读、只数；没有改冻结数据和任何现有文件；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并。目的：核实"带 Brazilian people 的作曲家多是 IMSLP 后来才收进的"这个推测。
+- **用途 A。** 试探，只读、只数；没有改冻结数据和任何现有文件；用户 2026-11-23 决定：可以用进会议报告，须标明是 IMSLP 国籍分类或 IMSLP 时期分类，不和 MB 国籍合并。目的：核实"带 Brazilian people 的作曲家多是 IMSLP 后来才收进的"这个推测。（2026-11-24 被取代："不和 MB 国籍合并"这一条被取代，见本节'MB 国籍为主、IMSLP 国籍分类补充的合并国籍分布（2026-11-24）'；可以用进会议报告、须标明来源的部分不变。）
 - **文件和指纹：** bias_imslp_page_dates.py 9f9fc13e、out/bias_chapter/imslp_page_dates.md 6d809fc4、out/bias_chapter/imslp_page_dates/responses.json 39064d04、meta.json 4c9f9c4c。存盘在就不再联网；存盘的页面和抽样对不上就停。
 - **组：** GiantMIDI 候选表（2026 年复现）里带 Brazilian people 的，不在 GiantMIDI 作者候选表（2022）里的 907 人（新增组），在里面的 188 人（对照组），逐字对 key。random.Random(20261125) 各抽 40。阈值日 2021-11-02（GiantMIDI 作者作曲家表最早出现在作者仓库的日期，提交 f00c0723）。
 - **主要结果：** 不联网部分：复现表 27,386 位里 10,893 位（39.78%）不在作者候选表（2022）里；复现表人数最多的 15 个 IMSLP 国籍分类里，不在 2022 表里的比例 Brazilian people 最高（907/1,095，82.83%），其次 British people 51.14%、American people 50.37%，German people 25.91%、Italian people 19.75%。创建时间：阈值日以前创建的新增组 36/40、对照组 40/40；新增组最早 2020-04-11、最晚 2023-02-24（2020 年 29 人、2021 年 7、2022 年 3、2023 年 1）；对照组 2009-03-28 到 2020-01-26。两组的范围不重叠，但按阈值日分，新增组大多在阈值日以前创建，所以光凭阈值日不能证实这个推测；作者抓取的实际日期没有查证。
@@ -117,7 +117,7 @@
 - **文件和指纹：** bias_new_corpora.py 8f151532、out/bias_chapter/new_corpora.md 5465ee2b；out/bias_chapter/new_corpora/ 下 smd_composers.csv 26db15fb、maps_prefixes.csv d14619e3、pbscr_composers.csv f0512145。IMSLP 国籍分类、时期分类读前几轮存盘的成员名单；SMD、MAPS 的 IMSLP 分类经 MB 作曲家的 IMSLP 链接（查本地 MB 库，只读）。
 - **核对状态（2026-11-24 更新）：** SMD 11 位、MAPS 18 位的 MB 作曲家由聊天里的 Claude 核对过（见下一段'聊天里的 Claude 的核对'）；bk、br（8 个 piece_code、21 行录音）没算进国籍和年代表，用户决定不核实（见下一段末尾）。
 - **主要结果：** 分母 SMD 11 人、MAPS 18 人（不含待核对前缀）、PBSCR 3,726 人（去掉 3 个非人名）。SMD、MAPS 全部有 MB 国籍、MB 出生年和 IMSLP 国籍分类。PBSCR：key 在 IMSLP 钢琴曲表 2,975（79.78%），在 GiantMIDI 候选表（2026 年复现）3,563（95.55%），两边都没对上 138（3.70%）；MB 配上 1,708（45.84%），MB 国籍 1,623（43.56%），MB 出生年 1,656（44.44%），IMSLP 国籍分类 3,114（83.57%），IMSLP 时期分类 3,648（97.91%）。
-- **用户 2026-11-23 的两个决定：** (1) nationality_accuracy_sample.md 和 validation/nationality_accuracy_judgments.csv 可以用进会议报告（见上面两处括号）。(2) 覆盖率总表里"三个国籍来源至少一个有"那一行不算和 MB 国籍合并：它只数至少有一个来源带标签的人，各来源的标签没有合并；只能作覆盖率报，不能用来做国籍分布。
+- **用户 2026-11-23 的两个决定：** (1) nationality_accuracy_sample.md 和 validation/nationality_accuracy_judgments.csv 可以用进会议报告（见上面两处括号）。(2) 覆盖率总表里"三个国籍来源至少一个有"那一行不算和 MB 国籍合并：它只数至少有一个来源带标签的人，各来源的标签没有合并；只能作覆盖率报，不能用来做国籍分布。（2026-11-24 被取代：第 (2) 条被取代，见本节'MB 国籍为主、IMSLP 国籍分类补充的合并国籍分布（2026-11-24）'；第 (1) 条不变。）
 - 原文见 docs/history.md 的'三个新语料库：SMD、MAPS（MUS 子集）、PBSCR（2026-11-23）'。
 
 ### 新语料库第二步：MAPS 前缀核实、PBSCR 100 位作曲家名单（2026-11-24）
@@ -132,6 +132,16 @@
 - **主要结果：** MAPS 去重后（不含 bk、br）18 人、150 首、249 行录音；全部 MAPS 去重后 158 首（去重前 160）。PBSCR 100 位全部原样对上元数据 key；9 位的名字到 key 是建议、待核对，其中 Haydn 不在 100 位里。三层（全集 3,726、100 位、9 位）的 MB 国籍 Germany 9.02%、33.00%、33.33%；没配 MB 54.16%、6.00%、0。IMSLP 国籍分类入选率全部 2.68%，Belgian、Canadian、Scottish、Australian、Brazilian、Soviet 等为 0。全集里至少带一个拉美分类的 57 人（占有分类者 1.83%，Brazilian people 14 人），100 位里 1 人（Cuban）。全集里作品多、不在 IMSLP 钢琴曲表里的前 10 位多是管风琴作品（Pachelbel、Buxtehude 在 100 位里）。
 - 原文见 docs/history.md 的'新语料库第二步：MAPS 前缀核实、PBSCR 100 位作曲家名单（2026-11-24）'。
 - **MAPS 的 bk、br（用户 2026-11-24 决定，2026-11-24 新加）：** 不核实。raw/maps_mus_pieces.csv 里 bk 开头 5 首（15 行录音）、br 开头 3 首（6 行），共 8 首、270 行录音里的 21 行；报告里写"8 首来源不明，未计入"。
+
+### MB 国籍为主、IMSLP 国籍分类补充的合并国籍分布（2026-11-24）
+
+- **用途 A。** 只读、不联网（读存盘结果和本地 MB 库）；没有改冻结数据和任何现有数据文件。
+- **用户 2026-11-24 的决定（取代 2026-11-23 "IMSLP 国籍分类不和 MB 国籍合并、'至少一个来源有'只作覆盖率"的决定）：** 有 MB 国籍（nationality_approx）的用 MB；MB 没有的用对照后的 IMSLP 国籍分类；两边都有而不一致的一律用 MB，不逐个判断。每人保留 MB 原值、IMSLP 原标签和来源列（MB / IMSLP）。一人有几个 IMSLP 国籍分类的，对照后去重，按 1/n 分摊。Wikidata 公民身份仍然只作稳健性检验。
+- **对照表 validation/imslp_category_map.csv**（SHA-256 前 8 位 a3459690；utf-8-sig；4 列 imslp_category、merged_label、rule、note；130 行，聊天里的 Claude 按用户的五条规则写，用户没有逐条确认）：规则 1（直接对到 MB 的 Country 名）104、规则 2（England、Scotland、Wales、Flanders、Wallonie、Galicia、País Vasco 七个保留的 Subdivision，British 对 United Kingdom，Irish 对 Ireland）9、规则 3（Neapolitan、Prussian、Bohemian、Catalan、Corsican、Sorbian、Hawaiian、Transnistrian、Soviet 对到 MB 国家名）9、规则 4（Unaffiliated people、Other nationality people，算没有国籍）2、规则 5（Friulian、Gascon、Hong Konger、Korean、Roman、Slovincian，对不上，原标签单列）6。拿不准的写在 note 里（Dominican、Macedonian、Galician 等）。
+- **文件和指纹：** bias_nationality_merged.py ceaaf030、out/bias_chapter/nationality_merged.md 121ed8e8、out/bias_chapter/nationality_merged_persons.csv 3b50fc19（每个名单每人一行，44,453 行，列：名单、key、mb_gid、MB 国籍原值、IMSLP 原标签、合并后的标签、来源、每个标签的权重）。七个名单（IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表、MAESTRO、SMD、MAPS（MUS 子集，不含 bk、br）、PBSCR 元数据全集），IMSLP 国籍分类的接法同前几轮。
+- **自检：** 三组人数（MB 有、MB 没有而 IMSLP 有、都没有）和前几轮相同；只用 MB 的分布：前四个名单和 out/bias_chapter/nationality_comparison_r3.md 第 2.1 节逐行相同（人数和百分比），PBSCR 和 out/bias_chapter/new_corpora_step2.md E.2a 全集一栏的人数逐行相同；分摊后合计等于有国籍的人数；冻结的 14 个文件前后指纹不变。不一致按标签逐字比较（MB 的 United Kingdom 和对照后的 England 算不一致）。
+- **主要结果：** 合并后有国籍：IMSLP 钢琴曲表 8,329/10,485（79.44%），GiantMIDI 候选表（2026 年复现）21,717/27,386（79.30%），GiantMIDI 作者作曲家表 2,508/2,783（90.12%），PBSCR 元数据全集 3,131/3,726（84.03%），MAESTRO 44、SMD 11、MAPS 18 全部。来自 IMSLP 的：5,507、14,281、952、1,508（只有规则 4 分类、算没有国籍的另有 8、18、1、0）。两边都有而不一致：287、888、154、160（MAESTRO 3），最多的是 MB United Kingdom 对 IMSLP English people（159、507、96、102）。IMSLP 钢琴曲表合并后 Brazil 872（占有国籍 10.47%，只用 MB 是 41 人、1.45%）。
+- **图用的分组（用户 2026-11-25）：** 合并报告末尾加'图用的分组'一节，只用于图和讲稿：九个地区并进今天的国家（England、Scotland、Wales、Northern Ireland → United Kingdom；Flanders、Wallonie → Belgium；Québec → Canada；País Vasco、Galicia → Spain），其余标签不变；四个主要名单各列前 15 行，按分组后的标签重算不一致：IMSLP 钢琴曲表 95、GiantMIDI 候选表（2026 年复现）246、GiantMIDI 作者作曲家表 34、PBSCR 36。报告其余各节的表格照原样，九个地区按用户 2026-11-17 的决定单列。新指纹：bias_nationality_merged.py 67eb357e、out/bias_chapter/nationality_merged.md 91aee19f，逐人表不变（3b50fc19）；改前的版本在 archive/merged_grouping_pre_2026-11-24/。
 
 ---
 

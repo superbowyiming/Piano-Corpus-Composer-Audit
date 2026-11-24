@@ -1,93 +1,155 @@
-# 项目目录说明
+# Piano repertoire corpus metadata aligned to MusicBrainz
 
-博士论文钢琴曲目语料库：把 IMSLP、MAESTRO、GiantMIDI 三个来源表对齐到本地 MusicBrainz 数据库。规则、进度和数字都在 CLAUDE.md（写给 Claude 的交接文件）。这份说明 2026-11-14 整理文件夹后写成，2026-11-15、2026-11-16、2026-11-17 更新。
+This repository supports a PhD project on piano repertoire corpora. Source tables (IMSLP, GiantMIDI, MAESTRO and others) are aligned to a local copy of the MusicBrainz (MB) database, which is used as the reference for composers and works. The work serves two purposes:
 
-**现状（2026-11-16）**：MAESTRO 的作品层已经收尾，不再加规则，核对队列已清零；IMSLP 和 GiantMIDI 的作品层还没有开始。会议用的作曲家总表（阶段 3 的作曲家部分）已经生成，在 out/stage3_composer/。
+- **Purpose A, corpus selection-bias analysis.** Composer level: which composers each source contains, their approximate nationality and birth years, coverage, and why some composers could not be matched. This is for a conference presentation and for the corpus chapter of the PhD thesis.
+- **Purpose B, piece selection (later).** Work level: which piece each row is, whether it is an arrangement, and its composition year, keeping each source's own title whether or not MB matched it. MAESTRO is done; an IMSLP plan exists and will be carried out after the conference; GiantMIDI has not started.
 
-## 按用途找文件（2026-11-17）
+The aim is an auditable alignment rather than a cleaned dataset: every value can be traced to MB or to the source table, uncertain matches are left empty, and source values (for example GiantMIDI's own nationality and birth/death years) are kept for comparison.
 
-这个项目有两个用途（规则见 CLAUDE.md 第 1 节"两个用途"）。out/stage1_composer/、out/stage2_work/、out/stage3_composer/ 是流水线的步骤，两个用途共用；专为某个用途做的分析放 out/bias_chapter/（用途 A）或 out/piece_selection/（用途 B，开始时再建）。每个新报告的开头都写明服务于哪个用途。
+## Current status
 
-### 用途 A：语料库偏差分析（会议论文，也是博士论文的语料库章节；有截稿日，现在优先）
+- The Purpose A data were frozen on 2026-11-21. A copy of the 14 frozen files is in `archive/frozen_2026-11-21/`.
+- The composer master table has 8,288 MusicBrainz composers.
+- On 2026-11-24 the project was tidied: an inventory report (`out/cleanup_inventory_2026-11-24.md`), historical sections of CLAUDE.md moved to `docs/history.md`, and the database port restricted to the local machine.
+- Next step: the conference presentation.
 
-需要作曲家层：每个来源有哪些作曲家，国籍近似、生卒年，覆盖率，没配上的原因。
+Coverage of the four main lists (from `out/bias_chapter/presentation_index.md`; the denominator is composer keys, non-person names removed):
 
-现在做到：作曲家层对齐（阶段 1）完成；作曲家总表（阶段 3）完成，2026-11-17 做过 r1 修订；没配上作曲家的只读检查 2026-11-17 完成，里面的候选都没有采用。作曲家层复核队列还没填（随时可做）。
+| | IMSLP solo piano list | GiantMIDI candidate list (2026 re-run) | GiantMIDI-Piano composer list | MAESTRO |
+|---|---|---|---|---|
+| Denominator | 10,485 | 27,386 | 2,783 | 44 |
+| Matched to MB (usable) | 3,066 (29.24%) | 8,112 (29.62%) | 1,625 | 44 (100.00%) |
+| MusicBrainz nationality | 2,830 (26.99%) | 7,454 (27.22%) | 1,557 (55.95%) | 44 (100.00%) |
+| MB birth year | 2,900 | 7,330 | 1,589 | 44 |
+| IMSLP nationality categories | 8,300 (79.16%) | 21,554 (78.70%) | 2,489 (89.44%) | 44 (100.00%) |
 
-| 文件 | 是什么 | 现在的状态 |
-|---|---|---|
-| out/stage3_composer/composer_master_report.md | 作曲家总表的报告：覆盖率（两个分母，稿子用"来源全部行"那个）、国籍分布、清单、已知问题、稿子的局限说明草稿 | 现行（r1） |
-| out/stage3_composer/composer_master.csv | 一位 MB 作曲家一行，7,930 行；国籍看 nationality_approx 和 nationality_note | 现行（r1） |
-| out/stage3_composer/composer_not_in_master.csv | 没进总表的作曲家 key，每个一行，带原因 | 现行 |
-| out/bias_chapter/unmatched_check.md | 没配上的作曲家：MB 里有没有拼写相近的人、artist_without_works 的人、配上和没配上的国籍对比 | 2026-11-17 新建；只读检查，没有改任何匹配 |
-| out/bias_chapter/data_provenance.md | 原始表的来历：每个文件是什么、谁生成的；GiantMIDI 作者候选表（2022）和你的复现表（2026）的比较；国籍、生卒年错误和每人 200 行上限的原因；两个生成脚本读代码的结果 | 2026-11-18 新建；只读检查 |
-| out/bias_chapter/giantmidi_corpus.md | GiantMIDI-Piano 曲目清单的重建：按作者代码的规则得到 10,855 首、2,786 位；每层筛掉多少；和作者候选表、人工核对表的关系 | 2026-11-18 新建；只读检查 |
-| out/stage3_composer_authors2022/composer_master_report.md | 新的作曲家总表的报告（IMSLP、MAESTRO、GiantMIDI 作者候选表、GiantMIDI-Piano 曲目清单）：自检、分母、覆盖率、国籍分布、British 错误、人工核对表和 MB 的一致率。参考：作者候选表和重建曲目清单的结果，不作为论文数字的来源 | 2026-11-18 新建，现行 |
-| out/bias_chapter/nationality_comparison.md | 论文用的国籍对比表：IMSLP、MAESTRO、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者人工核对的作曲家表四列，按作曲家数；另有只算有国籍的作曲家的表（2.1 节，要和主表一起看）、按行数的副表、重叠、人工核对表与 MB 不一致的分类（第 6 节，分类还没有逐条确认）和完整名单（附录 A） | 2026-11-18 下午新建，晚上加分类，现行 |
-| out/stage1_composer/composer_map_imslp.csv、composer_map_maestro.csv、composer_map_giantmidi.csv | 每个来源每个作曲家 key 一行：配到 MB 的谁、方法、置信度、能不能用、没配上的原因 | 阶段 1d 第二次修订后，现行 |
-| out/stage1_composer/stage1d_summary.md | 阶段 1 的摘要：覆盖率、方法、复核队列的数字 | 现行 |
-| out/stage1_composer/composer_review_queue.csv | 作曲家层等你决定的 key；决定写进 overrides/composer_overrides.csv | 等你填 |
-| out/stage3_composer/stage3_composer_plan.md | 作曲家总表的计划和你的决定 | 已执行 |
+The row "at least one of the three nationality sources" (IMSLP solo piano list 8,372, 79.85%; GiantMIDI candidate list (2026 re-run) 21,907, 79.99%) counts people with at least one label and is a coverage figure. Since 2026-11-24 there is also a merged nationality distribution (`out/bias_chapter/nationality_merged.md`): MusicBrainz nationality where it exists, otherwise the IMSLP nationality categories mapped to MusicBrainz country names; where both exist and disagree, MusicBrainz is used. With this rule 8,329 (79.44%) of the IMSLP solo piano list and 21,717 (79.30%) of the GiantMIDI candidate list (2026 re-run) have a nationality.
 
-原始文件的来历（2026-11-18，详见 CLAUDE.md 第 5 节和 out/bias_chapter/data_provenance.md）：raw/full_music_pieces.tsv 是你 2026-09-15 用改过的 GiantMIDI dataset.py 重跑出来的候选表，叫"GiantMIDI 候选表（2026 年复现）"，不是 GiantMIDI 作者 2022 年在仓库里发布的那份，也不是 GiantMIDI-Piano 语料库；raw/imslp_piano_solo.csv 是你用 imslp_crawler.py 从 IMSLP 的 Category:For_piano 抓的，imslp_piano_solo_with_year.csv 是它 Year 非空的子集。
+## Folders
 
-### 用途 B：选曲（博士论文后面的研究）
-
-需要作品层：每一行是哪首曲子、是不是改编、创作年份，而且每一行都保留来源自己的曲名，不管 MB 配没配上。
-
-现在做到：MAESTRO 完成并验收（第七次运行，不再加规则）；IMSLP 有计划，会议后执行；GiantMIDI 还没开始。注意：MAESTRO 的输出里还没有"创作年份"这一列，摘要 1.3 节只统计了有多少作品在 MB 里有年份。
-
-| 文件 | 是什么 | 现在的状态 |
-|---|---|---|
-| out/stage2_work/maestro_aligned.csv | MAESTRO 全部 1,276 行：原来的列（包括 canonical_title）加上配到的 MB 作品、is_arrangement、粒度等 | 第七次运行，现行 |
-| out/stage2_work/work_map_maestro.csv | MAESTRO 每个（作曲家, 标题）组合一行，856 个 | 第七次运行，现行 |
-| out/stage2_work/stage2_maestro_summary.md | 每次运行的摘要（标题里写的"第五轮""第六次"是旧文字，实际是第七次运行） | 第七次运行 |
-| out/stage2_work/acceptance_report_maestro.md | 按你的验收判断算的准确率（第四次运行，97/100） | 已验收 |
-| validation/maestro_work_acceptance_run4.csv | 你亲手填的 100 个验收判断 | 只读 |
-| overrides/work_overrides.csv | 你对作品层的决定 | 189 条，现行 |
-| out/stage2_work/stage2_imslp_plan.md | IMSLP 作品层的计划、试跑数字和 8 个等你拍板的问题 | 会议后执行 |
-| out/stage2_work/stage2_plan.md | 阶段 2 最初的计划（MAESTRO 时写的） | 历史记录 |
-| （GiantMIDI 的作品层） | | 还没开始 |
-| out/piece_selection/ | 用途 B 的专门分析 | 还没建 |
-
-## 每个文件夹是什么
-
-| 文件夹 | 说明 |
+| Folder | Contents |
 |---|---|
-| raw/ | 三个来源的原始数据，只读，永远不改。 |
-| overrides/ | 你的人工决定：composer_overrides.csv 是作曲家层，work_overrides.csv 是作品层。脚本只读它们。 |
-| validation/ | 你亲手填的验收判断（2026-11-15 新建）。脚本只读，永远不覆盖。现在有第四次运行的验收样本 maestro_work_acceptance_run4.csv，以及人工核对表和 MB 国籍不一致的 129 位的分类表 manual_checked_vs_mb_review.csv（聊天里的 Claude 起草，你还没逐条确认；Charles Collin 一行是你查证过的）。 |
-| out/stage1_composer/ | 阶段 1（作曲家层）的结果和摘要。 |
-| out/stage2_work/ | 阶段 2（作品层，目前只有 MAESTRO）的结果、摘要、计划、查询记录和验收报告。 |
-| out/stage3_composer/ | 阶段 3 的作曲家总表：计划、总表、报告、没进总表的作曲家清单。 |
-| archive/ | 历史备份，不要修改。每次改脚本或重跑之前的备份都在这里，按阶段和轮次分文件夹。2026-11-14 之前这个文件夹叫 V1/。 |
-| archive/legacy/ | 更早的旧产物和已经淘汰的旧脚本，来历不明或已被取代，不要使用。 |
-| archive/pre_reorg_2026-11-14/ | 2026-11-14 整理文件夹之前的完整快照，以及整理报告 reorg_report.md。 |
-| musicbrainz-docker/ | 本地 MusicBrainz 数据库的 Docker 配置。脚本要连数据库时，先打开 Docker Desktop。 |
-| \_\_pycache\_\_/ | Python 自动生成的缓存，不用管。 |
+| `raw/` | Original source files. Read-only: never overwritten, renamed or deleted. `raw/pbscr/` holds the PBSCR 100-composer list downloaded from the authors' repository. |
+| `out/stage1_composer/` | Stage 1, composer-level alignment: one map per source (`composer_map_*.csv`), the r2 and r3 revisions, review queue and logs. |
+| `out/stage2_work/` | Stage 2, work-level alignment (MAESTRO only), plans (including the IMSLP plan) and the acceptance report. |
+| `out/stage3_composer/` | The old composer master table (7,930 composers). Superseded by `out/stage3_composer_r3/` but still read by several scripts, so it stays. |
+| `out/stage3_composer_r3/` | The frozen composer master table, its report and the list of keys not in the table. |
+| `out/stage3_composer_authors2022/` | A master table built on the GiantMIDI authors' candidate list (2022). Reference only, not used for thesis numbers. |
+| `out/bias_chapter/` | Purpose A analyses: nationality and era comparisons, IMSLP and Wikidata probes, review lists, new corpora, and the index `presentation_index.md`. Stored network responses live in its subfolders. |
+| `out/piece_selection/` | Not created yet; reserved for Purpose B analyses. |
+| `validation/` | Judgement and review tables. Most judgements were made by Claude in chat; which ones the user confirmed is recorded per file in CLAUDE.md. Scripts only read them. |
+| `overrides/` | Manual decisions read by the scripts: `composer_overrides.csv` (composer level) and `work_overrides.csv` (work level). |
+| `archive/` | Backups made before each change, by stage and round, plus the frozen snapshots. Do not modify. Called `V1/` before 2026-11-14. |
+| `docs/` | `history.md`: historical sections moved out of CLAUDE.md on 2026-11-24, unchanged. |
+| Root `*.py` | `stage1_*`, `stage2_*`, `stage3_*` are the pipeline scripts; `bias_*` are Purpose A analyses. Each script's output location is the `OUT_DIR` or `OUT_FILE` constant at its top. |
+| `musicbrainz-docker/` | Docker configuration for the local MusicBrainz database (git-ignored). |
 
-根目录的文件：
+## Files used for the presentation
 
-- stage1_ 开头的 .py 是阶段 1 的脚本，stage2_ 开头的是阶段 2 的脚本（stage2_acceptance_report.py 只读你的验收判断，算准确率），stage3_composer_master.py 生成作曲家总表。
-- CLAUDE.md 是给 Claude 的交接文件。
-- reorg_progress.md 是逐步进度记录（2026-11-14 整理文件夹，2026-11-15 第五轮，2026-11-16 第六轮和阶段 3 作曲家总表）。
-- README.md 就是这份说明。
+Based on `out/bias_chapter/presentation_index.md`, which lists each file with key numbers, their sources and fingerprints.
 
-## 我平时只需要打开的文件
-
-| 文件 | 用来做什么 |
+| Path | Contents |
 |---|---|
-| out/stage3_composer/composer_master_report.md | 作曲家总表的报告：覆盖率、国籍分布、已知问题、稿子的局限说明草稿。会议稿的数字从这里取。 |
-| out/stage3_composer/composer_master.csv | 作曲家总表，一位 MB 作曲家一行；国籍看 nationality_approx 和 nationality_note（2026-11-17 起，Subdivision 只原样保留 England、Flanders 等 9 个，美国的州这类上溯到国家）。 |
-| out/stage2_work/stage2_maestro_summary.md | 阶段 2 每次运行的摘要，先看这个。 |
-| out/stage2_work/work_review_queue_maestro.csv | 需要你核对的组合，按行数从多到少排（第七次运行后清零，只剩表头）。 |
-| out/stage2_work/acceptance_report_maestro.md | 第四次运行的准确率报告（按你的验收判断算的）。 |
-| overrides/work_overrides.csv | 你对作品层的决定写在这里（现在 189 条；可选列 is_arrangement 写 yes 就记为改编）。 |
+| `out/stage3_composer_r3/composer_master.csv` | Composer master table, one MusicBrainz composer per row (frozen). |
+| `out/stage3_composer_r3/composer_master_report.md` | Report on the master table: self-checks, review table, coverage, reasons for exclusion (frozen). |
+| `out/stage3_composer_r3/composer_not_in_master.csv` | Source keys not in the master table, with reasons (frozen). |
+| `out/bias_chapter/nationality_comparison_r3.md` | The nationality comparison used in the thesis, including the classification of disagreements with the GiantMIDI-Piano composer list (frozen). |
+| `out/bias_chapter/era_comparison.md` | Era comparison by MB birth year in 50-year groups (frozen). |
+| `validation/stage1_r3_review.csv` | Review table: manual reject and accept decisions applied when reading the r3 maps (frozen). |
+| `validation/manual_checked_vs_mb_review_r3.csv` | Classification of the 130 disagreements between the GiantMIDI-Piano composer list and MusicBrainz nationality (frozen). The classification was judged by Claude in chat; the user has not confirmed it row by row. |
+| `out/stage1_composer/composer_map_*_r3.csv` | The r3 composer maps for the IMSLP solo piano list, the GiantMIDI candidate list (2026 re-run) and the GiantMIDI-Piano composer list (frozen). |
+| `out/bias_chapter/imslp_nationality_probe.md`, `imslp_nationality_full.md` | IMSLP nationality and period categories for the lists. May be used in the presentation if labelled as IMSLP categories. Since 2026-11-24 the nationality categories are also merged with MusicBrainz nationality in `nationality_merged.md` (see below). |
+| `out/bias_chapter/imslp_nationality_2022.md` | IMSLP categories in the GiantMIDI authors' candidate list (2022), compared with the other lists. Same condition (labelled as IMSLP categories). |
+| `out/bias_chapter/imslp_page_dates.md` | Creation dates of IMSLP composer pages. Same condition (labelled as IMSLP categories). |
+| `out/bias_chapter/wikidata_probe.md`, `wikidata_birthcheck.md` | Wikidata citizenship (P27) and birth-year check, used only as a robustness check, not merged into the nationality comparison. |
+| `out/bias_chapter/nationality_accuracy_sample.md`, `validation/nationality_accuracy_judgments.csv` | Accuracy sample of the three nationality sources. The judgements were made by Claude in chat; the user agreed to their use but did not check them one by one. |
+| `out/bias_chapter/new_corpora.md`, `new_corpora_step2.md` | SMD, MAPS (MUS subset) and PBSCR: inventory, composer lists, nationality and era tables, PBSCR 100-composer list. Probes; the 8 MAPS pieces with prefixes bk and br are of unknown origin and not counted. |
+| `out/bias_chapter/nationality_merged.md` | Merged nationality distribution for all seven lists: MusicBrainz nationality where it exists, otherwise mapped IMSLP nationality categories (several categories split 1/n); where both exist and disagree, MusicBrainz is used. Includes the three groups, the merged distribution next to MusicBrainz only, and the disagreements. |
+| `out/bias_chapter/nationality_merged_persons.csv` | One row per person per list: MusicBrainz value, IMSLP labels, merged labels, source (MB or IMSLP) and weights. |
+| `validation/imslp_category_map.csv` | Mapping of the 130 IMSLP nationality categories to MusicBrainz country names (five rules). Written by Claude in chat; the user has not confirmed it row by row. |
+| `out/bias_chapter/authority_probe.md`, `authority_links.md` | Other authority files (VIAF, GND, Library of Congress, RISM). Numbers are not used in the presentation; one sentence only. |
 
-这张清单会随阶段变化，换阶段时一起更新。
+Method and review records (era mismatches, unverified matches, risky matches, unmatched audit, data provenance) are listed in group (6) of the index.
 
-## 注意
+## Scripts
 
-- out/ 里的文件每次运行都会被覆盖。out/stage2_work/work_acceptance_sample_maestro.csv 是每轮新抽的样本，第五到第七轮的这一份都不需要填；以后要填新的样本时，填好后放进 validation/，不要留在 out/。
-- 你的决定要写进 overrides/ 里的文件，不要写在 out/ 的核对队列里。
-- 用 Excel 编辑 overrides/ 或 validation/ 里的文件后，要另存为"CSV UTF-8（逗号分隔）"，否则脚本读不了。
+Order that produced the frozen results:
+
+1. `stage1_composer_alignment.py`: stage 1 composer alignment (also defines the database connection, see below).
+2. `stage1_composer_alignment_r2.py`, then `stage1_composer_alignment_r3.py`: revisions r2 and r3, which write the r3 maps.
+3. `stage1_r3_review.py`: applies the review table `validation/stage1_r3_review.csv` whenever the r3 maps are read.
+4. `stage3_composer_master_r3.py`: the composer master table.
+5. `bias_nationality_comparison_r3.py` and `bias_era_comparison.py`: the nationality and era comparisons.
+
+Scripts not to re-run:
+
+- **The frozen scripts and the old stage 1 and stage 3 scripts** (`stage1_composer_alignment.py`, `stage3_composer_master.py`). The data are frozen; ask before re-running or changing anything.
+- **`bias_era_year_mismatch.py` and `bias_risky_matches.py`.** Their expected counts (and, for the second, the master-table fingerprint) date from before the review rounds of 2026-11-20, so a re-run would stop.
+- **`bias_unverified_sample.py`.** Its expectations are imported from the review script and follow the current maps, so a re-run would not stop and would overwrite the report that has already been reviewed.
+- **Probe scripts that went online.** They read their stored responses in `out/bias_chapter/*/` instead of fetching again; do not delete those responses.
+
+## Data sources and dates
+
+| List | File | Origin and date |
+|---|---|---|
+| IMSLP solo piano list | `raw/imslp_piano_solo.csv` (54,203 rows) | Crawled by the user with `imslp_crawler.py` from IMSLP's Category:For_piano, filtered by the Instrumentation field. File last modified 2026-10-14 18:08:21 (+13:00); inferred to reflect IMSLP on that date. `imslp_piano_solo_with_year.csv` is its subset with a non-empty Year. |
+| GiantMIDI candidate list (2026 re-run) | `raw/full_music_pieces.tsv` (213,556 rows) | Re-run by the user on 2026-09-15 with a modified GiantMIDI `dataset.py`. It is the candidate list before the YouTube search and the piano-solo check, not the GiantMIDI-Piano corpus. At most 200 rows per composer, so it is used by composer count. |
+| GiantMIDI authors' candidate list (2022) | `resources/full_music_pieces.csv` in the authors' repository, commit 3d22a5d3 (2022-01-21) | Reference only. |
+| The GiantMIDI-Piano composer list, which the authors describe as manually checked | `raw/composers_manually_checked.csv` (2,786 rows) | Copied from the authors' repository (first appeared in commit f00c0723, 2021-11-02). This project has not checked it and has found clear errors, for example Brahms and Poulenc marked as British. |
+| MAESTRO | `raw/maestro-v3.0.0.csv` (1,276 rows) | MAESTRO v3.0.0. Its `year` column is the performance year, not the composition year. |
+| SMD | `raw/SMD_files.csv` (50 rows) | File list compiled by hand by the user from the SMD dataset folder. |
+| MAPS (MUS subset) | `raw/maps_mus_pieces.csv` (270 rows) | Compiled by the user from the MAPS dataset folder. Per the MAPS documentation, the MUS pieces come from B. Krueger's piano-midi.de, about 238 pieces were available, and 30 were drawn at random for each recording condition. |
+| PBSCR | `raw/PBSCR_all_metadata.json` (3,729 composer keys, 17,785 works); `raw/pbscr/100_class_list.txt` | The metadata file is the authors' release. The 100-composer list was downloaded on 2026-11-23T11:16:41Z from HMC-MIR/PBSCR, commit 16fbe00f530e3651eee4c8779ef271d5f55f20f0. |
+
+Reference data:
+
+- **MusicBrainz:** a local snapshot. Last replication date 2026-11-04 00:22:23 UTC, replication sequence 190240.
+- **Wikidata:** queried 2026-11-20 10:32:18 UTC.
+- **IMSLP nationality categories:** fetched 2026-11-21 09:25:54 to 09:34:58 UTC.
+- **IMSLP period categories:** fetched 2026-11-22.
+
+Stored responses are kept under `out/bias_chapter/`.
+
+Reuse is subject to each dataset's own licence.
+
+## Reproducing
+
+- **Database.** The scripts need the local MusicBrainz database, run with the configuration in `musicbrainz-docker/`. Since 2026-11-24 port 5432 is published on 127.0.0.1 only; scripts connect to localhost and are not affected.
+- **Connection settings.** They are in the variable `DB_CONFIG` in `stage1_composer_alignment.py`: PostgreSQL on localhost, port 5432, database `musicbrainz_db`, schema `musicbrainz`. `DB_CONFIG` also holds the credentials. Other scripts import `DB_CONFIG` from that file rather than copying it.
+- **Scripts that do not need the database.** Several analysis scripts only read the stored outputs and responses.
+
+## Names
+
+Names used in reports and in the thesis:
+
+- Lists: IMSLP solo piano list; GiantMIDI candidate list (2026 re-run); GiantMIDI authors' candidate list (2022); the GiantMIDI-Piano composer list, which the authors describe as manually checked; MAESTRO; SMD; MAPS (MUS subset); PBSCR.
+- Nationality and era sources: MusicBrainz nationality (nationality_approx); Wikidata citizenship (P27); IMSLP nationality categories; IMSLP period categories. Labels from different sources are not renamed or translated into each other, with one exception: in the merged nationality distribution (2026-11-24), IMSLP nationality categories are mapped to MusicBrainz country names through `validation/imslp_category_map.csv` and used where MusicBrainz has no nationality. Wikidata is not merged.
+- None of the GiantMIDI files is the GiantMIDI-Piano corpus itself.
+
+Older names that remain in file names, column names and earlier reports:
+
+| Old name | Where | Means |
+|---|---|---|
+| `imslp`, "IMSLP" | `composer_map_imslp*.csv`, earlier reports | IMSLP solo piano list |
+| `giantmidi`, "GiantMIDI", 复现表 | `composer_map_giantmidi*.csv`, master table columns, earlier reports | GiantMIDI candidate list (2026 re-run) |
+| `authors2022`, 作者候选表 | `composer_map_giantmidi_authors2022.csv`, `out/stage3_composer_authors2022/` | GiantMIDI authors' candidate list (2022) |
+| `manual_checked`, 人工核对表, "GiantMIDI 作者人工核对的作曲家表" | `composer_map_manual_checked*.csv`, `manual_checked_vs_mb_review*.csv`, earlier reports | the GiantMIDI-Piano composer list, which the authors describe as manually checked |
+| `maestro` | `composer_map_maestro.csv`, `out/stage2_work/` | MAESTRO |
+| `SMD_files`, `maps_mus_pieces`, `PBSCR_all_metadata` | `raw/` | SMD, MAPS (MUS subset), PBSCR |
+| `nationality_approx` | master table column | MusicBrainz nationality (nationality_approx) |
+
+## Fingerprints
+
+- **What is recorded.** CLAUDE.md, the index and the reports record the first 8 hex digits of each file's SHA-256, computed on the working copy on this machine.
+- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies in `archive/frozen_2026-11-21/`.
+
+## More detail
+
+| File | What it is |
+|---|---|
+| `CLAUDE.md` | Detailed working record and rules, written in Chinese for Claude Code: frozen fingerprints, decisions, script notes. |
+| `docs/history.md` | Historical sections moved out of CLAUDE.md on 2026-11-24, unchanged. |
+| `reorg_progress.md` | Step-by-step progress log. |
+| `out/cleanup_inventory_2026-11-24.md` | Inventory of all project files, with categories and which scripts mention them. |
+| `out/bias_chapter/presentation_index.md` | Index of the tables and reports for the conference presentation. |
