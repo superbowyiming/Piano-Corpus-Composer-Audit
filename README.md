@@ -2,15 +2,15 @@
 
 ## About this repository
 
-This repository aligns the composers of several piano corpora (the IMSLP solo piano list, GiantMIDI-Piano and its candidate lists, MAESTRO, SMD, MAPS and PBSCR) to MusicBrainz, in order to see how the composers in each corpus are distributed by nationality and by birth year, and how those distributions were produced by the way each corpus was selected. It is part of a PhD project on piano repertoire corpora; the matching is designed to be auditable, so every value can be traced to MusicBrainz or to the source list.
+This repository aligns the composers of several piano corpora (the IMSLP solo piano list, GiantMIDI-Piano and its candidate lists, MAESTRO, SMD, MAPS and PBSCR) to MusicBrainz, in order to see how the composers in each corpus are distributed by nationality and by birth year, and how those distributions were produced by the way each corpus was selected. It is part of a PhD research project; the matching is designed to be auditable, so every value can be traced to MusicBrainz or to the source list.
 
 ## Key findings
 
 - Only 29.2% of the 10,485 composers in the IMSLP solo piano list could be matched to MusicBrainz, and the rate rises from 19.3% for composers with one work in the list to 67.6% for those with 100 works or more (tables 1 and 3).
 - MusicBrainz gives a nationality for 27.0% of the composers in the IMSLP solo piano list; adding IMSLP nationality categories raises this to 79.4%, and Brazil rises from 1.4% of composers with a MusicBrainz nationality to 10.5% of composers with a merged nationality, fourth after the United States, France and Germany (tables 1 and 2).
-- Brazilian people make up 1.3% of the composers with an IMSLP nationality category in the GiantMIDI authors' candidate list (2022) but 5.0% in our 2026 re-run, where 82.8% of them are not in the 2022 list; of the 190 Brazilian composers in the 2022 list, 33 (17.4%) entered the GiantMIDI-Piano composer list, against at most 16.8% of all composers with a category (table 4).
+- Brazilian people make up 1.3% of the composers with an IMSLP nationality category in the GiantMIDI authors' candidate list (2022) but 5.0% in our 2026 re-run, where 82.8% of them are not in the 2022 list; of the 190 Brazilian composers in the 2022 list, 33 (17.4%) entered the GiantMIDI-Piano composer list (the list of 2,786 composers that the GiantMIDI-Piano authors describe as manually checked), against at most 16.8% of all composers with a category (table 4).
 - Only 1 of the 44 MAESTRO composers was born in 1900 or later (table 5).
-- The PBSCR 100-composer list takes 2.7% of the 3,726 composers in the PBSCR metadata, but 8.8% of the Russian people and 4.6% of the German people, against 0.9% of the American people and none of the 14 Brazilian people (table 6).
+- The PBSCR 100-composer list takes 2.7% of the 3,726 composers in the PBSCR metadata, but 8.8% of the composers in the IMSLP nationality category Russian people and 4.6% of those in German people, against 0.9% of those in American people and none of the 14 composers in Brazilian people (table 6).
 - Of the 130 composers whose nationality in the GiantMIDI-Piano composer list disagrees with MusicBrainz, 16 were classified as errors in that list (for example Johannes Brahms and Francis Poulenc listed as British); the classification was judged by Claude (in chat) and not confirmed row by row (table 7).
 
 ## Results

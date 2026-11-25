@@ -168,6 +168,7 @@
 - **没有现成报告数的一格：** table4 "从 2022 候选表进入作者作曲家表的入选率（全部有 IMSLP 国籍分类的）"，用 imslp_nationality_2022.md 3.1 节的 2,489/14,836（16.78%）作上限：分子包括经 MB 作曲家的 IMSLP 链接对上的 25 人，没有限定在 2022 表里。Brazilian people 的 33/190（17.37%）是报告第 4 节的数。
 - **README.md（英文，给 GitHub 读者）：** 标题下加四节：About this repository、Key findings（6 条，数字从 results/ 的表按原始分数舍入到一位小数）、Results、Data sources and licences（不自己写许可条款，写 see the original dataset for its licence，写明 raw/ 里有第三方数据）；原有内容一字不删，放在新加的 Project overview 标题下面。README.md fbb6b31c。
 - **英文版措辞（validation/en/）：** 把 MB 当成人来写的说法改掉（"MB is X" → "the MB entry is X"；"MB matched X" → "the matched MB entry is X"；"MB attaches … link to Y" → "in MB, … link is attached to the entry for Y"；"the MB side may have matched a different person" → "the MB match may be a different person"），共 80 格；原表没动。新指纹：manual_checked_vs_mb_review_r3.csv 0d64463f、manual_checked_vs_mb_review.csv 611eefed、stage1_r3_review.csv 455ef480，另两个不变；validation/en/README.md 4d14fa21（加了英文版指纹一列和改写说明）。
+- **小改（2026-11-25 晚些时候）：** table1 SMD 一行写明作曲家对照由聊天里的 Claude 核对、用户 2026-11-25 确认；table4 页面创建时间两行改成样本数 40、分母为该组人数（907、188）、percent 留空，加 earliest、latest 两列，不再列 2021-11-02 以前创建的计数；table5 加 percent_of_composers_with_birth_year 一列（分母是有 MB 出生年的人数，和 era_comparison.md 第 2 节相同）；results/README.md 和 README.md 的几处措辞。新指纹：make_results_tables.py 7fbbb7b6，table1_coverage.csv b31929de，table4_brazilian_composers.csv ca6bc231，table5_birth_years.csv b22d571c，results/README.md c81d698d，README.md 22720dab；table2、3、6、7 不变。改之前的版本在 archive/results_fix_pre_2026-11-25/。
 
 ---
 

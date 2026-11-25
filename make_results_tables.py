@@ -152,7 +152,8 @@ def main() -> None:
         n_mb, p_mb = cell(cov["MB 国籍覆盖率"][i])
         check(int(n_mb) == mb and pct(mb, den) == p_mb, f"table1 {name}: MB nationality differs from new_corpora.md")
         check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
-        note = "matched = suggested MusicBrainz composers, checked by Claude (in chat)" if name in ("SMD", "MAPS（MUS 子集）") else ""
+        note = {"SMD": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the user on 2026-11-25",
+                "MAPS（MUS 子集）": "matched = suggested MusicBrainz composers, checked by Claude (in chat)"}.get(name, "")
         if name == "MAPS（MUS 子集）":
             note += "; 8 pieces of unknown origin (prefixes bk, br) not counted"
         t1.append([EN[name], den, matched, pct(matched, den), mb, pct(mb, den), int(merged[0]), merged[1], note])
@@ -264,14 +265,15 @@ def main() -> None:
     findings["t4 notin"] = int(notin) / b26 * 100
     d2 = {r[0]: r[1:] for r in table(pd_, "### D.2 阈值日（2021-11-02）前后")}
     d3 = {r[0]: r[1:] for r in table(pd_, "### D.3 两组创建时间的范围（只列事实，不推断作者抓取的日期）")}
-    for grp, en_grp, col in (("新增组", "added: Brazilian people in the 2026 re-run, not in the 2022 list (sample of 40 of 907)", 0),
-                             ("对照组", "control: Brazilian people in both lists (sample of 40 of 188)", 1)):
-        before = int(d2["阈值日以前创建"][col])
+    check(sum(int(d2[k][0]) for k in d2) == 40 and sum(int(d2[k][1]) for k in d2) == 40, "table4: page-date samples are not 40")
+    for row in t4:
+        row[6:6] = ["", ""]
+    for grp, en_grp, den in (("新增组", "added: Brazilian people in the 2026 re-run, not in the 2022 list", int(notin)),
+                             ("对照组", "control: Brazilian people in both lists", b26 - int(notin))):
         earliest, latest = d3[grp][0], d3[grp][2]
         check(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", earliest) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", latest), "table4: dates")
-        t4.append(["IMSLP composer page creation date", en_grp, before, 40, pct(before, 40), "",
-                   f"earliest {earliest[:10]}, latest {latest[:10]} (UTC); count = pages created before 2021-11-02, when the GiantMIDI-Piano composer list first appeared in the authors' repository"])
-    write("table4_brazilian_composers.csv", ["measure", "list_or_group", "count", "denominator", "percent", "composers_count", "note"], t4)
+        t4.append(["IMSLP composer page creation date", en_grp, 40, den, "", "", earliest[:10], latest[:10], "random sample of 40; UTC dates"])
+    write("table4_brazilian_composers.csv", ["measure", "list_or_group", "count", "denominator", "percent", "composers_count", "earliest", "latest", "note"], t4)
 
     # ---------------- table 5: MB birth years ----------------
     t5 = []
@@ -305,7 +307,32 @@ def main() -> None:
             else:
                 t5.append([EN[name], grp_en.get(g, g), "", den, ""])
         check(sum(int(v) for v in got.values()) == den, f"table5 {name}: groups do not add up")
-    write("table5_birth_years.csv", ["list", "musicbrainz_birth_year", "composers", "denominator", "percent"], t5)
+    # percent of composers with a MusicBrainz birth year (user 2026-11-25); the two rows without a birth year stay empty
+    no_year = {"matched, no MusicBrainz birth year", "not matched to MusicBrainz"}
+    with_year = Counter()
+    for r in t5:
+        if r[1] not in no_year and r[2] != "":
+            with_year[r[0]] += r[2]
+    era2 = table(era, "## 2. 只算有 MB 出生年的作曲家")
+    check(era2[-1][0] == "合计（分母）", "table5: section 2 total row")
+    for i, name in enumerate(era_lists):
+        check(with_year[EN[name]] == int(cell(era2[-1][i + 1])[0]), f"table5 {name}: birth-year denominator differs from era_comparison.md section 2")
+    by_year_cov = cov["MB 出生年覆盖率"]
+    for i, name in enumerate(LISTS7):
+        check(with_year[EN[name]] == int(cell(by_year_cov[i].split("（")[0])[0]), f"table5 {name}: birth-year denominator differs from new_corpora.md")
+    sec2 = {(EN[name], grp_en.get(r[0], r[0])): cell(r[i + 1]) for i, name in enumerate(era_lists) for r in era2[:-1]}
+    for r in t5:
+        if r[1] in no_year or r[2] == "":
+            r.append("")
+        else:
+            p = pct(r[2], with_year[r[0]])
+            if (r[0], r[1]) in sec2:
+                check(sec2[(r[0], r[1])] == (str(r[2]), p), f"table5 {r[0]} {r[1]}: differs from era_comparison.md section 2")
+            r.append(p)
+    imslp19 = sum(r[2] for r in t5 if r[0] == EN["IMSLP 钢琴曲表"] and r[1] in ("1800-1849", "1850-1899"))
+    maestro19 = sum(r[2] for r in t5 if r[0] == "MAESTRO" and r[1] in ("1800-1849", "1850-1899"))
+    check((imslp19, with_year[EN["IMSLP 钢琴曲表"]], maestro19, with_year["MAESTRO"]) == (2239, 2900, 28, 44), "table5: 19th-century check")
+    write("table5_birth_years.csv", ["list", "musicbrainz_birth_year", "composers", "denominator", "percent", "percent_of_composers_with_birth_year"], t5)
 
     # ---------------- table 6: PBSCR 100-composer list ----------------
     t6 = []
