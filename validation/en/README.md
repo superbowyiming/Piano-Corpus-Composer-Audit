@@ -8,15 +8,17 @@ Each copy has the same number of rows, the same row order and the same column or
 
 ## Files
 
-| English copy | Original | SHA-256 of the original when translated (first 8 hex digits) | Rows |
-|---|---|---|---|
-| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 84913f4c | 130 |
-| `manual_checked_vs_mb_review.csv` | `validation/manual_checked_vs_mb_review.csv` | c0074352 | 129 |
-| `nationality_accuracy_judgments.csv` | `validation/nationality_accuracy_judgments.csv` | 40397286 | 60 |
-| `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 076255a0 | 121 |
-| `unmatched_audit_judgments.csv` | `validation/unmatched_audit_judgments.csv` | c0ecf5a2 | 34 |
+| English copy | Original | SHA-256 of the original when translated (first 8 hex digits) | SHA-256 of the English copy | Rows |
+|---|---|---|---|---|
+| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 84913f4c | 0d64463f | 130 |
+| `manual_checked_vs_mb_review.csv` | `validation/manual_checked_vs_mb_review.csv` | c0074352 | 611eefed | 129 |
+| `nationality_accuracy_judgments.csv` | `validation/nationality_accuracy_judgments.csv` | 40397286 | b3a37cb1 | 60 |
+| `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 076255a0 | 455ef480 | 121 |
+| `unmatched_audit_judgments.csv` | `validation/unmatched_audit_judgments.csv` | c0ecf5a2 | 6783cc05 | 34 |
 
 `validation/imslp_category_map.csv` and `validation/maestro_work_acceptance_run4.csv` contain no Chinese, so they have no copy here.
+
+Wording revised on 2026-11-25: sentences that wrote MB as if it were a person were rewritten, for example "MB is a contemporary composer born in 1988" became "the MB entry is a contemporary composer born in 1988", "MB matched a Japanese band" became "the matched MB entry is a Japanese band", and "MB attaches this IMSLP link to ..." became "in MB, this IMSLP link is attached to the entry for ..." (80 cells in three copies). The originals were not changed.
 
 What the tables are:
 

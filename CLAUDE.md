@@ -109,7 +109,7 @@
 - **主要结果（18 人）：** VIAF 17 人里取到现行聚类 14 人；另有 4 个编号是已废弃记录（abandoned_viaf_record）：Judex 的 267152742937827732081 跳转到 177174410877108501596（不在 IMSLP 页上，没有取），Strobl 的 288350401 跳转到 302871482（同页另一个编号，已取到），Killian、Liehmann 的是 scavenged 旧内容（照列，不算取到）。带 nationalityOfEntity 的 6 人（其中只有 XX 的 1 人：Beck, Louis）。id.loc.gov 5/5 取到，生卒和国家或地点字段都没有（只有 2 条有 fieldOfActivity 或 occupation）。Wikidata 只对上 2 个条目（Strobl Q109877321、Petrák Q112428403），都没有 P27。RISM 5/5 取到，地点字段（Place active）1 人（Liehmann：Praha, Česká republika）。18 人里至少一个来源带国籍或国家字段 6 人（不算只有 XX 的 5 人，算上 RISM 地点 7 人）。VIAF 另有 countries 字段（含义没有核对，不算国籍）。
 - 原文见 docs/history.md 的'跟着 IMSLP 作曲家页自己挂的规范档链接取记录（2026-11-22）'。
 
-**报告用表索引（2026-11-23，用途 A）：** out/bias_chapter/presentation_index.md（SHA-256 前 8 位 098288bc；2026-11-24 在"新语料库"一节加了第二步的链接，之前是 d3cb65e1、ad9d1477、af37d9cc），Claude 手写、只读、不联网，按六组列出会议报告可能用到的表和报告（相对路径链接、数字照原文抄并注明出处、指纹），附四个名单的覆盖率总表和"等用户确认或决定的事"；加这一行之前的 CLAUDE.md 在 archive/presentation_index_pre/。
+**报告用表索引（2026-11-23，用途 A）：** out/bias_chapter/presentation_index.md（SHA-256 前 8 位 098288bc；2026-11-24 在"新语料库"一节加了第二步的链接，之前是 d3cb65e1、ad9d1477、af37d9cc），Claude 手写、只读、不联网，按六组列出会议报告可能用到的表和报告（相对路径链接、数字照原文抄并注明出处、指纹），附四个名单的覆盖率总表和"等用户确认或决定的事"；加这一行之前的 CLAUDE.md 在 archive/presentation_index_pre/。2026-11-25 最前面加了一行"给别人看的英文结果表见 results/README.md"，现在 e5a60426（改之前 098288bc 的版本在 archive/results_pre_2026-11-25/）。
 
 ### 三个新语料库：SMD、MAPS（MUS 子集）、PBSCR（2026-11-23）
 
@@ -156,9 +156,18 @@
 - **国籍对比脚本 bias_nationality_comparison_r3.py：** 分类表指纹和分类计数常量改成新值；新旧分类表都有、内容不同的行允许 11 行（Nodar Gabunia 只在新分类表里）；和上一版逐字相同的检查改成对 archive/web_check_pre_2026-11-25/nationality_comparison_r3.md（ae9da0e7），比第 1、2、3、4、5、7 节和附录 B；讲改动来由的地方写成"按用户 2026-11-20 的决定，以及 2026-11-25 聊天里的 Claude 上网查证的结果（用户同意）"；自检表加一行"2026-11-25 按新分类表改了的自检"。报告只有讲分类的地方（第 0 节自检表 3 行、第 6 节、附录 A）和指纹那一行变，国籍的人数和比例一个都没变。2cb75fbd → f71d5bf9；报告 ae9da0e7 → 00b345ac。重新冻结见本节开头的冻结表和 archive/frozen_2026-11-25/。
 - **准确率判断表 validation/nationality_accuracy_judgments.csv：** 只改 3 行的说明列，判断列不变：Abt, Franz 的"（凭知识）"改成"（已上网查证：1815 年维也纳会议后归普鲁士）"；Friedland, Anatol 的"生于俄国（凭知识）"改成"生于圣彼得堡（已上网查证）"；Meves, Augustus 的"在英国生活（凭知识）"改成"生于伦敦，在英国生活（已上网查证）"。9629124e → 40397286。
 - **对照表和合并分布：** 见上一小节"2026-11-25 的改动"和"试过又撤回的规则 6"两条。
-- **英文版 validation/en/：** validation/ 下含中文的 5 个表各有一个同名英文版（行数、行序、列序和原表相同，编码和换行照原表，按固定译法翻译）：manual_checked_vs_mb_review_r3.csv 86122882、manual_checked_vs_mb_review.csv 9a27769b、nationality_accuracy_judgments.csv b3a37cb1、stage1_r3_review.csv 25773b13、unmatched_audit_judgments.csv 6783cc05；validation/en/README.md 9487aa02（对应哪个原表、原表翻译时的指纹、译法表）。**脚本读的是原表；两者不一致时以原表为准。** 以后改原表要同步改英文版和 README 里的指纹。
+- **英文版 validation/en/：** validation/ 下含中文的 5 个表各有一个同名英文版（行数、行序、列序和原表相同，编码和换行照原表，按固定译法翻译）：manual_checked_vs_mb_review_r3.csv 86122882、manual_checked_vs_mb_review.csv 9a27769b、nationality_accuracy_judgments.csv b3a37cb1、stage1_r3_review.csv 25773b13、unmatched_audit_judgments.csv 6783cc05；validation/en/README.md 9487aa02（对应哪个原表、原表翻译时的指纹、译法表）。**脚本读的是原表；两者不一致时以原表为准。** 以后改原表要同步改英文版和 README 里的指纹。（2026-11-25 结果表轮把英文版里把 MB 当成人来写的说法改了，新指纹见下一节'英文结果表和给 GitHub 读者的 README（2026-11-25）'。）
 - **还记着 2026-11-21 冻结指纹的脚本：** bias_imslp_nationality_probe.py、bias_imslp_nationality_full.py、bias_wikidata_probe.py 的冻结指纹清单还是 2026-11-21 的（分类表 72a9d82d、国籍对比脚本 2cb75fbd、报告 ae9da0e7），从它们导入清单的脚本（bias_imslp_nationality_2022.py、bias_imslp_page_dates.py、bias_authority_probe.py、bias_authority_links.py、bias_new_corpora.py、bias_new_corpora_step2.py、bias_wikidata_birthcheck.py）也一样，这次没改；这些脚本不读分类表、国籍对比脚本和报告的内容。要重跑它们，先把清单换成 2026-11-25 的，并先问用户。合并脚本 bias_nationality_merged.py 已经用自己的 2026-11-25 清单。
 - **git：** 2026-11-25 起 __pycache__/ 不再由 git 跟踪（git rm --cached，本地文件不删），.gitignore 加了 __pycache__/。
+
+### 英文结果表和给 GitHub 读者的 README（2026-11-25）
+
+- **用途 A。** 只用已有报告里的数，不做新的分析；不联网，没有改 raw/ 和冻结数据。改之前的版本在 archive/results_pre_2026-11-25/（README.md、CLAUDE.md、presentation_index.md，validation_en/ 子目录放英文版的旧版）。
+- **结果目录 results/（新建）：** 7 张英文 CSV 和 results/README.md（86a372bf）。table1_coverage.csv a9180b3d（七个名单的分母、配上 MB、MB 国籍、合并后有国籍）；table2_nationality.csv d6efc613（五个名单按"图用的分组"的国籍分布，前 15 加 Other，合并后和只用 MB 两个比例）；table3_matching_by_works.csv 7e50870f（按行数分组的配上率，era_comparison.md 第 7 节）；table4_brazilian_composers.csv 9b3064b1（Brazilian people 的比例、入选率、页面创建时间）；table5_birth_years.csv c03552e1（MB 出生年 50 年一组，七个名单；SMD、MAPS、PBSCR 报告里没有的组留空）；table6_pbscr_selection.csv d4e7de86（PBSCR 100 位名单按 IMSLP 国籍分类的入选率）；table7_giantmidi_errors.csv fc689cf7（130 位不一致的分类计数和 16 行 error）。
+- **生成脚本 make_results_tables.py（5c5da131）：** 只读已有报告和表，只写 results/ 的 7 张 CSV（results/README.md 是 Claude 手写的）。开头核对 10 个出处文件的指纹，每个抄来的数逐个和出处比，对不上就停；百分比从原始分数舍入到两位小数。table2 的 Other 行和分组后的人数按逐人表的 1/n 精确重算，前 15 行和合并报告"图用的分组"逐个相同。
+- **没有现成报告数的一格：** table4 "从 2022 候选表进入作者作曲家表的入选率（全部有 IMSLP 国籍分类的）"，用 imslp_nationality_2022.md 3.1 节的 2,489/14,836（16.78%）作上限：分子包括经 MB 作曲家的 IMSLP 链接对上的 25 人，没有限定在 2022 表里。Brazilian people 的 33/190（17.37%）是报告第 4 节的数。
+- **README.md（英文，给 GitHub 读者）：** 标题下加四节：About this repository、Key findings（6 条，数字从 results/ 的表按原始分数舍入到一位小数）、Results、Data sources and licences（不自己写许可条款，写 see the original dataset for its licence，写明 raw/ 里有第三方数据）；原有内容一字不删，放在新加的 Project overview 标题下面。README.md fbb6b31c。
+- **英文版措辞（validation/en/）：** 把 MB 当成人来写的说法改掉（"MB is X" → "the MB entry is X"；"MB matched X" → "the matched MB entry is X"；"MB attaches … link to Y" → "in MB, … link is attached to the entry for Y"；"the MB side may have matched a different person" → "the MB match may be a different person"），共 80 格；原表没动。新指纹：manual_checked_vs_mb_review_r3.csv 0d64463f、manual_checked_vs_mb_review.csv 611eefed、stage1_r3_review.csv 455ef480，另两个不变；validation/en/README.md 4d14fa21（加了英文版指纹一列和改写说明）。
 
 ---
 

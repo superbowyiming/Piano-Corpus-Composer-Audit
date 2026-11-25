@@ -1,5 +1,43 @@
 # Piano repertoire corpus metadata aligned to MusicBrainz
 
+## About this repository
+
+This repository aligns the composers of several piano corpora (the IMSLP solo piano list, GiantMIDI-Piano and its candidate lists, MAESTRO, SMD, MAPS and PBSCR) to MusicBrainz, in order to see how the composers in each corpus are distributed by nationality and by birth year, and how those distributions were produced by the way each corpus was selected. It is part of a PhD project on piano repertoire corpora; the matching is designed to be auditable, so every value can be traced to MusicBrainz or to the source list.
+
+## Key findings
+
+- Only 29.2% of the 10,485 composers in the IMSLP solo piano list could be matched to MusicBrainz, and the rate rises from 19.3% for composers with one work in the list to 67.6% for those with 100 works or more (tables 1 and 3).
+- MusicBrainz gives a nationality for 27.0% of the composers in the IMSLP solo piano list; adding IMSLP nationality categories raises this to 79.4%, and Brazil rises from 1.4% of composers with a MusicBrainz nationality to 10.5% of composers with a merged nationality, fourth after the United States, France and Germany (tables 1 and 2).
+- Brazilian people make up 1.3% of the composers with an IMSLP nationality category in the GiantMIDI authors' candidate list (2022) but 5.0% in our 2026 re-run, where 82.8% of them are not in the 2022 list; of the 190 Brazilian composers in the 2022 list, 33 (17.4%) entered the GiantMIDI-Piano composer list, against at most 16.8% of all composers with a category (table 4).
+- Only 1 of the 44 MAESTRO composers was born in 1900 or later (table 5).
+- The PBSCR 100-composer list takes 2.7% of the 3,726 composers in the PBSCR metadata, but 8.8% of the Russian people and 4.6% of the German people, against 0.9% of the American people and none of the 14 Brazilian people (table 6).
+- Of the 130 composers whose nationality in the GiantMIDI-Piano composer list disagrees with MusicBrainz, 16 were classified as errors in that list (for example Johannes Brahms and Francis Poulenc listed as British); the classification was judged by Claude (in chat) and not confirmed row by row (table 7).
+
+## Results
+
+The tables behind these findings are in [`results/`](results/), with a description of each table, its lists, nationality sources, denominators and source reports in [`results/README.md`](results/README.md). They are written by `make_results_tables.py`, which copies the numbers from the reports in `out/bias_chapter/` and checks each one against its source.
+
+## Data sources and licences
+
+| List | Source | Date |
+|---|---|---|
+| IMSLP solo piano list | Crawled from IMSLP's Category:For_piano and filtered by the Instrumentation field (`raw/imslp_piano_solo.csv`) | Reflects IMSLP on 2026-10-14 (inferred from the file's last modification time) |
+| GiantMIDI candidate list (2026 re-run) | Our re-run of the GiantMIDI-Piano `dataset.py` (`raw/full_music_pieces.tsv`); the candidate list before the YouTube search and the piano-solo check | 2026-09-15 |
+| GiantMIDI authors' candidate list (2022) | `resources/full_music_pieces.csv` in the GiantMIDI-Piano authors' repository | Commit 3d22a5d3, 2022-01-21 |
+| GiantMIDI-Piano composer list | `composers_manually_checked.csv` from the GiantMIDI-Piano authors' repository (`raw/composers_manually_checked.csv`) | First appeared in commit f00c0723, 2021-11-02 |
+| MAESTRO | MAESTRO v3.0.0 metadata (`raw/maestro-v3.0.0.csv`) | Version 3.0.0 |
+| SMD | File list compiled by hand from the SMD dataset folder (`raw/SMD_files.csv`) | |
+| MAPS (MUS subset) | File list compiled from the MAPS dataset folder (`raw/maps_mus_pieces.csv`); 8 pieces of unknown origin are not counted | |
+| PBSCR | The authors' metadata file (`raw/PBSCR_all_metadata.json`) and 100-composer list (`raw/pbscr/100_class_list.txt`, repository HMC-MIR/PBSCR) | 100-composer list downloaded 2026-11-23 from commit 16fbe00f |
+
+Reference data: a local MusicBrainz snapshot (last replication 2026-11-04 00:22:23 UTC); IMSLP nationality categories fetched 2026-11-21; IMSLP period categories fetched 2026-11-22; Wikidata queried 2026-11-20 (used only as a robustness check).
+
+**Licences.** This repository does not set licence terms for any of these datasets; see the original dataset for its licence. The folder `raw/` contains third-party data (copies or extracts of the lists above), and `out/` contains stored responses from IMSLP, Wikidata and other services.
+
+---
+
+## Project overview
+
 This repository supports a PhD project on piano repertoire corpora. Source tables (IMSLP, GiantMIDI, MAESTRO and others) are aligned to a local copy of the MusicBrainz (MB) database, which is used as the reference for composers and works. The work serves two purposes:
 
 - **Purpose A, corpus selection-bias analysis.** Composer level: which composers each source contains, their approximate nationality and birth years, coverage, and why some composers could not be matched. This is for a conference presentation and for the corpus chapter of the PhD thesis.
