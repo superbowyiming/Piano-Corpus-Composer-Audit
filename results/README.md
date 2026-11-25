@@ -1,8 +1,8 @@
 # Results tables
 
-These seven tables summarise the composer-level results of this project: which composers each piano corpus contains, how many of them could be matched to MusicBrainz, their nationality and birth-year distributions, and how the lists were selected. They are written for readers outside the project.
+These tables summarise the composer-level results of this project: which composers each piano corpus contains, how many of them could be matched to MusicBrainz, their nationality and birth-year distributions, and how the lists were selected. They are written for readers outside the project.
 
-All numbers are copied from existing reports in `out/bias_chapter/` and from the validation tables; no new analysis was done for these tables. The script `make_results_tables.py` (in the repository root) writes them and checks every copied number against its source report; it stops if any number differs. Percentages are rounded directly from the raw fractions to two decimals, and each table gives the counts and the denominator next to each percentage.
+The numbers in tables 1 to 7 are copied from existing reports in `out/bias_chapter/` and from the validation tables; no new analysis was done for them. Tables 8 to 10 are computed from the per-composer table and the mapping tables (see "Regions: tables 8 to 10" below). The script `make_results_tables.py` (in the repository root) writes all ten tables and checks every copied number against its source report; it stops if any number differs. Figures drawn from these tables are in [`figures/`](figures/). Percentages are rounded directly from the raw fractions to two decimals, and each table gives the counts and the denominator next to each percentage.
 
 ## Common terms
 
@@ -55,6 +55,7 @@ Composers by MusicBrainz birth year in 50-year groups, for all seven lists, with
 
 - IMSLP solo piano list, GiantMIDI candidate list (2026 re-run), GiantMIDI-Piano composer list, MAESTRO: `out/bias_chapter/era_comparison.md`, section 1.
 - SMD: `out/bias_chapter/new_corpora.md`, section F.1. MAPS (MUS subset): `out/bias_chapter/new_corpora_step2.md`, section C.5 (8 pieces of unknown origin not counted). PBSCR (full metadata): `out/bias_chapter/new_corpora.md`, section F.3.
+- PBSCR 100-composer list: `out/bias_chapter/new_corpora_step2.md`, section E.2c (column for the 100-composer list). These rows were added on 2026-11-25 for figure 7.
 - Groups that the SMD, MAPS and PBSCR reports do not list are left empty.
 
 ## table6_pbscr_selection.csv
@@ -70,3 +71,29 @@ The 130 composers whose nationality in the GiantMIDI-Piano composer list disagre
 
 - The classification was judged by Claude (in chat); 12 rows were checked online on 2026-11-25. The user agreed to its use but did not confirm it row by row.
 - Sources: `validation/en/manual_checked_vs_mb_review_r3.csv` (English copy of `validation/manual_checked_vs_mb_review_r3.csv`); counts checked against `out/bias_chapter/nationality_comparison_r3.md`, section 6.1.
+
+## Regions: tables 8 to 10
+
+These three tables are computed by `make_results_tables.py` from `out/bias_chapter/nationality_merged_persons.csv` (one row per composer and list), `validation/imslp_category_map.csv`, `validation/region_map.csv` and the PBSCR 100-composer list (`raw/pbscr/100_class_list.txt`). They are the only tables in this folder that are computed rather than copied; their totals are checked against table 1.
+
+- **Regions** are the six UN M49 regions: Europe, Northern America, Latin America and the Caribbean, Asia, Africa, Oceania. "Outside Europe" is the sum of the other five. Each nationality label is assigned to a region by `validation/region_map.csv`, which Claude Code wrote following M49 (for example Türkiye, Georgia, Armenia, Azerbaijan and Cyprus are in Asia, as in M49); labels that are not in M49, such as Soviet Union, Czechoslovakia or the nine kept regions (England and others), are assigned to the region of most of their present-day territory, with a note. The user has not confirmed the region map row by row.
+- **Corpora** (in this order): GiantMIDI-Piano composer list, PBSCR 100-composer list (the 100 keys of `100_class_list.txt`, all found in the PBSCR full metadata), MAESTRO, SMD, MAPS (MUS subset). Reference: IMSLP solo piano list. Intermediate lists (tables only): GiantMIDI candidate list (2026 re-run), PBSCR full metadata.
+
+## table8_regions.csv
+
+For each list and each of three nationality sources, the number of composers in each region (weighted 1/n when a composer has several labels) and the share. The three sources are: MusicBrainz nationality only; IMSLP nationality categories only (mapped through `validation/imslp_category_map.csv`); and merged (MusicBrainz where it exists, otherwise IMSLP categories). The denominator of each source is the number of composers with a nationality under that source (composers_with_nationality); composers_total is the size of the list.
+
+- Checks: the regions add up to composers_with_nationality; under the merged and the MusicBrainz-only sources, composers_with_nationality equals table 1 for the seven lists in table 1.
+
+## table9_pbscr100.csv
+
+The PBSCR 100-composer list: coverage (matched to MusicBrainz, with a MusicBrainz nationality, with a merged nationality; denominator 100) and the 15 largest nationalities under the merged source with the figure grouping of table 2, plus Other; the last three columns give MusicBrainz nationality alone.
+
+- Checks: under MusicBrainz nationality, Germany is 33 of 100 (33.00%) and 6 of 100 (6.00%) are not matched to MusicBrainz, as in `out/bias_chapter/new_corpora_step2.md`, section E.2a.
+
+## table10_representation.csv
+
+For each of the five corpora and each region (and outside Europe), the share of the region in the corpus, the share in the IMSLP solo piano list, and the ratio of the two (merged source). A ratio above 1 means the region has a larger share in the corpus than in the IMSLP solo piano list. The ratio is empty when the IMSLP share is 0.
+
+- The ratio compares each corpus only with the IMSLP solo piano list. The IMSLP solo piano list is not a balanced baseline either: it reflects what IMSLP holds and how its composers are categorised.
+- SMD (11 composers with a nationality) and MAPS (18) are very small, so their ratios are unstable; one composer more or less changes them a lot.

@@ -44,6 +44,10 @@ EN_CLASS = BASE / "validation" / "en" / "manual_checked_vs_mb_review_r3.csv"
 SOURCES_SHA = {NM: "eb7502e3", PERSONS: "3b50fc19", NC: "5465ee2b", S2: "2d4ef46a", ERA: "81199dc0",
                N22: "deb35b66", PD: "6d809fc4", NCR3: "00b345ac", EN_CLASS: "0d64463f",
                FULL: "fb65ef95"}
+CATMAP = BASE / "validation" / "imslp_category_map.csv"
+REGIONMAP = BASE / "validation" / "region_map.csv"
+LIST100 = BASE / "raw" / "pbscr" / "100_class_list.txt"
+SOURCES_SHA.update({CATMAP: "76201c4a", REGIONMAP: "db5bf4e1", LIST100: "600c61ff"})
 
 EN = {"IMSLP 钢琴曲表": "IMSLP solo piano list", "GiantMIDI 候选表（2026 年复现）": "GiantMIDI candidate list (2026 re-run)",
       "GiantMIDI 作者作曲家表": "GiantMIDI-Piano composer list", "MAESTRO": "MAESTRO", "SMD": "SMD",
@@ -53,6 +57,20 @@ LISTS7 = ["IMSLP 钢琴曲表", "GiantMIDI 候选表（2026 年复现）", "Gian
 FIG_GROUP = {"England": "United Kingdom", "Scotland": "United Kingdom", "Wales": "United Kingdom", "Northern Ireland": "United Kingdom",
              "Flanders": "Belgium", "Wallonie": "Belgium", "Québec": "Canada", "País Vasco": "Spain", "Galicia": "Spain"}
 TOP = 15
+PB100 = "PBSCR 100-composer list"
+REGIONS = ["Europe", "Northern America", "Latin America and the Caribbean", "Asia", "Africa", "Oceania"]
+# order used in tables 8 and 10: five corpora, the reference, then two intermediate lists
+CORPORA = ["GiantMIDI 作者作曲家表", PB100, "MAESTRO", "SMD", "MAPS（MUS 子集）"]
+REFERENCE = "IMSLP 钢琴曲表"
+INTERMEDIATE = ["GiantMIDI 候选表（2026 年复现）", "PBSCR 元数据全集"]
+EN[PB100] = PB100
+
+
+def normalize_p839(v: str) -> str:
+    """Copied from bias_wikidata_probe.normalize_p839: URL-decode, underscores to spaces, drop \"Category:\"."""
+    from urllib.parse import unquote
+    s = unquote(v).replace("_", " ").strip()
+    return s[len("Category:"):] if s.startswith("Category:") else s
 
 
 def stop(msg: str) -> None:
@@ -308,6 +326,19 @@ def main() -> None:
                 t5.append([EN[name], grp_en.get(g, g), "", den, ""])
         check(sum(int(v) for v in got.values()) == den, f"table5 {name}: groups do not add up")
     # percent of composers with a MusicBrainz birth year (user 2026-11-25); the two rows without a birth year stay empty
+    # PBSCR 100-composer list (2026-11-25): column "100 位" of new_corpora_step2.md section E.2c
+    e2c = {r[0]: r[2] for r in table(s2, "### E.2c MB 出生年，50 年一组，三层并排")}
+    s = 0
+    for g in groups5:
+        g_src = {"配上了但 MB 没有出生年": "MB 没有出生年", "没配上 MB": "没配 MB"}.get(g, g)
+        if g_src in e2c:
+            n, p = cell(e2c[g_src])
+            check(pct(int(n), 100) == p, f"table5 {PB100} {g}: percent")
+            t5.append([PB100, grp_en.get(g, g), int(n), 100, p])
+            s += int(n)
+        else:
+            t5.append([PB100, grp_en.get(g, g), "", 100, ""])
+    check(s == 100 and set(e2c) <= set(groups5) | {"MB 没有出生年", "没配 MB"}, f"table5 {PB100}: groups")
     no_year = {"matched, no MusicBrainz birth year", "not matched to MusicBrainz"}
     with_year = Counter()
     for r in t5:
@@ -374,6 +405,102 @@ def main() -> None:
     findings["t7"] = (cat_n["error"], err_conf["high"])
     write("table7_giantmidi_errors.csv", ["row_type", "category", "confidence", "composer_name", "nationality_in_giantmidi_piano_composer_list",
                                           "musicbrainz_nationality", "composers", "denominator", "percent", "note"], t7)
+
+    # ---------------- tables 8 to 10: regions (2026-11-25) ----------------
+    with open(CATMAP, encoding="utf-8-sig", newline="") as f:
+        cmap = {r["imslp_category"]: r["merged_label"] for r in csv.DictReader(f)}
+    with open(REGIONMAP, encoding="utf-8-sig", newline="") as f:
+        rmap = {r["label"]: r["region"] for r in csv.DictReader(f)}
+    check(set(rmap.values()) == set(REGIONS), "region map: regions")
+    keys100 = [normalize_p839(l) for l in LIST100.read_text(encoding="utf-8").splitlines() if l.strip()]
+    check(len(keys100) == 100 and len(set(keys100)) == 100, "PBSCR 100-composer list: not 100 distinct keys")
+    pb_rows = {r["key"]: r for r in people["PBSCR 元数据全集"]}
+    check(set(keys100) <= set(pb_rows), "PBSCR 100-composer list: keys not all in the PBSCR full metadata")
+    people[PB100] = [pb_rows[k] for k in keys100]
+
+    def weights(r: dict, source: str) -> dict:
+        """Label weights of one person under one nationality source."""
+        if source == "musicbrainz_only":
+            return {r["MB 国籍原值"]: Fraction(1)} if r["MB 国籍原值"] else {}
+        if source == "imslp_category_only":
+            cats = r["IMSLP 原标签"].split("; ") if r["IMSLP 原标签"] else []
+            check(all(c in cmap for c in cats), "unknown IMSLP category")
+            labels = sorted({cmap[c] for c in cats if cmap[c]})
+            return {l: Fraction(1, len(labels)) for l in labels}
+        labels = r["合并后的标签"].split("; ") if r["合并后的标签"] else []
+        if r["来源"] == "MB":
+            return {labels[0]: Fraction(1)}
+        return {l: Fraction(1, len(labels)) for l in labels}
+
+    SOURCES = ["musicbrainz_only", "imslp_category_only", "merged"]
+    region_counts: dict[tuple, tuple] = {}
+    t8 = []
+    t1_merged = {r[0]: (r[6], r[4]) for r in t1}
+    for name in CORPORA + [REFERENCE] + INTERMEDIATE:
+        ps = people[name]
+        for src in SOURCES:
+            rc, has = Counter(), 0
+            for r in ps:
+                w_ = weights(r, src)
+                if w_:
+                    has += 1
+                    check(sum(w_.values()) == 1, f"table8 {name}: weights")
+                for l, v in w_.items():
+                    check(l in rmap, f"table8: label {l!r} not in the region map")
+                    rc[rmap[l]] += v
+            check(sum(rc.values()) == has, f"table8 {name} {src}: regions do not add up to composers with a nationality")
+            if name != PB100:
+                if src == "merged":
+                    check(has == t1_merged[EN[name]][0], f"table8 {name}: merged composers with a nationality differ from table1")
+                if src == "musicbrainz_only":
+                    check(has == t1_merged[EN[name]][1], f"table8 {name}: MusicBrainz composers with a nationality differ from table1")
+            region_counts[(name, src)] = (rc, has, len(ps))
+            for reg in REGIONS:
+                t8.append([EN[name], src, reg, num(rc[reg]), has, len(ps), pct(rc[reg], has) if has else ""])
+            out_eu = has - rc["Europe"]
+            t8.append([EN[name], src, "outside Europe", num(out_eu), has, len(ps), pct(out_eu, has) if has else ""])
+    write("table8_regions.csv", ["list", "nationality_source", "region", "composers", "composers_with_nationality", "composers_total", "percent"], t8)
+
+    # table 9: PBSCR 100-composer list
+    e2a = {r[0]: r[2] for r in table(s2, "### E.2a MB 国籍（nationality_approx），三层并排")}
+    ps = people[PB100]
+    matched = sum(1 for r in ps if r["mb_gid"])
+    mb_has = sum(1 for r in ps if r["MB 国籍原值"])
+    merged_has = region_counts[(PB100, "merged")][1]
+    ger = sum(1 for r in ps if r["MB 国籍原值"] == "Germany")
+    check(pct(ger, 100) + "%" == cell(e2a["Germany"])[1] + "%" and str(ger) == cell(e2a["Germany"])[0], "table9: Germany differs from new_corpora_step2.md E.2a")
+    check(pct(100 - matched, 100) == cell(e2a["没配 MB"])[1] and 100 - matched == int(cell(e2a["没配 MB"])[0]), "table9: unmatched differs from E.2a")
+    check(mb_has == 100 - int(cell(e2a["没配 MB"])[0]) - int(cell(e2a["MB 没有国籍"])[0]), "table9: MB nationality differs from E.2a")
+    t9 = [["coverage", "", "matched to MusicBrainz", matched, 100, pct(matched, 100), "", "", ""],
+          ["coverage", "", "with MusicBrainz nationality", mb_has, 100, pct(mb_has, 100), "", "", ""],
+          ["coverage", "", "with nationality (MusicBrainz or IMSLP category)", merged_has, 100, pct(merged_has, 100), "", "", ""]]
+    gt, gm = Counter(), Counter()
+    for r in ps:
+        for l, v in weights(r, "merged").items():
+            gt[FIG_GROUP.get(l, l)] += v
+        if r["MB 国籍原值"]:
+            gm[FIG_GROUP.get(r["MB 国籍原值"], r["MB 国籍原值"])] += 1
+    check(sum(gt.values()) == merged_has and sum(gm.values()) == mb_has, "table9: totals")
+    order = sorted(gt, key=lambda l: (-gt[l], l))
+    for rank, l in enumerate(order[:TOP], 1):
+        t9.append(["nationality (figure grouping)", rank, l, num(gt[l]), merged_has, pct(gt[l], merged_has), gm.get(l, 0), mb_has, pct(gm.get(l, 0), mb_has)])
+    ot, om = merged_has - sum(gt[l] for l in order[:TOP]), mb_has - sum(gm.get(l, 0) for l in order[:TOP])
+    t9.append(["nationality (figure grouping)", "", f"Other ({max(len(order) - TOP, 0)} labels)", num(ot), merged_has, pct(ot, merged_has), om, mb_has, pct(om, mb_has)])
+    write("table9_pbscr100.csv", ["section", "rank", "item", "count", "denominator", "percent",
+                                  "musicbrainz_only_count", "musicbrainz_only_denominator", "musicbrainz_only_percent"], t9)
+
+    # table 10: representation relative to the IMSLP solo piano list (merged)
+    rc_ref, has_ref, _ = region_counts[(REFERENCE, "merged")]
+    t10 = []
+    for name in CORPORA:
+        rc, has, _ = region_counts[(name, "merged")]
+        for reg in REGIONS + ["outside Europe"]:
+            c = has - rc["Europe"] if reg == "outside Europe" else rc[reg]
+            i = has_ref - rc_ref["Europe"] if reg == "outside Europe" else rc_ref[reg]
+            ratio = f"{float((c / has) / (i / has_ref)):.2f}" if i else ""
+            t10.append([EN[name], reg, pct(c, has), pct(i, has_ref), ratio, num(c), has])
+    write("table10_representation.csv", ["list", "region", "corpus_percent", "imslp_solo_piano_list_percent", "ratio",
+                                         "composers", "composers_with_nationality"], t10)
 
     for p, v in SOURCES_SHA.items():
         check(sha8(p) == v, f"source {p.relative_to(BASE)} changed during the run")

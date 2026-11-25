@@ -13,9 +13,15 @@ This repository aligns the composers of several piano corpora (the IMSLP solo pi
 - The PBSCR 100-composer list takes 2.7% of the 3,726 composers in the PBSCR metadata, but 8.8% of the composers in the IMSLP nationality category Russian people and 4.6% of those in German people, against 0.9% of those in American people and none of the 14 composers in Brazilian people (table 6).
 - Of the 130 composers whose nationality in the GiantMIDI-Piano composer list disagrees with MusicBrainz, 16 were classified as errors in that list (for example Johannes Brahms and Francis Poulenc listed as British); the classification was judged by Claude (in chat) and not confirmed row by row (table 7).
 
+![Nationality coverage by corpus](results/figures/fig1_coverage.png)
+
+![World regions of composers by corpus](results/figures/fig2_regions_by_corpus.png)
+
+![Regional representation relative to the IMSLP solo piano list](results/figures/fig10_representation.png)
+
 ## Results
 
-The tables behind these findings are in [`results/`](results/), with a description of each table, its lists, nationality sources, denominators and source reports in [`results/README.md`](results/README.md). They are written by `make_results_tables.py`, which copies the numbers from the reports in `out/bias_chapter/` and checks each one against its source.
+The tables behind these findings are in [`results/`](results/), with a description of each table, its lists, nationality sources, denominators and source reports in [`results/README.md`](results/README.md). They are written by `make_results_tables.py`, which copies the numbers from the reports in `out/bias_chapter/` and checks each one against its source; tables 8 to 10 (world regions) are computed from the per-composer table. The figures are in [`results/figures/`](results/figures/), drawn by `make_results_figures.py` from these tables.
 
 ## Data sources and licences
 

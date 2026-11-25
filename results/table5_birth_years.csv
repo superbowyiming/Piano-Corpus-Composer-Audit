@@ -83,3 +83,15 @@ PBSCR (full metadata),1950-1999,,3726,,
 PBSCR (full metadata),2000 or later,,3726,,
 PBSCR (full metadata),"matched, no MusicBrainz birth year",52,3726,1.40,
 PBSCR (full metadata),not matched to MusicBrainz,2018,3726,54.16,
+PBSCR 100-composer list,before 1600,0,100,0.00,0.00
+PBSCR 100-composer list,1600-1649,1,100,1.00,1.06
+PBSCR 100-composer list,1650-1699,3,100,3.00,3.19
+PBSCR 100-composer list,1700-1749,1,100,1.00,1.06
+PBSCR 100-composer list,1750-1799,17,100,17.00,18.09
+PBSCR 100-composer list,1800-1849,49,100,49.00,52.13
+PBSCR 100-composer list,1850-1899,23,100,23.00,24.47
+PBSCR 100-composer list,1900-1949,0,100,0.00,0.00
+PBSCR 100-composer list,1950-1999,,100,,
+PBSCR 100-composer list,2000 or later,,100,,
+PBSCR 100-composer list,"matched, no MusicBrainz birth year",0,100,0.00,
+PBSCR 100-composer list,not matched to MusicBrainz,6,100,6.00,

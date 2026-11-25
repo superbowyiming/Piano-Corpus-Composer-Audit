@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="345.6pt" viewBox="0 0 792 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-25T22:18:23.868583</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 792 345.6 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 237.6 286.848 
+L 633.6 286.848 
+L 633.6 89.856 
+L 237.6 89.856 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 237.6 286.848 
+L 237.6 89.856 
+" clip-path="url(#pf9489784f3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m765aa4d90b" d="M 0 0 
+L 0 3.5 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m765aa4d90b" x="237.6" y="286.848" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="237.6" y="301.066516" transform="rotate(-0 237.6 301.066516)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 316.8 286.848 
+L 316.8 89.856 
+" clip-path="url(#pf9489784f3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m765aa4d90b" x="316.8" y="286.848" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="316.8" y="301.066516" transform="rotate(-0 316.8 301.066516)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 396 286.848 
+L 396 89.856 
+" clip-path="url(#pf9489784f3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m765aa4d90b" x="396" y="286.848" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="396" y="301.066516" transform="rotate(-0 396 301.066516)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 475.2 286.848 
+L 475.2 89.856 
+" clip-path="url(#pf9489784f3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m765aa4d90b" x="475.2" y="286.848" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="475.2" y="301.066516" transform="rotate(-0 475.2 301.066516)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 554.4 286.848 
+L 554.4 89.856 
+" clip-path="url(#pf9489784f3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m765aa4d90b" x="554.4" y="286.848" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="554.4" y="301.066516" transform="rotate(-0 554.4 301.066516)">80</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 633.6 286.848 
+L 633.6 89.856 
+" clip-path="url(#pf9489784f3)" style="fill: none; stroke: #e3e3e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m765aa4d90b" x="633.6" y="286.848" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="633.6" y="301.066516" transform="rotate(-0 633.6 301.066516)">100</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="435.6" y="314.260734" transform="rotate(-0 435.6 314.260734)">Share of all composers in the list (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <defs>
+       <path id="m9000b47d22" d="M 0 0 
+L -3.5 0 
+" style="stroke: #191919; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9000b47d22" x="237.6" y="108.165297" style="fill: #191919; stroke: #191919; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="230.6" y="111.774555" transform="rotate(-0 230.6 111.774555)">GiantMIDI-Piano composer list  (n = 2,783)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m9000b47d22" x="237.6" y="134.894198" style="fill: #191919; stroke: #191919; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="230.6" y="138.503456" transform="rotate(-0 230.6 138.503456)">PBSCR 100-composer list  (n = 100)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m9000b47d22" x="237.6" y="161.623099" style="fill: #191919; stroke: #191919; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="230.6" y="165.232357" transform="rotate(-0 230.6 165.232357)">MAESTRO  (n = 44)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m9000b47d22" x="237.6" y="188.352" style="fill: #191919; stroke: #191919; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="230.6" y="191.961258" transform="rotate(-0 230.6 191.961258)">SMD  (n = 11)</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m9000b47d22" x="237.6" y="215.080901" style="fill: #191919; stroke: #191919; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="230.6" y="218.690159" transform="rotate(-0 230.6 218.690159)">MAPS (MUS subset)  (n = 18)</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m9000b47d22" x="237.6" y="268.538703" style="fill: #191919; stroke: #191919; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #191919" x="230.6" y="272.147961" transform="rotate(-0 230.6 272.147961)">IMSLP solo piano list (reference)  (n = 10,485)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 237.6 98.810182 
+L 459.149407 98.810182 
+L 459.149407 117.520412 
+L 237.6 117.520412 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 459.149407 98.810182 
+L 594.469565 98.810182 
+L 594.469565 117.520412 
+L 459.149407 117.520412 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #f47230"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 594.469565 98.810182 
+L 633.6 98.810182 
+L 633.6 117.520412 
+L 594.469565 117.520412 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 237.6 125.539083 
+L 605.88 125.539083 
+L 605.88 144.249313 
+L 237.6 144.249313 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 605.88 125.539083 
+L 633.6 125.539083 
+L 633.6 144.249313 
+L 605.88 144.249313 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #f47230"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 633.6 125.539083 
+L 633.6 125.539083 
+L 633.6 144.249313 
+L 633.6 144.249313 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 237.6 152.267984 
+L 633.6 152.267984 
+L 633.6 170.978214 
+L 237.6 170.978214 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 633.6 152.267984 
+L 633.6 152.267984 
+L 633.6 170.978214 
+L 633.6 170.978214 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #f47230"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 633.6 152.267984 
+L 633.6 152.267984 
+L 633.6 170.978214 
+L 633.6 170.978214 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 237.6 178.996885 
+L 633.6 178.996885 
+L 633.6 197.707115 
+L 237.6 197.707115 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 633.6 178.996885 
+L 633.6 178.996885 
+L 633.6 197.707115 
+L 633.6 197.707115 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #f47230"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 633.6 178.996885 
+L 633.6 178.996885 
+L 633.6 197.707115 
+L 633.6 197.707115 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 237.6 205.725786 
+L 633.6 205.725786 
+L 633.6 224.436016 
+L 237.6 224.436016 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 633.6 205.725786 
+L 633.6 205.725786 
+L 633.6 224.436016 
+L 633.6 224.436016 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #f47230"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 633.6 205.725786 
+L 633.6 205.725786 
+L 633.6 224.436016 
+L 633.6 224.436016 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 237.6 259.183588 
+L 344.48412 259.183588 
+L 344.48412 277.893818 
+L 237.6 277.893818 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 344.48412 259.183588 
+L 552.171674 259.183588 
+L 552.171674 277.893818 
+L 344.48412 277.893818 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #f47230"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 552.171674 259.183588 
+L 633.6 259.183588 
+L 633.6 277.893818 
+L 552.171674 277.893818 
+z
+" clip-path="url(#pf9489784f3)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 237.6 286.848 
+L 237.6 89.856 
+" style="fill: none; stroke: #bfbfbf; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 237.6 286.848 
+L 633.6 286.848 
+" style="fill: none; stroke: #bfbfbf; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="348.374704" y="110.510766" transform="rotate(-0 348.374704 110.510766)">55.9%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="639.54" y="110.510766" transform="rotate(-0 639.54 110.510766)">90.1% with a nationality</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="421.74" y="137.239667" transform="rotate(-0 421.74 137.239667)">93.0%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="639.54" y="137.239667" transform="rotate(-0 639.54 137.239667)">100.0% with a nationality</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="435.6" y="163.968568" transform="rotate(-0 435.6 163.968568)">100.0%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="639.54" y="163.968568" transform="rotate(-0 639.54 163.968568)">100.0% with a nationality</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="435.6" y="190.697469" transform="rotate(-0 435.6 190.697469)">100.0%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="639.54" y="190.697469" transform="rotate(-0 639.54 190.697469)">100.0% with a nationality</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="435.6" y="217.42637" transform="rotate(-0 435.6 217.42637)">100.0%</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="639.54" y="217.42637" transform="rotate(-0 639.54 217.42637)">100.0% with a nationality</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="291.04206" y="270.884172" transform="rotate(-0 291.04206 270.884172)">27.0%</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="639.54" y="270.884172" transform="rotate(-0 639.54 270.884172)">79.4% with a nationality</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_23">
+     <path d="M 245.7 77.914361 
+L 263.7 77.914361 
+L 263.7 71.614361 
+L 245.7 71.614361 
+z
+" style="fill: #257de0"/>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="270.9" y="77.914361" transform="rotate(-0 270.9 77.914361)">with a MusicBrainz nationality</text>
+    </g>
+    <g id="patch_24">
+     <path d="M 423.842344 77.914361 
+L 441.842344 77.914361 
+L 441.842344 71.614361 
+L 423.842344 71.614361 
+z
+" style="fill: #f47230"/>
+    </g>
+    <g id="text_27">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="449.042344" y="77.914361" transform="rotate(-0 449.042344 77.914361)">only an IMSLP nationality category</text>
+    </g>
+    <g id="patch_25">
+     <path d="M 622.922344 77.914361 
+L 640.922344 77.914361 
+L 640.922344 71.614361 
+L 622.922344 71.614361 
+z
+" style="fill: #00b894"/>
+    </g>
+    <g id="text_28">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="648.122344" y="77.914361" transform="rotate(-0 648.122344 77.914361)">neither</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_29">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="7.92" y="15.821813" transform="rotate(-0 7.92 15.821813)">Nationality coverage by corpus</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #666666" x="7.92" y="29.682516" transform="rotate(-0 7.92 29.682516)">Share of composers with a MusicBrainz nationality, with only an IMSLP nationality category, or with neither. n = all composers in the list.</text>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #666666" x="7.92" y="339.56655" transform="rotate(-0 7.92 339.56655)">Source: results/table8_regions.csv</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf9489784f3">
+   <rect x="237.6" y="89.856" width="396" height="196.992"/>
+  </clipPath>
+ </defs>
+</svg>
