@@ -9,30 +9,32 @@
 
 ---
 
-## 0. 冻结：论文用的最终数据（2026-11-21 重新冻结）
+## 0. 冻结：论文用的最终数据（2026-11-25 重新冻结）
 
 **以后论文里的数字以下面这些文件为准；改其中任何一个（包括重跑写它们的脚本）都要先问用户。** 下一步是写稿。
 
 来历：用户 2026-11-20 在复核修正表加 70 行 reject 后第一次冻结（archive/frozen_2026-11-20/，保留不动）。2026-11-21 用户决定再加 10 行 reject：先用存盘的 Wikidata 结果做出生年核对（out/bias_chapter/wikidata_birthcheck.md 第 3.1 节），再由聊天里的 Claude 上 IMSLP 逐个查证，确认 7 位 MB 作曲家配错（IMSLP 3 个 key、复现表 7 个 key）；重跑阶段 3、国籍对比、年代对比后重新冻结。
 
-副本在 archive/frozen_2026-11-21/（14 个文件平放，和项目里的原文件逐个 cmp 一致）。项目里的原文件仍是工作副本，SHA-256 应该和下表相同；对不上就说明有人改过，停下报告。
+副本在 archive/frozen_2026-11-21/（14 个文件平放，和项目里的原文件逐个 cmp 一致）。
 
-| 文件 | 内容 | SHA-256 前 8 位（2026-11-20 冻结时） |
+**2026-11-25 重新冻结：** 这次只改了分类表 validation/manual_checked_vs_mb_review_r3.csv、国籍对比脚本 bias_nationality_comparison_r3.py 和国籍对比报告 out/bias_chapter/nationality_comparison_r3.md，原因是 2026-11-25 聊天里的 Claude 上网查证了分类表的 12 行，用户决定按查证结果改 category、confidence、note。国籍的人数和比例都没变（脚本断言第 1、2、3、4、5、7 节和附录 B 和改之前逐字相同）；分类计数变成错误 16（高 13、中 3）、移民或出生地 73、历史疆域 31、可能不是同一个人 2、存疑 8。新副本在 archive/frozen_2026-11-25/（14 个文件平放，逐个 cmp 一致），旧的冻结目录不动；改之前的版本在 archive/web_check_pre_2026-11-25/。下表括号里是 2026-11-21 冻结时的指纹；第 4 节对这三个文件的描述是 2026-11-25 以前写的。项目里的原文件仍是工作副本，SHA-256 应该和下表相同；对不上就说明有人改过，停下报告。
+
+| 文件 | 内容 | SHA-256 前 8 位（2026-11-21 冻结时） |
 |---|---|---|
-| validation/stage1_r3_review.csv | 复核修正表，121 行（reject 119、accept 2） | 076255a0（76042586） |
+| validation/stage1_r3_review.csv | 复核修正表，121 行（reject 119、accept 2） | 076255a0（不变） |
 | out/stage1_composer/composer_map_imslp_r3.csv | IMSLP 的 r3 对照表（本身没改，读时经 stage1_r3_review.load_reviewed_map 套用复核修正表） | 9156533d（不变） |
 | out/stage1_composer/composer_map_giantmidi_r3.csv | 复现表的 r3 对照表（同上） | f7c38c42（不变） |
 | out/stage1_composer/composer_map_manual_checked_r3.csv | 人工核对表的 r3 对照表（同上） | 2506ccd9（不变） |
-| out/stage3_composer_r3/composer_master.csv | 作曲家总表，8,288 位 | acaf0568（0940acdb） |
-| out/stage3_composer_r3/composer_master_report.md | 总表报告 | 9595cdd6（26a01ec6） |
-| out/stage3_composer_r3/composer_not_in_master.csv | 没进总表的 key | 428ffa5f（e360dd50） |
-| out/bias_chapter/nationality_comparison_r3.md | 国籍对比 | ae9da0e7（c36297d3） |
-| out/bias_chapter/era_comparison.md | 年代对比 | 81199dc0（90ad12e9） |
-| validation/manual_checked_vs_mb_review_r3.csv | 新分类表，130 行 | 72a9d82d（不变） |
-| stage1_r3_review.py | 套用复核修正表的共用函数 | 36a2b040（811412f6） |
-| stage3_composer_master_r3.py | 写总表 | 54a06c2d（69b025e0） |
-| bias_nationality_comparison_r3.py | 写国籍对比 | 2cb75fbd（9e02b4d9） |
-| bias_era_comparison.py | 写年代对比 | 2e20a47d（db95b5b6） |
+| out/stage3_composer_r3/composer_master.csv | 作曲家总表，8,288 位 | acaf0568（不变） |
+| out/stage3_composer_r3/composer_master_report.md | 总表报告 | 9595cdd6（不变） |
+| out/stage3_composer_r3/composer_not_in_master.csv | 没进总表的 key | 428ffa5f（不变） |
+| out/bias_chapter/nationality_comparison_r3.md | 国籍对比 | 00b345ac（ae9da0e7） |
+| out/bias_chapter/era_comparison.md | 年代对比 | 81199dc0（不变） |
+| validation/manual_checked_vs_mb_review_r3.csv | 新分类表，130 行 | 84913f4c（72a9d82d） |
+| stage1_r3_review.py | 套用复核修正表的共用函数 | 36a2b040（不变） |
+| stage3_composer_master_r3.py | 写总表 | 54a06c2d（不变） |
+| bias_nationality_comparison_r3.py | 写国籍对比 | f71d5bf9（2cb75fbd） |
+| bias_era_comparison.py | 写年代对比 | 2e20a47d（不变） |
 
 套用复核修正表后 usable：IMSLP 3,066 个 key、26,877 行；MAESTRO 44 个、1,276 行；复现表 8,112 个、127,208 行；人工核对表 1,625 位（2026-11-20 冻结时：3,069、26,888；44、1,276；8,119、127,253；1,625）。
 
@@ -115,7 +117,7 @@
 - **原始文件和指纹：** raw/SMD_files.csv 86aba93c（50 行：序号、文件名、扩展名）；raw/maps_mus_pieces.csv 7dd0d6a8（270 行：zip_name、piece_code、piano_code、extensions、original_filename、unparsed_filename；piece_code 160、piano_code 9）；raw/PBSCR_all_metadata.json cc32a24d（3,729 个作曲家 key、17,785 首作品，路径前缀 imslp_bootleg_dir-v1.1）。
 - **来历：** SMD 和 MAPS 的 CSV 是用户手工从数据集文件夹整理的；PBSCR 的 JSON 是作者发布的原文件。raw/ 里没有 PBSCR 的作曲家分类标签文件（9 位、100 位作曲家子集），也没有 MAPS 的说明文件。
 - **文件和指纹：** bias_new_corpora.py 8f151532、out/bias_chapter/new_corpora.md 5465ee2b；out/bias_chapter/new_corpora/ 下 smd_composers.csv 26db15fb、maps_prefixes.csv d14619e3、pbscr_composers.csv f0512145。IMSLP 国籍分类、时期分类读前几轮存盘的成员名单；SMD、MAPS 的 IMSLP 分类经 MB 作曲家的 IMSLP 链接（查本地 MB 库，只读）。
-- **核对状态（2026-11-24 更新）：** SMD 11 位、MAPS 18 位的 MB 作曲家由聊天里的 Claude 核对过（见下一段'聊天里的 Claude 的核对'）；bk、br（8 个 piece_code、21 行录音）没算进国籍和年代表，用户决定不核实（见下一段末尾）。
+- **核对状态（2026-11-24 更新）：** SMD 11 位、MAPS 18 位的 MB 作曲家由聊天里的 Claude 核对过（见下一段'聊天里的 Claude 的核对'）；bk、br（8 个 piece_code、21 行录音）没算进国籍和年代表，用户决定不核实（见下一段末尾）。用户 2026-11-25 确认 SMD 11 位的作曲家对照（out/bias_chapter/new_corpora/smd_composers.csv）全部同意。
 - **主要结果：** 分母 SMD 11 人、MAPS 18 人（不含待核对前缀）、PBSCR 3,726 人（去掉 3 个非人名）。SMD、MAPS 全部有 MB 国籍、MB 出生年和 IMSLP 国籍分类。PBSCR：key 在 IMSLP 钢琴曲表 2,975（79.78%），在 GiantMIDI 候选表（2026 年复现）3,563（95.55%），两边都没对上 138（3.70%）；MB 配上 1,708（45.84%），MB 国籍 1,623（43.56%），MB 出生年 1,656（44.44%），IMSLP 国籍分类 3,114（83.57%），IMSLP 时期分类 3,648（97.91%）。
 - **用户 2026-11-23 的两个决定：** (1) nationality_accuracy_sample.md 和 validation/nationality_accuracy_judgments.csv 可以用进会议报告（见上面两处括号）。(2) 覆盖率总表里"三个国籍来源至少一个有"那一行不算和 MB 国籍合并：它只数至少有一个来源带标签的人，各来源的标签没有合并；只能作覆盖率报，不能用来做国籍分布。（2026-11-24 被取代：第 (2) 条被取代，见本节'MB 国籍为主、IMSLP 国籍分类补充的合并国籍分布（2026-11-24）'；第 (1) 条不变。）
 - 原文见 docs/history.md 的'三个新语料库：SMD、MAPS（MUS 子集）、PBSCR（2026-11-23）'。
@@ -142,6 +144,21 @@
 - **自检：** 三组人数（MB 有、MB 没有而 IMSLP 有、都没有）和前几轮相同；只用 MB 的分布：前四个名单和 out/bias_chapter/nationality_comparison_r3.md 第 2.1 节逐行相同（人数和百分比），PBSCR 和 out/bias_chapter/new_corpora_step2.md E.2a 全集一栏的人数逐行相同；分摊后合计等于有国籍的人数；冻结的 14 个文件前后指纹不变。不一致按标签逐字比较（MB 的 United Kingdom 和对照后的 England 算不一致）。
 - **主要结果：** 合并后有国籍：IMSLP 钢琴曲表 8,329/10,485（79.44%），GiantMIDI 候选表（2026 年复现）21,717/27,386（79.30%），GiantMIDI 作者作曲家表 2,508/2,783（90.12%），PBSCR 元数据全集 3,131/3,726（84.03%），MAESTRO 44、SMD 11、MAPS 18 全部。来自 IMSLP 的：5,507、14,281、952、1,508（只有规则 4 分类、算没有国籍的另有 8、18、1、0）。两边都有而不一致：287、888、154、160（MAESTRO 3），最多的是 MB United Kingdom 对 IMSLP English people（159、507、96、102）。IMSLP 钢琴曲表合并后 Brazil 872（占有国籍 10.47%，只用 MB 是 41 人、1.45%）。
 - **图用的分组（用户 2026-11-25）：** 合并报告末尾加'图用的分组'一节，只用于图和讲稿：九个地区并进今天的国家（England、Scotland、Wales、Northern Ireland → United Kingdom；Flanders、Wallonie → Belgium；Québec → Canada；País Vasco、Galicia → Spain），其余标签不变；四个主要名单各列前 15 行，按分组后的标签重算不一致：IMSLP 钢琴曲表 95、GiantMIDI 候选表（2026 年复现）246、GiantMIDI 作者作曲家表 34、PBSCR 36。报告其余各节的表格照原样，九个地区按用户 2026-11-17 的决定单列。新指纹：bias_nationality_merged.py 67eb357e、out/bias_chapter/nationality_merged.md 91aee19f，逐人表不变（3b50fc19）；改前的版本在 archive/merged_grouping_pre_2026-11-24/。
+- **2026-11-25 的改动：** 对照表 note 一列全部改成英文（Galician、Dominican、Macedonian、Roman 四行写明 2026-11-25 在 IMSLP 核对过），Basque people 一行的 note 改成用户给的英文句子，merged_label（País Vasco）和 rule（2）不变；对照表 a3459690 → 76201c4a。合并脚本的冻结指纹清单改成自己的（bias_imslp_nationality_full.FROZEN 还是 2026-11-21 的值，脚本里用 2026-11-25 的三个新指纹覆盖），对照表指纹跟着改。重跑后逐人表逐字节不变（3b50fc19），合并报告只有记指纹的第 5、6 行变。新指纹：bias_nationality_merged.py dadf6e5e、out/bias_chapter/nationality_merged.md eb7502e3。
+- **试过又撤回的规则 6（2026-11-25）：** 试过把 Basque people 改成规则 6（当作不存在，不算标签），依据是 IMSLP 分类页上说这个分类的人都另有 Spanish people 或 French people。合并脚本停下：存盘的成员名单里有 9 人只有 Basque people 一个国籍分类（Echeverría, José María；Furundarena, Estanislao de；Furundarena, Fabián de；Iparraguirre, José María；Oyanarte, Ricardo；Usandizaga, José María（MB 有 Spain）；Valle, Aureliano；Azkue, Resurrección María de；Guerrero, Junkal）。用户决定恢复成规则 2。原因：聊天里的 Claude 只看了 IMSLP 分类页上的说明，没有核对数据。
+- **Basque people 和 French people（2026-11-25 只读数）：** MB 没有国籍、同时有 Basque people 和 French people 的人，七个名单都是 0，所以"图用的分组"里没有人因为这一对被分一半到 Spain。同一份逐人表里，MB 没有国籍、带 Basque people 的人另外的分类只有 Spanish people，或者什么都没有；只有 GiantMIDI 候选表（2026 年复现）里 1 人是 Basque people 加 American people。
+
+### 上网查证、重新冻结和英文版（2026-11-25）
+
+- **用途 A。** 不联网；没有改 raw/。改之前的版本在 archive/web_check_pre_2026-11-25/（分类表、国籍对比脚本和报告、对照表、合并脚本、合并报告、逐人表、准确率判断表、CLAUDE.md、README.md）。
+- **用户 2026-11-25 说：** "这些东西别人可能也会看，最好不要用中文"。做法：脚本读的原表不改语言，英文版放在 validation/en/；以后新建的、给别人看的文件用英文；CLAUDE.md 和 reorg_progress.md 仍用中文。
+- **分类表 validation/manual_checked_vs_mb_review_r3.csv：** 按聊天里的 Claude 上网查证的结果（用户同意）改了 12 行的 category、confidence、note（Alberto Williams、Eduardo Souto、Enrique Soro、Eugène Lacroix、Vinzenz Lachner、Ede Poldini、Ata Ghavidel、Jāzeps Vītols、Ernest Bucalossi、Gerald Tyrwhitt、Gustav Saenger、Nodar Gabunia；note 写"已上网查证"），其余逐字节不变。现在：错误 16（高 13、中 3：Eduardo Souto、Enrique Soro、Ernest Bucalossi）、移民或出生地 73、历史疆域 31、可能不是同一个人 2、存疑 8，合计 130。72a9d82d → 84913f4c。
+- **国籍对比脚本 bias_nationality_comparison_r3.py：** 分类表指纹和分类计数常量改成新值；新旧分类表都有、内容不同的行允许 11 行（Nodar Gabunia 只在新分类表里）；和上一版逐字相同的检查改成对 archive/web_check_pre_2026-11-25/nationality_comparison_r3.md（ae9da0e7），比第 1、2、3、4、5、7 节和附录 B；讲改动来由的地方写成"按用户 2026-11-20 的决定，以及 2026-11-25 聊天里的 Claude 上网查证的结果（用户同意）"；自检表加一行"2026-11-25 按新分类表改了的自检"。报告只有讲分类的地方（第 0 节自检表 3 行、第 6 节、附录 A）和指纹那一行变，国籍的人数和比例一个都没变。2cb75fbd → f71d5bf9；报告 ae9da0e7 → 00b345ac。重新冻结见本节开头的冻结表和 archive/frozen_2026-11-25/。
+- **准确率判断表 validation/nationality_accuracy_judgments.csv：** 只改 3 行的说明列，判断列不变：Abt, Franz 的"（凭知识）"改成"（已上网查证：1815 年维也纳会议后归普鲁士）"；Friedland, Anatol 的"生于俄国（凭知识）"改成"生于圣彼得堡（已上网查证）"；Meves, Augustus 的"在英国生活（凭知识）"改成"生于伦敦，在英国生活（已上网查证）"。9629124e → 40397286。
+- **对照表和合并分布：** 见上一小节"2026-11-25 的改动"和"试过又撤回的规则 6"两条。
+- **英文版 validation/en/：** validation/ 下含中文的 5 个表各有一个同名英文版（行数、行序、列序和原表相同，编码和换行照原表，按固定译法翻译）：manual_checked_vs_mb_review_r3.csv 86122882、manual_checked_vs_mb_review.csv 9a27769b、nationality_accuracy_judgments.csv b3a37cb1、stage1_r3_review.csv 25773b13、unmatched_audit_judgments.csv 6783cc05；validation/en/README.md 9487aa02（对应哪个原表、原表翻译时的指纹、译法表）。**脚本读的是原表；两者不一致时以原表为准。** 以后改原表要同步改英文版和 README 里的指纹。
+- **还记着 2026-11-21 冻结指纹的脚本：** bias_imslp_nationality_probe.py、bias_imslp_nationality_full.py、bias_wikidata_probe.py 的冻结指纹清单还是 2026-11-21 的（分类表 72a9d82d、国籍对比脚本 2cb75fbd、报告 ae9da0e7），从它们导入清单的脚本（bias_imslp_nationality_2022.py、bias_imslp_page_dates.py、bias_authority_probe.py、bias_authority_links.py、bias_new_corpora.py、bias_new_corpora_step2.py、bias_wikidata_birthcheck.py）也一样，这次没改；这些脚本不读分类表、国籍对比脚本和报告的内容。要重跑它们，先把清单换成 2026-11-25 的，并先问用户。合并脚本 bias_nationality_merged.py 已经用自己的 2026-11-25 清单。
+- **git：** 2026-11-25 起 __pycache__/ 不再由 git 跟踪（git rm --cached，本地文件不删），.gitignore 加了 __pycache__/。
 
 ---
 
@@ -218,8 +235,8 @@
 - manual_checked_vs_mb_review.csv（2026-11-18 用户放进项目）：人工核对表和 MB 国籍不一致的 129 位的分类表。来历：聊天里的 Claude 凭曲目知识起草，没有逐个查证，用户还没逐条确认；其中 Charles Collin 一行是用户查证过的。utf-8-sig，9 列：composer_name、manual_nationality、mb_nationality_approx、category、confidence、era_entity、modern_location、follows_principle、note。SHA-256 前 8 位 c0074352。2026-11-19 起只用在旧版 nationality_comparison.md 和新旧分类表的比较；论文用的国籍对比表用下面的新分类表。
 - unmatched_audit_judgments.csv（2026-11-18 用户放进项目）：判断表。来历：聊天里的 Claude 对 out/bias_chapter/unmatched_audit.md 200 个样本的判断，只列了"是、很可能、可能、无法判断"的 34 个；抽样报告里不在这张表的 166 个，判断都是"MB 里没有这个人"。凭名字、生卒年和曲目知识判断，没有逐个查证。utf-8-sig，9 列：source、seq、key、stage1_reason、judgment、mb_candidate、mb_gid、cause、note。[已核对：2026-11-18，stage1_composer_alignment_r2.py 的断言] 是 12、很可能 5、可能 6、无法判断 11；序号、key、阶段 1 的原因和抽样报告的样本相同。
 - stage1_r3_review.csv（2026-11-19 新建）：复核修正表，r3 对照表验收时和验收之后的人工决定。utf-8-sig，6 列：source、key、mb_gid、action、reason、evidence；标准 CSV，每行 6 列；evidence 有些是文字说明（报告的节号），不是网址。内容是用户给的或用户决定加的：2026-11-19 的 5 行（Claude 一字不改写入），2026-11-20 加 36 行 reject（审 out/bias_chapter/era_year_mismatch.md 的结果）和 70 行 reject（聊天里的 Claude 对 out/bias_chapter/risky_matches.md 的审查），2026-11-21 再加 10 行 reject；每次都是原样追加，原来的行逐字节不变。现在 121 行（reject 119：imslp 38、giantmidi 80、manual_checked 1；accept 2），SHA-256 前 8 位 076255a0（以前各版本在 archive/nationality_r3_pre/、archive/review_r4_pre/、archive/review_r5_pre/、archive/review_r6_pre/）。**已重新冻结（第 0 节）。**
-- nationality_accuracy_judgments.csv（2026-11-22，用户授权新建）：国籍来源准确度抽样的 60 个判断，判断人是聊天里的 Claude，用户没有逐条确认；口径和统计见第 0 节"准确度判断表和 GiantMIDI 作者候选表（2022）"。SHA-256 前 8 位 9629124e。
-- manual_checked_vs_mb_review_r3.csv（2026-11-19 新建，新分类表）：论文用的国籍对比表 out/bias_chapter/nationality_comparison_r3.md 的分类。来历：旧分类表 manual_checked_vs_mb_review.csv 去掉 2 行，保留的 127 行按字节照抄，末尾加上 4 行（Mehmet K. Okonsar、Nodar Gabunia、Edgar Leslie Bainton、Ferdinand Quentin Dulcken）；新 4 行的 category、confidence、note 是聊天里的 Claude 判断，没有逐个查证（note 末尾写明）。列和旧分类表相同，utf-8-sig，CRLF 换行。**2026-11-20 用户决定改两处**：去掉 Nils Larsen 一行（复核修正表 reject 后没配上 MB）；Gerald Tyrwhitt 一行 category 改成"错误"、confidence 改成"高"（聊天里的 Claude 判断，没有逐个查证）。现在 130 行：错误 19（高 10、中 9）、移民或出生地 70、历史疆域 31、可能不是同一个人 2、存疑 8。SHA-256 前 8 位 72a9d82d（改之前的 4893f239 备份在 archive/review_r4_pre/）。
+- nationality_accuracy_judgments.csv（2026-11-22，用户授权新建）：国籍来源准确度抽样的 60 个判断，判断人是聊天里的 Claude，用户没有逐条确认；口径和统计见第 0 节"准确度判断表和 GiantMIDI 作者候选表（2022）"。SHA-256 前 8 位 9629124e。2026-11-25 改了 3 行的说明列（9629124e → 40397286），见第 0 节'上网查证、重新冻结和英文版（2026-11-25）'。
+- manual_checked_vs_mb_review_r3.csv（2026-11-19 新建，新分类表）：论文用的国籍对比表 out/bias_chapter/nationality_comparison_r3.md 的分类。来历：旧分类表 manual_checked_vs_mb_review.csv 去掉 2 行，保留的 127 行按字节照抄，末尾加上 4 行（Mehmet K. Okonsar、Nodar Gabunia、Edgar Leslie Bainton、Ferdinand Quentin Dulcken）；新 4 行的 category、confidence、note 是聊天里的 Claude 判断，没有逐个查证（note 末尾写明）。列和旧分类表相同，utf-8-sig，CRLF 换行。**2026-11-20 用户决定改两处**：去掉 Nils Larsen 一行（复核修正表 reject 后没配上 MB）；Gerald Tyrwhitt 一行 category 改成"错误"、confidence 改成"高"（聊天里的 Claude 判断，没有逐个查证）。现在 130 行：错误 19（高 10、中 9）、移民或出生地 70、历史疆域 31、可能不是同一个人 2、存疑 8。SHA-256 前 8 位 72a9d82d（改之前的 4893f239 备份在 archive/review_r4_pre/）。**2026-11-25 按聊天里的 Claude 上网查证的结果改了 12 行（84913f4c），计数见第 0 节'上网查证、重新冻结和英文版（2026-11-25）'。**
   - 以上 5 条（manual_checked_vs_mb_review.csv、unmatched_audit_judgments.csv、stage1_r3_review.csv、nationality_accuracy_judgments.csv、manual_checked_vs_mb_review_r3.csv）的原文见 docs/history.md 的'第 4 节 validation/ 的 5 条说明'。
 
 **当前使用的脚本（项目根目录）。每个脚本的目录都是开头的常量：**

@@ -40,14 +40,19 @@ from stage3_composer_master_r3 import build_mb_part
 
 BASE = Path(__file__).resolve().parent
 MAP = BASE / "validation" / "imslp_category_map.csv"
-MAP_SHA = "a3459690"
+MAP_SHA = "76201c4a"  # 2026-11-25: notes in English, Basque people note rewritten (a3459690 before)
 OUT_PERSONS = BASE / "out" / "bias_chapter" / "nationality_merged_persons.csv"
 OUT_REPORT = BASE / "out" / "bias_chapter" / "nationality_merged.md"
 NATCOMP = BASE / "out" / "bias_chapter" / "nationality_comparison_r3.md"
 STEP2 = BASE / "out" / "bias_chapter" / "new_corpora_step2.md"
 MASTER = BASE / "out" / "stage3_composer_r3" / "composer_master.csv"
 MAESTRO_MAP = BASE / "out" / "stage1_composer" / "composer_map_maestro.csv"
-FROZEN = full.FROZEN
+# 2026-11-25 re-freeze (archive/frozen_2026-11-25/): only the classification table, the nationality comparison script and
+# its report changed; bias_imslp_nationality_full.FROZEN still has the 2026-11-21 values, so they are replaced here
+FROZEN_2026_11_25 = {"validation/manual_checked_vs_mb_review_r3.csv": "84913f4c", "bias_nationality_comparison_r3.py": "f71d5bf9",
+                     "out/bias_chapter/nationality_comparison_r3.md": "00b345ac"}
+assert set(FROZEN_2026_11_25) <= set(full.FROZEN) and len(full.FROZEN) == 14
+FROZEN = {**full.FROZEN, **FROZEN_2026_11_25}
 LISTS = ["IMSLP 钢琴曲表", "GiantMIDI 候选表（2026 年复现）", "GiantMIDI 作者作曲家表", "MAESTRO", "SMD", "MAPS（MUS 子集）", "PBSCR 元数据全集"]
 EXPECTED = {"IMSLP 钢琴曲表": (10485, 2830, 5507, 2148), "GiantMIDI 候选表（2026 年复现）": (27386, 7454, 14281, 5651),
             "GiantMIDI 作者作曲家表": (2783, 1557, 952, 274), "MAESTRO": (44, 44, 0, 0), "SMD": (11, 11, 0, 0),

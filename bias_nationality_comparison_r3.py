@@ -47,10 +47,12 @@ OLD_REPORT = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison.md"
 REVIEW = old_nc.REVIEW
 OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison_r3.md"
 REVIEW_R3 = BASE_DIR / "validation" / "manual_checked_vs_mb_review_r3.csv"  # new classification table (user 2026-11-19)
-REVIEW_R3_SHA = "72a9d82d"  # 2026-11-20: Nils Larsen removed, Gerald Tyrwhitt changed (4893f239 before)
-EXPECTED_CATEGORY_R3 = {"错误": 19, "移民或出生地": 70, "历史疆域": 31, "可能不是同一个人": 2, "存疑": 8}  # 2026-11-20 (before: 18, 70, 31, 4, 8)
-EXPECTED_ERROR_CONFIDENCE_R3 = {"高": 10, "中": 9}  # 2026-11-20 (before: 9, 9)
-CHANGED_IN_R3_TABLE = {"Gerald Tyrwhitt"}  # rows in both tables whose cells the user changed (2026-11-20)
+REVIEW_R3_SHA = "84913f4c"  # 2026-11-25: 12 rows changed after the web check (72a9d82d before; 4893f239 before 2026-11-20)
+EXPECTED_CATEGORY_R3 = {"错误": 16, "移民或出生地": 73, "历史疆域": 31, "可能不是同一个人": 2, "存疑": 8}  # 2026-11-25 (2026-11-20: 19, 70, 31, 2, 8; before: 18, 70, 31, 4, 8)
+EXPECTED_ERROR_CONFIDENCE_R3 = {"高": 13, "中": 3}  # 2026-11-25 (2026-11-20: 10, 9; before: 9, 9)
+# rows in both tables whose cells the user changed (Gerald Tyrwhitt 2026-11-20; all 11 again 2026-11-25 after the web check)
+CHANGED_IN_R3_TABLE = {"Alberto Williams", "Eduardo Souto", "Enrique Soro", "Eugène Lacroix", "Vinzenz Lachner", "Ede Poldini",
+                       "Ata Ghavidel", "Jāzeps Vītols", "Ernest Bucalossi", "Gerald Tyrwhitt", "Gustav Saenger"}
 EXPECTED_MANUAL_R3 = {"nat": 1557, "agree": 1329, "disagree": 130}  # 2026-11-20, user estimate
 # report before the 10 rejects of 2026-11-21 (the round before, with 70 rejects, compared against archive/review_r5_pre/,
 # 736bf401). These rounds have no reject of the manually checked table, so the sections that use only that table must
@@ -58,8 +60,10 @@ EXPECTED_MANUAL_R3 = {"nat": 1557, "agree": 1329, "disagree": 130}  # 2026-11-20
 # which can change with the master), appendices A and B.
 # Before: only section 4 against archive/review_r4_pre/ (43665477); until 2026-11-20 sections 2, 3, 4, 5 and 7 against
 # archive/nationality_r3_pre/ (21965feb).
-PREVIOUS_REPORT = BASE_DIR / "archive" / "review_r6_pre" / "nationality_comparison_r3.md"
-PREVIOUS_REPORT_SHA = "c36297d3"
+# 2026-11-25: the report before the web check of the classification table; only the classification changed, so every
+# section that does not use it must stay identical: 1, 2, 3, 4, 5, 7 and appendix B (6 and appendix A carry the classes)
+PREVIOUS_REPORT = BASE_DIR / "archive" / "web_check_pre_2026-11-25" / "nationality_comparison_r3.md"
+PREVIOUS_REPORT_SHA = "ae9da0e7"
 # 2026-11-21: composers with a nationality in the previous version; each source's drop must equal the number of this
 # round's rejected keys whose MB composer had a nationality in the previous master
 PREVIOUS_NAT_DEN = {"IMSLP": 2833, "MAESTRO": 44, "repro": 7459, "manual": 1557}
@@ -68,7 +72,8 @@ PREVIOUS_MASTER_SHA = "0940acdb"
 PREVIOUS_REVIEW = BASE_DIR / "archive" / "review_r6_pre" / "stage1_r3_review.csv"
 PREVIOUS_REVIEW_SHA = "76042586"
 REVIEW_SOURCE = {"IMSLP": "imslp", "MAESTRO": None, "repro": "giantmidi", "manual": "manual_checked"}
-SAME_SECTIONS = ["## 1. 人工核对表怎么连到 MB", "## 4. 作者自己写的国籍", "### 6.1 按 category 计数", "## 附录 A. 人工核对表和 MB 不一致的完整名单", "## 附录 B. 名字栏写成"]
+SAME_SECTIONS = ["## 1. 人工核对表怎么连到 MB", "## 2. 主表：按作曲家数", "## 3. 副表：按行数", "## 4. 作者自己写的国籍", "## 5. 重叠",
+                 "## 7. 和旧版比", "## 附录 B. 名字栏写成"]  # 2026-11-25 (before: 1, 4, 6.1 to 6.5, A, B against review_r6_pre)
 
 OLD_REPORT_SHA = "6ed4db4c"
 NEW_MASTER_SHA = "acaf0568"  # 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
@@ -368,10 +373,10 @@ def main() -> None:
         ["人工核对表的作曲家也在新总表里的，MB 的 14 列", f"{len(in_table):,} 位，逐个相同"],
         ["旧版重算：人工核对表和 MB 的比较、只算有国籍的分母、分类表的全部检查", "和旧脚本的断言相同"],
         ["第 4 节（作者自己写的国籍，只用原表）", "和旧报告第 4 节逐行相同"],
-        ["新分类表", f"{len(review_r3)} 行，和附录 A 一一对应、国籍逐行相同，category 计数和预期相同；和旧分类表比：两表都有 {len(rev_common)} 行（其中 {len(rev_changed)} 行按用户 2026-11-20 的决定改了，第 6.5 节；其余逐格相同），去掉 {len(rev_only_old)} 行，加上 {len(rev_only_new)} 行（第 6.3、6.4 节）"],
+        ["新分类表", f"{len(review_r3)} 行，和附录 A 一一对应、国籍逐行相同，category 计数和预期相同；和旧分类表比：两表都有 {len(rev_common)} 行（其中 {len(rev_changed)} 行按用户 2026-11-20 的决定，以及 2026-11-25 聊天里的 Claude 上网查证的结果（用户同意）改了，第 6.5 节；其余逐格相同），去掉 {len(rev_only_old)} 行，加上 {len(rev_only_new)} 行（第 6.3、6.4 节）"],
         ["人工核对表有国籍、一致、不一致", f"{nat_den['manual']:,}、{cats['agree']:,}、{cats['disagree']}，和预期相同"],
-        ["第 1 节、第 4 节、第 6.1 到 6.5 节、附录 A、附录 B，和 2026-11-21 的 10 行 reject 之前的上一版报告（archive/review_r6_pre/nationality_comparison_r3.md，c36297d3）",
-         "逐字相同（第 6 节开头国籍原则那段引用新总表上溯到国家的人数，随新总表变，不在比较范围里）"],
+        ["第 1、2、3、4、5、7 节和附录 B，和 2026-11-25 改分类表之前的上一版报告（archive/web_check_pre_2026-11-25/nationality_comparison_r3.md，ae9da0e7）",
+         "逐字相同（第 6 节和附录 A 写分类，随分类表变，不在比较范围里）"],
         ["2026-11-20 按新数字改了的自检", "usable 3,101、44、8,192、1,626 → 3,088、44、8,170、1,625；有国籍 2,865、44、7,527 → 2,852、44、7,505；"
          "新分类表 category 计数（错误 18 → 19，其中高 9 → 10；可能不是同一个人 4 → 2）和指纹；新总表指纹；"
          "和上一版逐字相同的检查从第 2、3、4、5、7 节缩小到第 4 节（这次 reject 必然改变其余各节）；新旧分类表都有的行允许 Gerald Tyrwhitt 一行不同"],
@@ -381,6 +386,9 @@ def main() -> None:
         ["有国籍的作曲家比上一版少的人数", "；".join(f"{SHORT[s]} {PREVIOUS_NAT_DEN[s]:,} → {nat_den[s]:,}（这一轮 reject 里 MB 有国籍的 {round_nat[s]} 个）" for s in LABELS) + "，正好相等"],
         ["2026-11-21 按新数字改了的自检", "usable 3,069、44、8,119、1,625 → 3,066、44、8,112、1,625；有国籍 2,833、44、7,459 → 2,830、44、7,454；新总表指纹 0940acdb → acaf0568；"
          "上一版报告换成 archive/review_r6_pre/（c36297d3），比较的各节不变；新加\"有国籍的人数比上一版少的，正好是这一轮 reject 里 MB 有国籍的 key 数\"一条"],
+        ["2026-11-25 按新分类表改了的自检", "分类表 12 行按聊天里的 Claude 上网查证的结果改了 category、confidence、note（用户同意）：新分类表指纹 72a9d82d → 84913f4c；"
+         "category 计数 错误 19 → 16（其中高 10 → 13、中 9 → 3）、移民或出生地 70 → 73；新旧分类表都有的行允许 11 行不同（以前只有 Gerald Tyrwhitt）；"
+         "上一版报告换成 archive/web_check_pre_2026-11-25/（ae9da0e7），逐字相同的检查改成第 1、2、3、4、5、7 节和附录 B"],
     ]))
     w("")
 
@@ -543,7 +551,8 @@ def main() -> None:
     w("")
     w(f"**分类的来历：** 新分类表 validation/manual_checked_vs_mb_review_r3.csv（SHA-256 前 8 位 {sha8(REVIEW_R3)}）。"
       f"它是旧分类表 validation/manual_checked_vs_mb_review.csv（SHA-256 前 8 位 {sha8(REVIEW)}，没有改动）去掉 {len(rev_only_old)} 行、加上 {len(rev_only_new)} 行，"
-      f"两表都有的 {len(rev_common)} 行里，{len(rev_changed)} 行按用户 2026-11-20 的决定改了（第 6.5 节），其余和旧分类表逐格相同。旧分类表的来历：{old_nc.REVIEW_ORIGIN}新加的 {len(rev_only_new)} 行也是聊天里的 Claude 判断，没有逐个查证。")
+      f"两表都有的 {len(rev_common)} 行里，{len(rev_changed)} 行按用户 2026-11-20 的决定，以及 2026-11-25 聊天里的 Claude 上网查证的结果（用户同意）改了（第 6.5 节），其余和旧分类表逐格相同。旧分类表的来历：{old_nc.REVIEW_ORIGIN}新加的 {len(rev_only_new)} 行也是聊天里的 Claude 判断，没有逐个查证。"
+      "2026-11-25 聊天里的 Claude 上网查证了 12 行，按查证结果改了 category、confidence、note（用户同意）（note 写\"已上网查证\"）：两表都有的 11 行见第 6.5 节，新加的 Nodar Gabunia 见第 6.4 节。")
     w("")
     w(f"**新旧分类表为什么不同：** 旧分类表对应旧版（借作者候选表的桥）的 {n_rev} 位不一致。这一版人工核对表直接对齐 MB 后，"
       f"其中 {len(rev_only_old)} 位不再是不一致（6.3 写明原因），另有 {len(rev_only_new)} 位新出现的不一致（6.4）；其余 {len(rev_common)} 位仍配到同一位 MB 作曲家、国籍仍不一致，分类照旧。"
@@ -588,7 +597,7 @@ def main() -> None:
     w("")
     w(f"### 6.4 新分类表和旧分类表的差别：新分类表加上的 {len(new_only)} 行（全部）")
     w("")
-    w("这几位是人工核对表直接对齐 MB 后新出现的不一致。category、confidence、note 是聊天里的 Claude 判断，没有逐个查证。")
+    w("这几位是人工核对表直接对齐 MB 后新出现的不一致。category、confidence、note 是聊天里的 Claude 判断，没有逐个查证；其中 Nodar Gabunia 一行 2026-11-25 按聊天里的 Claude 上网查证的结果改了（用户同意）。")
     w("")
 
     def why_new(d: dict) -> str:
@@ -605,7 +614,7 @@ def main() -> None:
                 for d in sorted(new_only, key=lambda d: (d["nat"], d["composer_name"]))]) if new_only else "没有。")
     w("")
 
-    w(f"### 6.5 新分类表里改了的行（{len(rev_changed)} 行，用户 2026-11-20 决定）")
+    w(f"### 6.5 新分类表里改了的行（{len(rev_changed)} 行，按用户 2026-11-20 的决定，以及 2026-11-25 聊天里的 Claude 上网查证的结果（用户同意））")
     w("")
     w(md_table(["名字", "旧分类表 category、confidence", "新分类表 category、confidence", "新分类表 note"],
                [[n, f"{review.at[n, 'category']}、{review.at[n, 'confidence']}", f"{review_r3.at[n, 'category']}、{review_r3.at[n, 'confidence']}", review_r3.at[n, "note"]]

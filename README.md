@@ -9,7 +9,8 @@ The aim is an auditable alignment rather than a cleaned dataset: every value can
 
 ## Current status
 
-- The Purpose A data were frozen on 2026-11-21. A copy of the 14 frozen files is in `archive/frozen_2026-11-21/`.
+- The Purpose A data were frozen on 2026-11-21 and re-frozen on 2026-11-25. The re-freeze changed only the classification table `validation/manual_checked_vs_mb_review_r3.csv`, the nationality comparison script and its report, after 12 rows of the classification were checked online; no nationality count or share changed. A copy of the 14 frozen files is in `archive/frozen_2026-11-25/` (the 2026-11-21 copy is kept in `archive/frozen_2026-11-21/`).
+- Language: files meant for other readers are written in English from 2026-11-25. The original validation tables keep their language because scripts read them; English copies are in `validation/en/`. Most reports in `out/bias_chapter/` are still in Chinese. `CLAUDE.md` and `reorg_progress.md` remain in Chinese.
 - The composer master table has 8,288 MusicBrainz composers.
 - On 2026-11-24 the project was tidied: an inventory report (`out/cleanup_inventory_2026-11-24.md`), historical sections of CLAUDE.md moved to `docs/history.md`, and the database port restricted to the local machine.
 - Next step: the conference presentation.
@@ -36,9 +37,10 @@ The row "at least one of the three nationality sources" (IMSLP solo piano list 8
 | `out/stage3_composer/` | The old composer master table (7,930 composers). Superseded by `out/stage3_composer_r3/` but still read by several scripts, so it stays. |
 | `out/stage3_composer_r3/` | The frozen composer master table, its report and the list of keys not in the table. |
 | `out/stage3_composer_authors2022/` | A master table built on the GiantMIDI authors' candidate list (2022). Reference only, not used for thesis numbers. |
-| `out/bias_chapter/` | Purpose A analyses: nationality and era comparisons, IMSLP and Wikidata probes, review lists, new corpora, and the index `presentation_index.md`. Stored network responses live in its subfolders. |
+| `out/bias_chapter/` | Purpose A analyses: nationality and era comparisons, IMSLP and Wikidata probes, review lists, new corpora, and the index `presentation_index.md`. Stored network responses live in its subfolders. Most of these reports are currently written in Chinese. |
 | `out/piece_selection/` | Not created yet; reserved for Purpose B analyses. |
 | `validation/` | Judgement and review tables. Most judgements were made by Claude in chat; which ones the user confirmed is recorded per file in CLAUDE.md. Scripts only read them. |
+| `validation/en/` | English copies of the validation tables that contain Chinese, with a README listing each original, its fingerprint when translated and the fixed translations. Scripts read the originals; if a copy and its original disagree, the original is authoritative. |
 | `overrides/` | Manual decisions read by the scripts: `composer_overrides.csv` (composer level) and `work_overrides.csv` (work level). |
 | `archive/` | Backups made before each change, by stage and round, plus the frozen snapshots. Do not modify. Called `V1/` before 2026-11-14. |
 | `docs/` | `history.md`: historical sections moved out of CLAUDE.md on 2026-11-24, unchanged. |
@@ -57,13 +59,13 @@ Based on `out/bias_chapter/presentation_index.md`, which lists each file with ke
 | `out/bias_chapter/nationality_comparison_r3.md` | The nationality comparison used in the thesis, including the classification of disagreements with the GiantMIDI-Piano composer list (frozen). |
 | `out/bias_chapter/era_comparison.md` | Era comparison by MB birth year in 50-year groups (frozen). |
 | `validation/stage1_r3_review.csv` | Review table: manual reject and accept decisions applied when reading the r3 maps (frozen). |
-| `validation/manual_checked_vs_mb_review_r3.csv` | Classification of the 130 disagreements between the GiantMIDI-Piano composer list and MusicBrainz nationality (frozen). The classification was judged by Claude in chat; the user has not confirmed it row by row. |
+| `validation/manual_checked_vs_mb_review_r3.csv` | Classification of the 130 disagreements between the GiantMIDI-Piano composer list and MusicBrainz nationality (frozen): error 16 (high confidence 13, medium 3), emigration or birthplace 73, historical territory 31, possibly a different person 2, uncertain 8. The classification was judged by Claude in chat; 12 rows were checked online on 2026-11-25 and changed with the user's agreement; the user has not confirmed it row by row. English copy in `validation/en/`. |
 | `out/stage1_composer/composer_map_*_r3.csv` | The r3 composer maps for the IMSLP solo piano list, the GiantMIDI candidate list (2026 re-run) and the GiantMIDI-Piano composer list (frozen). |
 | `out/bias_chapter/imslp_nationality_probe.md`, `imslp_nationality_full.md` | IMSLP nationality and period categories for the lists. May be used in the presentation if labelled as IMSLP categories. Since 2026-11-24 the nationality categories are also merged with MusicBrainz nationality in `nationality_merged.md` (see below). |
 | `out/bias_chapter/imslp_nationality_2022.md` | IMSLP categories in the GiantMIDI authors' candidate list (2022), compared with the other lists. Same condition (labelled as IMSLP categories). |
 | `out/bias_chapter/imslp_page_dates.md` | Creation dates of IMSLP composer pages. Same condition (labelled as IMSLP categories). |
 | `out/bias_chapter/wikidata_probe.md`, `wikidata_birthcheck.md` | Wikidata citizenship (P27) and birth-year check, used only as a robustness check, not merged into the nationality comparison. |
-| `out/bias_chapter/nationality_accuracy_sample.md`, `validation/nationality_accuracy_judgments.csv` | Accuracy sample of the three nationality sources. The judgements were made by Claude in chat; the user agreed to their use but did not check them one by one. |
+| `out/bias_chapter/nationality_accuracy_sample.md`, `validation/nationality_accuracy_judgments.csv` | Accuracy sample of the three nationality sources. The judgements were made by Claude in chat; the user agreed to their use but did not check them one by one. English copy of the judgements in `validation/en/`. |
 | `out/bias_chapter/new_corpora.md`, `new_corpora_step2.md` | SMD, MAPS (MUS subset) and PBSCR: inventory, composer lists, nationality and era tables, PBSCR 100-composer list. Probes; the 8 MAPS pieces with prefixes bk and br are of unknown origin and not counted. |
 | `out/bias_chapter/nationality_merged.md` | Merged nationality distribution for all seven lists: MusicBrainz nationality where it exists, otherwise mapped IMSLP nationality categories (several categories split 1/n); where both exist and disagree, MusicBrainz is used. Includes the three groups, the merged distribution next to MusicBrainz only, and the disagreements. |
 | `out/bias_chapter/nationality_merged_persons.csv` | One row per person per list: MusicBrainz value, IMSLP labels, merged labels, source (MB or IMSLP) and weights. |
@@ -142,7 +144,7 @@ Older names that remain in file names, column names and earlier reports:
 ## Fingerprints
 
 - **What is recorded.** CLAUDE.md, the index and the reports record the first 8 hex digits of each file's SHA-256, computed on the working copy on this machine.
-- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies in `archive/frozen_2026-11-21/`.
+- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies in `archive/frozen_2026-11-25/`.
 
 ## More detail
 

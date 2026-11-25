@@ -8,7 +8,7 @@ Armenian people,Armenia,1,
 Australian people,Australia,1,
 Austrian people,Austria,1,
 Azerbaijani people,Azerbaijan,1,
-Basque people,País Vasco,2,
+Basque people,País Vasco,2,"IMSLP describes this category as people from the Basque Country who are also classified as Spanish or French, but 9 people on IMSLP have only this category, so it is mapped to País Vasco as in MusicBrainz (rule 2)."
 Belarusian people,Belarus,1,
 Belgian people,Belgium,1,
 Bohemian people,Czechia,3,
@@ -29,9 +29,9 @@ Croatian people,Croatia,1,
 Cuban people,Cuba,1,
 Curaçolean people,Curaçao,1,
 Cypriot people,Cyprus,1,
-Czech people,Czechia,1,MB 另有历史国家 Czechoslovakia；按今天的 Czechia 对
+Czech people,Czechia,1,MB also has the historical state Czechoslovakia; mapped to present-day Czechia.
 Danish people,Denmark,1,
-Dominican people,Dominican Republic,1,拿不准：Dominican 可能指多米尼加共和国（Dominican Republic），也可能指多米尼克（Dominica）；按前者对
+Dominican people,Dominican Republic,1,IMSLP: people from the Dominican Republic. Checked on IMSLP 2026-11-25.
 Dutch people,Netherlands,1,
 Ecuadorian people,Ecuador,1,
 Egyptian people,Egypt,1,
@@ -41,39 +41,39 @@ Filipino people,Philippines,1,
 Finnish people,Finland,1,
 Flemish people,Flanders,2,
 French people,France,1,
-Friulian people,Friulian people,5,规则 5：地区标签（意大利弗留利），不在规则 3 的清单里，保留原标签单列
-Galician people,Galicia,2,照规则 2 对到 Galicia（MB 保留的 Subdivision，西班牙加利西亚）；IMSLP 的 Galician 也可能指中东欧的加利西亚地区，没有核对
-Gascon people,Gascon people,5,规则 5：地区标签（法国加斯科涅），不在规则 3 的清单里，保留原标签单列
-Georgian people,Georgia,1,按国家 Georgia 对（MB 另有美国的州 Georgia，类型是 Subdivision）
-German people,Germany,1,MB 另有 East Germany；按 Germany 对
+Friulian people,Friulian people,5,"Rule 5: regional label (Friuli, Italy), not in the rule 3 list; kept as its own label."
+Galician people,Galicia,2,IMSLP: people from the region of Galicia in Spain; all are also in Spanish people. Checked on IMSLP 2026-11-25.
+Gascon people,Gascon people,5,"Rule 5: regional label (Gascony, France), not in the rule 3 list; kept as its own label."
+Georgian people,Georgia,1,"Mapped to the country Georgia (MB also has the US state Georgia, type Subdivision)."
+German people,Germany,1,MB also has East Germany; mapped to Germany.
 Ghanaian people,Ghana,1,
 Greek people,Greece,1,
 Guatemalan people,Guatemala,1,
 Haitian people,Haiti,1,
 Hawaiian people,United States,3,
 Honduran people,Honduras,1,
-Hong Konger people,Hong Konger people,5,规则 5：MB 的 Country 里没有 Hong Kong，保留原标签单列
+Hong Konger people,Hong Konger people,5,Rule 5: MB has no Country named Hong Kong; kept as its own label.
 Hungarian people,Hungary,1,
 Icelandic people,Iceland,1,
 Indian people,India,1,
 Indonesian people,Indonesia,1,
 Iranian people,Iran,1,
-Irish people,Ireland,2,照规则 2；没有区分北爱尔兰
+Irish people,Ireland,2,Rule 2; Northern Ireland is not distinguished.
 Israeli people,Israel,1,
 Italian people,Italy,1,
 Jamaican people,Jamaica,1,
 Japanese people,Japan,1,
 Kazakhstani people,Kazakhstan,1,
-Korean people,Korean people,5,规则 5：没分南北，找不到对应的 MB 国家名，保留原标签单列
+Korean people,Korean people,5,Rule 5: North and South are not distinguished and there is no matching MB country name; kept as its own label.
 Latvian people,Latvia,1,
 Lebanese people,Lebanon,1,
 Liechtensteinian people,Liechtenstein,1,
 Lithuanian people,Lithuania,1,
 Luxembourgish people,Luxembourg,1,
-Macedonian people,North Macedonia,1,拿不准：Macedonian 可能指今天的北马其顿，也可能指历史上的马其顿地区
+Macedonian people,North Macedonia,1,IMSLP: people from North Macedonia. Checked on IMSLP 2026-11-25.
 Malaysian people,Malaysia,1,
 Maltese people,Malta,1,
-Manx people,Isle of Man,1,MB 把 Isle of Man 记为 Country
+Manx people,Isle of Man,1,MB records Isle of Man as a Country.
 Mauritian people,Mauritius,1,
 Mexican people,Mexico,1,
 Moldovan people,Moldova,1,
@@ -85,7 +85,7 @@ New Zealander people,New Zealand,1,
 Nigerian people,Nigeria,1,
 North Korean people,North Korea,1,
 Norwegian people,Norway,1,
-Other nationality people,,4,规则 4：算没有国籍
+Other nationality people,,4,Rule 4: counted as no nationality.
 Palestinian people,Palestine,1,
 Panamanian people,Panama,1,
 Paraguayan people,Paraguay,1,
@@ -94,9 +94,9 @@ Polish people,Poland,1,
 Portuguese people,Portugal,1,
 Prussian people,Germany,3,
 Puerto Rican people,Puerto Rico,1,
-Roman people,Roman people,5,规则 5：可能指古罗马或罗马城，找不到对应的 MB 国家名，保留原标签单列
+Roman people,Roman people,5,IMSLP: people from ancient Rome. Kept as its own label (rule 5).
 Romanian people,Romania,1,
-Russian people,Russia,1,MB 另有 Soviet Union；Soviet people 单独对到 Soviet Union
+Russian people,Russia,1,MB also has Soviet Union; Soviet people is mapped separately to Soviet Union.
 Salvadoran people,El Salvador,1,
 Sammarinese people,San Marino,1,
 Scottish people,Scotland,2,
@@ -105,7 +105,7 @@ Sierra Leonian people,Sierra Leone,1,
 Singaporean people,Singapore,1,
 Slovakian people,Slovakia,1,
 Slovenian people,Slovenia,1,
-Slovincian people,Slovincian people,5,规则 5：民族标签（波美拉尼亚的斯洛温人），不在规则 3 的清单里，保留原标签单列
+Slovincian people,Slovincian people,5,"Rule 5: ethnic label (Slovincians of Pomerania), not in the rule 3 list; kept as its own label."
 Sorbian people,Germany,3,
 South African people,South Africa,1,
 South Korean people,South Korea,1,
@@ -118,10 +118,10 @@ Taiwanese people,Taiwan,1,
 Thai people,Thailand,1,
 Transnistrian people,Moldova,3,
 Tunisian people,Tunisia,1,
-Turkish people,Türkiye,1,MB 的国家名写作 Türkiye
+Turkish people,Türkiye,1,MB spells the country name Türkiye.
 Turkmenistani people,Turkmenistan,1,
 Ukrainian people,Ukraine,1,
-Unaffiliated people,,4,规则 4：算没有国籍
+Unaffiliated people,,4,Rule 4: counted as no nationality.
 Uruguayan people,Uruguay,1,
 Uzbekistani people,Uzbekistan,1,
 Venezuelan people,Venezuela,1,

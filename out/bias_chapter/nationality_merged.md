@@ -2,8 +2,8 @@
 
 **服务于用途 A（会议报告和博士论文的语料库章节）。** 不联网，只读存盘结果和本地 MB 库；没有改冻结数据和任何现有文件。
 
-- 脚本：bias_nationality_merged.py（SHA-256 前 8 位 67eb357e），运行时间 2026-11-25 01:27（本机时间）。
-- 逐人表：out/bias_chapter/nationality_merged_persons.csv。对照表：validation/imslp_category_map.csv（a3459690）。
+- 脚本：bias_nationality_merged.py（SHA-256 前 8 位 dadf6e5e），运行时间 2026-11-25 19:15（本机时间）。
+- 逐人表：out/bias_chapter/nationality_merged_persons.csv。对照表：validation/imslp_category_map.csv（76201c4a）。
 
 ## 用户 2026-11-24 的决定
 

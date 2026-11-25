@@ -1,0 +1,131 @@
+﻿composer_name,manual_nationality,mb_nationality_approx,category,confidence,era_entity,modern_location,follows_principle,note
+Alberto Williams,Irish,Argentina,error,high,,,,"Argentine composer, born in Buenos Aires, worked in Argentina all his life; his biographer Pickenhayn says his parents were born in Argentina and his paternal grandparents were English; no connection with Ireland found (checked online)"
+Franz Bendel,Czech,Austria,historical territory,medium,"Prussia (mainly in Berlin), born in Bohemia",birthplace now in Czechia,neither,"Born in Bohemia (now Czechia), then part of the Austrian Empire"
+Rodolphe Berger,American,Austria,uncertain,low,,,,"Born in Vienna, career in Paris; not sure whether he went to the United States in later life"
+Arnold von Bruck,Belgian,Austria,emigration or birthplace,medium,,,,"Born in the Bruges area, court Kapellmeister in Vienna"
+Henri Herz,French,Austria,emigration or birthplace,high,,,,"Born in Vienna, career in Paris"
+Erich Wolfgang Korngold,American,Austria,emigration or birthplace,high,,,,"Born in Austria, emigrated to the United States and became a citizen"
+Richard Sahla,German,Austria,emigration or birthplace,medium,,,,"Born in Austria, held posts in Germany"
+Charles Alard,French,Belgium,possibly a different person,medium,,,,1815-1888 in the GiantMIDI-Piano composer list look like the dates of the French violinist Delphin Alard; MB is a person born in 1837
+François Joseph Dizi,French,Belgium,emigration or birthplace,medium,,,,"Born in Namur, career in London and Paris; the two sides give different death years"
+Alphonse Hasselmans,French,Belgium,emigration or birthplace,high,,,,"Born in Liège, later became a French citizen"
+Martín Lazare,French,Belgium,emigration or birthplace,low,,,,"Belgian pianist, active in France"
+Louis Charles Ragué,French,Belgium,uncertain,low,,,,The two sides give different birth and death years; birthplace uncertain
+Eduardo Souto,Portuguese,Brazil,error,medium,,,,"Brazilian composer, born in 1882 in São Vicente, São Paulo state (some sources say Santos), died in 1942 in Rio de Janeiro (checked online; IMSLP also gives 1882-1942); the death year 1934 in the GiantMIDI-Piano composer list is wrong; the source of Portuguese was not found"
+Glauco Velásquez,Italian,Brazil,emigration or birthplace,medium,,,,"Born in Naples, grew up and had his career in Brazil"
+Enrique Soro,Italian,Chile,error,medium,,,,"Born in 1884 in Concepción, Chile; his father was the Italian composer José Soro Sforza, who had settled there; studied in Milan, then returned to Chile and worked mainly in Chile (checked online); Italian matches his father's nationality"
+Joseph White,French,Cuba,emigration or birthplace,high,,,,"Cuban violinist José White, long based in Paris"
+Vladislav Aloiz,Russian,Czechia,emigration or birthplace,medium,,,,"Born in Czechia, worked in Russia"
+František Xaver Dušek,German,Czechia,historical territory,medium,"Bohemia (Habsburg Monarchy), in Prague",Czechia,MB,Czech composer; Bohemia was then part of the Holy Roman Empire
+Franz Krommer,Austrian,Czechia,emigration or birthplace,high,,,,"Born in Moravia, court composer in Vienna"
+Bedřich Smetana,Austrian,Czechia,historical territory,high,Bohemia (Austrian Empire),Czechia,both acceptable,Leading figure of the Czech national school; Bohemia was then part of the Austrian Empire
+Václav Jan Tomášek,Austrian,Czechia,historical territory,high,Bohemia (Austrian Empire),Czechia,both acceptable,Worked in Prague; Bohemia was then part of the Austrian Empire
+Hanns Eisler,Austrian,East Germany,emigration or birthplace,high,,,,"Born in Leipzig, grew up in Vienna, Austrian citizen, in East Germany in later life"
+Muzio Clementi,Italian,England,emigration or birthplace,high,,,,"Born in Rome, career in Britain"
+Loyset Compère,French,Flanders,historical territory,medium,"French court, born in the Flanders area",birthplace now in northern France or Belgium,the GiantMIDI-Piano composer list,"Franco-Flemish school, worked at the French court"
+Lupus Hellinck,French,Flanders,historical territory,medium,"County of Flanders (Habsburg Netherlands), in Bruges",Belgium,MB,"Franco-Flemish school, worked in Bruges"
+Johannes Martini,French,Flanders,historical territory,medium,"Duchy of Ferrara, born in the Flanders area",Italy,neither,"Franco-Flemish school, worked in Ferrara"
+Michele Carafa,Italian,France,emigration or birthplace,high,,,,"Born in Naples, later became a French citizen"
+Charles Collin,British,France,error,high,,,,Checked by the user: there are two people named Charles Collin. GiantMIDI includes the French organist of 1827-1911; the GiantMIDI-Piano composer list uses the dates and nationality of the one of 1874-1923 (who wrote only vocal music and no piano pieces). This error appears only in the GiantMIDI-Piano composer list
+César Franck,Belgian,France,emigration or birthplace,high,,,,"Born in Liège, later became a French citizen"
+Eugène Lacroix,British,France,emigration or birthplace,medium,,,,"French organist and composer, born in 1858 in Esher, Surrey, England, worked in Paris, died in Paris in 1950 (Presto Music and musicanet, checked online); British matches the birthplace; both sides give the same dates"
+Charles-Ferdinand Lenepveu,British,France,error,high,,,,"French composer, Prix de Rome winner"
+André Messager,British,France,error,high,,,,"French composer; held a post at Covent Garden, London, 1901-1907, but remained French"
+Ignaz Pleyel,Austrian,France,emigration or birthplace,high,,,,"Born in Austria, ran a piano factory in France"
+Francis Poulenc,British,France,error,high,,,,French composer
+Louis Sauter,American,France,uncertain,low,,,,I do not know this person
+Théophile Stern,Russian,France,uncertain,low,,,,I do not know this person
+Émile Wesly,Dutch,France,uncertain,low,,,,I do not know this person; the two sides give different death years
+Eugen d' Albert,British,Germany,emigration or birthplace,high,,,,"Born in Glasgow, later had his career in Germany and became a citizen there"
+Julius Benedict,British,Germany,emigration or birthplace,high,,,,"Born in Germany, became a British citizen, knighted"
+Johannes Brahms,British,Germany,error,high,,,,German composer
+Dietrich Buxtehude,Danish,Germany,emigration or birthplace,high,,,,"Born under Danish rule at the time, worked in Lübeck"
+Julius Eichberg,American,Germany,emigration or birthplace,high,,,,"Born in Germany, emigrated to Boston"
+Walter Gieseking,French,Germany,emigration or birthplace,high,,,,"German parents, born in Lyon"
+Eugen Haile,American,Germany,emigration or birthplace,medium,,,,"Born in Germany, emigrated to the United States"
+Johann Adolph Hasse,Italian,Germany,emigration or birthplace,high,,,,"German, long wrote Italian operas in Italy and Dresden"
+Victor Hollaender,Polish,Germany,historical territory,high,German Empire (mainly in Berlin),birthplace now in Poland,MB,Polish in the GiantMIDI-Piano composer list follows present-day borders
+Vinzenz Lachner,American,Germany,error,high,,,,"German composer and conductor, born in Rain am Lech, long Kapellmeister in Mannheim, died in Karlsruhe (checked online); no connection with the United States found"
+Paul Pabst,Russian,Germany,emigration or birthplace,high,,,,"Born in Germany, taught at the Moscow Conservatory"
+Ferdinand Praeger,British,Germany,emigration or birthplace,high,,,,"Born in Germany, lived in London for a long time"
+Constantin von Sternberg,Russian,Germany,emigration or birthplace,medium,,,,"Born in Saint Petersburg, studied in Germany, later emigrated to the United States"
+Sylvius Leopold Weiss,Austrian,Germany,historical territory,medium,"Saxony (Dresden, Holy Roman Empire), born in Silesia",Germany; birthplace now in Poland,MB,"Born in Silesia (then Habsburg), worked in Dresden"
+Charles Zeuner,American,Germany,emigration or birthplace,high,,,,"Born in Germany, emigrated to Boston"
+Árpád Doppler,Austrian,Hungary,historical territory,low,"German Empire (taught in Stuttgart), born in Pest",Germany,neither,Austro-Hungarian period
+Béla Kéler,German,Hungary,emigration or birthplace,medium,,,,"Hungarian, worked in Germany"
+Johann Kaspar Mertz,Austrian,Hungary,historical territory,medium,"Austrian Empire (mainly in Vienna), born in Pressburg (then Kingdom of Hungary)",birthplace now in Slovakia,the GiantMIDI-Piano composer list,"Born in Pressburg (now Bratislava), worked in Vienna"
+Ede Poldini,Belgian,Hungary,error,high,,,,"Hungarian composer, born in Pest in 1869, lived near Vevey, Switzerland from 1908 (checked online); no connection with Belgium found; the dates in the GiantMIDI-Piano composer list are also wrong"
+Ata Ghavidel,Italian,Iran,error,high,,,,"The GiantMIDI-Piano composer list gives 1320-1360; IMSLP lists him in Iranian people, with works written in 2017-2018 (checked online); MB is a contemporary composer born in 1988"
+Victor Herbert,American,Ireland,emigration or birthplace,high,,,,"Born in Dublin, emigrated to the United States"
+Joel Engel,Russian,Israel,emigration or birthplace,high,,,,"Born in the Russian Empire, in Tel Aviv in later life"
+Tommaso Giordani,Irish,Italy,emigration or birthplace,high,,,,"Italian, lived in Dublin for a long time"
+Jāzeps Vītols,German,Latvia,emigration or birthplace,medium,,,,"Latvian composer, born in Valmiera (Russian Empire), taught at the Saint Petersburg Conservatory 1886-1918, then in Riga, went to Germany in 1944, died in Lübeck in 1948 (checked online); German may reflect his last years in Germany (inferred)"
+August Heinrich von Weyrauch,German,Latvia,historical territory,low,"Livonia (Russian Empire), Baltic German",Latvia,the GiantMIDI-Piano composer list,Latvia in MB follows present-day borders; I do not know his biography well
+Josef Gabriel Rheinberger,German,Liechtenstein,emigration or birthplace,high,,,,"Born in Vaduz, worked in Munich"
+Jan Brandts Buys,Austrian,Netherlands,emigration or birthplace,medium,,,,"Dutch, lived in Austria for a long time"
+Gerard Bunk,German,Netherlands,emigration or birthplace,medium,,,,"Born in the Netherlands, worked in Dortmund"
+Bernard van Dieren,British,Netherlands,emigration or birthplace,high,,,,"Born in the Netherlands, lived in London for a long time"
+Daniel Van Goens,French,Netherlands,emigration or birthplace,medium,,,,"Dutch cellist, active in Paris"
+Julius Röntgen,German,Netherlands,emigration or birthplace,high,,,,"Born in Leipzig, moved to Amsterdam and became a Dutch citizen"
+Johann Wilhelm Wilms,German,Netherlands,emigration or birthplace,high,,,,"Born in Germany, moved to Amsterdam"
+Ignaz Friedman,Australian,Poland,emigration or birthplace,high,,,,"Polish pianist, settled in Sydney in later life"
+Leopold Godowsky,American,Poland,emigration or birthplace,high,,,,"Born near Vilnius, became a US citizen"
+Stanisław Niewiadomski,Ukrainian,Poland,historical territory,medium,"Galicia (Austria-Hungary), Poland after 1918, mainly in Lviv",Ukraine,MB,Ukrainian in the GiantMIDI-Piano composer list follows present-day borders
+Wilhelm Posse,German,Poland,historical territory,medium,"German Empire (mainly in Berlin), born in Bromberg (then Prussia)",birthplace now in Poland,the GiantMIDI-Piano composer list,Poland in MB follows present-day borders
+Jadwiga Sarnecka,Russian,Poland,historical territory,medium,"Polish cultural sphere of Galicia (Austria-Hungary), in Kraków",Poland; birthplace now in Ukraine,MB,"Polish composer, born under the Russian Empire"
+Juan Morel Campos,American,Puerto Rico,historical territory,high,Puerto Rico (Spanish colony),Puerto Rico (US territory),MB,Died in 1896; the United States occupied Puerto Rico only in 1898; American in the GiantMIDI-Piano composer list is the later ruling power
+Joseph Achron,American,Russia,emigration or birthplace,high,,,,"Born in Lithuania (Russian Empire), emigrated to the United States"
+Ossip Gabrilowitsch,American,Russia,emigration or birthplace,high,,,,Emigrated to the United States
+Reinhold Glière,Ukrainian,Russia,historical territory,medium,"Russian Empire, Soviet Union (mainly in Moscow)",birthplace Kyiv now in Ukraine,MB,Born in Kyiv
+Ivan Kryzhanovsky,Ukrainian,Russia,historical territory,medium,Russian Empire (mainly in Saint Petersburg),birthplace Kyiv now in Ukraine,MB,Born in Kyiv
+Nikolay Rimsky-Korsakov,American,Russia,error,high,,,,Russian composer
+Felix Blumenfeld,Russian,Soviet Union,historical territory,medium,Russian Empire (main works before 1917),birthplace now in Ukraine,the GiantMIDI-Piano composer list,MB records the Soviet Union; the GiantMIDI-Piano composer list says Russia
+Yury Kochurov,Russian,Soviet Union,historical territory,medium,Soviet Union,Russia,both acceptable,MB records the Soviet Union; the GiantMIDI-Piano composer list says Russia
+Boris Pasternak,Russian,Soviet Union,historical territory,medium,Russian Empire (his musical works were written before 1910),Russia,the GiantMIDI-Piano composer list,MB records the Soviet Union; the GiantMIDI-Piano composer list says Russia
+Leonid Polovinkin,Russian,Soviet Union,historical territory,medium,Soviet Union,Russia,both acceptable,MB records the Soviet Union; the GiantMIDI-Piano composer list says Russia
+Sergey Protopopov,Russian,Soviet Union,historical territory,medium,Soviet Union,Russia,both acceptable,MB records the Soviet Union; the GiantMIDI-Piano composer list says Russia
+Yury Shaporin,Russian,Soviet Union,historical territory,medium,Soviet Union,Russia,both acceptable,MB records the Soviet Union; the GiantMIDI-Piano composer list says Russia
+Vladimir Shcherbachyov,Russian,Soviet Union,historical territory,medium,Soviet Union,Russia,both acceptable,MB records the Soviet Union; the GiantMIDI-Piano composer list says Russia
+Vissarion Shebalin,Russian,Soviet Union,historical territory,medium,Soviet Union,Russia,both acceptable,MB records the Soviet Union; the GiantMIDI-Piano composer list says Russia
+Ivan Shishov,Russian,Soviet Union,historical territory,medium,Soviet Union,Russia,both acceptable,MB records the Soviet Union; the GiantMIDI-Piano composer list says Russia
+Aleksandr Veprik,Russian,Soviet Union,historical territory,medium,Soviet Union,Russia,both acceptable,MB records the Soviet Union; the GiantMIDI-Piano composer list says Russia
+Arthur Lourié,American,Soviet Union,emigration or birthplace,high,,,,"Left the Soviet Union in 1922, later went to the United States"
+Ernest Bloch,American,Switzerland,emigration or birthplace,high,,,,"Born in Switzerland, became a US citizen"
+Arthur Honegger,French,Switzerland,emigration or birthplace,high,,,,"Swiss citizen, born in Le Havre, career in France"
+Joachim Raff,German,Switzerland,emigration or birthplace,high,,,,"Born in Switzerland, worked in Germany"
+Sergei Bortkiewicz,Russian,Ukraine,historical territory,medium,"mainly in Berlin and Vienna (Austrian citizen from 1925), born in Kharkiv (Russian Empire)",birthplace now in Ukraine,neither,Ukraine in MB follows present-day borders; the GiantMIDI-Piano composer list gives the country at the time of birth
+Karol Rathaus,German,Ukraine,emigration or birthplace,medium,,,,"Born in Ternopil, worked in Berlin, later emigrated to the United States"
+Mykhaylo Verbytskyi,Polish,Ukraine,historical territory,medium,Ukrainian (Ruthenian) cultural sphere of Galicia (Austrian Empire),birthplace and place of work now in Poland,MB,Composer of the Ukrainian national anthem; then Galicia in the Austrian Empire; his birthplace and place of work are now in Poland; Polish in the GiantMIDI-Piano composer list follows present-day borders
+Charles Ancliffe,Irish,United Kingdom,historical territory,medium,United Kingdom of Great Britain and Ireland (mainly in England),birthplace now in Ireland,MB,Irish in the GiantMIDI-Piano composer list follows present-day borders (Ireland became independent in 1922)
+Ernest Bucalossi,Italian,United Kingdom,error,medium,,,,Born in London in 1863; his father Procida Bucalossi was born in Florence; worked in London theatres throughout (checked online); Italian matches his father's nationality
+Charles Hallé,German,United Kingdom,emigration or birthplace,high,,,,"Born in Germany, founded the Hallé Orchestra in Manchester"
+Mark Hambourg,Russian,United Kingdom,emigration or birthplace,high,,,,"Born in Russia, became a British citizen"
+Arthur Hervey,French,United Kingdom,possibly a different person,medium,,,,"The GiantMIDI-Piano composer list gives 1825-1892, MB 1855-1922; Hervey was born in Paris and was a British composer and critic"
+James Hewitt,American,United Kingdom,emigration or birthplace,high,,,,"Born in Britain, emigrated to the United States"
+Charles Ingle,French,United Kingdom,uncertain,low,,,,I do not know this person
+Emanuel Moór,Hungarian,United Kingdom,emigration or birthplace,low,,,,"Born in Hungary, lived in Britain and Switzerland; the country in MB may be wrong"
+Charles Hubert Hastings Parry,Spanish,United Kingdom,error,high,,,,British composer
+Gerald Tyrwhitt,Indian,United Kingdom,error,high,,,,"Tyrwhitt, Gerald on IMSLP is the British composer Lord Berners (1883-1950); the piano piece Le poisson d'or was written in 1915 (checked online); both 1767-1848 and Indian in the GiantMIDI-Piano composer list are wrong"
+Amy Woodforde-Finden,Chilean,United Kingdom,emigration or birthplace,high,,,,"British parents, born in Valparaíso, Chile"
+Alfredo Barili,Italian,United States,emigration or birthplace,high,,,,"Born in Italy, emigrated to Atlanta"
+Irving Berlin,Russian,United States,emigration or birthplace,high,,,,"Born in the Russian Empire, emigrated to the United States"
+Robert Nathaniel Dett,Canadian,United States,emigration or birthplace,high,,,,"Born in Ontario, Canada, career in the United States"
+Lyonel Feininger,German,United States,emigration or birthplace,high,,,,"Born in New York, lived in Germany for a long time"
+Horacio Fernández,Mexican,United States,uncertain,low,,,,I do not know this person
+Isadore Freed,Belarusian,United States,emigration or birthplace,high,,,,"Born in Brest, emigrated to the United States"
+Rudolf Friml,Czech,United States,emigration or birthplace,high,,,,"Born in Prague, emigrated to the United States"
+Percy Grainger,Australian,United States,emigration or birthplace,high,,,,"Born in Australia, became a US citizen"
+Helen Hopekirk,British,United States,emigration or birthplace,high,,,,"Born in Edinburgh, emigrated to Boston"
+Mischa Levitzki,Russian,United States,emigration or birthplace,high,,,,"Born in the Russian Empire, emigrated to the United States"
+George Washbourne Morgan,British,United States,emigration or birthplace,high,,,,"Born in Gloucester, emigrated to the United States"
+William Conrad Polla,German,United States,uncertain,low,,,,Not sure whether he was born in Germany
+Moriz Rosenthal,Polish,United States,emigration or birthplace,high,,,,"Born in Lviv, in the United States in later life"
+Gustav Saenger,Spanish,United States,error,high,,,,"American violinist and editor, born in New York in 1865, died in New York in 1935, long an editor at Carl Fischer (checked online); no connection with Spain found"
+Lazare Saminsky,Russian,United States,emigration or birthplace,high,,,,"Born in Russia, emigrated to the United States"
+Joseph Schillinger,Ukrainian,United States,emigration or birthplace,high,,,,"Born in Kharkiv, emigrated to the United States"
+Alba Rosa Viëtor,Italian,United States,emigration or birthplace,low,,,,I recall he was born in Italy and emigrated to the United States; not certain
+Pietro Yon,Italian,United States,emigration or birthplace,high,,,,"Born in Italy, organist of St. Patrick's Cathedral, New York"
+Mehmet K. Okonsar,Turkish,Belgium,emigration or birthplace,medium,,,,"Turkish-born pianist and composer who later lived in Belgium; MB records the name David Ezra Okonşar, and Mehmet Okonsar is another name of this person in MB (judged by Claude (in chat), not checked one by one)"
+Nodar Gabunia,Dutch,Georgia,emigration or birthplace,medium,,,,"Georgian composer and pianist, born in Tbilisi in 1933, worked mainly in Tbilisi, died in Amsterdam in 2000; some sources say he was a guest teacher at the Royal Conservatory in The Hague (checked online); Dutch may reflect his last years in the Netherlands (inferred)"
+Edgar Leslie Bainton,Australian,United Kingdom,emigration or birthplace,high,,,,"British composer, worked in Australia from 1934, died in Sydney (judged by Claude (in chat), not checked one by one)"
+Ferdinand Quentin Dulcken,British,United States,emigration or birthplace,medium,,,,"Born in London, later worked in the United States (judged by Claude (in chat), not checked one by one)"
