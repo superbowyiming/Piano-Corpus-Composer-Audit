@@ -31,7 +31,8 @@ REF = "IMSLP solo piano list"
 REF_LABEL = "IMSLP solo piano list (reference)"
 NEITHER_GREY = "#c2c2c2"
 MIN_EXPECTED = 5  # fig10: cells whose expected count is below this are not coloured (2026-11-26)
-FIG4_TOP = 10  # fig4: top 10 plus every country tied with the 10th (2026-11-26)
+FIG4_TOP = 10
+OUTSIDE_GAP = 0.35  # fig10: extra space before the "outside Europe" column  # fig4: top 10 plus every country tied with the 10th (2026-11-26)
 SOURCE_LABEL = {"musicbrainz_only": "MusicBrainz only", "imslp_category_only": "IMSLP categories only", "merged": "Merged"}
 
 plt.rcParams.update({
@@ -193,9 +194,9 @@ def main() -> None:
     save(fig, "fig3_regions_by_source")
 
     # ---------------- fig4: top countries ----------------
-    panels = ["GiantMIDI-Piano composer list", "PBSCR 100-composer list", "MAESTRO", None, REF]
+    panels = ["GiantMIDI-Piano composer list", "PBSCR 100-composer list", "MAESTRO", REF]  # no blank panel (2026-11-27)
     fig = plt.figure(figsize=(17, 6.2))
-    gs = GridSpec(1, 5, figure=fig, width_ratios=[1, 1, 1, 0.12, 1], left=0.07, right=0.97, top=0.70, bottom=0.12, wspace=0.75)
+    gs = GridSpec(1, 4, figure=fig, width_ratios=[1, 1, 1, 1], left=0.07, right=0.97, top=0.70, bottom=0.12, wspace=0.75)
     xmax = 0.0
     data = {}
     for name in [p for p in panels if p]:
@@ -377,6 +378,7 @@ def main() -> None:
 
     # ---------------- fig10: representation heatmap ----------------
     cols = REGIONS + ["outside Europe"]
+    xpos = [float(j) for j in range(len(REGIONS))] + [len(REGIONS) + OUTSIDE_GAP]  # a small gap before "outside Europe" (2026-11-27)
     rep = {(r["list"], r["region"]): r for r in t10}
     cmap = LinearSegmentedColormap.from_list("div", ["#ec4647", "#efefef", "#257de0"])
     lim = 3.0  # log2 range shown: ratio 1/8 to 8
@@ -385,26 +387,27 @@ def main() -> None:
     fig.subplots_adjust(left=0.27, right=0.99, top=0.72, bottom=0.2)
     for i, name in enumerate(CORPORA):
         for j, c in enumerate(cols):
+            x = xpos[j]
             r = rep[(name, c)]
             expected = f(r["expected_if_like_imslp"])
             actual = f(r["composers"])
             actual_text = f"{actual:.0f}" if abs(actual - round(actual)) < 1e-9 else f"{actual:.1f}"
             if r["ratio"] == "" or expected < MIN_EXPECTED:
-                ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor="white", edgecolor="#d0d0d0"))
-                ax.text(j, i - 0.12, "too few", ha="center", va="center", fontsize=8.5, color=MUTED)
-                ax.text(j, i + 0.2, f"expected {r['expected_if_like_imslp']}", ha="center", va="center", fontsize=7, color=MUTED)
+                ax.add_patch(plt.Rectangle((x - 0.5, i - 0.5), 1, 1, facecolor="white", edgecolor="#d0d0d0"))
+                ax.text(x, i - 0.12, "too few", ha="center", va="center", fontsize=8.5, color=MUTED)
+                ax.text(x, i + 0.2, f"expected {r['expected_if_like_imslp']}", ha="center", va="center", fontsize=7, color=MUTED)
                 continue
             v = f(r["ratio"])
             lv = max(-lim, min(lim, math.log2(v))) if v > 0 else -lim
-            ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor=cmap(norm(lv)), edgecolor="white", linewidth=1.5))
+            ax.add_patch(plt.Rectangle((x - 0.5, i - 0.5), 1, 1, facecolor=cmap(norm(lv)), edgecolor="white", linewidth=1.5))
             tc = "white" if abs(lv) > 2 else TEXT
-            ax.text(j, i - 0.12, f"{v:.2f}", ha="center", va="center", fontsize=9.5, color=tc)
-            ax.text(j, i + 0.2, f"{actual_text} / {r['expected_if_like_imslp']}", ha="center", va="center", fontsize=7, color=tc)
-    ax.set_xlim(-0.5, len(cols) - 0.5)
+            ax.text(x, i - 0.12, f"{v:.2f}", ha="center", va="center", fontsize=9.5, color=tc)
+            ax.text(x, i + 0.2, f"{actual_text} / {r['expected_if_like_imslp']}", ha="center", va="center", fontsize=7, color=tc)
+    ax.set_xlim(-0.5, xpos[-1] + 0.5)
     ax.set_ylim(len(CORPORA) - 0.5, -0.5)
     wrap = {"Northern America": "Northern\nAmerica", "Latin America and the Caribbean": "Latin America and\nthe Caribbean",
             "outside Europe": "outside\nEurope"}
-    ax.set_xticks(range(len(cols)), [wrap.get(c, c) for c in cols], fontsize=8.8)
+    ax.set_xticks(xpos, [wrap.get(c, c) for c in cols], fontsize=8.8)
     ax.set_yticks(range(len(CORPORA)), [f"{n}  (n = {int(rep[(n, 'Europe')]['composers_with_nationality']):,})" for n in CORPORA])
     ax.tick_params(length=0)
     for s in ax.spines.values():
@@ -412,7 +415,8 @@ def main() -> None:
     header(fig, "Regional representation relative to the IMSLP solo piano list",
            "Region's share in the corpus divided by its share in the IMSLP solo piano list (merged nationality); small text: actual / expected "
            "composers if the corpus had the IMSLP shares. Blue: above 1; red: below 1; 'too few': expected count below 5. "
-           "n = composers with a nationality.",
+           "n = composers with a nationality. "
+           "Counts can be fractional: a composer with n IMSLP nationality categories counts 1/n in each.",
            "results/table10_representation.csv")
     save(fig, "fig10_representation")
 

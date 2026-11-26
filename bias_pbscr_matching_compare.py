@@ -31,6 +31,7 @@ from stage1_r3_review import REVIEW_FILE, load_reviewed_map
 BASE = Path(__file__).resolve().parent
 REPORT = BASE / "out" / "bias_chapter" / "pbscr_matching_compare.md"
 REVIEW_CSV = BASE / "out" / "bias_chapter" / "pbscr_new_only_for_review.csv"
+JUDGMENTS = BASE / "validation" / "pbscr_new_only_judgments.csv"
 EXPECTED_KEYS = 3726
 
 
@@ -56,16 +57,24 @@ def main() -> None:
     raw = raw[~raw["source_key"].map(is_excluded)].set_index("source_key")
     check(len(new) == EXPECTED_KEYS, f"PBSCR keys {len(new)}")
 
-    # the review file must equal the rejects implied by the frozen review table
-    implied = {}
+    # 2026-11-27: every row of validation/pbscr_review.csv must come either from the frozen review table (same key, same
+    # mb_gid, same action, list imslp or giantmidi) or from a "wrong" row of validation/pbscr_new_only_judgments.csv
+    # (a reject of the key's current match); any other row stops the script. All implied rejects must be present.
     with open(REVIEW_FILE, encoding="utf-8-sig", newline="") as f:
-        for r in csv.DictReader(f):
-            if r["action"] == "reject" and r["source"] in ("imslp", "giantmidi") and r["key"] in raw.index:
-                k = raw.loc[r["key"]]
-                if k["usable_for_corpus"] == "yes" and k["mb_gid"] == r["mb_gid"]:
-                    implied[r["key"]] = r["mb_gid"]
-    got = {r["key"]: r["mb_gid"] for r in read_review()}
-    check(got == implied, f"validation/pbscr_review.csv differs from the implied rejects: {set(got) ^ set(implied)}")
+        frozen = [r for r in csv.DictReader(f) if r["source"] in ("imslp", "giantmidi")]
+    frozen_rows = {(r["key"], r["mb_gid"], r["action"]) for r in frozen}
+    implied = {r["key"]: r["mb_gid"] for r in frozen if r["action"] == "reject" and r["key"] in raw.index
+               and raw.loc[r["key"]]["usable_for_corpus"] == "yes" and raw.loc[r["key"]]["mb_gid"] == r["mb_gid"]}
+    with open(JUDGMENTS, encoding="utf-8-sig", newline="") as f:
+        wrong = {r["key"] for r in csv.DictReader(f) if r["judgement"] == "wrong"}
+    review_rows = read_review()
+    for r in review_rows:
+        from_frozen = (r["key"], r["mb_gid"], r["action"]) in frozen_rows
+        from_judgment = (r["action"] == "reject" and r["key"] in wrong and r["key"] in raw.index
+                         and raw.loc[r["key"]]["mb_gid"] == r["mb_gid"])
+        check(from_frozen or from_judgment, f"validation/pbscr_review.csv row for {r['key']!r} comes from neither source")
+    got = {r["key"]: r["mb_gid"] for r in review_rows if r["action"] == "reject"}
+    check(set(implied) <= set(got) and all(got[k] == g for k, g in implied.items()), f"implied rejects missing: {set(implied) - set(got)}")
 
     im, gm = load_reviewed_map("imslp")[0], load_reviewed_map("giantmidi")[0]
     im_keys, gm_keys = set(im["source_key"]), set(gm["source_key"])
@@ -118,7 +127,7 @@ def main() -> None:
     w("")
     w(f"- Script: bias_pbscr_matching_compare.py (SHA-256 {sha8(Path(__file__))}), run {datetime.now():%Y-%m-%d %H:%M} (local time).")
     w(f"- New: {PBSCR_MAP.relative_to(BASE).as_posix()} ({sha8(PBSCR_MAP)}) with validation/pbscr_review.csv "
-      f"({sha8(BASE / 'validation' / 'pbscr_review.csv')}, {len(got)} rejects) applied.")
+      f"({sha8(BASE / 'validation' / 'pbscr_review.csv')}, {len(review_rows)} rows: rejects and accepts) applied.")
     w("- Borrowed (used until 2026-11-25): the decoded key looked up in the reviewed r3 maps of the IMSLP solo piano list, then of the GiantMIDI candidate list (2026 re-run); usable keys only.")
     w(f"- Unit: PBSCR composer keys without the 3 non-person keys ({EXPECTED_KEYS:,}).")
     w("- Check: validation/pbscr_review.csv equals the rejects implied by the frozen review table (same key, same MB entry, PBSCR key usable before review).")

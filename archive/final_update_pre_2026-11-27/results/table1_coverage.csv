@@ -1,0 +1,8 @@
+list,composers,matched_to_musicbrainz,matched_percent,with_musicbrainz_nationality,with_musicbrainz_nationality_percent,with_nationality_musicbrainz_or_imslp_category,with_nationality_musicbrainz_or_imslp_category_percent,note
+IMSLP solo piano list,10485,3066,29.24,2830,26.99,8329,79.44,
+GiantMIDI candidate list (2026 re-run),27386,8112,29.62,7454,27.22,21717,79.30,
+GiantMIDI-Piano composer list,2783,1625,58.39,1557,55.95,2508,90.12,
+MAESTRO,44,44,100.00,44,100.00,44,100.00,
+SMD,11,11,100.00,11,100.00,11,100.00,"matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the user on 2026-11-25"
+MAPS (MUS subset),18,18,100.00,18,100.00,18,100.00,"matched = suggested MusicBrainz composers, checked by Claude (in chat); 8 pieces of unknown origin (prefixes bk, br) not counted"
+PBSCR (full metadata),3726,1751,46.99,1654,44.39,3139,84.25,

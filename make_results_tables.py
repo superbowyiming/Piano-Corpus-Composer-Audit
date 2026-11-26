@@ -1,7 +1,7 @@
 """Write the English results tables in results/ (purpose A: conference presentation and thesis corpus chapter).
 
 Read-only: copies numbers from existing reports and tables, and checks every copied number against its source;
-stops on any mismatch. No new analysis, no network, no database. Writes only results/table1..7 CSV files.
+stops on any mismatch. No network, no database. Writes only the CSV tables in results/ (tables 1 to 12; tables 8 to 12 are computed, see results/README.md).
 
 Sources (all in this repository):
   out/bias_chapter/nationality_merged.md          summary table; per-list section 2/3 tables; section "图用的分组"
@@ -49,7 +49,7 @@ PD = BC / "imslp_page_dates.md"
 NCR3 = BC / "nationality_comparison_r3.md"
 FULL = BC / "imslp_nationality_full.md"
 EN_CLASS = BASE / "validation" / "en" / "manual_checked_vs_mb_review_r3.csv"
-SOURCES_SHA = {NM: "ad923bcc", PERSONS: "eea1f984",  # 2026-11-26 PBSCR own matching (eb7502e3, 3b50fc19 before)
+SOURCES_SHA = {NM: "894afda6", PERSONS: "b06ba8c3",  # 2026-11-27 after the PBSCR new-only review (ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
                NC: "5465ee2b", S2: "2d4ef46a", ERA: "81199dc0",
                N22: "deb35b66", PD: "6d809fc4", NCR3: "00b345ac", EN_CLASS: "0d64463f",
                FULL: "fb65ef95"}
@@ -64,8 +64,15 @@ ACC_J = BASE / "validation" / "nationality_accuracy_judgments.csv"
 WD_MAIN = BASE / "out" / "bias_chapter" / "wikidata_probe" / "main.json"
 WD_RECOUNT = BASE / "bias_wikidata_recount.py"
 # 2026-11-26: PBSCR's own map and review; inputs of table 11
-SOURCES_SHA.update({MASTER: "acaf0568", PBSCR_MAP: "9ce7c76b", PBSCR_REVIEW: "1af59977", TALLIES: "59872c7e",
+SOURCES_SHA.update({MASTER: "acaf0568", PBSCR_MAP: "9ce7c76b", PBSCR_REVIEW: "54d537cd", TALLIES: "59872c7e",
                     UNM_J: "c0ecf5a2", ACC_J: "40397286", WD_MAIN: "e8f72d8c", WD_RECOUNT: "f72fcc4b"})
+ERROR_SIDE = BASE / "out" / "bias_chapter" / "giantmidi_error_side.csv"
+PBSCR_JUDG = BASE / "validation" / "pbscr_new_only_judgments.csv"
+WD_REPORT = BASE / "out" / "bias_chapter" / "wikidata_birthcheck.md"
+# 2026-11-27: inputs of the new table 11 rows and of table 12
+SOURCES_SHA.update({ERROR_SIDE: "7c73c2d0", PBSCR_JUDG: "e14b3a8c", WD_REPORT: "1f3521da"})
+SIDES = ["MusicBrainz matched the wrong person", "MusicBrainz match right, MusicBrainz nationality wrong",
+         "GiantMIDI-Piano composer list label wrong", "cannot tell"]
 AUDIT_SAMPLE = 100  # bias_unmatched_audit.SAMPLE_SIZE, per list
 Z95 = 1.959963984540054  # two-sided 95% normal quantile
 
@@ -234,8 +241,8 @@ def main() -> None:
         else:
             check(int(n_mb) == mb and pct(mb, den) == p_mb, f"table1 {name}: MB nationality differs from new_corpora.md")
         check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
-        note = {"SMD": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the user on 2026-11-25",
-                "MAPS（MUS 子集）": "matched = suggested MusicBrainz composers, checked by Claude (in chat)"}.get(name, "")
+        note = {"SMD": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the author on 2026-11-25",
+                "MAPS（MUS 子集）": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the author on 2026-11-27"}.get(name, "")
         if name == "MAPS（MUS 子集）":
             note += "; 8 pieces of unknown origin (prefixes bk, br) not counted"
         t1.append([EN[name], den, matched, pct(matched, den), mb, pct(mb, den), int(merged[0]), merged[1], note])
@@ -592,11 +599,11 @@ def main() -> None:
     # ---------------- table 11: error checks (2026-11-26) ----------------
     t11 = []
 
-    def add11(check_name, list_name, n, correct, wrong, cannot, other, source, note):
+    def add11(check_name, list_name, n, correct, wrong, cannot, other, source, note, intervals=True):
         check(correct + wrong + cannot + other == n, f"table11 {check_name} {list_name}: counts do not add up to {n}")
         judged = correct + wrong
-        lo_j, hi_j = wilson(wrong, judged)
-        lo_s, hi_s = wilson(wrong, n)
+        lo_j, hi_j = wilson(wrong, judged) if intervals else ("", "")
+        lo_s, hi_s = wilson(wrong, n) if intervals else ("", "")
         t11.append([check_name, list_name, n, correct, wrong, cannot, other, pct(wrong, judged) if judged else "", pct(wrong, n),
                     lo_j, hi_j, lo_s, hi_s, source, note])
 
@@ -632,24 +639,71 @@ def main() -> None:
         add11("nationality accuracy sample (IMSLP solo piano list)", label, n_exp, c["符合"], c["错"], c["判断不了"], c["标准不同"],
               "validation/nationality_accuracy_judgments.csv",
               f"other = 'different standard' {c['标准不同']} (a true but different fact, e.g. birthplace); seed 20261124; judged by Claude (in chat)")
-    wd = wikidata_recount()
-    check(wd["IMSLP"]["all"][0] == 2365 and sum(wd["IMSLP"]["all"]) == 2430 and wd["repro"]["all"][0] == 5704 and sum(wd["repro"]["all"]) == 5973,
-          "table11: Wikidata recount differs from the frozen-state numbers")
-    url_methods = {"imslp_url", "imslp_url_ambiguous"}
-    for key, lst in (("IMSLP", "IMSLP solo piano list"), ("repro", "GiantMIDI candidate list (2026 re-run)")):
-        allv = wd[key]["all"]
-        name_v = [sum(v[i] for m, v in wd[key].items() if m not in url_methods | {"all"}) for i in range(4)]
-        check([sum(v[i] for m, v in wd[key].items() if m != "all") for i in range(4)] == allv, f"table11: Wikidata {key} methods do not add up")
-        for grp, v in (("all usable matches", allv), ("matches not made through an IMSLP link", name_v)):
-            n = sum(v)
-            add11(f"Wikidata birth year: different year ({grp})", lst, n, v[0], n - v[0], 0, 0, "bias_wikidata_recount.py output",
-                  "comparable = usable match, MB and Wikidata both have a birth year; correct = same year; wrong = any difference (1 year or more)")
-            add11(f"Wikidata birth year: more than 10 years apart ({grp})", lst, n, n - v[3], v[3], 0, 0, "bias_wikidata_recount.py output",
-                  "wrong = more than 10 years apart; for matches through an IMSLP link MB and Wikidata are not independent")
+    # MusicBrainz side of the disagreements with the GiantMIDI-Piano composer list (2026-11-27): all comparable composers,
+    # not a sample. The 16 "error" rows were assigned a side in out/bias_chapter/giantmidi_error_side.csv.
+    v74 = {r[0]: r[2] for r in table(ncr3, "### 7.4 人工核对表和 MB 的国籍比较")}
+    agree, disagree = int(cell(v74["一致"])[0]), int(cell(v74["不一致"])[0])
+    with open(ERROR_SIDE, encoding="utf-8-sig", newline="") as f:
+        side = list(csv.DictReader(f))
+    check(len(side) == cat_n["error"] == 16 and {r["composer_name"] for r in side} == {r["composer_name"] for r in errs},
+          "table11: error-side file does not list the 16 error rows")
+    sides = Counter(r["side"] for r in side)
+    check(set(sides) <= set(SIDES), f"table11: unknown side values {set(sides)}")
+    mb_wrong = sides[SIDES[0]] + sides[SIDES[1]]
+    unclear = sides[SIDES[3]]
+    not_judged = cat_n["possibly a different person"] + cat_n["uncertain"]
+    check(sum(cat_n.values()) == disagree == 130, "table11: classification count differs from section 7.4")
+    n_cmp = agree + disagree
+    other_cats = disagree - cat_n["error"] - not_judged
+    correct = agree + other_cats + sides[SIDES[2]]
+    unclear_text = f" and {unclear} errors whose side is unclear" if unclear else ""
+    add11("MusicBrainz match or nationality judged wrong, among composers comparable with the GiantMIDI-Piano composer list's own nationality",
+          "GiantMIDI-Piano composer list", n_cmp, correct, mb_wrong, not_judged + unclear, 0,
+          "validation/manual_checked_vs_mb_review_r3.csv; out/bias_chapter/giantmidi_error_side.csv",
+          f"all {n_cmp:,} comparable composers, not a sample; an error can be found only where the two sides disagree. "
+          f"correct = {agree:,} agreeing, {other_cats} disagreements classified as emigration or birthplace or as historical territory, "
+          f"and {sides[SIDES[2]]} errors on the GiantMIDI side; cannot judge = {cat_n['possibly a different person']} 'possibly a different person' "
+          f"and {cat_n['uncertain']} 'uncertain'{unclear_text}; classification by Claude (in chat), side of the 16 errors read from its notes")
+    # PBSCR new matches: all 37 checked (2026-11-27)
+    with open(PBSCR_JUDG, encoding="utf-8-sig", newline="") as f:
+        pj = Counter(r["judgement"] for r in csv.DictReader(f))
+    check(dict(pj) == {"correct": 34, "wrong": 1, "cannot judge": 2}, f"table11: PBSCR judgements {dict(pj)}")
+    add11("PBSCR new matches (all 37 checked)", "PBSCR (full metadata)", 37, pj["correct"], pj["wrong"], pj["cannot judge"], 0,
+          "validation/pbscr_new_only_judgments.csv",
+          "all 37 checked, not a sample; Szopski, Felicjan (carried over as an accept) is not one of the 37; judged by Claude (in chat), checked online",
+          intervals=False)
     write("table11_error_checks.csv", ["check", "list", "sample", "correct", "wrong", "cannot_judge", "other",
                                        "error_percent_of_judged", "error_percent_of_sample",
                                        "wilson95_low_of_judged", "wilson95_high_of_judged", "wilson95_low_of_sample", "wilson95_high_of_sample",
                                        "source", "note"], t11)
+
+    # ---------------- table 12: Wikidata birth years (2026-11-27) ----------------
+    wd = wikidata_recount()
+    check(wd["IMSLP"]["all"][0] == 2365 and sum(wd["IMSLP"]["all"]) == 2430 and wd["repro"]["all"][0] == 5704 and sum(wd["repro"]["all"]) == 5973,
+          "table12: Wikidata recount differs from the frozen-state numbers")
+    url_methods = {"imslp_url", "imslp_url_ambiguous"}
+    bc = WD_REPORT.read_text(encoding="utf-8")
+    before_all = {r[0]: r for r in table(bc, "## 1. 核对一：usable 的 MB 配对（C）")}
+    before_m = {"IMSLP": table(bc, "### 1.1 IMSLP：按 method"), "repro": table(bc, "### 1.2 GiantMIDI 候选表（2026 年复现）：按 method")}
+    t12 = []
+    for key, lst, zh_row in (("IMSLP", "IMSLP solo piano list", "IMSLP"), ("repro", "GiantMIDI candidate list (2026 re-run)", "GiantMIDI 候选表（2026 年复现）")):
+        r = before_all[zh_row]
+        b_all = [int(cell(r[2])[0])] + [int(cell(x)[0]) for x in r[3:7]]  # comparable, same, 1-2, 3-10, >10
+        check(sum(b_all[1:]) == b_all[0], f"table12 {key}: before-round-4 bins do not add up")
+        rows_m = [[int(cell(x)[0]) for x in row[1:6]] for row in before_m[key] if row[0] not in url_methods]
+        b_name = [sum(x[i] for x in rows_m) for i in range(5)]
+        check(sum(int(cell(row[1])[0]) for row in before_m[key]) == b_all[0], f"table12 {key}: before-round-4 methods do not add up")
+        f_all = [sum(wd[key]["all"])] + wd[key]["all"]
+        f_name = [sum(v[i] for m, v in wd[key].items() if m not in url_methods | {"all"}) for i in range(4)]
+        f_name = [sum(f_name)] + f_name
+        for matches, b, fi in (("all", b_all, f_all), ("not through an IMSLP link", b_name, f_name)):
+            t12.append([lst, matches, "before review round 4", b[0], b[1], b[0] - b[1], b[4],
+                        "out/bias_chapter/wikidata_birthcheck.md, sections 1, 1.1 and 1.2"])
+            t12.append([lst, matches, "final", fi[0], fi[1], fi[0] - fi[1], fi[4],
+                        "bias_wikidata_recount.py output; review round 4 removed matches found by this check, so this is not an independent error rate"])
+    check([r[6] for r in t12 if r[2] == "final" and r[1] == "all"] == [4, 25], "table12: final keys more than 10 years apart differ from 4 and 25")
+    write("table12_wikidata_birthyear.csv", ["list", "matches", "stage", "comparable", "same_year", "different_year",
+                                            "more_than_10_years_apart", "note"], t12)
 
     for p, v in SOURCES_SHA.items():
         check(sha8(p) == v, f"source {p.relative_to(BASE)} changed during the run")

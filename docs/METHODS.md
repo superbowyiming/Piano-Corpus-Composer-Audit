@@ -2,13 +2,12 @@
 
 This document describes how the composer data behind the results in `results/` were produced. It is written for readers who do not program. Every rule, threshold and number below was copied from the code or from an existing report in this repository, and each section says where. "Script `x.py`, function `f`" means the rule is in that function of that file; "report `y.md`, section N" means the number is printed there. Most reports under `out/` are written in Chinese; the result tables in `results/` and the English copies of the judgement tables in `validation/en/` are in English.
 
-Status: the document describes the frozen data of 2026-11-25, with PBSCR matched to MusicBrainz on its own since 2026-11-26 (section 3.7). "The user" is the project owner, under whose direction the work was done.
+Status: the document describes the frozen data of 2026-11-27 (`archive/frozen_2026-11-27/`, section 9.5). "The author" is the person who carried out this study and directed the work. Claude (in chat) is the AI chat assistant used for the judgements; Claude Code is the AI programming assistant that wrote and ran the scripts (section 10).
 
 Terms used throughout:
 
 - **MB**: MusicBrainz, an open music encyclopedia. We use a local copy of its database.
 - **key**: one composer name exactly as written in a source list, after removing entries that are not people. All counts in this document are counts of keys or of MB composers, never of works, unless a row count is named explicitly.
-- **Claude (in chat)**: an AI assistant used in a separate chat to review lists and make judgements. **Claude Code**: the AI programming assistant that wrote and ran the scripts.
 
 ---
 
@@ -37,12 +36,12 @@ Source for the row and key counts in this section: a read-only count of the file
 
 | List | File in `raw/` | How it was obtained | Date | Fields used | Composers (keys) after removing non-persons |
 |---|---|---|---|---|---|
-| IMSLP solo piano list | `imslp_piano_solo.csv` | Crawled from the IMSLP wiki API with a crawler provided by the user (`imslp_crawler.py`; pages in Category:For_piano, filtered on the Instrumentation field). | Crawl finished about 2026-10-14 (file modification time, New Zealand time) | Composer, Year, URL | 10,485 (10,492 before; 53,825 rows) |
-| GiantMIDI candidate list (2026 re-run) | `full_music_pieces.tsv` | Produced on 2026-09-15 by re-running the GiantMIDI authors' `dataset.py` in a lightly modified version provided by the user. It is the list of candidate pieces made before the GiantMIDI YouTube search and piano-solo filtering, so it is not the GiantMIDI-Piano corpus itself. | File written 2026-09-15 20:52 (+12:00) | surname, firstname (key "surname, firstname"), birth, death; nationality kept for comparison only | 27,386 (27,427 before; 212,614 rows) |
+| IMSLP solo piano list | `imslp_piano_solo.csv` | Crawled from the IMSLP wiki API with a crawler provided by the author (`imslp_crawler.py`; pages in Category:For_piano, filtered on the Instrumentation field). | Crawl finished about 2026-10-14 (file modification time, New Zealand time) | Composer, Year, URL | 10,485 (10,492 before; 53,825 rows) |
+| GiantMIDI candidate list (2026 re-run) | `full_music_pieces.tsv` | Produced on 2026-09-15 by re-running the GiantMIDI authors' `dataset.py` in a lightly modified version provided by the author. It is the list of candidate pieces made before the GiantMIDI YouTube search and piano-solo filtering, so it is not the GiantMIDI-Piano corpus itself. | File written 2026-09-15 20:52 (+12:00) | surname, firstname (key "surname, firstname"), birth, death; nationality kept for comparison only | 27,386 (27,427 before; 212,614 rows) |
 | GiantMIDI-Piano composer list | `composers_manually_checked.csv` | Published by the GiantMIDI authors in their repository (first in commit f00c0723, 2021-11-02). Their paper says nationalities and dates were checked by hand. | 2021 | composer_name, birth, death; nationality kept for comparison | 2,783 (2,786 rows minus Malay, French and Czech Folk Songs) |
 | MAESTRO v3.0.0 | `maestro-v3.0.0.csv` | Public dataset release. | v3.0.0 | canonical_composer | 44 MB composers (1,276 rows, 60 composer strings) |
-| SMD | `SMD_files.csv` | File list compiled by hand by the user from the SMD dataset folder. | 2026-11-23 | file name (composer = text before the first underscore) | 11 |
-| MAPS (MUS subset) | `maps_mus_pieces.csv` | Compiled by the user from the MAPS dataset folder (possibly with another Claude Code session). | 2026-11-23 | piece_code (composer prefix) | 18 (150 pieces, 249 recording rows) |
+| SMD | `SMD_files.csv` | File list compiled by hand by the author from the SMD dataset folder. | 2026-11-23 | file name (composer = text before the first underscore) | 11 |
+| MAPS (MUS subset) | `maps_mus_pieces.csv` | Compiled by the author from the MAPS dataset folder (possibly with another Claude Code session). | 2026-11-23 | piece_code (composer prefix) | 18 (150 pieces, 249 recording rows) |
 | PBSCR full metadata | `PBSCR_all_metadata.json` | The authors' released metadata file. | file dated 2024-09-13 | top-level composer keys | 3,726 (3,729 minus 3 non-persons) |
 | PBSCR 100-composer list | `pbscr/100_class_list.txt` | Downloaded unchanged from the authors' repository HMC-MIR/PBSCR, commit 16fbe00f. | 2026-11-23 11:16 UTC | composer keys | 100 (all found in the full metadata) |
 | GiantMIDI authors' candidate list (2022) | not in `raw/`; composer keys in `out/stage1_composer/composer_map_giantmidi_authors2022.csv` | The authors' `resources/full_music_pieces.csv` (commit 3d22a5d3, 2022-01-21). Used only for the analysis of which IMSLP composers entered the GiantMIDI-Piano composer list (section 8.5). | 2022 | composer keys | 18,032 (35 non-persons removed) |
@@ -176,8 +175,8 @@ Newly accepted by r3 (`stage1_r3_report.md`, section 2.1): IMSLP list 196 keys (
 
 ### 3.6 MAESTRO, SMD and MAPS
 
-- **MAESTRO** goes through stage 1 without the imslp_url step (`candidate_steps`). For the 27 "A / B" strings, nothing is assumed about which name is the composer; the roles (composer, arranger) are set by hand in `overrides/composer_overrides.csv` (28 rows of the decision "set_roles", one of them for a single title). The role principle: for a faithful arrangement the original composer is the composer and the arranger is the arranger; for a new work on someone else's theme (variations, fantasias, paraphrases) the person who wrote that version is the composer. People who appear only as arrangers are not counted as composers. Result: 44 MB composers, 34 by name and 10 by alias (count of the MAESTRO match table).
-- **SMD and MAPS** were not matched automatically. Claude Code proposed one MB composer per SMD file prefix and per MAPS piece prefix, from the name in the file name and catalogue numbers (`bias_new_corpora.py`, constants `SMD_SUGGEST` and `MAPS_PREFIX`). Claude (in chat) checked all 11 SMD and 18 MAPS assignments from repertoire knowledge, without looking each one up online; the 11 SMD assignments were also confirmed by the user on 2026-11-25.
+- **MAESTRO** goes through stage 1 without the imslp_url step (`candidate_steps`). For the 27 "A / B" strings, nothing is assumed about which name is the composer; the roles (composer, arranger) are set by hand in `overrides/composer_overrides.csv` (28 rows of the decision "set_roles", one of them for a single title). The role principle: for a faithful arrangement the original composer is the composer and the arranger is the arranger; for a new work on someone else's theme (variations, fantasias, paraphrases) the person who wrote that version is the composer. People who appear only as arrangers are not counted as composers. Result: 44 MB composers, 34 by name and 10 by alias (count of the MAESTRO match table). All 44 MAESTRO composer assignments were checked by the author.
+- **SMD and MAPS** were not matched automatically. Claude Code proposed one MB composer per SMD file prefix and per MAPS piece prefix, from the name in the file name and catalogue numbers (`bias_new_corpora.py`, constants `SMD_SUGGEST` and `MAPS_PREFIX`). Claude (in chat) checked all 11 SMD and 18 MAPS assignments from repertoire knowledge, without looking each one up online. The 11 SMD assignments (2026-11-25) and the 18 MAPS assignments (2026-11-27) were confirmed by the author.
 
 ### 3.7 PBSCR
 
@@ -194,9 +193,11 @@ Self-check: the stage 1 step and candidate do not depend on years, so for every 
 
 Result: stage 1 gives 1,714 usable keys; the r3 rules add 48 (rule 1: 43, rule 2: 5); 1,762 in all.
 
-**Review.** `validation/pbscr_review.csv` rejects 11 keys: every reject of the IMSLP list or the GiantMIDI re-run in the review table (section 4.2) whose key is also a PBSCR key matched to the same MB entry. The earlier rejection is used as evidence; the evidence column gives its row number. After review 1,751 of 3,726 keys are usable (46.99%).
+**Review.** Review results are carried over in both directions: every reject and every accept in the review table (section 4.2) for the IMSLP list or the GiantMIDI re-run whose key is also a PBSCR key matched to the same MB entry is applied to PBSCR (`validation/pbscr_review.csv`: 11 rejects and 1 accept, Szopski, Felicjan). Keys are compared letter for letter. The 37 matches made only for PBSCR, for keys that are in neither of the two lists, were all checked online by Claude (in chat) (`validation/pbscr_new_only_judgments.csv`): 1 is wrong (Adams, Arthur, matched to a blues guitarist born in 1943, while the PBSCR works are by Arthur Henry Adams; rejected), 2 cannot be judged (kept) and 34 are correct. None of the 30 of them matched through an IMSLP link is wrong; for two of these (Danzi, Margarethe; Bischoff, Hans) the MB identifier listed on the IMSLP page equals the matched MB entry. After review 1,751 of 3,726 keys are usable (46.99%). `bias_pbscr_matching_compare.py` checks that every row of the PBSCR review file comes either from the review table (same key, MB entry and action) or from a "wrong" judgement of the 37.
 
-**Compared with the earlier method**, in which PBSCR reused the reviewed matches of the IMSLP list and the GiantMIDI re-run: 1,698 keys have the same MB entry, none a different one, 53 are matched only now and 10 only before. All 10 have no dated work in PBSCR, so the year checks that the other lists could pass cannot be passed here (8 r3 matches, 1 alias match, and 1 match restored by a review accept). Of the 53 new matches, 37 belong to keys that are in neither the IMSLP list nor the GiantMIDI re-run; they are listed for review in `out/bias_chapter/pbscr_new_only_for_review.csv` and are counted in the results until reviewed.
+Compared with an earlier method in which PBSCR reused the reviewed matches of the two lists (`bias_pbscr_matching_compare.py`): 1,699 keys have the same MB entry, none a different one, 52 are matched only by the own matching and 9 only by the earlier method. None of the 9 has a dated work in PBSCR, so the year checks that the other lists could pass cannot be passed here (8 r3 matches and 1 alias match).
+
+**Old category names.** PBSCR keys are older IMSLP category names. 137 of the 3,726 keys appear verbatim in neither of the two lists; 7 of these differ from a list key only in accents or similar marks (for example Chaudoir, Felix against Chaudoir, Félix, or Lopuska against Łopuska), and 1 only in the order of the names (Sveinbjörnsson, Sveinbjörn against Sveinbjörn Sveinbjörnsson); the reason for the others was not checked. The lists are compared through MB identifiers, not keys, so this does not affect the comparisons. The carried-over reviews and the IMSLP nationality categories (section 6.3) are looked up by key letter for letter, not after normalisation, because two keys that differ only in accents can be two people: row 109 of the review table rejects "Möller, Carl" (a German composer active in the 1890s, wrongly matched to Carl Møller), while "Moller, Carl" is Carl Møller (born 1877), whose match is kept. The cost is that at most 9 PBSCR keys miss their IMSLP nationality categories (3,114 keys have a category with letter-for-letter lookup, 3,123 with normalised lookup including the reversed name order); none of the 9 is in the PBSCR 100-composer list.
 
 ### 3.8 When one MB composer is matched by several keys
 
@@ -216,7 +217,7 @@ A match counts only if its `usable_for_corpus` value is "yes". Final usable matc
 | IMSLP solo piano list | 3,066 | 2,271 | 7 | 543 | 31 | 22 | 163 | 27 | 0 | 2 |
 | GiantMIDI re-run | 8,112 | 5,904 | 19 | 1,732 | 84 | 47 | 275 | 39 | 12 | 0 |
 | GiantMIDI-Piano composer list | 1,625 | 1,423 | 7 | 115 | 20 | 6 | 44 | 7 | 3 | 0 |
-| PBSCR full metadata | 1,751 | 1,610 | 4 | 81 | 4 | 4 | 43 | 5 | 0 | 0 |
+| PBSCR full metadata | 1,751 | 1,610 | 4 | 80 | 4 | 4 | 43 | 5 | 0 | 1 |
 
 ("imslp_url_ambiguous" means the IMSLP-link step found several MB entries with identical dates and one was picked as in 3.3.)
 
@@ -241,7 +242,7 @@ The table has 121 rows: 119 rejects (IMSLP list 38, GiantMIDI re-run 80, GiantMI
 | 3 | 2026-11-20 | random sample of matches whose years cannot be checked, and the list of risky matches (4.4) | 70 rejects (IMSLP 19, GiantMIDI re-run 51) |
 | 4 | 2026-11-21 | Wikidata birth years more than 10 years from MB (4.5) | 10 rejects (IMSLP 3, GiantMIDI re-run 7) |
 
-PBSCR has its own review file, `validation/pbscr_review.csv` (section 3.7), which applies the same rejects where PBSCR has the same key and MB entry.
+PBSCR has its own review file, `validation/pbscr_review.csv` (section 3.7), which carries over the rejects and accepts of this table where PBSCR has the same key and MB entry, and adds one reject from the check of the 37 matches made only for PBSCR.
 
 ### 4.3 Matches whose years disagree
 
@@ -255,33 +256,39 @@ Script `bias_era_year_mismatch.py`, report `out/bias_chapter/era_year_mismatch.m
 
 ### 4.5 Wikidata birth-year differences
 
-`bias_wikidata_birthcheck.py`, report `out/bias_chapter/wikidata_birthcheck.md`, section 3.1, listed the 39 usable matches whose Wikidata birth year is more than 10 years from the MB birth year. These were checked on IMSLP; round 4 rejected 10 keys, which belong to 7 composers (Thomas Carter, Antoine Gilis, Émile Wesly, Francisco Delgado, Robert Emmerich, Oliver King, William Marshall) who then left the composer master table (`out/stage3_composer_r3/composer_master_report.md`).
+`bias_wikidata_birthcheck.py`, report `out/bias_chapter/wikidata_birthcheck.md`, section 3.1, listed the 39 usable matches whose Wikidata birth year is more than 10 years from the MB birth year. Cases from this list were checked on IMSLP; round 4 rejected 10 keys, which belong to 7 composers (Thomas Carter, Antoine Gilis, Émile Wesly, Francisco Delgado, Robert Emmerich, Oliver King, William Marshall) who then left the composer master table (`out/stage3_composer_r3/composer_master_report.md`).
 
 ### 4.6 Who judged, and how
 
 - All judgements in rounds 1 to 4 were made by Claude (in chat). For 66 of the 121 rows the evidence column is an IMSLP web address (composer category pages or work pages); the other rows cite the report section in which the case was listed, and were judged from the dates, the MB disambiguation comment, MB work and recording counts and the work titles shown there. The row-by-row reasons are in the reason column.
-- The tallies of the reviews (how many were right, wrong and could not be judged, for the random sample, the risky list, the Wikidata list and the year-mismatch list) are in `validation/review_tallies.csv`; each row names its source.
+- The tallies of the reviews (how many were right, wrong and could not be judged, for the random sample, the risky list, the Wikidata list and the year-mismatch list) are in `validation/review_tallies.csv`; each row names its source. For the Wikidata list and the year-mismatch list only the rejected cases are recorded; no individual judgement is recorded for the 29 and 107 matches that were kept.
 
 ---
 
 ## 5. Checking the matching
 
-All rates below are in `results/table11_error_checks.csv`, computed by `make_results_tables.py`. Where some cases could not be judged, each rate is given twice: wrong divided by the judged cases (right plus wrong), and wrong divided by the whole sample. The intervals are 95% Wilson score intervals (section 8.7).
+The error checks are in `results/table11_error_checks.csv` and the Wikidata birth-year check in `results/table12_wikidata_birthyear.csv`, both written by `make_results_tables.py`. Where some cases could not be judged, each rate is given twice: wrong divided by the judged cases (right plus wrong), and wrong divided by the whole sample. The intervals are 95% Wilson score intervals (section 8.7).
 
 ### 5.1 Birth years from Wikidata
 
-Sources: `bias_wikidata_birthcheck.py` (rules) and `bias_wikidata_recount.py`, which recounts the table on the final matches from the saved Wikidata response (no network). The saved report `wikidata_birthcheck.md` still shows the counts from before review round 4.
+Sources: `bias_wikidata_birthcheck.py` (rules), report `out/bias_chapter/wikidata_birthcheck.md` (state before review round 4), `bias_wikidata_recount.py` (the same counts on the final matches, from the saved Wikidata response, no network) and `bias_wikidata_gap_kept.py`.
 
 How: a key is linked to a Wikidata item when the item's IMSLP ID (P839), URL-decoded, with underscores as spaces and "Category:" removed, equals the key letter for letter; names are never guessed. The Wikidata birth year is the year of P569 (only real dates). If a key has several Wikidata birth years (several items or dates), the one closest to MB is used. "Comparable" means: usable match, MB has a birth year, and Wikidata has one.
 
-| List | Matches | Comparable | Same year | Any difference (Wilson 95%) | More than 10 years apart (Wilson 95%) |
-|---|---|---|---|---|---|
-| IMSLP solo piano list | all | 2,430 | 2,365 (97.33%) | 65, 2.67% (2.10 to 3.39) | 4, 0.16% (0.06 to 0.42) |
-| IMSLP solo piano list | not through an IMSLP link | 264 | 252 (95.45%) | 12, 4.55% (2.62 to 7.78) | 2, 0.76% (0.21 to 2.72) |
-| GiantMIDI re-run | all | 5,973 | 5,704 (95.50%) | 269, 4.50% (4.01 to 5.06) | 25, 0.42% (0.28 to 0.62) |
-| GiantMIDI re-run | not through an IMSLP link | 647 | 611 (94.44%) | 36, 5.56% (4.05 to 7.61) | 6, 0.93% (0.43 to 2.01) |
+| List | Matches | Stage | Comparable | Same year | Different year | More than 10 years apart |
+|---|---|---|---|---|---|---|
+| IMSLP solo piano list | all | before review round 4 | 2,433 | 2,365 | 68 | 7 |
+| IMSLP solo piano list | all | final | 2,430 | 2,365 | 65 | 4 |
+| IMSLP solo piano list | not through an IMSLP link | before review round 4 | 266 | 252 | 14 | 4 |
+| IMSLP solo piano list | not through an IMSLP link | final | 264 | 252 | 12 | 2 |
+| GiantMIDI re-run | all | before review round 4 | 5,980 | 5,704 | 276 | 32 |
+| GiantMIDI re-run | all | final | 5,973 | 5,704 | 269 | 25 |
+| GiantMIDI re-run | not through an IMSLP link | before review round 4 | 653 | 611 | 42 | 12 |
+| GiantMIDI re-run | not through an IMSLP link | final | 647 | 611 | 36 | 6 |
 
-A difference of one or two years is usually not a wrong match (different sources for the same person); a difference of more than 10 years is the better sign of a wrong match. All 39 matches that were more than 10 years apart before round 4 were checked on IMSLP; 10 keys were rejected and 29 kept (`validation/review_tallies.csv`). For the rejected matches (`wikidata_birthcheck.md`, section 2), Wikidata disagreed by more than 10 years with the rejected MB person in 7 of 7 comparable IMSLP keys and 11 of 12 GiantMIDI keys. The exception (Höller, Georg) shows the main limitation below.
+(`results/table12_wikidata_birthyear.csv`.) Before review round 4, the same birth year was found for 97.21% of the comparable IMSLP matches and 95.38% of the GiantMIDI matches. The final numbers are not an independent error rate, because this check was itself used to find and remove wrong matches. A difference of one or two years is usually not a wrong match (different sources for the same person); a difference of more than 10 years is the better sign of one.
+
+Before round 4, 39 matches were more than 10 years apart (`wikidata_birthcheck.md`, section 3.1). Cases from this list were checked on IMSLP, and 10 keys (7 composers) were rejected. The 29 matches still more than 10 years apart (IMSLP 4, GiantMIDI re-run 25) are exactly the other 29 of the 39 (`out/bias_chapter/wikidata_gap_kept.csv`, checked by `bias_wikidata_gap_kept.py`). No individual judgement is recorded for these 29, and the records do not say whether each of them was checked. For the rejected matches (`wikidata_birthcheck.md`, section 2), Wikidata disagreed by more than 10 years with the rejected MB person in 7 of 7 comparable IMSLP keys and 11 of 12 GiantMIDI keys. The exception (Höller, Georg) shows the main limitation below.
 
 **Limitations of this check:**
 
@@ -290,18 +297,22 @@ A difference of one or two years is usually not a wrong match (different sources
 - Taking the closest of several Wikidata birth years favours agreement (38 IMSLP and 171 GiantMIDI comparable keys have more than one).
 - Only birth years are compared; two different people born in the same year would pass.
 
-### 5.2 Random samples
+### 5.2 Random samples and complete checks
 
-| Check | List | Sample | Right | Wrong | Cannot judge | Wrong / judged (Wilson 95%) | Wrong / sample (Wilson 95%) |
+| Check | List | Size | Right | Wrong | Cannot judge | Wrong / judged (Wilson 95%) | Wrong / size (Wilson 95%) |
 |---|---|---|---|---|---|---|---|
-| matches whose years cannot be checked | IMSLP solo piano list | 30 | 21 | 0 | 9 | 0.00% (0.00 to 15.46) | 0.00% (0.00 to 11.35) |
-| matches whose years cannot be checked | GiantMIDI re-run | 30 | 17 | 3 | 10 | 15.00% (5.24 to 36.04) | 10.00% (3.46 to 25.62) |
-| matches whose years cannot be checked | GiantMIDI-Piano composer list | 27 | 20 | 0 | 7 | 0.00% (0.00 to 16.11) | 0.00% (0.00 to 12.46) |
-| unmatched composers that are in MB after all | IMSLP solo piano list | 100 | 86 | 5 | 6 (and 3 "possible") | 5.49% (2.37 to 12.22) | 5.00% (2.15 to 11.18) |
-| unmatched composers that are in MB after all | GiantMIDI re-run | 100 | 80 | 12 | 5 (and 3 "possible") | 13.04% (7.62 to 21.43) | 12.00% (7.00 to 19.81) |
+| matches whose years cannot be checked (sample) | IMSLP solo piano list | 30 | 21 | 0 | 9 | 0.00% (0.00 to 15.46) | 0.00% (0.00 to 11.35) |
+| matches whose years cannot be checked (sample) | GiantMIDI re-run | 30 | 17 | 3 | 10 | 15.00% (5.24 to 36.04) | 10.00% (3.46 to 25.62) |
+| matches whose years cannot be checked (sample) | GiantMIDI-Piano composer list | 27 | 20 | 0 | 7 | 0.00% (0.00 to 16.11) | 0.00% (0.00 to 12.46) |
+| unmatched composers that are in MB after all (sample) | IMSLP solo piano list | 100 | 86 | 5 | 6 (and 3 "possible") | 5.49% (2.37 to 12.22) | 5.00% (2.15 to 11.18) |
+| unmatched composers that are in MB after all (sample) | GiantMIDI re-run | 100 | 80 | 12 | 5 (and 3 "possible") | 13.04% (7.62 to 21.43) | 12.00% (7.00 to 19.81) |
+| MB match or nationality wrong, all composers comparable with the GiantMIDI-Piano composer list's own nationality | GiantMIDI-Piano composer list | 1,459 | 1,449 | 0 | 10 | 0.00% (0.00 to 0.26) | 0.00% (0.00 to 0.26) |
+| PBSCR new matches (all 37 checked) | PBSCR full metadata | 37 | 34 | 1 | 2 | 2.86% | 2.70% |
 
 - **Matches whose years cannot be checked** (4.4; seed 20261121): "wrong" means matched to a different person. The three wrong GiantMIDI matches were removed, together with 67 other rejects found by the systematic risky list. The rates describe this part of the data before that review, which is why the risky list was made.
 - **Unmatched composers** (4.1; seed 20261118): "wrong" means the composer is in MB after all ("yes" or "very likely"), that is a missed match; "right" means judged not to be in MB. This estimates how many of the unmatched composers MB actually has.
+- **Composers comparable with the GiantMIDI-Piano composer list** (6.2): all 1,459 composers with a comparable nationality on both sides, not a sample. An error on the MB side can only be found where the two sides disagree. None of the 130 disagreements is an error on the MB side: the 16 classified as errors are all errors in the GiantMIDI-Piano composer list, 104 are emigration, birthplace or historical territory, and 10 ("possibly a different person" 2, "uncertain" 8) cannot be judged.
+- **PBSCR new matches** (3.7): all 37 checked, not a sample, so no interval is given; Szopski, Felicjan (carried over as an accept) is not one of the 37.
 - The nationality accuracy samples are in section 8.6.
 
 ## 6. Nationality
@@ -343,15 +354,15 @@ The nationality principle of this study (`out/bias_chapter/nationality_compariso
 - Going up from a city always gives the country the city belongs to today (Paolo Aretino, 1508-1584, area Venezia, becomes Italy).
 - England and United Kingdom (and the other kept Subdivisions and their countries) are different labels. In the tables and figures of `results/`, the 9 kept regions are merged into today's countries (`bias_nationality_merged.py`, section "figure grouping" of its report; `make_results_tables.py`, constant `FIG_GROUP`).
 
-**Comparison with the GiantMIDI-Piano composer list's own nationalities** (`nationality_comparison_r3.md`, section 7.4 and section 6): with a strict table that maps each adjective of that list to MB country names (`bias_unmatched_check.py`, `NATIONALITY_MAP`), 1,329 composers agree and 130 disagree (91.09% agreement where both sides have a comparable value). Claude (in chat) classified the 130 disagreements (`validation/manual_checked_vs_mb_review_r3.csv`): error 16 (13 high and 3 medium confidence), emigration or birthplace 73, historical territory 31, possibly a different person 2, uncertain 8. 12 rows were checked online by Claude (in chat) on 2026-11-25 and changed accordingly; the others are based on repertoire knowledge. Each row records its reason.
+**Comparison with the GiantMIDI-Piano composer list's own nationalities** (`nationality_comparison_r3.md`, section 7.4 and section 6): with a strict table that maps each adjective of that list to MB country names (`bias_unmatched_check.py`, `NATIONALITY_MAP`), 1,329 composers agree and 130 disagree (91.09% agreement where both sides have a comparable value). Claude (in chat) classified the 130 disagreements (`validation/manual_checked_vs_mb_review_r3.csv`): error 16 (13 high and 3 medium confidence), emigration or birthplace 73, historical territory 31, possibly a different person 2, uncertain 8. 12 rows were checked online by Claude (in chat) on 2026-11-25 and changed accordingly; the others are based on repertoire knowledge. Each row records its reason. According to these reasons, all 16 errors are on the side of the GiantMIDI-Piano composer list: in none of them is the MB match or the MB nationality wrong (`out/bias_chapter/giantmidi_error_side.csv`). Examples: Johannes Brahms, Francis Poulenc and Charles Hubert Hastings Parry labelled British or Spanish; Charles Collin with the dates and nationality of a namesake; Ata Ghavidel, a composer born in 1988, with the dates 1320-1360.
 
 ### 6.3 IMSLP nationality categories
 
 Sources: `bias_imslp_nationality_probe.py` (fetching), `bias_imslp_nationality_full.py` (period categories, joining), reports `imslp_nationality_probe.md` and `imslp_nationality_full.md`.
 
 - **How they were fetched.** The IMSLP wiki API (`list=categorymembers`) was asked for every subcategory of Category:People by nationality (130 nationality categories) and every member of each, and for every member of Category:People unclassified by nationality (11,250 fetched; IMSLP's own count says 11,252, a difference of 2 that was not explained). Members that are categories (namespace 14) are composer pages. At least 1.5 seconds between requests, a generic research User-Agent, and the run stops at the first non-JSON answer or after two failed requests in a row. Nested categories were not expanded (Korean people contains North Korean people and South Korean people).
-- **Joining to keys.** The member name, with "Category:" removed and decoded as in `normalize_p839`, must equal the key letter for letter. For lists whose keys are not IMSLP names (GiantMIDI-Piano composer list when its split name is not found, MAESTRO, SMD, MAPS), the matched MB composer's IMSLP link is used instead, and only when the MB composer has exactly one IMSLP category link (`bias_nationality_merged.py`, inner function `via_link`).
-- **Coverage.** At least one IMSLP nationality category: IMSLP list 8,300 of 10,485 (79.16%), GiantMIDI re-run 21,554 of 27,386 (78.70%), composer list 2,489 of 2,783 (`imslp_nationality_full.md`), PBSCR 3,114 of 3,726 (`new_corpora_step2.md`; this count does not depend on the MB matching).
+- **Joining to keys.** The member name, with "Category:" removed and decoded as in `normalize_p839`, must equal the key letter for letter. PBSCR keys are looked up in the same way, letter for letter (section 3.7). For lists whose keys are not IMSLP names (GiantMIDI-Piano composer list when its split name is not found, MAESTRO, SMD, MAPS), the matched MB composer's IMSLP link is used instead, and only when the MB composer has exactly one IMSLP category link (`bias_nationality_merged.py`, inner function `via_link`).
+- **Coverage.** At least one IMSLP nationality category: IMSLP list 8,300 of 10,485 (79.16%), GiantMIDI re-run 21,554 of 27,386 (78.70%), composer list 2,489 of 2,783 (`imslp_nationality_full.md`), PBSCR 3,114 of 3,726 (`new_corpora_step2.md`; letter-for-letter lookup, which does not depend on the MB matching).
 - **Mapping categories to MB labels:** the 130 categories are mapped under five rules (`validation/imslp_category_map.csv`):
   - rule 1 (104 categories): directly to an MB country name (American people to United States);
   - rule 2 (9): to a kept Subdivision or a country: English, Scottish, Welsh, Flemish, Walloon, Galician and Basque people to England, Scotland, Wales, Flanders, Wallonie, Galicia and País Vasco; British people to United Kingdom; Irish people to Ireland;
@@ -373,11 +384,11 @@ else if the person has IMSLP categories that map to a label:
 else:                                 no nationality
 ```
 
-When both exist and disagree, MB is used without case-by-case judgement. Disagreements were only counted. With the 9 kept regions merged into their present-day countries (England into United Kingdom and so on), 95 of the 2,793 composers with both disagree in the IMSLP list (3.40%), 246 of 7,272 in the GiantMIDI re-run (3.38%), 34 of 1,537 in the GiantMIDI-Piano composer list (2.21%) and 38 of 1,629 in PBSCR (2.33%) (`nationality_merged.md`, figure grouping section). Counted on the original labels the numbers are larger (287, 888, 154 and 163), because labels such as England and United Kingdom are recorded separately; most of those are MB United Kingdom against IMSLP English people. The tables and figures in `results/` use the merged country labels. For every person the output file `nationality_merged_persons.csv` keeps the MB value, the original IMSLP categories, the merged labels, the source and the weights.
+When both exist and disagree, MB is used without case-by-case judgement. Disagreements were only counted. With the 9 kept regions merged into their present-day countries (England into United Kingdom and so on), 95 of the 2,793 composers with both disagree in the IMSLP list (3.40%), 246 of 7,272 in the GiantMIDI re-run (3.38%), 34 of 1,537 in the GiantMIDI-Piano composer list (2.21%) and 38 of 1,630 in PBSCR (2.33%) (`nationality_merged.md`, figure grouping section). Counted on the original labels the numbers are larger (287, 888, 154 and 163), because labels such as England and United Kingdom are recorded separately; most of those are MB United Kingdom against IMSLP English people. The tables and figures in `results/` use the merged country labels. For every person the output file `nationality_merged_persons.csv` keeps the MB value, the original IMSLP categories, the merged labels, the source and the weights.
 
 The weights make a person with two labels count half for each, so the counts in the tables can have fractions (for example 872.33).
 
-Result: composers with a nationality after merging: IMSLP list 8,329 of 10,485 (79.44%), GiantMIDI re-run 21,717 of 27,386 (79.30%), GiantMIDI-Piano composer list 2,508 of 2,783 (90.12%), PBSCR 3,139 of 3,726 (84.25%), MAESTRO, SMD and MAPS all (`results/table1_coverage.csv`). With MB alone the IMSLP list has 2,830 (26.99%).
+Result: composers with a nationality after merging: IMSLP list 8,329 of 10,485 (79.44%), GiantMIDI re-run 21,717 of 27,386 (79.30%), GiantMIDI-Piano composer list 2,508 of 2,783 (90.12%), PBSCR 3,138 of 3,726 (84.22%), MAESTRO, SMD and MAPS all (`results/table1_coverage.csv`). With MB alone the IMSLP list has 2,830 (26.99%).
 
 ### 6.5 Wikidata citizenship
 
@@ -486,15 +497,15 @@ Each script reads the outputs of earlier ones. For the frozen data:
 4. `stage1_composer_alignment_r2.py` (revision r2; its tables are read by r3 for comparison and by the review table's accepts)
 5. `stage1_composer_alignment_r3.py` (revision r3)
 6. `stage1_r3_review.py` (not run on its own; its function `load_reviewed_map` applies the review table wherever a match table is read)
-7. `stage1_composer_alignment_pbscr.py` (PBSCR's own match table), then `validation/pbscr_review.csv` and `bias_pbscr_matching_compare.py` (comparison with the earlier method; checks that the review file follows from the review table)
+7. `stage1_composer_alignment_pbscr.py` (PBSCR's own match table), then the judgements `validation/pbscr_new_only_judgments.csv` and the review file `validation/pbscr_review.csv`, and `bias_pbscr_matching_compare.py` (comparison with the earlier method; checks where each review row comes from)
 8. `stage2_work_alignment.py` for MAESTRO (its output `maestro_aligned.csv` is read by stage 3 for arranger rows)
 9. `stage3_composer_master_r3.py` (composer master table)
 10. `bias_nationality_comparison_r3.py`, `bias_era_comparison.py`
-11. `bias_wikidata_probe.py`, `bias_wikidata_birthcheck.py`, `bias_wikidata_recount.py`
+11. `bias_wikidata_probe.py`, `bias_wikidata_birthcheck.py`, `bias_wikidata_recount.py`, `bias_wikidata_gap_kept.py` (writes `out/bias_chapter/wikidata_gap_kept.csv`)
 12. `bias_imslp_nationality_probe.py`, `bias_imslp_nationality_full.py`, `bias_imslp_nationality_2022.py`, `bias_imslp_page_dates.py`
 13. `bias_new_corpora.py`, `bias_new_corpora_step2.py` (their PBSCR numbers are from the earlier, borrowed matching)
 14. `bias_nationality_merged.py`
-15. `make_results_tables.py`, then `make_results_figures.py`
+15. `make_results_tables.py` (also reads `out/bias_chapter/giantmidi_error_side.csv`, the side of the 16 nationality errors), then `make_results_figures.py`
 
 The review lists of section 4 (`bias_era_year_mismatch.py`, `bias_unverified_sample.py`, `bias_risky_matches.py`) were run before the rejects they led to. They were not rerun afterwards, and they would now stop (or, for `bias_unverified_sample.py`, overwrite the reviewed report), so their reports show the state before the review.
 
@@ -511,7 +522,7 @@ Every response from IMSLP, Wikidata and GitHub was saved with the request, the t
 
 ### 9.5 Frozen data
 
-The files the results depend on were frozen on 2026-11-25; copies are in `archive/frozen_2026-11-25/`, and their fingerprints are listed in the project notes (`CLAUDE.md`, section 0).
+The files the results depend on were frozen on 2026-11-27; copies of the 23 frozen files are in `archive/frozen_2026-11-27/`, and their fingerprints are listed in the project notes (`CLAUDE.md`, section 0). They include the PBSCR match table, review file and judgements, and the SMD and MAPS composer assignments.
 
 ### 9.6 How someone else can reproduce the results
 
@@ -522,7 +533,7 @@ The files the results depend on were frozen on 2026-11-25; copies are in `archiv
 
 ## 10. How the code was written and checked
 
-The analysis scripts in this repository were written and run with Claude Code, an AI programming assistant, under the user's direction. The IMSLP crawler (imslp_crawler.py) and the modified GiantMIDI-Piano script used for the 2026 re-run were provided by the user and were not written by Claude Code. Judgements on individual composers (the review table, the classification of nationality disagreements, the IMSLP category map, the region map and the nationality accuracy sample) were drafted with Claude, an AI assistant, using the evidence recorded in each table, such as IMSLP pages. The criteria were set or approved by the user, and every judgement is recorded with its reason and evidence, so that readers can check each one.
+The analysis scripts in this repository were written and run with Claude Code, an AI programming assistant, under the author's direction. The IMSLP crawler (imslp_crawler.py) and the modified GiantMIDI-Piano script used for the 2026 re-run were provided by the author and were not written by Claude Code. Judgements on individual composers (the review table, the classification of nationality disagreements, the IMSLP category map, the region map and the nationality accuracy sample) were drafted with Claude, an AI assistant, using the evidence recorded in each table, such as IMSLP pages. The criteria were set or approved by the author, and every judgement is recorded with its reason and evidence, so that readers can check each one.
 
 ---
 
@@ -536,10 +547,13 @@ The analysis scripts in this repository were written and run with Claude Code, a
 6. **The GiantMIDI re-run is capped at 200 rows per composer** and differs from the authors' 2022 list (it reflects IMSLP in 2026 and misses 13 composers that only the authors' later accented-initial extension would collect; `giantmidi_corpus.md`, section 7.2). Row counts are not used.
 7. **The GiantMIDI-Piano composer list is not a reliable nationality source**, despite being described as manually checked; its values are only compared with MB.
 8. **SMD and MAPS composers were assigned by hand**, and 8 MAPS pieces (21 recording rows) are left out because their source is unknown. Their small size makes percentages and ratios unstable.
-9. **37 new PBSCR matches are not yet reviewed.** PBSCR is matched on its own (3.7); 37 matches of keys that are in neither the IMSLP list nor the GiantMIDI re-run were not covered by the earlier reviews and are listed for review.
-10. Judgements on individual composers were drafted with an AI assistant from the evidence recorded in each table; part of them were checked online; every judgement is recorded with its reason and evidence.
-11. **No significance tests.** Differences between lists are described, not tested. Error rates come from small samples; their Wilson intervals (table 11) are wide.
-12. **The IMSLP list is the reference, not the truth.** It reflects what IMSLP holds (composer pages, not scores; whether scores can be downloaded was not checked).
-13. **The page-date sample cannot date the GiantMIDI authors' crawl**, so the explanation that IMSLP added many Brazilian composers later remains a hypothesis.
-14. **Reproduction needs the same MusicBrainz snapshot**; with another snapshot the scripts stop by design (9.6).
-15. **Several review reports were not rerun after the review** (9.2), so their numbers describe the state before the rejects; the final numbers are in the frozen reports and in `results/`.
+9. Judgements on individual composers were drafted with an AI assistant from the evidence recorded in each table; part of them were checked online; every judgement is recorded with its reason and evidence.
+10. **No significance tests.** Differences between lists are described, not tested. Error rates come from small samples; their Wilson intervals (table 11) are wide.
+11. **The IMSLP list is the reference, not the truth.** It reflects what IMSLP holds (composer pages, not scores; whether scores can be downloaded was not checked).
+12. **The page-date sample cannot date the GiantMIDI authors' crawl**, so the explanation that IMSLP added many Brazilian composers later remains a hypothesis.
+13. **Reproduction needs the same MusicBrainz snapshot**; with another snapshot the scripts stop by design (9.6).
+14. **Several review reports were not rerun after the review** (9.2), so their numbers describe the state before the rejects; the final numbers are in the frozen reports and in `results/`.
+15. In lists derived from IMSLP, a composer is whoever IMSLP names in the Composer field; for anthologies and arrangements this can be a compiler, editor or publisher (for example Estienne Roger and Robert Bremner).
+16. **Some review results have no recorded reasons.** Matches that were kept after a review are not all recorded one by one: 29 matches whose Wikidata birth year is more than 10 years from MB, and 107 matches whose years disagree (section 4.3), were kept without an individual judgement on record.
+17. **PBSCR keys are older IMSLP category names**, and IMSLP nationality categories are looked up by key letter for letter, so up to 9 PBSCR keys miss their categories (section 3.7).
+

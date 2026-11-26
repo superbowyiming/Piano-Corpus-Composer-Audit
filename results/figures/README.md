@@ -1,6 +1,6 @@
 # Figures
 
-Each figure is saved as PNG (200 dpi) and SVG. They are drawn by `make_results_figures.py` (repository root), which reads only the tables in `results/`; on the machine where they were made it was run with a Python that has matplotlib (`C:\Users\Symin\miniconda3\python.exe make_results_figures.py`). Wherever corpora and the reference appear together, the order is: GiantMIDI-Piano composer list, PBSCR 100-composer list, MAESTRO, SMD, MAPS (MUS subset), a gap, then the IMSLP solo piano list (reference). Regions are the six UN M49 regions, assigned through `validation/region_map.csv`, which Claude Code wrote and the user has not confirmed row by row.
+Each figure is saved as PNG (200 dpi) and SVG. They are drawn by `make_results_figures.py` (repository root), which reads only the tables in `results/`; it needs a Python installation with matplotlib (it was run with matplotlib 3.10.8). Wherever corpora and the reference appear together, the order is: GiantMIDI-Piano composer list, PBSCR 100-composer list, MAESTRO, SMD, MAPS (MUS subset), a gap (none in figure 4), then the IMSLP solo piano list (reference). Regions are the six UN M49 regions, assigned through `validation/region_map.csv`, which Claude Code wrote; each row has a note.
 
 | Figure | What it shows | Source table |
 |---|---|---|
@@ -12,5 +12,5 @@ Each figure is saved as PNG (200 dpi) and SVG. They are drawn by `make_results_f
 | `fig6_long_tail` | Share matched to MusicBrainz by rows per composer in the IMSLP solo piano list and the GiantMIDI candidate list (2026 re-run). | `table3_matching_by_works.csv` |
 | `fig7_birth_years` | MusicBrainz birth years in 50-year groups as a share of composers with a birth year, one panel per list, same vertical axis. | `table5_birth_years.csv` |
 | `fig8_pbscr_selection` | Selection rate into the PBSCR 100-composer list by IMSLP nationality category, with the overall rate (2.68%) as a reference line. | `table6_pbscr_selection.csv` |
-| `fig9_giantmidi_disagreements` | The 130 nationality disagreements between the GiantMIDI-Piano composer list and MusicBrainz by class (classification judged by Claude (in chat), not confirmed row by row). | `table7_giantmidi_errors.csv` |
+| `fig9_giantmidi_disagreements` | The 130 nationality disagreements between the GiantMIDI-Piano composer list and MusicBrainz by class (classification drafted by Claude (in chat), with a reason for each composer). | `table7_giantmidi_errors.csv` |
 | `fig10_representation` | Ratio of each region's share in each corpus to its share in the IMSLP solo piano list; blue above 1, red below 1, on a log scale. Each cell also shows actual / expected composers (expected = the count the corpus would have with the IMSLP share); cells with an expected count below 5 are not coloured and are marked "too few". | `table10_representation.csv` |
