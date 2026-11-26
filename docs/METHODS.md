@@ -95,7 +95,7 @@ Before any comparison, both the source name and the MB name pass through `normal
 
 Known side effect: NFKD also changes some Cyrillic letters (й becomes и). Both sides pass through the same function, so this does not cause wrong matches.
 
-Middle names, initials, prefixes such as "Sir" and suffixes such as "Jr." are **not** removed by `normalize`. Only the r3 rules handle them (section 3.4).
+Middle names, initials, prefixes such as "Sir" and suffixes such as "Jr." are **not** removed by `normalize`. Only the r3 rules handle them (section 3.5).
 
 ### 3.3 Stage 1: four exact steps
 

@@ -662,3 +662,4 @@
 - A 只读核对：raw/ 行数和非人名（IMSLP 7 个 key、378 行；复现表 41 个、942 行）；复核修正表按轮次计数（5、36、70、10）；套用复核修正表后各 method 的 usable 数（stage1_r3_review.load_reviewed_map，只打印）；跑了只打印的 bias_wikidata_recount.py（不联网、不写文件）；本地库 replication_control 只读查询（last_replication_date 2026-11-04 00:22:23 UTC）。14 个冻结文件指纹和 CLAUDE.md 第 0 节相同。
 - B 写 docs/METHODS.md（英文，11 节，524 行，SHA-256 前 8 位 e016cf63）：每节写做了什么、怎么做、为什么、已知问题和出处（脚本加函数名，或报告加节号）。第 10 节标为草稿，等用户定稿。写完后又核对了几处引用（MAESTRO 标错的 5 行在旧总表报告 8.2 节；giantmidi_corpus.md 7.2 节的 13 位；make_results_tables.pct 是从原始分数舍入，权重用 fractions 精确相加），删掉了只在 CLAUDE.md 里有、代码和报告里找不到的一句（"用户决定不再追加规范化规则"）。文中没有破折号，没有个人信息和本机路径。
 - C 核对：14 个冻结文件指纹和开工时逐个相同；没有改任何脚本、数据、raw/、validation/、CLAUDE.md；没有联网。git status 只有 docs/METHODS.md（新）和 reorg_progress.md。本地提交，不推送（提交号见 git log）。
+- D 提交后通读全文，改了一处交叉引用（3.2 节末尾写成 3.4，应是 3.5），METHODS.md e016cf63 → 119e5df7，另做一个本地提交，不推送。
