@@ -35,6 +35,7 @@ from bias_nationality_comparison_r3 import frame_from
 from bias_unmatched_check import md_table
 from bias_wikidata_probe import normalize_p839
 from stage1_composer_alignment import DB_CONFIG, is_excluded
+from stage1_composer_alignment_pbscr import load_reviewed_pbscr
 from stage1_r3_review import load_reviewed_map
 from stage3_composer_master_r3 import build_mb_part
 
@@ -56,7 +57,7 @@ FROZEN = {**full.FROZEN, **FROZEN_2026_11_25}
 LISTS = ["IMSLP 钢琴曲表", "GiantMIDI 候选表（2026 年复现）", "GiantMIDI 作者作曲家表", "MAESTRO", "SMD", "MAPS（MUS 子集）", "PBSCR 元数据全集"]
 EXPECTED = {"IMSLP 钢琴曲表": (10485, 2830, 5507, 2148), "GiantMIDI 候选表（2026 年复现）": (27386, 7454, 14281, 5651),
             "GiantMIDI 作者作曲家表": (2783, 1557, 952, 274), "MAESTRO": (44, 44, 0, 0), "SMD": (11, 11, 0, 0),
-            "MAPS（MUS 子集）": (18, 18, 0, 0), "PBSCR 元数据全集": (3726, 1623, 1508, 595)}
+            "MAPS（MUS 子集）": (18, 18, 0, 0), "PBSCR 元数据全集": (3726, 1654, 1485, 587)}  # 2026-11-26 own matching (borrowed: 1623, 1508, 595)
 NATCOMP_COL = {"IMSLP 钢琴曲表": 1, "MAESTRO": 2, "GiantMIDI 候选表（2026 年复现）": 3, "GiantMIDI 作者作曲家表": 4}
 TOP = 25
 # 图用的分组（用户 2026-11-25）：MB 保留的 9 个 Subdivision 并进今天所属的国家，其余标签不变
@@ -218,18 +219,27 @@ def main() -> None:
                           cats=sorted(key_cats.get(via_link(g), ())) if via_link(g) else []) for g, sps in sorted(smd_people.items())]
     people["MAPS（MUS 子集）"] = [dict(key="; ".join(sorted(ps)), gid=g, mb=master.at[g, "nationality_approx"],
                                    cats=sorted(key_cats.get(via_link(g), ())) if via_link(g) else []) for g, ps in sorted(maps_people.items())]
+    # PBSCR (2026-11-26): its own MB matching (out/stage1_composer/composer_map_pbscr.csv with validation/pbscr_review.csv),
+    # no longer the IMSLP and GiantMIDI maps; MB nationality from the master table, or build_mb_part for composers not in it
     pb = json.loads((BASE / nc.RAW["PBSCR"]).read_text(encoding="utf-8"))
-    im, gm = load_reviewed_map("imslp")[0], load_reviewed_map("giantmidi")[0]
-    im_u = dict(zip(im.loc[im["usable_for_corpus"] == "yes", "source_key"], im.loc[im["usable_for_corpus"] == "yes", "mb_gid"]))
-    gm_u = dict(zip(gm.loc[gm["usable_for_corpus"] == "yes", "source_key"], gm.loc[gm["usable_for_corpus"] == "yes", "mb_gid"]))
+    pmap = load_reviewed_pbscr()
+    pmap = pmap[pmap["usable_for_corpus"] == "yes"]
+    p_gid = dict(zip(pmap["source_key"], pmap["mb_gid"]))
+    p_names = {g: (l, n, s) for g, l, n, s in zip(pmap["mb_gid"], pmap["mb_name_latin"], pmap["mb_name"], pmap["mb_sort_name"])
+               if g not in master.index}
+    with contextlib.redirect_stdout(io.StringIO()):
+        p_mb, _ = build_mb_part(p_names, list(master.index)) if p_names else (pd.DataFrame(columns=["mb_gid", "nationality_approx"]), None)
+    p_nat = {**master["nationality_approx"].to_dict(), **p_mb.set_index("mb_gid")["nationality_approx"].to_dict()}
     prow = []
     for raw_key in pb:
         k = normalize_p839(raw_key)
         if is_excluded(k):
             continue
-        g = im_u.get(k, "") or gm_u.get(k, "")
-        prow.append(dict(key=k, gid=g, mb=master.at[g, "nationality_approx"] if g else "", cats=sorted(key_cats.get(k, ()))))
+        g = p_gid.get(k, "")
+        prow.append(dict(key=k, gid=g, mb=p_nat[g] if g else "", cats=sorted(key_cats.get(k, ()))))
+    check(sum(1 for p in prow if p["gid"]) == len(pmap), "PBSCR: usable keys of the PBSCR map not all found")
     people["PBSCR 元数据全集"] = prow
+    pbscr_not_in_master = len(p_names)
 
     # ---- merge
     for name, ps in people.items():
@@ -256,8 +266,6 @@ def main() -> None:
     # ---- checks against earlier reports
     natcomp = NATCOMP.read_text(encoding="utf-8")
     nc_rows = parse_table(natcomp, "### 2.1 ")
-    step2 = STEP2.read_text(encoding="utf-8")
-    s2_rows = parse_table(step2, "### E.2a ")
 
     L: list[str] = []
     w = L.append
@@ -281,7 +289,8 @@ def main() -> None:
     w("- **国籍来源**：MB 国籍（nationality_approx，取自冻结的 composer_master.csv；GiantMIDI 作者作曲家表照 bias_nationality_comparison_r3.py 用 build_mb_part 从 MB 取）；"
       "IMSLP 国籍分类（前几轮存盘的成员名单，130 个分类），经对照表对到合并标签。Wikidata 公民身份（P27）不用。")
     w("- **配对方式**：MB 经本项目的配对（冻结的 r3 对照表套用复核修正表；MAESTRO 用现有对照表；SMD、MAPS 用聊天里的 Claude 2026-11-23 核对过的建议作曲家；"
-      "PBSCR 用 IMSLP 钢琴曲表或 GiantMIDI 候选表（2026 年复现）r3 对照表里 usable 的配对）。IMSLP 分类逐字对 IMSLP key；"
+      "PBSCR 2026-11-26 起用自己的配对：out/stage1_composer/composer_map_pbscr.csv 套用 validation/pbscr_review.csv，"
+      f"不在冻结总表里的 {pbscr_not_in_master} 位 MB 作曲家用 build_mb_part 取国籍）。IMSLP 分类逐字对 IMSLP key；"
       "GiantMIDI 作者作曲家表先逐字对 key、再经 MB 作曲家的 IMSLP 链接，MAESTRO、SMD、MAPS 经 MB 作曲家的 IMSLP 链接（只认正好一个分类页），和以前的脚本相同。")
     w("- **对照表**：规则 1 对到 MB 的国家名；规则 2 对到 MB 保留的 Subdivision（England、Scotland、Wales、Flanders、Wallonie、Galicia、País Vasco）和 "
       "United Kingdom、Ireland；规则 3 把历史或地区标签并进今天的国家，Soviet people 对到 Soviet Union；规则 4（Unaffiliated people、Other nationality people）算没有国籍；"
@@ -327,14 +336,8 @@ def main() -> None:
             check(set(l for l in mb_only) <= {r[0] for r in lab_rows}, f"{name} 有 MB 国籍不在 2.1 节里")
             src3 = f"和 nationality_comparison_r3.md 2.1 节逐行相同（{len(lab_rows)} 个国籍，加合计行）"
         elif name == "PBSCR 元数据全集":
-            k = 0
-            for r in s2_rows:
-                if r[0] in ("其他", "MB 没有国籍", "没配 MB"):
-                    continue
-                n, _ = cell(r[1])
-                check(mb_only.get(r[0], 0) == n, f"PBSCR {r[0]} 只用 MB 的人数和 new_corpora_step2.md E.2a 不同")
-                k += 1
-            src3 = f"人数和 new_corpora_step2.md E.2a 节全集一栏逐行相同（{k} 行；那里的百分比以全集 3,726 人为分母，这里以 MB 有国籍的为分母）"
+            src3 = ("来自 PBSCR 自己的 MB 配对（2026-11-26 起；new_corpora_step2.md E.2a 是借用 IMSLP 钢琴曲表、GiantMIDI 候选表配对时的数，"
+                    "不再拿来核对）")
         else:
             src3 = "这个名单没有可比的旧表"
 
@@ -447,7 +450,8 @@ def main() -> None:
     w("")
     w("- 14 个冻结文件开始和结束的指纹和 CLAUDE.md 第 0 节相同；对照表 130 行，和存盘的 130 个 IMSLP 国籍分类一一对应。")
     w("- 七个名单的三组人数和预期相同；IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表、MAESTRO 只用 MB 的分布和 "
-      "nationality_comparison_r3.md 2.1 节逐行相同，PBSCR 和 new_corpora_step2.md E.2a 节逐行相同；每个名单分摊后的合计等于有国籍的人数。")
+      "nationality_comparison_r3.md 2.1 节逐行相同；PBSCR 2026-11-26 起用自己的配对，不再和 new_corpora_step2.md E.2a 节（借用办法时的数）核对；"
+      "每个名单分摊后的合计等于有国籍的人数。")
     OUT_REPORT.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print("ok", [(s[0], s[5], s[6], s[7]) for s in summary])
 

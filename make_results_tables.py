@@ -20,13 +20,21 @@ Percentages are rounded directly from the raw fractions to two decimals, as in t
 """
 from __future__ import annotations
 
+import ast
+import contextlib
 import csv
 import hashlib
+import io
+import math
 import re
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
 from pathlib import Path
+
+from bias_era_comparison import group as era_group
+from stage1_composer_alignment import is_excluded
+from stage1_composer_alignment_pbscr import OUT as PBSCR_MAP, REVIEW as PBSCR_REVIEW, load_reviewed_pbscr
 
 BASE = Path(__file__).resolve().parent
 OUT_DIR = BASE / "results"
@@ -41,13 +49,59 @@ PD = BC / "imslp_page_dates.md"
 NCR3 = BC / "nationality_comparison_r3.md"
 FULL = BC / "imslp_nationality_full.md"
 EN_CLASS = BASE / "validation" / "en" / "manual_checked_vs_mb_review_r3.csv"
-SOURCES_SHA = {NM: "eb7502e3", PERSONS: "3b50fc19", NC: "5465ee2b", S2: "2d4ef46a", ERA: "81199dc0",
+SOURCES_SHA = {NM: "ad923bcc", PERSONS: "eea1f984",  # 2026-11-26 PBSCR own matching (eb7502e3, 3b50fc19 before)
+               NC: "5465ee2b", S2: "2d4ef46a", ERA: "81199dc0",
                N22: "deb35b66", PD: "6d809fc4", NCR3: "00b345ac", EN_CLASS: "0d64463f",
                FULL: "fb65ef95"}
 CATMAP = BASE / "validation" / "imslp_category_map.csv"
 REGIONMAP = BASE / "validation" / "region_map.csv"
 LIST100 = BASE / "raw" / "pbscr" / "100_class_list.txt"
 SOURCES_SHA.update({CATMAP: "76201c4a", REGIONMAP: "db5bf4e1", LIST100: "600c61ff"})
+MASTER = BASE / "out" / "stage3_composer_r3" / "composer_master.csv"
+TALLIES = BASE / "validation" / "review_tallies.csv"
+UNM_J = BASE / "validation" / "unmatched_audit_judgments.csv"
+ACC_J = BASE / "validation" / "nationality_accuracy_judgments.csv"
+WD_MAIN = BASE / "out" / "bias_chapter" / "wikidata_probe" / "main.json"
+WD_RECOUNT = BASE / "bias_wikidata_recount.py"
+# 2026-11-26: PBSCR's own map and review; inputs of table 11
+SOURCES_SHA.update({MASTER: "acaf0568", PBSCR_MAP: "9ce7c76b", PBSCR_REVIEW: "1af59977", TALLIES: "59872c7e",
+                    UNM_J: "c0ecf5a2", ACC_J: "40397286", WD_MAIN: "e8f72d8c", WD_RECOUNT: "f72fcc4b"})
+AUDIT_SAMPLE = 100  # bias_unmatched_audit.SAMPLE_SIZE, per list
+Z95 = 1.959963984540054  # two-sided 95% normal quantile
+
+
+def wilson(k: int, n: int) -> tuple[str, str]:
+    """Wilson score interval for k successes in n trials, as percentages with two decimals ("" if n is 0)."""
+    if n == 0:
+        return "", ""
+    p = k / n
+    denom = 1 + Z95 * Z95 / n
+    centre = (p + Z95 * Z95 / (2 * n)) / denom
+    half = Z95 * math.sqrt(p * (1 - p) / n + Z95 * Z95 / (4 * n * n)) / denom
+    return f"{max(0.0, centre - half) * 100:.2f}", f"{min(1.0, centre + half) * 100:.2f}"
+
+
+def wikidata_recount() -> dict:
+    """Run bias_wikidata_recount.py (import; reads the saved Wikidata response, no network, no database) and parse its
+    printed output: list -> {"all": [same, 1-2, 3-10, >10], method -> [...]}"""
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        import bias_wikidata_recount  # noqa: F401
+    out, cur = {}, None
+    for line in buf.getvalue().splitlines():
+        m = re.match(r"(IMSLP|repro) usable \d+ comparable (\d+) (\{.*\}) extra", line)
+        if m:
+            cur = m.group(1)
+            vals = list(ast.literal_eval(m.group(3)).values())  # dict literal printed by the script
+            check(sum(vals) == int(m.group(2)), "table11: Wikidata comparable count")
+            out[cur] = {"all": vals}
+            continue
+        m = re.match(r"\s{4}(\S+) (\d+) \[(\d+), (\d+), (\d+), (\d+)\]$", line)
+        if m and cur:
+            out[cur][m.group(1)] = [int(m.group(i)) for i in range(3, 7)]
+    check(set(out) == {"IMSLP", "repro"}, "table11: could not read the Wikidata recount")
+    return out
+
 
 EN = {"IMSLP 钢琴曲表": "IMSLP solo piano list", "GiantMIDI 候选表（2026 年复现）": "GiantMIDI candidate list (2026 re-run)",
       "GiantMIDI 作者作曲家表": "GiantMIDI-Piano composer list", "MAESTRO": "MAESTRO", "SMD": "SMD",
@@ -159,6 +213,11 @@ def main() -> None:
     check(list(summ) == LISTS7, "nationality_merged.md summary table: lists or order differ")
     cov = {r[0]: r[1:] for r in table(nc, "## 覆盖率总表：三个新语料库和已有四个名单")}
     t1 = []
+    # PBSCR (2026-11-26): its own MB matching; new_corpora.md has the numbers of the borrowed matching, so PBSCR is not
+    # checked against it and the differences are only printed
+    pmap = load_reviewed_pbscr()
+    pmap = pmap[~pmap["source_key"].map(is_excluded)].reset_index(drop=True)
+    pb_matched = int((pmap["usable_for_corpus"] == "yes").sum())
     for i, name in enumerate(LISTS7):
         den, mb, merged = int(cell(summ[name][1])[0]), int(cell(summ[name][2])[0]), cell(summ[name][5])
         check(int(cell(cov["分母"][i])[0]) == den, f"table1 {name}: denominator differs between reports")
@@ -168,7 +227,12 @@ def main() -> None:
         if mt.group(3):
             check(pct(matched, den) == mt.group(3), f"table1 {name}: matched percent")
         n_mb, p_mb = cell(cov["MB 国籍覆盖率"][i])
-        check(int(n_mb) == mb and pct(mb, den) == p_mb, f"table1 {name}: MB nationality differs from new_corpora.md")
+        if name == "PBSCR 元数据全集":
+            check(den == len(pmap), "table1 PBSCR: denominator differs from the PBSCR map")
+            print(f"PBSCR borrowed -> own matching: matched {matched} -> {pb_matched}; MB nationality {n_mb} -> {mb}; merged {merged[0]}")
+            matched = pb_matched
+        else:
+            check(int(n_mb) == mb and pct(mb, den) == p_mb, f"table1 {name}: MB nationality differs from new_corpora.md")
         check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
         note = {"SMD": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the user on 2026-11-25",
                 "MAPS（MUS 子集）": "matched = suggested MusicBrainz composers, checked by Claude (in chat)"}.get(name, "")
@@ -312,8 +376,7 @@ def main() -> None:
             s += int(n)
         check(s == dens[name], f"table5 {name}: groups do not add up")
     findings["t5 MAESTRO after 1900"] = [r for r in t5 if r[0] == "MAESTRO" and r[1] in ("1900-1949", "1950-1999", "2000 or later")]
-    for name, rows, den in (("SMD", table(nc, "### F.1 "), 11), ("MAPS（MUS 子集）", table(s2, "### C.5 MB 出生年，50 年一组"), 18),
-                            ("PBSCR 元数据全集", table(nc, "### F.3 "), 3726)):
+    for name, rows, den in (("SMD", table(nc, "### F.1 "), 11), ("MAPS（MUS 子集）", table(s2, "### C.5 MB 出生年，50 年一组"), 18)):
         got = {r[0]: cell(r[1])[0] for r in rows}
         pcs = {r[0]: r[2].rstrip("%") for r in rows}
         check(set(got) <= set(groups5) | {"MB 没有出生年", "没配 MB"}, f"table5 {name}: unknown group")
@@ -325,20 +388,32 @@ def main() -> None:
             else:
                 t5.append([EN[name], grp_en.get(g, g), "", den, ""])
         check(sum(int(v) for v in got.values()) == den, f"table5 {name}: groups do not add up")
-    # percent of composers with a MusicBrainz birth year (user 2026-11-25); the two rows without a birth year stay empty
-    # PBSCR 100-composer list (2026-11-25): column "100 位" of new_corpora_step2.md section E.2c
-    e2c = {r[0]: r[2] for r in table(s2, "### E.2c MB 出生年，50 年一组，三层并排")}
-    s = 0
-    for g in groups5:
-        g_src = {"配上了但 MB 没有出生年": "MB 没有出生年", "没配上 MB": "没配 MB"}.get(g, g)
-        if g_src in e2c:
-            n, p = cell(e2c[g_src])
-            check(pct(int(n), 100) == p, f"table5 {PB100} {g}: percent")
-            t5.append([PB100, grp_en.get(g, g), int(n), 100, p])
-            s += int(n)
-        else:
-            t5.append([PB100, grp_en.get(g, g), "", 100, ""])
-    check(s == 100 and set(e2c) <= set(groups5) | {"MB 没有出生年", "没配 MB"}, f"table5 {PB100}: groups")
+    # PBSCR full metadata and 100-composer list (2026-11-26): MB birth years from PBSCR's own reviewed map
+    # (new_corpora.md F.3 and new_corpora_step2.md E.2c have the numbers of the borrowed matching; differences are printed)
+    master_birth = {}
+    with open(MASTER, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            master_birth[r["mb_gid"]] = r["mb_birth_year"]
+    keys100_t5 = [normalize_p839(l) for l in LIST100.read_text(encoding="utf-8").splitlines() if l.strip()]
+    pb_birth = {}
+    for k, u, g, b in zip(pmap["source_key"], pmap["usable_for_corpus"], pmap["mb_gid"], pmap["mb_birth_year"]):
+        if u == "yes":
+            check(g not in master_birth or master_birth[g] == b, f"table5 PBSCR {k}: MB birth year differs from the master table")
+        pb_birth[k] = ("matched", b) if u == "yes" else ("unmatched", "")
+    check(set(keys100_t5) <= set(pb_birth), "table5: PBSCR 100-composer keys not in the PBSCR map")
+    old_pb = {"PBSCR 元数据全集": {r[0]: cell(r[1])[0] for r in table(nc, "### F.3 ")},
+              PB100: {r[0]: cell(r[2])[0] for r in table(s2, "### E.2c MB 出生年，50 年一组，三层并排")}}
+    for name, keys in (("PBSCR 元数据全集", list(pb_birth)), (PB100, keys100_t5)):
+        cnt = Counter()
+        for k in keys:
+            state, b = pb_birth[k]
+            cnt["没配上 MB" if state == "unmatched" else ("配上了但 MB 没有出生年" if not b else era_group(int(b)))] += 1
+        check(sum(cnt.values()) == len(keys) and set(cnt) <= set(groups5), f"table5 {name}: groups")
+        for g in groups5:
+            t5.append([EN[name], grp_en.get(g, g), cnt.get(g, 0), len(keys), pct(cnt.get(g, 0), len(keys))])
+        diff = {g: (old_pb[name].get({"配上了但 MB 没有出生年": "MB 没有出生年", "没配上 MB": "没配 MB"}.get(g, g), "0"), cnt.get(g, 0))
+                for g in groups5}
+        print(f"table5 {name} borrowed -> own:", {g: f"{a}->{b}" for g, (a, b) in diff.items() if str(a) != str(b)})
     no_year = {"matched, no MusicBrainz birth year", "not matched to MusicBrainz"}
     with_year = Counter()
     for r in t5:
@@ -350,6 +425,9 @@ def main() -> None:
         check(with_year[EN[name]] == int(cell(era2[-1][i + 1])[0]), f"table5 {name}: birth-year denominator differs from era_comparison.md section 2")
     by_year_cov = cov["MB 出生年覆盖率"]
     for i, name in enumerate(LISTS7):
+        if name == "PBSCR 元数据全集":
+            print(f"table5 PBSCR composers with an MB birth year: borrowed {cell(by_year_cov[i].split('（')[0])[0]} -> own {with_year[EN[name]]}")
+            continue
         check(with_year[EN[name]] == int(cell(by_year_cov[i].split("（")[0])[0]), f"table5 {name}: birth-year denominator differs from new_corpora.md")
     sec2 = {(EN[name], grp_en.get(r[0], r[0])): cell(r[i + 1]) for i, name in enumerate(era_lists) for r in era2[:-1]}
     for r in t5:
@@ -462,15 +540,17 @@ def main() -> None:
     write("table8_regions.csv", ["list", "nationality_source", "region", "composers", "composers_with_nationality", "composers_total", "percent"], t8)
 
     # table 9: PBSCR 100-composer list
+    # 2026-11-26: PBSCR's own matching; new_corpora_step2.md E.2a has the borrowed numbers, only printed for comparison
     e2a = {r[0]: r[2] for r in table(s2, "### E.2a MB 国籍（nationality_approx），三层并排")}
     ps = people[PB100]
     matched = sum(1 for r in ps if r["mb_gid"])
     mb_has = sum(1 for r in ps if r["MB 国籍原值"])
     merged_has = region_counts[(PB100, "merged")][1]
     ger = sum(1 for r in ps if r["MB 国籍原值"] == "Germany")
-    check(pct(ger, 100) + "%" == cell(e2a["Germany"])[1] + "%" and str(ger) == cell(e2a["Germany"])[0], "table9: Germany differs from new_corpora_step2.md E.2a")
-    check(pct(100 - matched, 100) == cell(e2a["没配 MB"])[1] and 100 - matched == int(cell(e2a["没配 MB"])[0]), "table9: unmatched differs from E.2a")
-    check(mb_has == 100 - int(cell(e2a["没配 MB"])[0]) - int(cell(e2a["MB 没有国籍"])[0]), "table9: MB nationality differs from E.2a")
+    p100 = pmap.set_index("source_key")
+    check(matched == sum(1 for k in keys100 if p100.at[k, "usable_for_corpus"] == "yes"), "table9: matched differs from the PBSCR map")
+    print(f"table9 PBSCR 100 borrowed -> own: matched {100 - int(cell(e2a['没配 MB'])[0])} -> {matched}; "
+          f"MB nationality {100 - int(cell(e2a['没配 MB'])[0]) - int(cell(e2a['MB 没有国籍'])[0])} -> {mb_has}; Germany {cell(e2a['Germany'])[0]} -> {ger}")
     t9 = [["coverage", "", "matched to MusicBrainz", matched, 100, pct(matched, 100), "", "", ""],
           ["coverage", "", "with MusicBrainz nationality", mb_has, 100, pct(mb_has, 100), "", "", ""],
           ["coverage", "", "with nationality (MusicBrainz or IMSLP category)", merged_has, 100, pct(merged_has, 100), "", "", ""]]
@@ -491,6 +571,7 @@ def main() -> None:
 
     # table 10: representation relative to the IMSLP solo piano list (merged)
     rc_ref, has_ref, _ = region_counts[(REFERENCE, "merged")]
+    expected_check: dict[tuple, str] = {}
     t10 = []
     for name in CORPORA:
         rc, has, _ = region_counts[(name, "merged")]
@@ -498,9 +579,77 @@ def main() -> None:
             c = has - rc["Europe"] if reg == "outside Europe" else rc[reg]
             i = has_ref - rc_ref["Europe"] if reg == "outside Europe" else rc_ref[reg]
             ratio = f"{float((c / has) / (i / has_ref)):.2f}" if i else ""
-            t10.append([EN[name], reg, pct(c, has), pct(i, has_ref), ratio, num(c), has])
+            # expected count if the corpus had the IMSLP list's share (unrounded share, one decimal) (2026-11-26)
+            expected = Fraction(has) * Fraction(i) / Fraction(has_ref)
+            t10.append([EN[name], reg, pct(c, has), pct(i, has_ref), ratio, num(c), has, f"{float(expected):.1f}"])
+            expected_check[(EN[name], reg)] = f"{float(expected):.1f}"
+    check(expected_check[("MAESTRO", "outside Europe")] == "15.1", f"table10: MAESTRO outside Europe expected {expected_check[('MAESTRO', 'outside Europe')]}")
+    check(expected_check[(PB100, "outside Europe")] == ("34.2" if region_counts[(PB100, "merged")][1] == 100 else expected_check[(PB100, "outside Europe")]),
+          "table10: PBSCR 100 outside Europe expected")
     write("table10_representation.csv", ["list", "region", "corpus_percent", "imslp_solo_piano_list_percent", "ratio",
-                                         "composers", "composers_with_nationality"], t10)
+                                         "composers", "composers_with_nationality", "expected_if_like_imslp"], t10)
+
+    # ---------------- table 11: error checks (2026-11-26) ----------------
+    t11 = []
+
+    def add11(check_name, list_name, n, correct, wrong, cannot, other, source, note):
+        check(correct + wrong + cannot + other == n, f"table11 {check_name} {list_name}: counts do not add up to {n}")
+        judged = correct + wrong
+        lo_j, hi_j = wilson(wrong, judged)
+        lo_s, hi_s = wilson(wrong, n)
+        t11.append([check_name, list_name, n, correct, wrong, cannot, other, pct(wrong, judged) if judged else "", pct(wrong, n),
+                    lo_j, hi_j, lo_s, hi_s, source, note])
+
+    with open(TALLIES, encoding="utf-8-sig", newline="") as f:
+        tal = list(csv.DictReader(f))
+    for lst in ("IMSLP solo piano list", "GiantMIDI candidate list (2026 re-run)", "GiantMIDI-Piano composer list"):
+        rows = {r["outcome"]: r for r in tal if r["check"] == "unverified_sample" and r["list"] == lst}
+        n = int(rows["correct"]["size"])
+        add11("random sample of matches whose years cannot be checked", lst, n, int(rows["correct"]["count"]), int(rows["wrong"]["count"]),
+              int(rows["cannot judge"]["count"]), 0, "validation/review_tallies.csv",
+              "wrong = matched to a different person; judged by Claude (in chat)")
+    check([r[4] for r in t11] == [0, 3, 0], "table11: wrong counts of the random samples differ from risky_matches.md (3 in the GiantMIDI sample)")
+    with open(UNM_J, encoding="utf-8-sig", newline="") as f:
+        unm = list(csv.DictReader(f))
+    check(len(unm) == 34, "table11: unmatched audit judgements")
+    for src, lst in (("IMSLP", "IMSLP solo piano list"), ("GiantMIDI 候选表（2026 年复现）", "GiantMIDI candidate list (2026 re-run)")):
+        c = Counter(r["judgment"] for r in unm if r["source"] == src)
+        check(set(c) <= {"是", "很可能", "可能", "无法判断"}, "table11: unmatched audit judgement values")
+        in_mb, possible, cannot = c["是"] + c["很可能"], c["可能"], c["无法判断"]
+        add11("random sample of unmatched composers: actually in MusicBrainz", lst, AUDIT_SAMPLE, AUDIT_SAMPLE - in_mb - possible - cannot,
+              in_mb, cannot, possible, "validation/unmatched_audit_judgments.csv",
+              f"wrong = in MusicBrainz ('yes' {c['是']}, 'very likely' {c['很可能']}), i.e. a missed match; other = 'possible' {possible}; "
+              "correct = judged not in MusicBrainz; seed 20261118; judged by Claude (in chat)")
+    with open(ACC_J, encoding="utf-8", newline="") as f:
+        acc = list(csv.DictReader(f))
+    check(len(acc) == 60, "table11: accuracy judgements")
+    for sample, col, label, n_exp in (("样本1", "MB国籍判断", "sample 1 (all three sources): MusicBrainz nationality", 30),
+                                      ("样本1", "Wikidata公民身份判断", "sample 1 (all three sources): Wikidata citizenship", 30),
+                                      ("样本1", "IMSLP国籍分类判断", "sample 1 (all three sources): IMSLP nationality category", 30),
+                                      ("样本2", "IMSLP国籍分类判断", "sample 2 (IMSLP category only): IMSLP nationality category", 30)):
+        c = Counter(r[col] for r in acc if r["样本"] == sample)
+        check(set(c) <= {"符合", "错", "判断不了", "标准不同"} and sum(c.values()) == n_exp, f"table11: accuracy {label}")
+        add11("nationality accuracy sample (IMSLP solo piano list)", label, n_exp, c["符合"], c["错"], c["判断不了"], c["标准不同"],
+              "validation/nationality_accuracy_judgments.csv",
+              f"other = 'different standard' {c['标准不同']} (a true but different fact, e.g. birthplace); seed 20261124; judged by Claude (in chat)")
+    wd = wikidata_recount()
+    check(wd["IMSLP"]["all"][0] == 2365 and sum(wd["IMSLP"]["all"]) == 2430 and wd["repro"]["all"][0] == 5704 and sum(wd["repro"]["all"]) == 5973,
+          "table11: Wikidata recount differs from the frozen-state numbers")
+    url_methods = {"imslp_url", "imslp_url_ambiguous"}
+    for key, lst in (("IMSLP", "IMSLP solo piano list"), ("repro", "GiantMIDI candidate list (2026 re-run)")):
+        allv = wd[key]["all"]
+        name_v = [sum(v[i] for m, v in wd[key].items() if m not in url_methods | {"all"}) for i in range(4)]
+        check([sum(v[i] for m, v in wd[key].items() if m != "all") for i in range(4)] == allv, f"table11: Wikidata {key} methods do not add up")
+        for grp, v in (("all usable matches", allv), ("matches not made through an IMSLP link", name_v)):
+            n = sum(v)
+            add11(f"Wikidata birth year: different year ({grp})", lst, n, v[0], n - v[0], 0, 0, "bias_wikidata_recount.py output",
+                  "comparable = usable match, MB and Wikidata both have a birth year; correct = same year; wrong = any difference (1 year or more)")
+            add11(f"Wikidata birth year: more than 10 years apart ({grp})", lst, n, n - v[3], v[3], 0, 0, "bias_wikidata_recount.py output",
+                  "wrong = more than 10 years apart; for matches through an IMSLP link MB and Wikidata are not independent")
+    write("table11_error_checks.csv", ["check", "list", "sample", "correct", "wrong", "cannot_judge", "other",
+                                       "error_percent_of_judged", "error_percent_of_sample",
+                                       "wilson95_low_of_judged", "wilson95_high_of_judged", "wilson95_low_of_sample", "wilson95_high_of_sample",
+                                       "source", "note"], t11)
 
     for p, v in SOURCES_SHA.items():
         check(sha8(p) == v, f"source {p.relative_to(BASE)} changed during the run")

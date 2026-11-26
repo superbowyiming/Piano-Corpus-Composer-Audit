@@ -1,0 +1,36 @@
+list,region,corpus_percent,imslp_solo_piano_list_percent,ratio,composers,composers_with_nationality
+GiantMIDI-Piano composer list,Europe,78.93,65.75,1.20,1979.58,2508
+GiantMIDI-Piano composer list,Northern America,14.36,16.86,0.85,360.25,2508
+GiantMIDI-Piano composer list,Latin America and the Caribbean,3.65,14.18,0.26,91.50,2508
+GiantMIDI-Piano composer list,Asia,1.97,2.33,0.84,49.33,2508
+GiantMIDI-Piano composer list,Africa,0.06,0.07,0.91,1.50,2508
+GiantMIDI-Piano composer list,Oceania,1.03,0.81,1.26,25.83,2508
+GiantMIDI-Piano composer list,outside Europe,21.07,34.25,0.62,528.42,2508
+PBSCR 100-composer list,Europe,97.00,65.75,1.48,97,100
+PBSCR 100-composer list,Northern America,2.50,16.86,0.15,2.50,100
+PBSCR 100-composer list,Latin America and the Caribbean,0.50,14.18,0.04,0.50,100
+PBSCR 100-composer list,Asia,0.00,2.33,0.00,0,100
+PBSCR 100-composer list,Africa,0.00,0.07,0.00,0,100
+PBSCR 100-composer list,Oceania,0.00,0.81,0.00,0,100
+PBSCR 100-composer list,outside Europe,3.00,34.25,0.09,3,100
+MAESTRO,Europe,95.45,65.75,1.45,42,44
+MAESTRO,Northern America,4.55,16.86,0.27,2,44
+MAESTRO,Latin America and the Caribbean,0.00,14.18,0.00,0,44
+MAESTRO,Asia,0.00,2.33,0.00,0,44
+MAESTRO,Africa,0.00,0.07,0.00,0,44
+MAESTRO,Oceania,0.00,0.81,0.00,0,44
+MAESTRO,outside Europe,4.55,34.25,0.13,2,44
+SMD,Europe,100.00,65.75,1.52,11,11
+SMD,Northern America,0.00,16.86,0.00,0,11
+SMD,Latin America and the Caribbean,0.00,14.18,0.00,0,11
+SMD,Asia,0.00,2.33,0.00,0,11
+SMD,Africa,0.00,0.07,0.00,0,11
+SMD,Oceania,0.00,0.81,0.00,0,11
+SMD,outside Europe,0.00,34.25,0.00,0,11
+MAPS (MUS subset),Europe,100.00,65.75,1.52,18,18
+MAPS (MUS subset),Northern America,0.00,16.86,0.00,0,18
+MAPS (MUS subset),Latin America and the Caribbean,0.00,14.18,0.00,0,18
+MAPS (MUS subset),Asia,0.00,2.33,0.00,0,18
+MAPS (MUS subset),Africa,0.00,0.07,0.00,0,18
+MAPS (MUS subset),Oceania,0.00,0.81,0.00,0,18
+MAPS (MUS subset),outside Europe,0.00,34.25,0.00,0,18

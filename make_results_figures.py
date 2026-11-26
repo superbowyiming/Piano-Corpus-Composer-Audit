@@ -29,6 +29,9 @@ TEXT, MUTED, GRID = "#191919", "#666666", "#e3e3e3"
 CORPORA = ["GiantMIDI-Piano composer list", "PBSCR 100-composer list", "MAESTRO", "SMD", "MAPS (MUS subset)"]
 REF = "IMSLP solo piano list"
 REF_LABEL = "IMSLP solo piano list (reference)"
+NEITHER_GREY = "#c2c2c2"
+MIN_EXPECTED = 5  # fig10: cells whose expected count is below this are not coloured (2026-11-26)
+FIG4_TOP = 10  # fig4: top 10 plus every country tied with the 10th (2026-11-26)
 SOURCE_LABEL = {"musicbrainz_only": "MusicBrainz only", "imslp_category_only": "IMSLP categories only", "merged": "Merged"}
 
 plt.rcParams.update({
@@ -110,13 +113,14 @@ def main() -> None:
     fig, ax = plt.subplots(figsize=(11, 4.8))
     fig.subplots_adjust(left=0.30, right=0.80, top=0.74, bottom=0.17)
     parts = ["with a MusicBrainz nationality", "only an IMSLP nationality category", "neither"]
+    PART_COLORS = [COLORS[0], COLORS[1], NEITHER_GREY]  # "neither" in light grey (2026-11-26)
     for name, y in ypos.items():
         mb, total = counts(name, "musicbrainz_only")
         merged, _ = counts(name, "merged")
         vals = [mb / total * 100, (merged - mb) / total * 100, (total - merged) / total * 100]
         left = 0.0
         for k, v in enumerate(vals):
-            ax.barh(y, v, left=left, color=COLORS[k], height=0.7, label=parts[k] if name == CORPORA[0] else None)
+            ax.barh(y, v, left=left, color=PART_COLORS[k], height=0.7, label=parts[k] if name == CORPORA[0] else None)
             left += v
         if vals[0] >= 9:
             ax.text(vals[0] / 2, y, pct_text(vals[0]), ha="center", va="center", color="white", fontsize=8.5, fontweight="bold")
@@ -198,14 +202,27 @@ def main() -> None:
         if name == "PBSCR 100-composer list":
             rows = [r for r in t9 if r["section"] == "nationality (figure grouping)" and r["rank"]]
             items = [(r["item"], f(r["percent"]), f(r["musicbrainz_only_percent"]), r["denominator"], r["musicbrainz_only_denominator"]) for r in rows]
+            counts_ = [f(r["count"]) for r in rows]
         else:
             rows = [r for r in t2 if r["list"] == name and r["rank"]]
             items = [(r["nationality"], f(r["merged_percent"]), f(r["musicbrainz_only_percent"]),
                       r["composers_with_nationality_merged"], r["composers_with_musicbrainz_nationality"]) for r in rows]
-        if len(items) < 10:
-            stop(f"fig4: fewer than 10 countries for {name}")
-        data[name] = items[:10]
-        xmax = max(xmax, max(max(a, b) for _, a, b, _, _ in items[:10]))
+            counts_ = [f(r["composers_merged"]) for r in rows]
+        if len(items) < FIG4_TOP:
+            stop(f"fig4: fewer than {FIG4_TOP} countries for {name}")
+        keep = FIG4_TOP
+        while keep < len(items) and abs(counts_[keep] - counts_[FIG4_TOP - 1]) < 1e-9:
+            keep += 1
+        other = [r for r in (t9 if name == "PBSCR 100-composer list" else t2)
+                 if (name == "PBSCR 100-composer list" and r["section"] == "nationality (figure grouping)" and not r["rank"])
+                 or (name != "PBSCR 100-composer list" and r.get("list") == name and not r["rank"])]
+        truncated = len(other) == 1 and not (other[0].get("item") or other[0].get("nationality", "")).startswith("Other (0 labels)")
+        if keep == len(items) and keep > FIG4_TOP and truncated:
+            stop(f"fig4: the tie with rank {FIG4_TOP} for {name} reaches the last listed row, so it may continue beyond the table")
+        if keep > FIG4_TOP:
+            print(f"fig4 {name}: {keep - FIG4_TOP} more countries tied with rank {FIG4_TOP}: {[c for c, *_ in items[FIG4_TOP - 1:keep]]}")
+        data[name] = items[:keep]
+        xmax = max(xmax, max(max(a, b) for _, a, b, _, _ in items[:keep]))
     for col, name in enumerate(panels):
         if name is None:
             continue
@@ -227,6 +244,7 @@ def main() -> None:
             fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.005, 0.865), ncol=2, frameon=False, fontsize=9)
     header(fig, "Top 10 countries by corpus",
            "Share of composers with a nationality: merged (MusicBrainz, otherwise IMSLP category) and MusicBrainz only. "
+           "Countries tied with the 10th are also shown. "
            "The nine kept regions are counted in their present-day countries (for example England in United Kingdom).",
            "results/table2_nationality.csv, results/table9_pbscr100.csv")
     save(fig, "fig4_countries_by_corpus")
@@ -368,14 +386,20 @@ def main() -> None:
     for i, name in enumerate(CORPORA):
         for j, c in enumerate(cols):
             r = rep[(name, c)]
-            if r["ratio"] == "":
+            expected = f(r["expected_if_like_imslp"])
+            actual = f(r["composers"])
+            actual_text = f"{actual:.0f}" if abs(actual - round(actual)) < 1e-9 else f"{actual:.1f}"
+            if r["ratio"] == "" or expected < MIN_EXPECTED:
                 ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor="white", edgecolor="#d0d0d0"))
-                ax.text(j, i, "n/a", ha="center", va="center", fontsize=9, color=MUTED)
+                ax.text(j, i - 0.12, "too few", ha="center", va="center", fontsize=8.5, color=MUTED)
+                ax.text(j, i + 0.2, f"expected {r['expected_if_like_imslp']}", ha="center", va="center", fontsize=7, color=MUTED)
                 continue
             v = f(r["ratio"])
             lv = max(-lim, min(lim, math.log2(v))) if v > 0 else -lim
             ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor=cmap(norm(lv)), edgecolor="white", linewidth=1.5))
-            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=9.5, color="white" if abs(lv) > 2 else TEXT)
+            tc = "white" if abs(lv) > 2 else TEXT
+            ax.text(j, i - 0.12, f"{v:.2f}", ha="center", va="center", fontsize=9.5, color=tc)
+            ax.text(j, i + 0.2, f"{actual_text} / {r['expected_if_like_imslp']}", ha="center", va="center", fontsize=7, color=tc)
     ax.set_xlim(-0.5, len(cols) - 0.5)
     ax.set_ylim(len(CORPORA) - 0.5, -0.5)
     wrap = {"Northern America": "Northern\nAmerica", "Latin America and the Caribbean": "Latin America and\nthe Caribbean",
@@ -386,8 +410,9 @@ def main() -> None:
     for s in ax.spines.values():
         s.set_visible(False)
     header(fig, "Regional representation relative to the IMSLP solo piano list",
-           "Region's share in the corpus divided by its share in the IMSLP solo piano list (merged nationality). "
-           "Blue: above 1; red: below 1. n = composers with a nationality.",
+           "Region's share in the corpus divided by its share in the IMSLP solo piano list (merged nationality); small text: actual / expected "
+           "composers if the corpus had the IMSLP shares. Blue: above 1; red: below 1; 'too few': expected count below 5. "
+           "n = composers with a nationality.",
            "results/table10_representation.csv")
     save(fig, "fig10_representation")
 

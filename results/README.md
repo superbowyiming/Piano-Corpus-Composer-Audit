@@ -2,13 +2,13 @@
 
 These tables summarise the composer-level results of this project: which composers each piano corpus contains, how many of them could be matched to MusicBrainz, their nationality and birth-year distributions, and how the lists were selected. They are written for readers outside the project.
 
-The numbers in tables 1 to 7 are copied from existing reports in `out/bias_chapter/` and from the validation tables; no new analysis was done for them. Tables 8 to 10 are computed from the per-composer table and the mapping tables (see "Regions: tables 8 to 10" below). The script `make_results_tables.py` (in the repository root) writes all ten tables and checks every copied number against its source report; it stops if any number differs. Figures drawn from these tables are in [`figures/`](figures/). Percentages are rounded directly from the raw fractions to two decimals, and each table gives the counts and the denominator next to each percentage.
+The numbers in tables 1 to 7 are copied from existing reports in `out/bias_chapter/` and from the validation tables; no new analysis was done for them, except that the PBSCR rows (tables 1, 2, 5) come from PBSCR's own MusicBrainz matching (2026-11-26, see below). Tables 8 to 10 are computed from the per-composer table and the mapping tables (see "Regions: tables 8 to 10" below), and table 11 from the judgement tables (see "table11_error_checks.csv"). The script `make_results_tables.py` (in the repository root) writes all eleven tables and checks every copied number against its source report; it stops if any number differs. Figures drawn from these tables are in [`figures/`](figures/). Percentages are rounded directly from the raw fractions to two decimals, and each table gives the counts and the denominator next to each percentage.
 
 ## Common terms
 
 - **Lists:** IMSLP solo piano list; GiantMIDI candidate list (2026 re-run); GiantMIDI authors' candidate list (2022); GiantMIDI-Piano composer list (the list of 2,786 composers that the GiantMIDI-Piano authors describe as manually checked); MAESTRO; SMD; MAPS (MUS subset); PBSCR (the full metadata file, and the PBSCR 100-composer list). None of the GiantMIDI lists is the GiantMIDI-Piano corpus itself.
 - **Denominator:** composers (composer keys) in the list, after removing non-person names such as "Anonymous" or "Various".
-- **Matching to MusicBrainz:** each list was matched to a local MusicBrainz snapshot (2026-11-04) by this project's own rules, with a review table of corrections applied (validation/stage1_r3_review.csv; most corrections were proposed by Claude (in chat) after checking IMSLP and other sources, and approved by the user). Only matches marked usable are counted.
+- **Matching to MusicBrainz:** each list was matched to a local MusicBrainz snapshot (2026-11-04) by this project's own rules, with a review table of corrections applied (validation/stage1_r3_review.csv; most corrections were proposed by Claude (in chat) after checking IMSLP and other sources, and approved by the user). Only matches marked usable are counted. Since 2026-11-26 PBSCR is matched on its own with the same rules (`out/stage1_composer/composer_map_pbscr.csv`, with `validation/pbscr_review.csv` applied); before, it reused the IMSLP and GiantMIDI matches, and the numbers in `out/bias_chapter/new_corpora.md` and `new_corpora_step2.md` are from that earlier method.
 - **MusicBrainz nationality:** the column nationality_approx, derived from the MusicBrainz area of each composer (a country, one of nine kept regions such as England or Flanders, or a city or region lifted to its present-day country).
 - **IMSLP nationality categories:** the IMSLP categories under "People by nationality" (for example "Brazilian people"), matched to a list by comparing the composer key with the IMSLP category page name exactly. For the GiantMIDI-Piano composer list, MAESTRO, SMD and MAPS, the match goes through the IMSLP link of the matched MusicBrainz composer where needed.
 - **Merged nationality:** MusicBrainz nationality where it exists; otherwise the IMSLP nationality categories mapped to MusicBrainz country names through `validation/imslp_category_map.csv`. Where both exist and disagree, MusicBrainz is used. A composer with several IMSLP categories is split equally between them (1/n), so some counts are fractional.
@@ -22,7 +22,7 @@ Coverage for each of the seven lists: the number of composers (denominator), how
 - For SMD, "matched" means suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the user on 2026-11-25.
 - For MAPS, "matched" means the suggested MusicBrainz composers, which Claude (in chat) checked from repertoire knowledge.
 - MAPS: 8 pieces of unknown origin (file prefixes bk and br) are not counted.
-- Sources: `out/bias_chapter/nationality_merged.md` (summary table) and `out/bias_chapter/new_corpora.md` (coverage table).
+- Sources: `out/bias_chapter/nationality_merged.md` (summary table) and `out/bias_chapter/new_corpora.md` (coverage table); for PBSCR, "matched" is counted from `out/stage1_composer/composer_map_pbscr.csv` with `validation/pbscr_review.csv` applied.
 
 ## table2_nationality.csv
 
@@ -54,9 +54,9 @@ Composers with the IMSLP nationality category "Brazilian people" across the Gian
 Composers by MusicBrainz birth year in 50-year groups, for all seven lists, with two further rows: matched but without a MusicBrainz birth year, and not matched to MusicBrainz. The column percent uses all composers in the list as the denominator, including unmatched ones. The column percent_of_composers_with_birth_year uses only the composers with a MusicBrainz birth year (for example 2,900 in the IMSLP solo piano list) and is empty for the two further rows; for the first four lists it is the same as `out/bias_chapter/era_comparison.md`, section 2.
 
 - IMSLP solo piano list, GiantMIDI candidate list (2026 re-run), GiantMIDI-Piano composer list, MAESTRO: `out/bias_chapter/era_comparison.md`, section 1.
-- SMD: `out/bias_chapter/new_corpora.md`, section F.1. MAPS (MUS subset): `out/bias_chapter/new_corpora_step2.md`, section C.5 (8 pieces of unknown origin not counted). PBSCR (full metadata): `out/bias_chapter/new_corpora.md`, section F.3.
-- PBSCR 100-composer list: `out/bias_chapter/new_corpora_step2.md`, section E.2c (column for the 100-composer list). These rows were added on 2026-11-25 for figure 7.
-- Groups that the SMD, MAPS and PBSCR reports do not list are left empty.
+- SMD: `out/bias_chapter/new_corpora.md`, section F.1. MAPS (MUS subset): `out/bias_chapter/new_corpora_step2.md`, section C.5 (8 pieces of unknown origin not counted). PBSCR (full metadata): MusicBrainz birth years of PBSCR's own matching (`out/stage1_composer/composer_map_pbscr.csv` with `validation/pbscr_review.csv`).
+- PBSCR 100-composer list: the same matching, for the 100 keys of `100_class_list.txt`. These rows were added on 2026-11-25 for figure 7.
+- Groups that the SMD and MAPS reports do not list are left empty; for PBSCR every group is counted (0 where there is nobody).
 
 ## table6_pbscr_selection.csv
 
@@ -89,11 +89,21 @@ For each list and each of three nationality sources, the number of composers in 
 
 The PBSCR 100-composer list: coverage (matched to MusicBrainz, with a MusicBrainz nationality, with a merged nationality; denominator 100) and the 15 largest nationalities under the merged source with the figure grouping of table 2, plus Other; the last three columns give MusicBrainz nationality alone.
 
-- Checks: under MusicBrainz nationality, Germany is 33 of 100 (33.00%) and 6 of 100 (6.00%) are not matched to MusicBrainz, as in `out/bias_chapter/new_corpora_step2.md`, section E.2a.
+- Check: the matched count equals the PBSCR map. Under MusicBrainz nationality, Germany is 33 of 100 and 6 of 100 are not matched to MusicBrainz; these are the same as with the earlier matching (`out/bias_chapter/new_corpora_step2.md`, section E.2a).
 
 ## table10_representation.csv
 
-For each of the five corpora and each region (and outside Europe), the share of the region in the corpus, the share in the IMSLP solo piano list, and the ratio of the two (merged source). A ratio above 1 means the region has a larger share in the corpus than in the IMSLP solo piano list. The ratio is empty when the IMSLP share is 0.
+For each of the five corpora and each region (and outside Europe), the share of the region in the corpus, the share in the IMSLP solo piano list, and the ratio of the two (merged source). A ratio above 1 means the region has a larger share in the corpus than in the IMSLP solo piano list. The ratio is empty when the IMSLP share is 0. The column expected_if_like_imslp (2026-11-26) is the number of composers the corpus would have in the region if it had the IMSLP share: composers with a nationality times the unrounded IMSLP share, one decimal. The ratio equals composers divided by this expected count. Figure 10 leaves cells with an expected count below 5 uncoloured.
 
 - The ratio compares each corpus only with the IMSLP solo piano list. The IMSLP solo piano list is not a balanced baseline either: it reflects what IMSLP holds and how its composers are categorised.
 - SMD (11 composers with a nationality) and MAPS (18) are very small, so their ratios are unstable; one composer more or less changes them a lot.
+
+## table11_error_checks.csv
+
+Error checks of the matching and of the nationality sources (2026-11-26). One row per check and list: sample size, correct, wrong, cannot judge, other, the error rate in two forms (wrong divided by correct plus wrong; wrong divided by the sample) and a 95% Wilson score interval for each, computed in `make_results_tables.py` (function `wilson`).
+
+- **Random sample of matches whose years cannot be checked** (seed 20261121; 30, 30 and 27 keys): wrong = matched to a different person. Counts from `validation/review_tallies.csv`.
+- **Random sample of unmatched composers** (seed 20261118; 100 keys per list): wrong = the composer is in MusicBrainz after all ("yes" or "very likely"), that is a missed match; other = "possible"; correct = judged not to be in MusicBrainz. From `validation/unmatched_audit_judgments.csv`.
+- **Nationality accuracy samples** (IMSLP solo piano list, seed 20261124; sample 1: composers with all three nationality sources; sample 2: composers with only an IMSLP category): correct = consistent with the country of the main creative period; other = "different standard" (a true but different fact, such as the birthplace). From `validation/nationality_accuracy_judgments.csv`.
+- **Wikidata birth year** (all comparable usable matches, and those not made through an IMSLP link): two definitions of wrong, any difference of a year or more, and a difference of more than 10 years. From the output of `bias_wikidata_recount.py` (saved Wikidata response, no network). For matches made through an IMSLP link MusicBrainz and Wikidata are not independent evidence.
+- The judgements were made by Claude (in chat) and are recorded with their reasons in the validation tables. The samples are small; the intervals show how uncertain the rates are. No significance test is made.
