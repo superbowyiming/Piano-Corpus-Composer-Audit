@@ -31,6 +31,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -65,8 +66,12 @@ REVIEW_COLUMNS = ["source", "key", "mb_gid", "action", "reason", "evidence"]
 YEAR_FIELDS = ("Year/Date of Composition", "First Publication", "First Publication.")
 EXPECTED = {"raw_keys": 3729, "excluded": 3, "keys": 3726, "works": 17785}
 # set after the first run on 2026-11-26 (stop if a rerun differs)
-EXPECTED_USABLE = {"before_review": 1762, "after_review": 1751}
-EXPECTED_REVIEW_ROWS = 11
+EXPECTED_USABLE = {"before_review": 1762, "after_review": 1751}  # 1,751 with the first 11 rows (2026-11-26)
+# 2026-11-27: one reject (Adams, Arthur; validation/pbscr_new_only_judgments.csv) and one accept (Szopski, Felicjan) added
+EXPECTED_USABLE["after_review"] = 1751
+EXPECTED_REVIEW_ROWS = 13
+FROZEN_REVIEW = BASE / "validation" / "stage1_r3_review.csv"
+R2_MAPS = {"imslp": STAGE1 / "composer_map_imslp_r2.csv", "giantmidi": STAGE1 / "composer_map_giantmidi_r2.csv"}
 
 
 def stop(msg: str) -> None:
@@ -118,7 +123,7 @@ def read_review() -> list[dict]:
     for no, r in enumerate(rows[1:], 2):
         check(len(r) == 6, f"{REVIEW.name} line {no} has {len(r)} fields")
         rec = dict(zip(REVIEW_COLUMNS, r))
-        check(rec["source"] == "pbscr" and rec["action"] == "reject", f"{REVIEW.name} line {no}: source or action")
+        check(rec["source"] == "pbscr" and rec["action"] in ("reject", "accept"), f"{REVIEW.name} line {no}: source or action")
         out.append(rec)
     check(len({r["key"] for r in out}) == len(out), f"{REVIEW.name}: a key appears twice")
     return out
@@ -129,7 +134,13 @@ MB_COLUMNS = ["mb_artist_id", "mb_gid", "mb_name", "mb_name_latin", "mb_name_lat
 
 
 def load_reviewed_pbscr() -> pd.DataFrame:
-    """The PBSCR map with validation/pbscr_review.csv applied (a reject must hit a usable key with that gid)."""
+    """The PBSCR map with validation/pbscr_review.csv applied.
+
+    reject: must hit a usable key with that gid; the key becomes unmatched (method review_reject).
+    accept (2026-11-27): carries over an accept of the frozen review table. The evidence must name its row
+    ("validation/stage1_r3_review.csv row N"); that row must be an accept of the same key and gid. The PBSCR key must not be
+    usable now and no other usable PBSCR key may use the gid. The MB columns are taken from the r2 map row of the frozen
+    accept's list (as stage1_r3_review.load_reviewed_map does); method review_accept, confidence manual."""
     m = read_map()
     review = read_review()
     check(len(review) == EXPECTED_REVIEW_ROWS, f"{REVIEW.name} has {len(review)} rows")
@@ -137,6 +148,23 @@ def load_reviewed_pbscr() -> pd.DataFrame:
     for rec in review:
         check(rec["key"] in pos, f"review key {rec['key']!r} not in the PBSCR map")
         i = pos[rec["key"]]
+        if rec["action"] == "accept":
+            mt = re.fullmatch(r"validation/stage1_r3_review\.csv row (\d+) \(header is row 1\)", rec["evidence"])
+            check(bool(mt), f"accept {rec['key']!r}: evidence must name a row of the frozen review table")
+            with open(FROZEN_REVIEW, encoding="utf-8-sig", newline="") as f:
+                frozen = list(csv.DictReader(f))
+            fr = frozen[int(mt.group(1)) - 2]
+            check(fr["action"] == "accept" and fr["key"] == rec["key"] and fr["mb_gid"] == rec["mb_gid"] and fr["source"] in R2_MAPS,
+                  f"accept {rec['key']!r}: the frozen row does not match")
+            check(m.at[i, "usable_for_corpus"] != "yes", f"accept {rec['key']!r}: the key is already usable")
+            check(not ((m["usable_for_corpus"] == "yes") & (m["mb_gid"] == rec["mb_gid"])).any(), f"accept {rec['key']!r}: gid used by another key")
+            r2 = read_map(R2_MAPS[fr["source"]]).set_index("source_key")
+            check(r2.at[rec["key"], "mb_gid"] == rec["mb_gid"] and r2.at[rec["key"], "usable_for_corpus"] == "yes", f"accept {rec['key']!r}: r2 row")
+            for c in MB_COLUMNS:
+                m.at[i, c] = r2.at[rec["key"], c]
+            m.at[i, "method"], m.at[i, "match_step"] = "review_accept", "review_accept"
+            m.at[i, "unmatched_reason"], m.at[i, "confidence"], m.at[i, "usable_for_corpus"] = "", "manual", "yes"
+            continue
         check(m.at[i, "usable_for_corpus"] == "yes" and m.at[i, "mb_gid"] == rec["mb_gid"], f"review key {rec['key']!r} is not usable with {rec['mb_gid']}")
         for c in MB_COLUMNS:
             m.at[i, c] = ""

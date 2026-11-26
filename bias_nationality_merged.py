@@ -57,7 +57,7 @@ FROZEN = {**full.FROZEN, **FROZEN_2026_11_25}
 LISTS = ["IMSLP 钢琴曲表", "GiantMIDI 候选表（2026 年复现）", "GiantMIDI 作者作曲家表", "MAESTRO", "SMD", "MAPS（MUS 子集）", "PBSCR 元数据全集"]
 EXPECTED = {"IMSLP 钢琴曲表": (10485, 2830, 5507, 2148), "GiantMIDI 候选表（2026 年复现）": (27386, 7454, 14281, 5651),
             "GiantMIDI 作者作曲家表": (2783, 1557, 952, 274), "MAESTRO": (44, 44, 0, 0), "SMD": (11, 11, 0, 0),
-            "MAPS（MUS 子集）": (18, 18, 0, 0), "PBSCR 元数据全集": (3726, 1654, 1485, 587)}  # 2026-11-26 own matching (borrowed: 1623, 1508, 595)
+            "MAPS（MUS 子集）": (18, 18, 0, 0), "PBSCR 元数据全集": (3726, 1654, 1484, 588)}  # 2026-11-27 after the new-only review (2026-11-26: 1654, 1485, 587; borrowed: 1623, 1508, 595)
 NATCOMP_COL = {"IMSLP 钢琴曲表": 1, "MAESTRO": 2, "GiantMIDI 候选表（2026 年复现）": 3, "GiantMIDI 作者作曲家表": 4}
 TOP = 25
 # 图用的分组（用户 2026-11-25）：MB 保留的 9 个 Subdivision 并进今天所属的国家，其余标签不变
