@@ -234,6 +234,8 @@
 - **Current PBSCR numbers (2026-11-27):** 1,751 of 3,726 keys usable (46.99%); MB nationality 1,654; merged nationality 3,138 (84.22%); both sources 1,630, disagreements 163 (38 after grouping the 9 regions); IMSLP nationality category 3,114 (letter-for-letter lookup).
 
 - **Era sources coverage (2026-11-27, read only):** new bias_era_sources.py (5c8b0b8a) writes out/bias_chapter/era_sources_coverage.md (093f7b1e): for the eight lists, composers with a merged nationality by M49 region (1/n weights) with each birth-year or era source (MB birth year, IMSLP period category, earliest work year, birth year in the list, Wikidata birth year), and comparisons with the MB birth year. No frozen file, results/, docs/ or README changed.
+- **Era by region tables (2026-11-27):** era from IMSLP period categories (Ancient, Medieval, Renaissance merged into "Renaissance or earlier"), not MB birth year. New bias_era_periods.py (0ab19e38, reads the local MB database read-only) writes out/bias_chapter/era_periods_persons.csv (6ca629d8). make_results_tables.py (247df971) adds results/table13_era_region.csv (d04596df; eight lists, period by M49 region, weight 1/(n x m)) and results/table14_era_adjusted.csv (025db5e2; five corpora against the IMSLP solo piano list, overall and era-adjusted expected counts). Only MAESTRO's Vladimir Horowitz has no period among MAESTRO, SMD and MAPS. table1 to table12, docs/, READMEs and the 23 frozen files unchanged; earlier versions in archive/era_tables_pre_2026-11-27/.
+
 ---
 
 ## 1. 项目目标

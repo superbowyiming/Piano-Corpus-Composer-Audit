@@ -73,6 +73,15 @@ WD_REPORT = BASE / "out" / "bias_chapter" / "wikidata_birthcheck.md"
 SOURCES_SHA.update({ERROR_SIDE: "7c73c2d0", PBSCR_JUDG: "e14b3a8c", WD_REPORT: "1f3521da"})
 SIDES = ["MusicBrainz matched the wrong person", "MusicBrainz match right, MusicBrainz nationality wrong",
          "GiantMIDI-Piano composer list label wrong", "cannot tell"]
+ERA_PERIODS = BASE / "out" / "bias_chapter" / "era_periods_persons.csv"
+SOURCES_SHA.update({ERA_PERIODS: "6ca629d8"})  # 2026-11-27, written by bias_era_periods.py
+PERIOD_GROUPS = ["Renaissance or earlier", "Baroque", "Classical", "Romantic", "Early 20th century", "Modern"]
+PERIOD_RANGES = {"Renaissance or earlier": "Ancient before 0 to 476; Medieval 476-1400; Renaissance 1400-1600", "Baroque": "1600-1760",
+                 "Classical": "1730-1820", "Romantic": "1815-1910", "Early 20th century": "1900-1945", "Modern": "1945 to present"}
+ERA_REGIONS = ["outside Europe", "Latin America and the Caribbean", "Northern America", "Asia"]
+# composers with a merged nationality and an IMSLP period category, from out/bias_chapter/era_sources_coverage.md section 1
+EXPECTED_WITH_PERIOD = {"IMSLP 钢琴曲表": 8313, "GiantMIDI 候选表（2026 年复现）": 21652, "GiantMIDI 作者作曲家表": 2495,
+                        "PBSCR 元数据全集": 3125, "PBSCR 100-composer list": 100}
 AUDIT_SAMPLE = 100  # bias_unmatched_audit.SAMPLE_SIZE, per list
 Z95 = 1.959963984540054  # two-sided 95% normal quantile
 
@@ -704,6 +713,97 @@ def main() -> None:
     check([r[6] for r in t12 if r[2] == "final" and r[1] == "all"] == [4, 25], "table12: final keys more than 10 years apart differ from 4 and 25")
     write("table12_wikidata_birthyear.csv", ["list", "matches", "stage", "comparable", "same_year", "different_year",
                                             "more_than_10_years_apart", "note"], t12)
+
+    # ---------------- tables 13 and 14: era by region from IMSLP period categories (2026-11-27) ----------------
+    # Periods per composer from out/bias_chapter/era_periods_persons.csv (bias_era_periods.py). A composer with n merged
+    # nationality labels and m period groups counts 1/(n x m) in each label and period group.
+    per_rows: dict[tuple, list] = {}
+    with open(ERA_PERIODS, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            per_rows[(r["list"], r["key"])] = [g for g in r["period_groups"].split("; ") if g]
+    check(len(per_rows) == sum(len(people[n]) for n in LISTS7), "table13: the period file does not match the merged table")
+    era_lists = [REFERENCE, "GiantMIDI 候选表（2026 年复现）", "GiantMIDI 作者作曲家表", "PBSCR 元数据全集", PB100, "MAESTRO", "SMD", "MAPS（MUS 子集）"]
+    era: dict[str, tuple] = {}
+    for name in era_lists:
+        src = "PBSCR 元数据全集" if name == PB100 else name
+        cnt = {pg: Counter() for pg in PERIOD_GROUPS}
+        has_nat = no_period = 0
+        for r in people[name]:
+            check((src, r["key"]) in per_rows, f"table13 {name} {r['key']!r}: no row in the period file")
+            w_ = weights(r, "merged")
+            if not w_:
+                continue
+            has_nat += 1
+            groups = per_rows[(src, r["key"])]
+            if not groups:
+                no_period += 1
+                continue
+            for lab, v in w_.items():
+                reg = rmap[FIG_GROUP.get(lab, lab)]
+                for pg in groups:
+                    cnt[pg][reg] += v / len(groups)
+        check(has_nat == region_counts[(name, "merged")][1], f"table13 {name}: composers with a nationality differ from table8")
+        total = sum(sum(c.values()) for c in cnt.values())
+        check(total == has_nat - no_period, f"table13 {name}: weights do not add up")
+        check(name not in EXPECTED_WITH_PERIOD or total == EXPECTED_WITH_PERIOD[name], f"table13 {name}: {total} with a period, expected {EXPECTED_WITH_PERIOD.get(name)}")
+        era[name] = (cnt, has_nat, no_period, total)
+
+    def reg_val(c: Counter, reg: str):
+        return sum(c.values()) - c["Europe"] if reg == "outside Europe" else c[reg]
+
+    t13 = []
+    range_note = ("IMSLP's own range from https://imslp.org/wiki/Browse_people_by_time_period (checked by Claude (in chat) on 2026-11-27); "
+                  "style periods, the ranges overlap")
+    for name in era_lists:
+        cnt, has_nat, no_period, total = era[name]
+        for pg in PERIOD_GROUPS + ["all periods"]:
+            c = sum((cnt[x] for x in PERIOD_GROUPS), Counter()) if pg == "all periods" else cnt[pg]
+            n = sum(c.values())
+            row = [EN[name], pg, PERIOD_RANGES.get(pg, ""), num(n), pct(n, total) if total else ""]
+            for reg in REGIONS:
+                row += [num(c[reg]), pct(c[reg], n) if n else ""]
+            row += [pct(c["Europe"], n) if n else "", pct(n - c["Europe"], n) if n else ""]
+            if pg == "all periods":
+                row.append(f"{has_nat:,} composers with a merged nationality (table 8); {no_period:,} without an IMSLP period category, not counted here")
+            else:
+                row.append(range_note)
+            t13.append(row)
+    hdr13 = ["list", "period", "imslp_range", "composers", "share_of_list"]
+    for reg in REGIONS:
+        slug = reg.lower().replace(" ", "_")
+        hdr13 += [f"{slug}_composers", f"{slug}_share"]
+    write("table13_era_region.csv", hdr13 + ["europe_share", "outside_europe_share", "note"], t13)
+
+    # table 14: five corpora against the IMSLP solo piano list, overall and era-adjusted
+    ref_cnt, _, _, ref_total = era[REFERENCE]
+    t10_exp = {(r[0], r[1]): r[7] for r in t10}
+    t14, c4 = [], []
+    for name in CORPORA:
+        cnt, _, _, total = era[name]
+        for reg in ERA_REGIONS:
+            actual = sum(reg_val(cnt[pg], reg) for pg in PERIOD_GROUPS)
+            exp_all = total * sum(reg_val(ref_cnt[pg], reg) for pg in PERIOD_GROUPS) / ref_total
+            exp_adj = Fraction(0)
+            for pg in PERIOD_GROUPS:
+                n_pg = sum(cnt[pg].values())
+                ref_pg = sum(ref_cnt[pg].values())
+                if n_pg:
+                    check(ref_pg > 0, f"table14 {name}: period {pg} has composers but the IMSLP list has none")
+                    exp_adj += n_pg * reg_val(ref_cnt[pg], reg) / ref_pg
+            notes = []
+            r_all = f"{float(actual / exp_all):.2f}" if exp_all >= 5 else ""
+            r_adj = f"{float(actual / exp_adj):.2f}" if exp_adj >= 5 else ""
+            if exp_all < 5:
+                notes.append("too few (overall expected count below 5)")
+            if exp_adj < 5:
+                notes.append("too few (era-adjusted expected count below 5)")
+            t14.append([EN[name], reg, num(total), num(actual), f"{float(exp_all):.1f}", f"{float(exp_adj):.1f}", r_all, r_adj, "; ".join(notes)])
+            c4.append((EN[name], reg, f"{float(exp_all):.1f}", t10_exp[(EN[name], reg)]))
+    write("table14_era_adjusted.csv", ["corpus", "region", "composers_with_nationality_and_period", "actual", "expected_overall",
+                                       "expected_era_adjusted", "ratio_overall", "ratio_era_adjusted", "note"], t14)
+    print("C4: expected_overall (table14) against expected_if_like_imslp (table10):")
+    for a, b, x, y in c4:
+        print(f"   {a} | {b} | {x} | {y} | diff {float(x) - float(y):+.1f}")
 
     for p, v in SOURCES_SHA.items():
         check(sha8(p) == v, f"source {p.relative_to(BASE)} changed during the run")
