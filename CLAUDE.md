@@ -233,6 +233,7 @@
 - **READMEs:** results/README.md (01a6083d), README.md (ecf2ec6b) and results/figures/README.md (40fc746a): no "not confirmed row by row" sentences, "the author" instead of "the user", table 12 described; the figures README no longer shows the local Python path.
 - **Current PBSCR numbers (2026-11-27):** 1,751 of 3,726 keys usable (46.99%); MB nationality 1,654; merged nationality 3,138 (84.22%); both sources 1,630, disagreements 163 (38 after grouping the 9 regions); IMSLP nationality category 3,114 (letter-for-letter lookup).
 
+- **Era sources coverage (2026-11-27, read only):** new bias_era_sources.py (5c8b0b8a) writes out/bias_chapter/era_sources_coverage.md (093f7b1e): for the eight lists, composers with a merged nationality by M49 region (1/n weights) with each birth-year or era source (MB birth year, IMSLP period category, earliest work year, birth year in the list, Wikidata birth year), and comparisons with the MB birth year. No frozen file, results/, docs/ or README changed.
 ---
 
 ## 1. 项目目标
