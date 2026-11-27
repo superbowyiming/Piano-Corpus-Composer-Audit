@@ -22,7 +22,7 @@ The workflow, in order:
 3. **Manual review.** Suspicious matches (birth years that disagree, matches whose years cannot be checked, matches with risky features) were reviewed with Claude (in chat); 119 matches were removed and 2 were added. Section 4.
 4. **Checks.** Birth years from Wikidata and random samples measure how often matches are right, with 95% Wilson intervals. Section 5.
 5. **Nationality and birth year.** Nationality comes from the MB area of the matched person, mapped to a country; where MB has none, IMSLP's own nationality categories are used. Birth year comes from MB. Sections 6 and 7.
-6. **Statistics.** Descriptive counts and percentages by country, world region and 50-year birth period, ratios against the IMSLP solo piano list, and selection rates. Section 8.
+6. **Statistics.** Descriptive counts and percentages by country, world region, 50-year birth period and IMSLP period category, ratios against the IMSLP solo piano list (also adjusted for era), and selection rates. Section 8; the result tables are `results/table1_coverage.csv` to `results/table14_era_adjusted.csv`.
 
 ---
 
@@ -44,7 +44,7 @@ Source for the row and key counts in this section: a read-only count of the file
 | MAPS (MUS subset) | `maps_mus_pieces.csv` | Compiled by the author from the MAPS dataset folder (possibly with another Claude Code session). | 2026-11-23 | piece_code (composer prefix) | 18 (150 pieces, 249 recording rows) |
 | PBSCR full metadata | `PBSCR_all_metadata.json` | The authors' released metadata file. | file dated 2024-09-13 | top-level composer keys | 3,726 (3,729 minus 3 non-persons) |
 | PBSCR 100-composer list | `pbscr/100_class_list.txt` | Downloaded unchanged from the authors' repository HMC-MIR/PBSCR, commit 16fbe00f. | 2026-11-23 11:16 UTC | composer keys | 100 (all found in the full metadata) |
-| GiantMIDI authors' candidate list (2022) | not in `raw/`; composer keys in `out/stage1_composer/composer_map_giantmidi_authors2022.csv` | The authors' `resources/full_music_pieces.csv` (commit 3d22a5d3, 2022-01-21). Used only for the analysis of which IMSLP composers entered the GiantMIDI-Piano composer list (section 8.5). | 2022 | composer keys | 18,032 (35 non-persons removed) |
+| GiantMIDI authors' candidate list (2022) | not in `raw/`; composer keys in `out/stage1_composer/composer_map_giantmidi_authors2022.csv` | The authors' `resources/full_music_pieces.csv` (commit 3d22a5d3, 2022-01-21). Used only for the analysis of which IMSLP composers entered the GiantMIDI-Piano composer list (section 8.6). | 2022 | composer keys | 18,032 (35 non-persons removed) |
 
 Sources for the descriptions: report `out/bias_chapter/data_provenance.md`, sections 1 and 6 (IMSLP crawler and GiantMIDI re-run); `out/bias_chapter/nationality_comparison_r3.md`, section 1 (non-persons of the composer list); `out/bias_chapter/new_corpora.md`, "data sources" and section B (SMD, MAPS, PBSCR); `out/bias_chapter/new_corpora_step2.md`, "data sources", sections C.2 and D (MAPS counts, PBSCR 100-composer list); `out/bias_chapter/imslp_nationality_2022.md`, section 1 (2022 list).
 
@@ -313,7 +313,7 @@ Before round 4, 39 matches were more than 10 years apart (`wikidata_birthcheck.m
 - **Unmatched composers** (4.1; seed 20261118): "wrong" means the composer is in MB after all ("yes" or "very likely"), that is a missed match; "right" means judged not to be in MB. This estimates how many of the unmatched composers MB actually has.
 - **Composers comparable with the GiantMIDI-Piano composer list** (6.2): all 1,459 composers with a comparable nationality on both sides, not a sample. An error on the MB side can only be found where the two sides disagree. None of the 130 disagreements is an error on the MB side: the 16 classified as errors are all errors in the GiantMIDI-Piano composer list, 104 are emigration, birthplace or historical territory, and 10 ("possibly a different person" 2, "uncertain" 8) cannot be judged.
 - **PBSCR new matches** (3.7): all 37 checked, not a sample, so no interval is given; Szopski, Felicjan (carried over as an accept) is not one of the 37.
-- The nationality accuracy samples are in section 8.6.
+- The nationality accuracy samples are in section 8.7.
 
 ## 6. Nationality
 
@@ -369,7 +369,7 @@ Sources: `bias_imslp_nationality_probe.py` (fetching), `bias_imslp_nationality_f
   - rule 3 (9): historical or regional labels to an MB country: Neapolitan to Italy, Prussian, Sorbian to Germany, Bohemian to Czechia, Catalan to Spain, Corsican to France, Hawaiian to United States, Transnistrian to Moldova, Soviet to Soviet Union;
   - rule 4 (2): Unaffiliated people and Other nationality people count as no nationality;
   - rule 5 (6): no matching MB name, kept as their own label: Friulian, Gascon, Hong Konger, Korean, Roman, Slovincian people.
-- **Accuracy sample** (8.6): in samples from the IMSLP list, IMSLP categories were judged consistent with the composer's main creative country in 30 of 30 and 27 of 30 cases; none was judged wrong.
+- **Accuracy sample** (8.7): in samples from the IMSLP list, IMSLP categories were judged consistent with the composer's main creative country in 30 of 30 and 27 of 30 cases; none was judged wrong.
 
 ### 6.4 The merged nationality
 
@@ -404,7 +404,7 @@ Source: `bias_era_comparison.py`, constant `GROUPS` and function `group`; report
 - **Groups** of 50 years: before 1600, 1600-1649, 1650-1699, 1700-1749, 1750-1799, 1800-1849, 1850-1899, 1900-1949, 1950-1999, 2000 or later.
 - **Two denominators** (`results/table5_birth_years.csv`): all composers of the list, and only composers with an MB birth year. Example: in the IMSLP list 2,900 composers have an MB birth year; 2,239 of them were born 1800-1899.
 - **Sources' own years are not used for the distribution.** The source birth years of the two GiantMIDI lists are shown only for comparison ("A or B" is read as A). The IMSLP list has no birth years; its earliest work year (section 3.4) is shown separately and is not a birth year.
-- **IMSLP period categories** (Ancient, Medieval, Renaissance, Baroque, Classical, Romantic, Early 20th century, Modern) were also fetched (`imslp_nationality_full.md`) and are reported separately, as IMSLP's labels; they are not merged with MB birth years.
+- **IMSLP period categories** (Ancient, Medieval, Renaissance, Baroque, Classical, Romantic, Early 20th century, Modern) were also fetched (`imslp_nationality_full.md`). They are used, as IMSLP's labels, for the tables of era by region (section 8.4), and are not merged with MB birth years.
 
 ---
 
@@ -427,11 +427,73 @@ Percentages are computed from the unrounded counts and rounded once, to two deci
 
 ### 8.3 World regions
 
-Source: `validation/region_map.csv` (125 labels), used in `make_results_tables.py` (section "tables 8 to 10"). Every label that occurs (MB nationalities and mapped IMSLP labels) is assigned to one of six regions of the United Nations M49 standard: Europe (59 labels), Asia (29), Latin America and the Caribbean (22), Africa (10), Northern America (3), Oceania (2). M49's own assignments are followed (Türkiye, Georgia, Armenia, Azerbaijan and Cyprus are in Asia). Labels that M49 does not list (the 9 kept regions, Kingdom of the Netherlands, Czechoslovakia, East Germany, Soviet Union, Taiwan, and the rule 5 IMSLP labels) are assigned to the region where most of their territory lies today; for example the Soviet Union is in Europe because most of its territory is now Russia, which M49 places in Eastern Europe. The table was drafted from general knowledge, and each row has a note on how it was assigned. Fractional weights (6.4) are kept, so region totals equal the number of composers with a nationality (the script stops otherwise).
+Source: `validation/region_map.csv` (125 labels), used in `make_results_tables.py` (section "tables 8 to 10").
+
+Regions follow the M49 standard of the United Nations Statistics Division (United Nations Statistics Division, Standard Country or Area Codes for Statistical Use (M49), https://unstats.un.org/unsd/methodology/m49/). In the words of that source, "the assignment of countries or areas to specific groupings is for statistical convenience and does not imply any assumption regarding political or other affiliation" (United Nations Statistics Division, M49, same page).
+
+Every label that occurs (MB nationalities and mapped IMSLP labels) is assigned to one of six M49 regions: Europe (59 labels), Asia (29), Latin America and the Caribbean (22), Africa (10), Northern America (3), Oceania (2). M49's own assignments are followed, including some that readers may not expect:
+
+- Russia is counted entirely in Eastern Europe, so in Europe;
+- Türkiye (Turkey), Cyprus, Georgia, Armenia, Azerbaijan and Israel are in Western Asia, so in Asia;
+- Mexico is in Latin America and the Caribbean (M49 sub-region Central America), not in Northern America.
+
+Labels that M49 does not list (the 9 kept regions, Kingdom of the Netherlands, Czechoslovakia, East Germany, Soviet Union, Taiwan, and the rule 5 IMSLP labels) are assigned to the region where most of their territory lies today; for example the Soviet Union is in Europe because most of its territory is now Russia, which M49 places in Eastern Europe. The table was drafted from general knowledge, and each row has a note on how it was assigned. Fractional weights (6.4) are kept, so region totals equal the number of composers with a nationality (the script stops otherwise).
 
 `results/table8_regions.csv` gives each list under three nationality sources: MB only, IMSLP categories only, and merged.
 
-### 8.4 Comparison with the IMSLP solo piano list
+### 8.4 Era
+
+Sources: `bias_era_periods.py` (writes `out/bias_chapter/era_periods_persons.csv`, one row per composer and list), `make_results_tables.py` (section "tables 13 and 14"); coverage report `out/bias_chapter/era_sources_coverage.md` (`bias_era_sources.py`).
+
+**Why not birth year.** Era is taken from IMSLP period categories, not from birth years, because birth years are missing far more often for composers from outside Europe. Among the composers of the IMSLP solo piano list with a merged nationality (weighted as in 6.4), an MB birth year exists for 41.22% of the European composers but only 11.01% of those from Latin America and the Caribbean; a Wikidata birth year for 58.07% and 9.36%; an IMSLP period category for 99.81% and 100.00% (`era_sources_coverage.md`, section 1.1). Grouping by birth year would leave out most Latin American composers. The distribution by MB birth year in 50-year groups is still given in `results/table5_birth_years.csv` (section 7).
+
+**IMSLP period categories.** IMSLP files composer pages under 8 categories of Category:People by time period (saved crawl of 2026-11-22, `out/bias_chapter/imslp_period_probe/`). IMSLP gives these ranges (https://imslp.org/wiki/Browse_people_by_time_period, checked 2026-11-27):
+
+| IMSLP category | IMSLP's range | Group used here |
+|---|---|---|
+| Ancient | before 0 to 476 | Renaissance or earlier |
+| Medieval | 476-1400 | Renaissance or earlier |
+| Renaissance | 1400-1600 | Renaissance or earlier |
+| Baroque | 1600-1760 | Baroque |
+| Classical | 1730-1820 | Classical |
+| Romantic | 1815-1910 | Romantic |
+| Early 20th century | 1900-1945 | Early 20th century |
+| Modern | 1945 to present | Modern |
+
+These are style periods, assigned to each composer by IMSLP editors, and the ranges overlap; they are not birth-year bands. The three earliest categories are merged, which gives six groups (`bias_era_periods.py`, constant `GROUP_OF`).
+
+- **Joining.** The same as for the IMSLP nationality categories (6.3) and as source (b) of `bias_era_sources.py`: for the IMSLP list, the GiantMIDI re-run and PBSCR (also the PBSCR 100-composer list), the key itself, letter for letter; for the GiantMIDI-Piano composer list, its split key "Surname, Given", or, if that is not an IMSLP name, the single IMSLP category link of its MB composer; for MAESTRO, SMD and MAPS, the single IMSLP category link of the matched MB composer (local MB database, read only). The script checks, for every composer, that the IMSLP key found in this way gives the same IMSLP nationality categories as the merged table.
+- **Weights.** A composer with n merged nationality labels and m period groups counts 1/(n x m) in each combination, so each composer adds up to 1.
+- **Composers without a period** are not filled in and are left out of tables 13 and 14. Among composers with a merged nationality: IMSLP list 16, GiantMIDI re-run 65, GiantMIDI-Piano composer list 13, PBSCR 13, MAESTRO 1 (Vladimir Horowitz, whose IMSLP page has a nationality category but no period category); none in the PBSCR 100-composer list, SMD and MAPS.
+
+**Periods reflect the creative period, not the birth year.** Of the 883 composers of the IMSLP list with the category Early 20th century and an MB birth year (among those with a merged nationality), 761 were born 1850-1899 (`era_sources_coverage.md`, section 3.1). This fits the nationality principle (6.2), which also refers to the main creative period.
+
+**Tables.** `results/table13_era_region.csv` gives, for each of the eight lists (the seven lists and the PBSCR 100-composer list) and each period group, the composers with both a merged nationality and a period, by region (count and share of the row), with Europe and outside-Europe shares, and an "all periods" row whose note gives the number left out for lack of a period.
+
+`results/table14_era_adjusted.csv` compares the five corpora with the IMSLP solo piano list for four regions (outside Europe, Latin America and the Caribbean, Northern America, Asia). All counts are weighted and use only composers with a merged nationality and a period:
+
+```
+N                      = corpus composers
+N_p                    = corpus composers in period group p
+actual                 = corpus composers in the region
+IMSLP share            = IMSLP composers in the region / IMSLP composers
+IMSLP share_p          = IMSLP composers in the region and in p / IMSLP composers in p
+expected_overall       = N x IMSLP share
+expected_era_adjusted  = sum over the period groups p of N_p x IMSLP share_p
+ratio_overall          = actual / expected_overall
+ratio_era_adjusted     = actual / expected_era_adjusted
+```
+
+The era-adjusted expected count is what the corpus would have if, period by period, it had the IMSLP list's regional shares; the script stops if a corpus has composers in a period in which the IMSLP list has none. Ratios use unrounded values; expected counts are given to one decimal. When an expected count is below 5, the ratio is left empty and the note says "too few". expected_overall differs slightly from expected_if_like_imslp of table 10 (8.5), because composers without a period are left out on both sides; the largest difference is 854.5 against 858.9 (GiantMIDI-Piano composer list, outside Europe).
+
+**Results.**
+
+- Among Romantic composers, the share from outside Europe is 23.93% in the IMSLP list, 15.58% in the GiantMIDI-Piano composer list and 3.55% in the PBSCR 100-composer list; none of the 26 Romantic composers of MAESTRO is from outside Europe (table 13).
+- Outside-Europe ratio, overall and era-adjusted (table 14): GiantMIDI-Piano composer list 0.61 and 0.69, PBSCR 100-composer list 0.09 and 0.14, MAESTRO 0.07 and 0.11. If Vladimir Horowitz (United States) were counted in Early 20th century, MAESTRO would have 2 composers from outside Europe against 9.35 expected after adjustment, a ratio of 0.2140; in Modern, 9.32 expected and 0.2146. His overall ratio would be 0.1327 in both cases (2 against 15.07 expected), as in table 10. (Computed for this document from the same files and formulas; not in a table.)
+- For the GiantMIDI-Piano composer list the era-adjusted ratios are 0.95 for Northern America, 0.95 for Asia and 0.29 for Latin America and the Caribbean (90.5 composers against 312.4 expected).
+- The era adjustment explains only a small part of the differences: outside-Europe ratios rise only to 0.69, 0.14 and 0.11, and Latin America and the Caribbean stays at 0.29 in the GiantMIDI-Piano composer list.
+
+### 8.5 Comparison with the IMSLP solo piano list
 
 `results/table10_representation.csv` (same script, section "table 10"):
 
@@ -444,12 +506,12 @@ expected       = corpus composers with a nationality x IMSLP share   (column exp
 
 A ratio above 1 means the region has a larger share in the corpus than in the IMSLP list. The ratio equals the actual count divided by the expected count. The expected count uses the unrounded IMSLP share and is given to one decimal; for example MAESTRO has 2 composers from outside Europe, against 15.1 expected. Figure 10 leaves a cell uncoloured, marked "too few", when its expected count is below 5, because a ratio based on so few expected composers says little. SMD and MAPS have so few composers (11 and 18) that most of their cells fall below this limit.
 
-### 8.5 Selection rates
+### 8.6 Selection rates
 
 - **PBSCR** (`bias_new_corpora_step2.py`; `new_corpora_step2.md`, section E.2e; `results/table6_pbscr_selection.csv`): for each IMSLP nationality category, composers in the 100-composer list divided by composers in the full metadata. A person with several categories counts once in each. The overall rate is 100 of 3,726 (2.68%).
 - **GiantMIDI** (`results/table4_brazilian_composers.csv`, from `imslp_nationality_2022.md`): composers of the authors' 2022 candidate list with Brazilian people who are also in the GiantMIDI-Piano composer list: 33 of 190 (17.37%). For all composers with an IMSLP category no exact rate exists in the reports; 2,489 of 14,836 (16.78%) is given as an upper bound, because its numerator includes 25 composers found through MB IMSLP links and not restricted to the 2022 list.
 
-### 8.6 Samples
+### 8.7 Samples
 
 | Sample | Script, constant | Seed | Size | Use |
 |---|---|---|---|---|
@@ -464,9 +526,9 @@ All samples use Python's `random.Random(seed).sample` on a population sorted by 
 - **Nationality accuracy** (`out/bias_chapter/nationality_accuracy_sample.md`, judgements in `validation/nationality_accuracy_judgments.csv`). From the IMSLP list: sample 1 from the 2,234 composers who have all three nationality sources (MB, Wikidata citizenship, IMSLP category), sample 2 from the 4,514 who have only an IMSLP category. The evidence for each person (IMSLP composer page fields, Wikidata labels, MB area and comment) was collected by script; Claude (in chat) judged it. "Consistent" means pointing to the country of the main creative period or to the composer's national cultural area. Sample 1: MB consistent 30 of 30; Wikidata consistent 27, "different standard" 2 (for example birthplace), cannot judge 1; IMSLP consistent 30. Sample 2: IMSLP consistent 27, cannot judge 2, different standard 1. No source was judged wrong in either sample; the 95% Wilson upper bound of the wrong rate is 11.35% for 0 of 30 and 12.46% for 0 of 27 (`results/table11_error_checks.csv`).
 - **IMSLP page creation dates** (`out/bias_chapter/imslp_page_dates.md`, sections D.1 to D.3). Question: were the Brazilian composers of the 2026 re-run that are missing from the authors' 2022 list added to IMSLP later? Groups: Brazilian people in the 2026 re-run but not in the 2022 list (907), and in both (188). The date is the first revision of the composer's "Category:" page on IMSLP (UTC). Added group: earliest 2020-04-11, latest 2023-02-24 (29 in 2020, 7 in 2021, 3 in 2022, 1 in 2023); control group: 2009-03-28 to 2020-01-26. The ranges do not overlap, but these dates alone cannot show when the authors collected their data.
 
-### 8.7 What kind of statistics
+### 8.8 What kind of statistics
 
-Only descriptive statistics are reported: counts, percentages, ratios and expected counts. No significance test was made. For the error checks (sections 5 and 8.6, `results/table11_error_checks.csv`) a 95% Wilson score interval is given for each rate (function `wilson` in `make_results_tables.py`, with z = 1.96):
+Only descriptive statistics are reported: counts, percentages, ratios and expected counts. No significance test was made. For the error checks (sections 5 and 8.7, `results/table11_error_checks.csv`) a 95% Wilson score interval is given for each rate (function `wilson` in `make_results_tables.py`, with z = 1.96):
 
 ```
 p = wrong / n
@@ -492,7 +554,7 @@ The Wilson interval is used because it stays within 0 to 100% and remains sensib
 Each script reads the outputs of earlier ones. For the frozen data:
 
 1. `stage1_composer_alignment.py` (stage 1 match tables of the IMSLP list, MAESTRO and the GiantMIDI re-run; reads `overrides/composer_overrides.csv`)
-2. `stage1_giantmidi_authors.py` (match table of the authors' 2022 list; used for comparison and for section 8.5)
+2. `stage1_giantmidi_authors.py` (match table of the authors' 2022 list; used for comparison and for section 8.6)
 3. the earlier, superseded versions of the master table and nationality comparison (`stage3_composer_master.py`, `bias_nationality_comparison.py`), because later scripts compare against them and check their fingerprints; then `bias_unmatched_audit.py` and the judgements in `validation/unmatched_audit_judgments.csv`
 4. `stage1_composer_alignment_r2.py` (revision r2; its tables are read by r3 for comparison and by the review table's accepts)
 5. `stage1_composer_alignment_r3.py` (revision r3)
@@ -505,7 +567,8 @@ Each script reads the outputs of earlier ones. For the frozen data:
 12. `bias_imslp_nationality_probe.py`, `bias_imslp_nationality_full.py`, `bias_imslp_nationality_2022.py`, `bias_imslp_page_dates.py`
 13. `bias_new_corpora.py`, `bias_new_corpora_step2.py` (their PBSCR numbers are from the earlier, borrowed matching)
 14. `bias_nationality_merged.py`
-15. `make_results_tables.py` (also reads `out/bias_chapter/giantmidi_error_side.csv`, the side of the 16 nationality errors), then `make_results_figures.py`
+15. `bias_era_sources.py` (coverage of birth-year and era sources by region) and `bias_era_periods.py` (IMSLP period groups of every composer, `out/bias_chapter/era_periods_persons.csv`; reads the IMSLP links of MB composers from the local database)
+16. `make_results_tables.py` (also reads `out/bias_chapter/giantmidi_error_side.csv`, the side of the 16 nationality errors, and `out/bias_chapter/era_periods_persons.csv` for tables 13 and 14), then `make_results_figures.py`
 
 The review lists of section 4 (`bias_era_year_mismatch.py`, `bias_unverified_sample.py`, `bias_risky_matches.py`) were run before the rejects they led to. They were not rerun afterwards, and they would now stop (or, for `bias_unverified_sample.py`, overwrite the reviewed report), so their reports show the state before the review.
 
@@ -556,4 +619,7 @@ The analysis scripts in this repository were written and run with Claude Code, a
 15. In lists derived from IMSLP, a composer is whoever IMSLP names in the Composer field; for anthologies and arrangements this can be a compiler, editor or publisher (for example Estienne Roger and Robert Bremner).
 16. **Some review results have no recorded reasons.** Matches that were kept after a review are not all recorded one by one: 29 matches whose Wikidata birth year is more than 10 years from MB, and 107 matches whose years disagree (section 4.3), were kept without an individual judgement on record.
 17. **PBSCR keys are older IMSLP category names**, and IMSLP nationality categories are looked up by key letter for letter, so up to 9 PBSCR keys miss their categories (section 3.7).
+18. **"Outside Europe" is not the same as "non-Western".** Nationality is counted, not ethnicity or musical tradition. Composers of settler states (United States, Canada, Australia, Argentina and others) count as outside Europe, while for example Ignatius Sancho (PBSCR full metadata), born into slavery to African parents and active in London, counts as United Kingdom.
+19. **IMSLP period categories are style labels** assigned by IMSLP editors, with overlapping ranges (8.4). A composer can have more than one (49 of the 8,329 composers of the IMSLP list with a merged nationality; `era_sources_coverage.md`, section 1.1).
+20. **The reference is IMSLP as crawled in 2026.** Brazilian composers in particular were added to IMSLP recently: of the 1,095 composers with Brazilian people in the GiantMIDI re-run, 907 (82.83%) are not in the GiantMIDI authors' 2022 candidate list, and in a random sample of 40 of these 907 every IMSLP composer page was created between 2020-04-11 and 2023-02-24 (29 in 2020, 7 in 2021, 3 in 2022, 1 in 2023), against 2009-03-28 to 2020-01-26 for a sample of 40 of the 188 in both lists (`out/bias_chapter/imslp_page_dates.md`; 8.7). No such record exists for other Latin American nationalities. Part of the gap of a corpus built from an earlier IMSLP snapshot, such as GiantMIDI-Piano, may therefore come from the snapshot and not only from selection; when the GiantMIDI authors collected their data is not known exactly (item 12). The era adjustment (8.4) does not address this.
 

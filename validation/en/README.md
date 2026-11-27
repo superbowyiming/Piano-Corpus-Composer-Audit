@@ -15,8 +15,12 @@ Each copy has the same number of rows, the same row order and the same column or
 | `nationality_accuracy_judgments.csv` | `validation/nationality_accuracy_judgments.csv` | 40397286 | b3a37cb1 | 60 |
 | `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 076255a0 | 455ef480 | 121 |
 | `unmatched_audit_judgments.csv` | `validation/unmatched_audit_judgments.csv` | c0ecf5a2 | 6783cc05 | 34 |
+| `smd_composers.csv` | `out/bias_chapter/new_corpora/smd_composers.csv` | 26db15fb | de347828 | 12 |
+| `maps_prefixes.csv` | `out/bias_chapter/new_corpora/maps_prefixes.csv` | d14619e3 | c3dcdf2b | 27 |
 
 `validation/imslp_category_map.csv` and `validation/maestro_work_acceptance_run4.csv` contain no Chinese, so they have no copy here.
+
+**The SMD and MAPS composer tables (added 2026-11-28).** `smd_composers.csv` and `maps_prefixes.csv` are English versions of two frozen tables in `out/bias_chapter/new_corpora/` (written by `bias_new_corpora.py`; frozen in `archive/frozen_2026-11-27/`), not of tables in `validation/`. The originals are not changed, so they keep their frozen fingerprints. Each English version has one extra last column, `author_check`, that is not in the original: "confirmed by the author 2026-11-25" for the 12 SMD rows (11 composers), "confirmed by the author 2026-11-27" for the 25 MAPS prefixes that are assigned to a composer (18 composers), and "not assigned" for the MAPS prefixes bk and br. The column `status` of the SMD table and the column `confidence` of the MAPS table are translated as they stand in the original, which was written before the author's checks. The scripts do not read either table: the assignments used in the results are constants in `bias_new_corpora.py` (`SMD_SUGGEST`, `MAPS_PREFIX`) that name the same composers.
 
 Wording revised on 2026-11-25: sentences that wrote MB as if it were a person were rewritten, for example "MB is a contemporary composer born in 1988" became "the MB entry is a contemporary composer born in 1988", "MB matched a Japanese band" became "the matched MB entry is a Japanese band", and "MB attaches this IMSLP link to ..." became "in MB, this IMSLP link is attached to the entry for ..." (80 cells in three copies). The originals were not changed.
 
@@ -49,6 +53,8 @@ What the tables are:
 | 聊天里的 Claude | Claude (in chat) |
 | 凭知识 | from general knowledge, not checked |
 | 已上网查证 | checked online |
+| 待核对 | to be checked (SMD status); not assigned (MAPS confidence of bk and br) |
+| 推测不了 | cannot be inferred |
 
 Other recurring terms:
 
@@ -63,6 +69,6 @@ Other recurring terms:
 | 样本1 / 样本2 | sample 1 / sample 2 |
 | GiantMIDI 候选表（2026 年复现）, 复现表 | GiantMIDI candidate list (our 2026 re-run) |
 
-Column names of `nationality_accuracy_judgments.csv`: 样本号 sample_no; 样本 sample; MB国籍判断 mb_nationality_judgement; Wikidata公民身份判断 wikidata_citizenship_judgement; IMSLP国籍分类判断 imslp_category_judgement; IMSLP证据强弱 imslp_evidence_strength; 说明 note. The other tables already have English column names.
+Column names of `nationality_accuracy_judgments.csv`: 样本号 sample_no; 样本 sample; MB国籍判断 mb_nationality_judgement; Wikidata公民身份判断 wikidata_citizenship_judgement; IMSLP国籍分类判断 imslp_category_judgement; IMSLP证据强弱 imslp_evidence_strength; 说明 note. Column names of `smd_composers.csv`: 作曲家写法 composer_spelling; 文件数 files; 建议的 MB 作曲家 suggested_mb_composer; MB 生卒年 mb_birth_death; 配对依据 matching_evidence; 状态 status. Column names of `maps_prefixes.csv`: 前缀 prefix; piece_code 数 n_piece_codes; 录音行数 n_recording_rows; 建议的作曲家 suggested_composer; 依据 evidence; 把握程度 confidence; piece_code piece_codes. The other tables already have English column names.
 
 A note written in the first person ("I do not know this person") is the judgement of Claude (in chat), translated as written.

@@ -1,0 +1,28 @@
+﻿prefix,n_piece_codes,n_recording_rows,suggested_composer,evidence,confidence,piece_codes,author_check
+alb,11,16,Isaac Albéniz,"inferred: alb looks like Albéniz; alb_esp and alb_se look like España, Op.165 and Suite española",medium,alb_esp2;alb_esp3;alb_esp4;alb_esp5;alb_esp6;alb_se2;alb_se3;alb_se4;alb_se6;alb_se7;alb_se8,confirmed by the author 2026-11-27
+appass,2,3,Ludwig van Beethoven,inferred: appass looks like Appassionata (Beethoven Op.57),medium,appass_1;appass_3,confirmed by the author 2026-11-27
+bach,3,6,Johann Sebastian Bach,"inferred: bach_846, 847 and 850 correspond to BWV 846, 847 and 850",high,bach_846;bach_847;bach_850,confirmed by the author 2026-11-27
+bk,5,15,,cannot be inferred: bk_xmas looks like Christmas pieces; there is no evidence whose abbreviation bk is,not assigned,bk_xmas1;bk_xmas2;bk_xmas3;bk_xmas4;bk_xmas5,not assigned
+bor,4,6,Alexander Borodin,inferred: bor_ps looks like Borodin's Petite Suite,medium,bor_ps1;bor_ps2;bor_ps5;bor_ps6,confirmed by the author 2026-11-27
+br,3,6,,cannot be inferred: br may be Brahms or someone else; the meaning of im is unclear,not assigned,br_im2;br_im5;br_im6,not assigned
+burg,2,2,Friedrich Burgmüller,"inferred: burg_perlen and burg_quelle look like titles of Burgmüller études (Les perles, La source); there are two Burgmüllers, Friedrich and Norbert; Friedrich is inferred because of his well-known piano teaching pieces",medium,burg_perlen;burg_quelle,confirmed by the author 2026-11-27
+chp,2,3,Frédéric Chopin,inferred: chp_op18 and op31 correspond to Chopin's opus numbers,high,chp_op18;chp_op31,confirmed by the author 2026-11-27
+chpn,36,53,Frédéric Chopin,"inferred: chpn-p looks like the Preludes Op.28; chpn_op10, op25 and the others are Chopin's opus numbers",high,chpn-e01;chpn-p1;chpn-p10;chpn-p11;chpn-p11-format0;chpn-p12;chpn-p13;chpn-p14;chpn-p15;chpn-p16;chpn-p19;chpn-p2;chpn-p20;chpn-p21;chpn-p24;chpn-p3;chpn-p4;chpn-p6;chpn-p7;chpn-p8;chpn-p9;chpn_op10_e01;chpn_op10_e05;chpn_op10_e12;chpn_op25_e2;chpn_op25_e3;chpn_op25_e4;chpn_op27_1;chpn_op27_2;chpn_op33_2;chpn_op33_4;chpn_op35_1;chpn_op35_3;chpn_op66;chpn_op7_1;chpn_op7_2,confirmed by the author 2026-11-27
+deb,3,5,Claude Debussy,"inferred: deb_clai, deb_menu and deb_pass look like Clair de lune, Menuet and Passepied (Suite bergamasque)",high,deb_clai;deb_menu;deb_pass,confirmed by the author 2026-11-27
+gra,3,4,Enrique Granados,inferred: gra_esp looks like Granados's Spanish Dances,medium,gra_esp_2;gra_esp_3;gra_esp_4,confirmed by the author 2026-11-27
+grieg,8,16,Edvard Grieg,inferred: the prefix is the surname,high,grieg_butterfly;grieg_elfentanz;grieg_halling;grieg_kobold;grieg_waechter;grieg_walzer;grieg_wanderer;grieg_zwerge,confirmed by the author 2026-11-27
+hay,1,1,Joseph Haydn,"inferred: hay looks like Haydn; which piece hay_40_1 is, is uncertain",medium,hay_40_1,confirmed by the author 2026-11-27
+liz,12,22,Franz Liszt,inferred: liz_et and liz_rhap look like Liszt's études and Hungarian Rhapsodies,high,liz_et1;liz_et2;liz_et3;liz_et4;liz_et5;liz_et6;liz_et_trans4;liz_et_trans5;liz_rhap02;liz_rhap09;liz_rhap10;liz_rhap12,confirmed by the author 2026-11-27
+mendel,2,3,Felix Mendelssohn,inferred: mendel_op62 and op53 correspond to Felix Mendelssohn's Songs without Words Op.62 and Op.53,high,mendel_op53_5;mendel_op62_5,confirmed by the author 2026-11-27
+mond,3,5,Ludwig van Beethoven,"inferred: mond looks like Mondschein (Moonlight Sonata, Op.27 No.2); 1 to 3 look like movements",medium,mond_1;mond_2;mond_3,confirmed by the author 2026-11-27
+mos,1,1,Moritz Moszkowski,inferred: mos_op36_6 looks like Moszkowski Op.36,medium,mos_op36_6,confirmed by the author 2026-11-27
+muss,5,5,Modest Mussorgsky,inferred: muss looks like Mussorgsky; which pieces 1 to 5 are is not known,medium,muss_1;muss_2;muss_3;muss_4;muss_5,confirmed by the author 2026-11-27
+mz,12,24,Wolfgang Amadeus Mozart,"inferred: mz_311, 330 to 333, 545 and 570 correspond to Mozart's K. numbers",high,mz_311_1;mz_330_1;mz_331_1;mz_331_2;mz_331_3;mz_332_1;mz_332_2;mz_333_1;mz_333_2;mz_333_3;mz_545_3;mz_570_1,confirmed by the author 2026-11-27
+pathetique,3,5,Ludwig van Beethoven,inferred: Pathétique (Beethoven Op.13),high,pathetique_1;pathetique_2;pathetique_3,confirmed by the author 2026-11-27
+schu,3,5,Franz Schubert,inferred: schu_143 looks like Schubert's Sonata Op.143 (D 784); schu could also mean Schumann,medium,schu_143_1;schu_143_2;schu_143_3,confirmed by the author 2026-11-27
+schub,3,5,Franz Schubert,inferred: schub_d760 and d960 correspond to Schubert's D numbers,high,schub_d760_1;schub_d760_3;schub_d960_3,confirmed by the author 2026-11-27
+schuim,2,4,Franz Schubert,inferred: schuim looks like Schubert's Impromptus,medium,schuim-1;schuim-3,confirmed by the author 2026-11-27
+schumm,4,5,Franz Schubert,inferred: schumm looks like Schubert's Moments musicaux,medium,schumm-1;schumm-2;schumm-3;schumm-6,confirmed by the author 2026-11-27
+scn,14,25,Robert Schumann,inferred: scn15 and scn16 look like Schumann Op.15 (Kinderszenen) and Op.16 (Kreisleriana),medium,scn15_11;scn15_12;scn15_13;scn15_2;scn15_3;scn15_5;scn15_6;scn15_7;scn15_9;scn16_2;scn16_3;scn16_4;scn16_5;scn16_7,confirmed by the author 2026-11-27
+ty,10,20,Pyotr Ilyich Tchaikovsky,"inferred: ty_ is followed by German month names, which looks like Tchaikovsky's The Seasons",medium,ty_dezember;ty_februar;ty_januar;ty_juli;ty_juni;ty_maerz;ty_mai;ty_november;ty_oktober;ty_september,confirmed by the author 2026-11-27
+waldstein,3,5,Ludwig van Beethoven,inferred: Waldstein Sonata (Beethoven Op.53),high,waldstein_1;waldstein_2;waldstein_3,confirmed by the author 2026-11-27

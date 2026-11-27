@@ -2,7 +2,7 @@
 
 These tables summarise the composer-level results of this project: which composers each piano corpus contains, how many of them could be matched to MusicBrainz, their nationality and birth-year distributions, and how the lists were selected. They are written for readers outside the project.
 
-The numbers in tables 1 to 7 are copied from existing reports in `out/bias_chapter/` and from the validation tables; no new analysis was done for them, except that the PBSCR rows (tables 1, 2, 5) come from PBSCR's own MusicBrainz matching (2026-11-26, see below). Tables 8 to 10 are computed from the per-composer table and the mapping tables (see "Regions: tables 8 to 10" below), table 11 from the judgement tables and table 12 from the saved Wikidata response (see their sections below). The script `make_results_tables.py` (in the repository root) writes all twelve tables and checks every copied number against its source report; it stops if any number differs. Figures drawn from these tables are in [`figures/`](figures/). Percentages are rounded directly from the raw fractions to two decimals, and each table gives the counts and the denominator next to each percentage.
+The numbers in tables 1 to 7 are copied from existing reports in `out/bias_chapter/` and from the validation tables; no new analysis was done for them, except that the PBSCR rows (tables 1, 2, 5) come from PBSCR's own MusicBrainz matching (2026-11-26, see below). Tables 8 to 10 are computed from the per-composer table and the mapping tables (see "Regions: tables 8 to 10" below), table 11 from the judgement tables, table 12 from the saved Wikidata response, and tables 13 and 14 from the per-composer table and the IMSLP period categories (see their sections below). The script `make_results_tables.py` (in the repository root) writes all fourteen tables and checks every copied number against its source report; it stops if any number differs. Figures drawn from these tables are in [`figures/`](figures/). Percentages are rounded directly from the raw fractions to two decimals, and each table gives the counts and the denominator next to each percentage.
 
 ## Common terms
 
@@ -74,7 +74,7 @@ The 130 composers whose nationality in the GiantMIDI-Piano composer list disagre
 
 ## Regions: tables 8 to 10
 
-These three tables are computed by `make_results_tables.py` from `out/bias_chapter/nationality_merged_persons.csv` (one row per composer and list), `validation/imslp_category_map.csv`, `validation/region_map.csv` and the PBSCR 100-composer list (`raw/pbscr/100_class_list.txt`). They are the only tables in this folder that are computed rather than copied; their totals are checked against table 1.
+These three tables are computed by `make_results_tables.py` from `out/bias_chapter/nationality_merged_persons.csv` (one row per composer and list), `validation/imslp_category_map.csv`, `validation/region_map.csv` and the PBSCR 100-composer list (`raw/pbscr/100_class_list.txt`). Like tables 13 and 14, they are computed rather than copied; their totals are checked against table 1.
 
 - **Regions** are the six UN M49 regions: Europe, Northern America, Latin America and the Caribbean, Asia, Africa, Oceania. "Outside Europe" is the sum of the other five. Each nationality label is assigned to a region by `validation/region_map.csv`, which Claude Code wrote following M49 (for example Türkiye, Georgia, Armenia, Azerbaijan and Cyprus are in Asia, as in M49); labels that are not in M49, such as Soviet Union, Czechoslovakia or the nine kept regions (England and others), are assigned to the region of most of their present-day territory, with a note.
 - **Corpora** (in this order): GiantMIDI-Piano composer list, PBSCR 100-composer list (the 100 keys of `100_class_list.txt`, all found in the PBSCR full metadata), MAESTRO, SMD, MAPS (MUS subset). Reference: IMSLP solo piano list. Intermediate lists (tables only): GiantMIDI candidate list (2026 re-run), PBSCR full metadata.
@@ -118,4 +118,26 @@ Birth years from Wikidata compared with the MusicBrainz birth year of each usabl
 - **stage:** "before review round 4" is copied from `out/bias_chapter/wikidata_birthcheck.md` (sections 1, 1.1 and 1.2); "final" is the output of `bias_wikidata_recount.py` on the final matches (saved Wikidata response, no network).
 - The final numbers are not an independent error rate: review round 4 used this check to find wrong matches and removed 10 of them. Of the 39 matches more than 10 years apart before round 4, 10 were rejected and 29 kept (IMSLP 4, GiantMIDI re-run 25, listed in `out/bias_chapter/wikidata_gap_kept.csv`); no individual judgement is recorded for the 29.
 - A difference of one or two years is usually not a wrong match; the column more_than_10_years_apart is the better sign of one.
+
+## Era: tables 13 and 14
+
+Era is taken from the IMSLP period categories (saved crawl of 2026-11-22), not from birth years, because MusicBrainz birth years are missing for most composers from Latin America and the Caribbean (see `docs/METHODS.md`, section 8.4). The period of each composer is joined in the same way as the IMSLP nationality categories: by the key for the IMSLP solo piano list, the GiantMIDI candidate list (2026 re-run) and PBSCR, and through the IMSLP link of the matched MusicBrainz composer for MAESTRO, SMD and MAPS (and for the GiantMIDI-Piano composer list when its own name is not an IMSLP page). The periods per composer are in `out/bias_chapter/era_periods_persons.csv`, written by `bias_era_periods.py`. Composers without a period category are left out and not filled in.
+
+## table13_era_region.csv
+
+Composers by IMSLP period and world region for the eight lists (the seven lists of table 1 and the PBSCR 100-composer list). Only composers with both a merged nationality and an IMSLP period category are counted.
+
+- Periods: Renaissance or earlier (IMSLP's Ancient, Medieval and Renaissance categories), Baroque, Classical, Romantic, Early 20th century, Modern, and an "all periods" row. The column imslp_range gives IMSLP's own range for each category (https://imslp.org/wiki/Browse_people_by_time_period, checked 2026-11-27); these are style periods assigned by IMSLP editors, and the ranges overlap.
+- Weights: a composer with n nationality labels and m period groups counts 1/(n x m) in each combination. composers is the weighted count; share_of_list is the period's share of the list's composers with a nationality and a period; each region has a count and a share of the row; europe_share and outside_europe_share are shares of the row.
+- The note of each "all periods" row compares it with the merged rows of table 8 and gives the number left out for lack of a period (IMSLP solo piano list 16, GiantMIDI re-run 65, GiantMIDI-Piano composer list 13, PBSCR 13, MAESTRO 1: Vladimir Horowitz).
+
+## table14_era_adjusted.csv
+
+For the five corpora and four regions (outside Europe, Latin America and the Caribbean, Northern America, Asia), the actual number of composers against two expected counts from the IMSLP solo piano list. All counts are weighted and use only composers with a merged nationality and a period (as in table 13).
+
+- expected_overall: the corpus's composers times the IMSLP share of the region.
+- expected_era_adjusted: for each period, the corpus's composers in that period times the IMSLP share of the region within that period, added over the periods. It is the number the corpus would have if, period by period, it had the IMSLP list's regional shares.
+- ratio_overall and ratio_era_adjusted: actual divided by each expected count, from unrounded values; expected counts are given to one decimal. When an expected count is below 5, the ratio is empty and the note says "too few".
+- expected_overall differs slightly from expected_if_like_imslp in table 10, because composers without a period are left out on both sides (largest difference: GiantMIDI-Piano composer list, outside Europe, 854.5 against 858.9).
+- MAESTRO leaves out Vladimir Horowitz, who has no IMSLP period category. Counted in Early 20th century, MAESTRO's era-adjusted outside-Europe ratio would be 0.2140; counted in Modern, 0.2146.
 

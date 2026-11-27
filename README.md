@@ -13,6 +13,21 @@ This repository aligns the composers of several piano corpora (the IMSLP solo pi
 - The PBSCR 100-composer list takes 2.7% of the 3,726 composers in the PBSCR metadata, but 8.8% of the composers in the IMSLP nationality category Russian people and 4.6% of those in German people, against 0.9% of those in American people and none of the 14 composers in Brazilian people (table 6).
 - Of the 130 composers whose nationality in the GiantMIDI-Piano composer list disagrees with MusicBrainz, 16 were classified as errors in that list (for example Johannes Brahms and Francis Poulenc listed as British); the classification was drafted by Claude (in chat) and records a reason for each composer (table 7).
 
+**World regions and era.** Composers with a merged nationality by world region (table 10), and the outside-Europe ratio against the IMSLP solo piano list before adjusting for era (table 10) and after (table 14):
+
+| List | Composers with a nationality | Europe % | Outside Europe % | Latin America and the Caribbean % | Outside-Europe ratio | Outside-Europe ratio, era-adjusted |
+|---|---|---|---|---|---|---|
+| IMSLP solo piano list (reference) | 8,329 | 65.8 | 34.2 | 14.2 | 1 | 1 |
+| GiantMIDI-Piano composer list | 2,508 | 78.9 | 21.1 | 3.6 | 0.62 | 0.69 |
+| PBSCR 100-composer list | 100 | 97.0 | 3.0 | 0.5 | 0.09 | 0.14 |
+| MAESTRO | 44 | 95.5 | 4.5 | 0.0 | 0.13 | 0.11 |
+| SMD | 11 | 100.0 | 0.0 | 0.0 | too few | too few |
+| MAPS (MUS subset) | 18 | 100.0 | 0.0 | 0.0 | 0.00 | too few |
+
+Regions are the six M49 regions of the United Nations Statistics Division; for example Russia is in Europe, Türkiye and Israel are in Asia, and Mexico is in Latin America and the Caribbean. Among composers in IMSLP's Romantic period category, 23.9% of the IMSLP solo piano list are from outside Europe, against 15.6% of the GiantMIDI-Piano composer list, 3.6% of the PBSCR 100-composer list and none of the 26 in MAESTRO (table 13). Era explains only a small part of the gap: comparing each period of a corpus with the same period in the IMSLP list raises the outside-Europe ratios only to 0.69, 0.14 and 0.11. "Outside Europe" is not the same as "non-Western": nationality is counted, not ethnicity or musical tradition, so composers of settler states such as the United States or Argentina count as outside Europe. The reference is IMSLP as crawled in 2026, and in a sample the IMSLP pages of Brazilian composers missing from the GiantMIDI authors' 2022 candidate list were all created in 2020 or later, so part of the gap of a corpus built from an earlier IMSLP snapshot, such as GiantMIDI-Piano, may come from the snapshot rather than from selection ([`docs/METHODS.md`](docs/METHODS.md), sections 8.4 and 11).
+
+The era-adjusted ratio of MAESTRO leaves out Vladimir Horowitz, who has no IMSLP period category; counted in Early 20th century or in Modern, it would be 0.21. "Too few" means that fewer than 5 composers would be expected, so no ratio is given.
+
 ![Nationality coverage by corpus](results/figures/fig1_coverage.png)
 
 ![World regions of composers by corpus](results/figures/fig2_regions_by_corpus.png)
@@ -21,7 +36,7 @@ This repository aligns the composers of several piano corpora (the IMSLP solo pi
 
 ## Results
 
-The tables behind these findings are in [`results/`](results/), with a description of each table, its lists, nationality sources, denominators and source reports in [`results/README.md`](results/README.md). They are written by `make_results_tables.py`, which copies the numbers from the reports in `out/bias_chapter/` and checks each one against its source; tables 8 to 10 (world regions) are computed from the per-composer table, table 11 (error checks) from the judgement tables and table 12 (Wikidata birth years) from the saved Wikidata response. The figures are in [`results/figures/`](results/figures/), drawn by `make_results_figures.py` from these tables.
+The tables behind these findings are in [`results/`](results/), with a description of each table, its lists, nationality sources, denominators and source reports in [`results/README.md`](results/README.md). They are written by `make_results_tables.py`, which copies the numbers from the reports in `out/bias_chapter/` and checks each one against its source; tables 8 to 10 (world regions) are computed from the per-composer table, table 11 (error checks) from the judgement tables, table 12 (Wikidata birth years) from the saved Wikidata response, and tables 13 and 14 (era by region) from the per-composer table and the IMSLP period categories. The figures are in [`results/figures/`](results/figures/), drawn by `make_results_figures.py` from these tables.
 
 ## Data sources and licences
 
