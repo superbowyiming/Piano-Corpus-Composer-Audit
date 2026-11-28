@@ -245,6 +245,8 @@
 - **READMEs:** README.md (2a23bc91): Key findings has a table of regions and outside-Europe ratios (tables 10 and 14) with five sentences and a Horowitz note; the Results paragraph names tables 13 and 14. results/README.md (6bda1aa6): sections for tables 13 and 14, "all fourteen tables". README.md "Current status" still describes the 2026-11-25 freeze; not changed in this round.
 - **Chinese text left (report only, not changed):** README.md 3 lines (old Chinese file aliases), docs/history.md 378, results/README.md 1 (a report section title), validation/en/README.md 28 (translation tables), and the five original validation tables (manual_checked_vs_mb_review.csv 129, manual_checked_vs_mb_review_r3.csv 130, nationality_accuracy_judgments.csv 61, stage1_r3_review.csv 121, unmatched_audit_judgments.csv 34).
 
+- **Inventory of judgement sources (2026-11-28, read only):** new report out/bias_chapter/judgement_sources_inventory.md (0b05d66f; written by a one-off script in the scratchpad, not kept in the project): every recorded judgement sorted into online source, project data or no source, plus mechanical or outside knowledge for the two mapping tables, and which judgements change matches, nationalities or regions. No data, table, figure or document changed.
+
 ---
 
 ## 1. 项目目标
