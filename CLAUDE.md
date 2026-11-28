@@ -247,6 +247,8 @@
 
 - **Inventory of judgement sources (2026-11-28, read only):** new report out/bias_chapter/judgement_sources_inventory.md (0b05d66f; written by a one-off script in the scratchpad, not kept in the project): every recorded judgement sorted into online source, project data or no source, plus mechanical or outside knowledge for the two mapping tables, and which judgements change matches, nationalities or regions. No data, table, figure or document changed.
 
+- **Sources for data-affecting judgements, step 1 (2026-11-28, network: unstats.un.org, imslp.org, en.wikipedia.org; piano-midi.de refused):** saved responses in external/sources_2026-11-28/ (61 requests, 2,154,938 bytes; manifest.csv dcf1dcd9 with url, time, status, size and SHA-256; README.md 9ddca91f; scripts/fetch.py d7d041ce, scripts/build_sources.py 9a0ecc01). New files, built from the saved responses only: validation/region_map_sources.csv (8fb5e9fe; 125 rows; all 101 mechanical labels found in the M49 table with the same region; the 24 others quoted from Wikipedia, all support the current region), validation/imslp_category_map_sources.csv (ff05cf6d; 130 rows, all in the 2026-11-21 crawl; Basque people unclear), overrides/composer_overrides_sources.csv (786700f6; 16 MAESTRO roles: 11 yes, 1 no (Paganini / Liszt), 1 unclear (Cziffra), 3 not found), validation/review_extra_sources.csv (b8523c1e; Droste-Hülshoff and Rossini, IMSLP dates equal MB). MAPS (part D) not done: piano-midi.de answered HTTP 418 twice. No judgement table, data, frozen file, results/ or docs/ changed.
+
 ---
 
 ## 1. 项目目标
