@@ -87,7 +87,7 @@ MAESTRO_SECTIONS_2026_11_29 = ["## 2. 主表：按作曲家数", "## 3. 副表�
 MAESTRO_DROP_2026_11_29 = {"IMSLP": 0, "MAESTRO": 1, "repro": 0, "manual": 0}  # Paganini's MAESTRO key (MB nationality Italy)
 
 OLD_REPORT_SHA = "6ed4db4c"
-NEW_MASTER_SHA = "62bf6292"  # 2026-11-29 after the MAESTRO change (acaf0568 before); 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
+NEW_MASTER_SHA = "324742b5"  # 2026-11-30 after the RDA change (62bf6292 on 2026-11-29); 2026-11-29 after the MAESTRO change (acaf0568 before); 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
 EXPECTED_NEW_NAT_DEN = {"IMSLP": 2830, "MAESTRO": 43, "repro": 7454}  # 2026-11-29: MAESTRO 44 -> 43;  # out/stage3_composer_r3/composer_master_report.md section 6 (before: 2833, 44, 7459; then 2852, 44, 7505; first: 2865, 44, 7527)
 EXPECTED_NEW_USABLE = {"IMSLP": 3066, "MAESTRO": 43, "repro": 8112, "manual": 1625}  # 2026-11-29: MAESTRO 44 -> 43;  # 2026-11-21 (before: 3069, 44, 8119, 1625; then 3088, 44, 8170, 1625; first: 3101, 44, 8192, 1626)
 COUNTRIES = ["France", "Germany", "United States", "Italy", "Russia", "Poland"]

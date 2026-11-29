@@ -46,7 +46,7 @@ OUT = BASE / "out" / "bias_chapter" / "era_periods_persons.csv"
 PERSONS = BASE / "out" / "bias_chapter" / "nationality_merged_persons.csv"
 MASTER = BASE / "out" / "stage3_composer_r3" / "composer_master.csv"
 # 2026-11-29 data change (MAESTRO Paganini / Liszt credited to Liszt; MAPS br and bk added): b06ba8c3 and acaf0568 before
-SHA = {PERSONS: "5d208200", full.RESPONSES: "73c5f137", nprobe.RESPONSES: "a3f498a6", MASTER: "62bf6292"}
+SHA = {PERSONS: "5d208200", full.RESPONSES: "73c5f137", nprobe.RESPONSES: "a3f498a6", MASTER: "324742b5"}  # 2026-11-30 (62bf6292 on 2026-11-29)
 FROZEN_DIR = BASE / "archive" / "frozen_2026-11-27"
 GROUP_OF = {"Ancient": "Renaissance or earlier", "Medieval": "Renaissance or earlier", "Renaissance": "Renaissance or earlier",
             "Baroque": "Baroque", "Classical": "Classical", "Romantic": "Romantic", "Early 20th century": "Early 20th century",

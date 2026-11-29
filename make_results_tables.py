@@ -56,9 +56,12 @@ PD = BC / "imslp_page_dates.md"
 NCR3 = BC / "nationality_comparison_r3.md"
 FULL = BC / "imslp_nationality_full.md"
 EN_CLASS = BASE / "validation" / "en" / "manual_checked_vs_mb_review_r3.csv"
-SOURCES_SHA = {NM: "c98a20e8", PERSONS: "5d208200",  # 2026-11-29 data change (894afda6, b06ba8c3 on 2026-11-27; ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
-               NC: "5465ee2b", S2: "2d4ef46a", ERA: "4103fbae",  # ERA 81199dc0 before 2026-11-29
-               N22: "deb35b66", PD: "6d809fc4", NCR3: "2455d441", EN_CLASS: "0d64463f",  # NCR3 00b345ac before 2026-11-29
+SOURCES_SHA = {NM: "ca916237",  # 2026-11-30 (c98a20e8 on 2026-11-29)
+               PERSONS: "5d208200",  # 2026-11-29 data change (894afda6, b06ba8c3 on 2026-11-27; ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
+               NC: "5465ee2b", S2: "2d4ef46a", ERA: "f9c58e86",  # 2026-11-30 (4103fbae on 2026-11-29)
+                # ERA 81199dc0 before 2026-11-29
+               N22: "deb35b66", PD: "6d809fc4", NCR3: "3e5eea5c",  # 2026-11-30 (2455d441 on 2026-11-29)
+               EN_CLASS: "0d64463f",  # NCR3 00b345ac before 2026-11-29
                FULL: "fb65ef95"}
 CATMAP = BASE / "validation" / "imslp_category_map.csv"
 REGIONMAP = BASE / "validation" / "region_map.csv"
@@ -71,7 +74,8 @@ ACC_J = BASE / "validation" / "nationality_accuracy_judgments.csv"
 WD_MAIN = BASE / "out" / "bias_chapter" / "wikidata_probe" / "main.json"
 WD_RECOUNT = BASE / "bias_wikidata_recount.py"
 # 2026-11-26: PBSCR's own map and review; inputs of table 11
-SOURCES_SHA.update({MASTER: "62bf6292", PBSCR_MAP: "9ce7c76b", PBSCR_REVIEW: "54d537cd", TALLIES: "59872c7e",
+SOURCES_SHA.update({MASTER: "324742b5",  # 2026-11-30 (62bf6292 on 2026-11-29)
+                     PBSCR_MAP: "9ce7c76b", PBSCR_REVIEW: "54d537cd", TALLIES: "59872c7e",
                     UNM_J: "c0ecf5a2", ACC_J: "40397286", WD_MAIN: "e8f72d8c", WD_RECOUNT: "f72fcc4b"})
 ERROR_SIDE = BASE / "out" / "bias_chapter" / "giantmidi_error_side.csv"
 PBSCR_JUDG = BASE / "validation" / "pbscr_new_only_judgments.csv"

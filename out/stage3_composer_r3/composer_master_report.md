@@ -2,7 +2,7 @@
 
 **服务于用途 A（语料库偏差分析）。** 依据用户 2026-11-19 的决定：r3 对照表加上复核修正表验收通过，第 3、4 处改动保留；用户 2026-11-20 决定复核修正表加 36 行 reject，同一天又加 70 行 reject（聊天里的 Claude 审 out/bias_chapter/risky_matches.md 的结果）；2026-11-21 再加 10 行 reject（Wikidata 出生年核对 out/bias_chapter/wikidata_birthcheck.md 之后，聊天里的 Claude 上 IMSLP 逐个查证的结果）。重跑后的这一版是论文用的最终版本，重新冻结。这份总表用阶段 3 现有的规则（stage3_composer_master.py）重跑，来源和旧总表相同：IMSLP、MAESTRO、GiantMIDI 候选表（2026 年复现）。旧总表 out/stage3_composer/ 没有改动。
 
-- 脚本：stage3_composer_master_r3.py，SHA-256 前 8 位 **e7f1db3c**；运行时间 2026-11-29 22:32:48 到 22:32:54。
+- 脚本：stage3_composer_master_r3.py，SHA-256 前 8 位 **43c5d694**；运行时间 2026-11-30 02:42:53 到 02:42:59。
 - 输出：out/stage3_composer_r3/composer_master.csv（8,288 行，一个 MB 作曲家一行，列和旧总表相同）、composer_not_in_master.csv、本报告。
 - 输入：IMSLP 和复现表是 r3 对照表套用复核修正表（stage1_r3_review.py 的 load_reviewed_map，不另存对照表）；MAESTRO 是现有的 composer_map_maestro.csv。
 - 复核修正表 validation/stage1_r3_review.csv，SHA-256 前 8 位 076255a0。
@@ -19,13 +19,14 @@
 | 同一个 gid 在不同来源里的名字（mb_name_latin、mb_name、mb_sort_name）相同，且和库里一致 | 相同 |
 | 对照表里的生卒年、mb_area、mb_birth_place 和库里一致 | 一致 |
 | 新旧都有的 7,853 位作曲家，MB 的 14 列（国籍、area、生卒年等） | 逐个相同 |
-| 新旧都有、没有新 key、也不是复核修正表 reject 涉及的 7,845 位作曲家，全部 34 列 | 逐个相同 |
-| 和上一版 r3 总表（2026-11-21 的 10 行 reject 之前，8,295 位，archive/review_r6_pre/）比：不涉及这一轮 reject 的 8,286 位作曲家全部列 | 逐个相同 |
+| 新旧都有、没有新 key、也不是复核修正表 reject 涉及的 7,843 位作曲家，全部 34 列 | 逐个相同 |
+| 和上一版 r3 总表（2026-11-21 的 10 行 reject 之前，8,295 位，archive/review_r6_pre/）比：不涉及这一轮 reject 的 8,284 位作曲家全部列 | 逐个相同 |
 | 消失的作曲家 | 7 位，都是这一轮 reject 配到、又没有别的 usable key 的；这一版 8,288 位 = 8,295 - 7（第 4.1 节） |
 | 这一轮 reject 配到、但别的 key 仍配到的作曲家 | 0 位；MB 的 14 列和上一版相同，变了的只有和来源 key 有关的列（第 4.2 节） |
 | 新旧都有的作曲家，MAESTRO 的列（in_maestro、n_rows_maestro、method_maestro） | 逐个相同 |
 | n_rows 合计 | IMSLP 26,877、MAESTRO 1,276、GiantMIDI 127,208 |
-| MAESTRO 有 gid 的改编行 | 46 |
+| MAESTRO 有 gid 的改编行 | 47 |
+| 2026-11-30 MAESTRO change (author's decision, RDA rule in validation/en/arrangement_rule_rda.md) | Liszt's Tristan Liebestod S.447 row credited to Wagner with Liszt as arranger, and the Schubert row of Liszt's Soirees de Vienne No. 6 credited to Liszt; Wagner n_rows_maestro 2 -> 3, Schubert 197 -> 196, Liszt 136 (unchanged) and n_rows_maestro_arranger 17 -> 18; these three are compared without their MAESTRO columns in the three checks above; MAESTRO arranger rows with a gid 46 -> 47 |
 | 2026-11-29 MAESTRO change (author's decision of 2026-11-28: the row Niccolo Paganini / Franz Liszt is credited to Liszt) | Franz Liszt and Niccolo Paganini are compared without their MAESTRO columns in the three checks above; their MAESTRO columns equal the expected values (Liszt n_rows_maestro 135 -> 136, n_rows_maestro_arranger 18 -> 17; Paganini in_maestro yes -> no, n_rows_maestro 1 -> 0) and all their other columns are unchanged; MAESTRO arranger rows with a gid 47 -> 46 |
 | 2026-11-20 按新数字改了的自检 | n_rows 合计 IMSLP 26,992、GiantMIDI 127,559 → 26,927、127,445；"旧对照表 usable 的 key 仍 usable"和"新旧都有的作曲家逐列相同"两条，把复核修正表 reject 的 key 和它们配到的作曲家除外；新加"和上一版 r3 总表比，不涉及 reject 的作曲家逐列相同"一条 |
 | 最后一轮（2026-11-20）按新数字改了的自检 | n_rows 合计 IMSLP 26,927、GiantMIDI 127,445 → 26,888、127,253；上一版 r3 总表换成 archive/review_r5_pre/composer_master.csv（2a690e30）；"和上一版比"只把这一轮 reject 配到的作曲家除外（以前是全部 reject）；消失的人数和总人数从只报告改成对不上就停；新加只去掉一个 key 的 6 位的检查 |
@@ -183,7 +184,7 @@ accept 的 key 用 r2 对照表里那一行（同一个 gid）的 mb_ 列；conf
 | nationality_approx 有值的作曲家 | 7,280（91.80%） | 7,594（91.63%） | +314 |
 
 - 新总表比旧总表多 **435** 位作曲家（第 3 节），少 **77** 位（第 4 节）。
-- 旧总表已有的作曲家，这次没有一位多了 IMSLP 或复现表的 key：新 usable 的 key 配到的都是旧总表没有的作曲家（第 3.1 节）。旧总表的 7,930 位里，除了复核修正表 reject 涉及、因此不在新总表里的 77 位（第 4 节），其余 7,845 位在新总表里逐列不变（第 0 节）。
+- 旧总表已有的作曲家，这次没有一位多了 IMSLP 或复现表的 key：新 usable 的 key 配到的都是旧总表没有的作曲家（第 3.1 节）。旧总表的 7,930 位里，除了复核修正表 reject 涉及、因此不在新总表里的 77 位（第 4 节），其余 7,843 位在新总表里逐列不变（第 0 节）。
 
 ## 3. 新加的作曲家
 

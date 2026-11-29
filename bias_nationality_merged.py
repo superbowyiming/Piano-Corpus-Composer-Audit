@@ -56,13 +56,13 @@ assert set(FROZEN_2026_11_25) <= set(full.FROZEN) and len(full.FROZEN) == 14
 # 2026-11-29 data change (MAESTRO row Paganini / Liszt credited to Liszt): the r3 master table, its report, the nationality
 # and era comparisons and their three scripts were rewritten; their new fingerprints replace the earlier ones here
 FROZEN_2026_11_29 = {
-    "out/stage3_composer_r3/composer_master.csv": "62bf6292",
-    "out/stage3_composer_r3/composer_master_report.md": "e6d5a251",
-    "out/bias_chapter/nationality_comparison_r3.md": "2455d441",
-    "out/bias_chapter/era_comparison.md": "4103fbae",
-    "stage3_composer_master_r3.py": "e7f1db3c",
-    "bias_nationality_comparison_r3.py": "6ebcbc3f",
-    "bias_era_comparison.py": "cefff475",
+    "out/stage3_composer_r3/composer_master.csv": "324742b5",  # 2026-11-30 RDA change (62bf6292 on 2026-11-29)
+    "out/stage3_composer_r3/composer_master_report.md": "22cd2727",  # 2026-11-30 RDA change (e6d5a251 on 2026-11-29)
+    "out/bias_chapter/nationality_comparison_r3.md": "3e5eea5c",  # 2026-11-30 RDA change (2455d441 on 2026-11-29)
+    "out/bias_chapter/era_comparison.md": "f9c58e86",  # 2026-11-30 RDA change (4103fbae on 2026-11-29)
+    "stage3_composer_master_r3.py": "43c5d694",  # 2026-11-30 RDA change (e7f1db3c on 2026-11-29)
+    "bias_nationality_comparison_r3.py": "9b25fd39",  # 2026-11-30 RDA change (6ebcbc3f on 2026-11-29)
+    "bias_era_comparison.py": "1b408cee",  # 2026-11-30 RDA change (cefff475 on 2026-11-29)
 }
 assert set(FROZEN_2026_11_29) <= set(full.FROZEN) and len(FROZEN_2026_11_29) == 7
 FROZEN = {**full.FROZEN, **FROZEN_2026_11_25, **FROZEN_2026_11_29}

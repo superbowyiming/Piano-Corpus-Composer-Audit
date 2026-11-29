@@ -1,0 +1,8 @@
+list,composers,matched_to_musicbrainz,matched_percent,with_musicbrainz_nationality,with_musicbrainz_nationality_percent,with_nationality_musicbrainz_or_imslp_category,with_nationality_musicbrainz_or_imslp_category_percent,note
+IMSLP solo piano list,10485,3066,29.24,2830,26.99,8329,79.44,
+GiantMIDI candidate list (2026 re-run),27386,8112,29.62,7454,27.22,21717,79.30,
+GiantMIDI-Piano composer list,2783,1625,58.39,1557,55.95,2508,90.12,
+MAESTRO,43,43,100.00,43,100.00,43,100.00,row Niccolò Paganini / Franz Liszt credited to Liszt (author's decision 2026-11-28)
+SMD,11,11,100.00,11,100.00,11,100.00,"matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the author on 2026-11-25"
+MAPS (MUS subset),24,22,91.67,21,87.50,23,95.83,"matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the author on 2026-11-27; prefixes br (Brahms) and bk (five composers, one unidentified) added and confirmed by the author on 2026-11-29"
+PBSCR (full metadata),3726,1751,46.99,1654,44.39,3138,84.22,

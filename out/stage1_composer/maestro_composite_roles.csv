@@ -48,3 +48,5 @@ Richard Wagner / Franz Liszt,Isolde's Liebestod,1,string_override,Richard Wagner
 Robert Schumann / Franz Liszt,Widmung,1,string_override,Robert Schumann,Franz Liszt,25,
 Sergei Rachmaninoff / György Cziffra,Flight of B.B.,1,string_override,Nikolai Rimsky-Korsakov,György Cziffra,29,MAESTRO label likely wrong: Flight of the Bumblebee is by Rimsky-Korsakov; this is Cziffra's own transcription
 Sergei Rachmaninoff / Vyacheslav Gryaznov,Italian Polka,1,string_override,Sergei Rachmaninoff,Vyacheslav Gryaznov,26,
+Franz Liszt,"Tristan and Isolde - Liebestod, S.447",1,title_override,Richard Wagner,Franz Liszt,30,RDA arrangement: Wagner's opera rewritten for piano (validation/en/arrangement_rule_rda.md)
+Franz Schubert,Valse-Caprice No. 6 from Soirees de Vienne,1,title_override,Franz Liszt,,31,"based on Franz Schubert (RDA adaptation, LC no2003057852; validation/en/arrangement_rule_rda.md)"

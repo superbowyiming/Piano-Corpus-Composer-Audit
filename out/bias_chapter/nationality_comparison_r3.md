@@ -2,8 +2,8 @@
 
 **服务于用途 A（语料库偏差分析）。** 依据用户 2026-11-19 的决定：r3 对照表加上复核修正表验收通过，第 3、4 处改动保留；**这份报告是论文用的国籍对比表**，旧版 out/bias_chapter/nationality_comparison.md 保留，只作比较。用户 2026-11-20 决定复核修正表再加 36 行 reject、新分类表去掉 Nils Larsen 并把 Gerald Tyrwhitt 改成"错误"；同一天又加 70 行 reject（IMSLP 19、复现表 51、人工核对表 0，来自聊天里的 Claude 对 out/bias_chapter/risky_matches.md 的审阅）；2026-11-21 再加 10 行 reject（IMSLP 3、复现表 7、人工核对表 0，来自 Wikidata 出生年核对后聊天里的 Claude 上 IMSLP 逐个查证的结果）。重跑后的这一版是论文用的最终版本，重新冻结。各节和旧版 out/bias_chapter/nationality_comparison.md 相同，另加第 7 节"和旧版比"。旧脚本和旧报告没有改动。依据用户 2026-11-18 下午的决定：论文里 GiantMIDI 这一侧只用两样，**GiantMIDI 候选表（2026 年复现）**（raw/full_music_pieces.tsv）和 **GiantMIDI 作者人工核对的作曲家表**（raw/composers_manually_checked.csv）。作者候选表（2022）和 YouTube 匹配表不作为论文数字的来源。复现表每人最多 200 行，不是作者的方法。原因最可能是翻页请求被 IMSLP 的人机验证页挡住：最后一次翻页留下的 _tmp.html 是直接证据，其余翻页是推断（out/bias_chapter/data_provenance.md 第 6.1 节）。所以复现表按作曲家数用，按行数的数字只作参考。
 
-- 脚本：bias_nationality_comparison_r3.py，SHA-256 前 8 位 **6ebcbc3f**；运行时间 2026-11-29 22:35。
-- 输入：IMSLP 和复现表是 r3 对照表套用复核修正表（stage1_r3_review.py 的 load_reviewed_map），国籍取自新总表 out/stage3_composer_r3/composer_master.csv（SHA-256 前 8 位 62bf6292）；MAESTRO 是现有的对照表；人工核对表是它自己直接对齐的结果（composer_map_manual_checked_r3.csv 套用复核修正表；复核修正表 076255a0 里人工核对表只有 1 行：Nils Larsen reject）。
+- 脚本：bias_nationality_comparison_r3.py，SHA-256 前 8 位 **9b25fd39**；运行时间 2026-11-30 02:43。
+- 输入：IMSLP 和复现表是 r3 对照表套用复核修正表（stage1_r3_review.py 的 load_reviewed_map），国籍取自新总表 out/stage3_composer_r3/composer_master.csv（SHA-256 前 8 位 324742b5）；MAESTRO 是现有的对照表；人工核对表是它自己直接对齐的结果（composer_map_manual_checked_r3.csv 套用复核修正表；复核修正表 076255a0 里人工核对表只有 1 行：Nils Larsen reject）。
 - 国籍是 MB 的 nationality_approx（阶段 3 的规则），只用 usable_for_corpus = yes 的配对。人工核对表有一部分作曲家不在新总表里，他们的国籍用 stage3_composer_master_r3.py 的 build_mb_part 从 MB 取（规则和总表相同，只做 SELECT 查询）；也在总表里的，MB 的列和总表逐个相同。
 - 旧版的数字没有从旧报告里抄，是用旧脚本的函数和旧输入（旧对照表、旧总表、作者候选表的桥）重新算的，并断言和旧脚本的计数相同。
 - raw/composers_manually_checked.csv 和 GiantMIDI 文件夹里的 resources/composers_manually_checked.csv 逐字节相同（SHA-256 前 8 位 4841903e）[已核对]。
@@ -255,12 +255,12 @@
 
 | nationality_approx | IMSLP 行 | MAESTRO 行 | 复现表行（下限） |
 |---|---|---|---|
-| Germany | 4,531（8.42%） | 412（32.29%） | 23,117（10.87%） |
+| Germany | 4,531（8.42%） | 413（32.37%） | 23,117（10.87%） |
 | France | 4,557（8.47%） | 54（4.23%） | 19,890（9.35%） |
 | Italy | 857（1.59%） | 32（2.51%） | 15,417（7.25%） |
 | United States | 2,702（5.02%） | 2（0.16%） | 13,106（6.16%） |
 | United Kingdom | 1,618（3.01%） | 7（0.55%） | 10,423（4.90%） |
-| Austria | 1,934（3.59%） | 281（22.02%） | 7,256（3.41%） |
+| Austria | 1,934（3.59%） | 280（21.94%） | 7,256（3.41%） |
 | Russia | 1,327（2.47%） | 128（10.03%） | 3,771（1.77%） |
 | Czechia | 656（1.22%） | 4（0.31%） | 3,165（1.49%） |
 | Spain | 322（0.60%） | 9（0.71%） | 2,895（1.36%） |

@@ -5,11 +5,11 @@
 | 脚本 | 修改时间 | SHA-256 前 8 位 |
 |---|---|---|
 | stage2_title_parser.py | 2026-11-16 17:15:33 | ceae626c |
-| stage2_work_alignment.py | 2026-11-16 23:47:20 | dba15b06 |
+| stage2_work_alignment.py | 2026-11-30 02:39:14 | 46871e57 |
 
 单元测试：解析函数 108/108 条通过，合集规则自检 15/15 条通过，override 键 5/5 条通过。
 
-生成时间：2026-11-29 22:31。由 stage2_work_alignment.py 自动生成。数据库连接是只读的。第四次运行的自动接受结果已经人工验收（见第 7 节）；这一轮的结果没有另外验收。
+生成时间：2026-11-30 02:41。由 stage2_work_alignment.py 自动生成。数据库连接是只读的。第四次运行的自动接受结果已经人工验收（见第 7 节）；这一轮的结果没有另外验收。
 
 ## 0. 先看这几个数
 
@@ -91,12 +91,11 @@ MAESTRO 共 856 个（canonical_composer, canonical_title）组合，1,276 行�
 
 - 自动检查：override 写着 is_arrangement = yes 的组合 10 个，结果不是 yes 的：**0** 个（必须是 0）。
 
-composer_main 和所配作品没有 composer、arranger、instrument arranger 关系的人工决定（2 个，照你的决定仍然写入并应用，单独列出）：
+composer_main 和所配作品没有 composer、arranger、instrument arranger 关系的人工决定（1 个，照你的决定仍然写入并应用，单独列出）：
 
 | composer_main | arranger | MAESTRO 标题 | 行数 | 所配作品 | 作品的 composer | 作品上的改编关系 | is_arrangement | note |
 |---|---|---|---|---|---|---|---|---|
 | Charles Gounod | Franz Liszt | Faust Waltz | 1 | Valse de l’opéra “Faust”, S. 407 | Franz Liszt | （没有） | yes | [sure] |
-| Franz Schubert |  | Valse-Caprice No. 6 from Soirees de Vienne | 1 | Soirées de Vienne, S. 427: No. 6 in A minor. Allegro con strepito | Franz Liszt | （没有） | no | [sure] the piece is Liszt's Soirees de Vienne; MAESTRO lists Schubert only |
 
 2026-11-16 从 work_overrides_proposed_maestro.csv（已移到 archive/stage2_r5/）导入 177 行，写入 177 行，没写入 0 行；组合在 work_map 里找不到的 0 行。
 
@@ -260,6 +259,7 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 | Felix Mendelssohn | Sergei Rachmaninoff | Scherzo | Scherzo in G minor, TN iii/7 (transcribed from Mendelssohn's Scherzo in "A Midsummer Night's Dream", op. 61) | arr. Rachmaninov for solo piano | yes | override_use_work_gid | no |  |
 | Felix Mendelssohn | Sergei Rachmaninoff | Scherzo from A Midsummer Night's Dream | Scherzo in G minor, TN iii/7 (transcribed from Mendelssohn's Scherzo in "A Midsummer Night's Dream", op. 61) | arr. Rachmaninov for solo piano | yes | override_use_work_gid | no |  |
 | Felix Mendelssohn | Sergei Rachmaninoff | Scherzo from Mendelssohn's "Midsummer Night's Dream" | Scherzo in G minor, TN iii/7 (transcribed from Mendelssohn's Scherzo in "A Midsummer Night's Dream", op. 61) | arr. Rachmaninov for solo piano | yes | override_use_work_gid | no |  |
+| Richard Wagner | Franz Liszt | Tristan and Isolde - Liebestod, S.447 | Isoldens Liebestod, S. 447 | for piano; Liszt | yes | exact_catalog_dedup | no |  |
 | Camille Saint-Saëns | Franz Liszt | Danse Macabre S555/R240 | Danse macabre, S. 555, R. 240 | for piano, Liszt | yes | exact_catalog | no |  |
 | Franz Liszt | Vladimir Horowitz | Hungarian Rhapsody No. 15 (Horowitz edition) | 19 Hungarian Rhapsodies, S. 244 / R. 106: No. 15 in A minor "Rákóczi March" |  | no | override_use_work_gid | no |  |
 | Franz Liszt | Vladimir Horowitz | Hungarian Rhapsody No. 2 (Horowitz Edition) | Hungarian Rhapsody no. 2 in C-sharp minor, S. 244 no. 2 | arr. Horowitz | yes | collection_map | no |  |
@@ -356,9 +356,9 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 
 | 行的类型 | 组合数 | 配到作品 | 自动接受 |
 |---|---|---|---|
-| single | 807 | 787 | 643 |
-| arrangement | 42 | 40 | 21 |
-| new_work_on_others_theme | 7 | 6 | 3 |
+| single | 805 | 785 | 642 |
+| arrangement | 43 | 41 | 22 |
+| new_work_on_others_theme | 8 | 7 | 3 |
 
 粒度和改编标记（配到作品的组合）：
 
@@ -368,7 +368,7 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 | granularity = whole | 399 |
 | granularity = partial_movements | 9 |
 | is_arrangement = yes | 49 |
-| 　其中单个作曲家的行、只通过 arranger 或 instrument arranger 关系配到（补充点 A） | 5 |
+| 　其中单个作曲家的行、只通过 arranger 或 instrument arranger 关系配到（补充点 A） | 3 |
 
 ## 4. 模糊兜底的分数
 
@@ -379,9 +379,9 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 |---|---|
 | 100 | 24 |
 | 95-99.9 | 16 |
-| 90-94.9 | 53 |
+| 90-94.9 | 54 |
 | 85-89.9 | 12 |
-| 85.5（恰好） | 45 |
+| 85.5（恰好） | 44 |
 | 80-84.9 | 2 |
 | 70-79.9 | 2 |
 | <70 | 6 |

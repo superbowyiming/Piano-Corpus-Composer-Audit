@@ -788,8 +788,16 @@ def assign_maestro_roles(maestro: pd.DataFrame, book: OverrideBook) -> pd.DataFr
             string_roles[canonical] = {"source": "single", "composer_main": canonical, "arranger": "", "note": "", "override": None}
             if override is not None and override["_decision"] == "set_roles":
                 book.reject(override, "set_roles 只用于含 ' / ' 的字符串，这个字符串只有一个人名")
-            for rule in rules.values():
-                book.reject(rule, "set_roles 只用于含 ' / ' 的字符串，这个字符串只有一个人名；命中 0 行")
+            # 2026-11-30 (author's decision, RDA rule in validation/en/arrangement_rule_rda.md): a set_roles row with
+            # canonical_title may re-credit one piece of a single-composer string; the other rows of the string are unchanged
+            for title, rule in rules.items():
+                if not rule["composer_main"]:
+                    book.reject(rule, "set_roles 需要填写 composer_main；命中 0 行")
+                elif title not in titles_by_string[canonical]:
+                    book.reject(rule, "该字符串下没有标题完全相同的行，命中 0 行。现有标题：" + " | ".join(sorted(titles_by_string[canonical])))
+                else:
+                    title_roles[(canonical, title)] = {"source": "title_override", "composer_main": rule["composer_main"],
+                                                       "arranger": rule["arranger"], "note": rule["note"], "override": rule}
             continue
         role = {"source": "unresolved", "composer_main": "", "arranger": "", "note": "", "override": None}
         if override is not None:
@@ -1461,6 +1469,17 @@ def main() -> None:
          "composer_main", "arranger", "first_mb_gid", "first_mb_name", "first_method", "second_mb_gid", "second_mb_name",
          "second_method", "canonical_title_example_1", "canonical_title_example_2", "canonical_title_example_3"],
     )
+    # 2026-11-30: pieces of single-composer strings re-credited by a set_roles row with canonical_title (RDA rule) are added
+    # after the " / " strings, so that stage 2 uses the same roles; rows of other single-composer strings are not listed
+    single_titled = maestro[~maestro["canonical_composer"].isin(composite_strings) & (maestro["roles_source"] == "title_override")]
+    for (canonical, title), rows_of_title in single_titled.groupby(["canonical_composer", "canonical_title"], sort=True):
+        first_row = rows_of_title.iloc[0]
+        composite_role_rows.append({
+            "canonical_composer": canonical, "canonical_title": title, "n_rows": len(rows_of_title),
+            "roles_source": first_row["roles_source"], "composer_main": first_row["composer_main"],
+            "arranger": first_row["arranger"], "override_row_no": first_row["roles_override_row"],
+            "override_note": first_row["roles_note"],
+        })
     write_csv(
         out_dir / "maestro_composite_roles.csv",
         composite_role_rows,

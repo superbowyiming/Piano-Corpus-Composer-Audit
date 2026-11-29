@@ -1,6 +1,6 @@
 # Composer alignment report（阶段 1 脚本自动生成）
 
-overrides：读取 E:\MusicBrainz 5th November Database\overrides\composer_overrides.csv：28 条非空记录；应用 28 条，未应用 0 条（见 composer_overrides_log.csv）。
+overrides：读取 E:\MusicBrainz 5th November Database\overrides\composer_overrides.csv：30 条非空记录；应用 30 条，未应用 0 条（见 composer_overrides_log.csv）。
 
 ## IMSLP
 - 作曲家 key 总数：10,492

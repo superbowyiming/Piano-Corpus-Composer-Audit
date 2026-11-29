@@ -27,3 +27,5 @@
 27,MAESTRO,Johann Sebastian Bach / Franz Liszt,set_roles,,Franz Liszt,,Var. on BACH,on the name BACH,applied,1,
 28,MAESTRO,Johann Sebastian Bach / Franz Liszt,set_roles,,Johann Sebastian Bach,Franz Liszt,"Prelude and Fugue in A Minor, S.462/1",,applied,2,
 29,MAESTRO,Sergei Rachmaninoff / György Cziffra,set_roles,,Nikolai Rimsky-Korsakov,György Cziffra,,MAESTRO label likely wrong: Flight of the Bumblebee is by Rimsky-Korsakov; this is Cziffra's own transcription,applied,1,composer_not_in_string：composer_main 不是字符串里的两个人名之一，照常去 MB 匹配
+30,MAESTRO,Franz Liszt,set_roles,,Richard Wagner,Franz Liszt,"Tristan and Isolde - Liebestod, S.447",RDA arrangement: Wagner's opera rewritten for piano (validation/en/arrangement_rule_rda.md),applied,1,composer_not_in_string：composer_main 不是字符串里的两个人名之一，照常去 MB 匹配
+31,MAESTRO,Franz Schubert,set_roles,,Franz Liszt,,Valse-Caprice No. 6 from Soirees de Vienne,"based on Franz Schubert (RDA adaptation, LC no2003057852; validation/en/arrangement_rule_rda.md)",applied,1,composer_not_in_string：composer_main 不是字符串里的两个人名之一，照常去 MB 匹配

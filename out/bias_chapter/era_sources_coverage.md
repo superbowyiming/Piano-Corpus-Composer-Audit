@@ -2,7 +2,7 @@
 
 Purpose A (conference presentation and thesis corpus chapter). Read only: no frozen file, table, figure or document was changed; no network (saved responses only); the local MusicBrainz database was read once, read-only, for the IMSLP links of the GiantMIDI-Piano composer list. This report prepares a table of composers by era and region; it does not make that table.
 
-- Script: bias_era_sources.py (SHA-256 405a4c54), run 2026-11-29 22:44 (local time).
+- Script: bias_era_sources.py (SHA-256 9668184a), run 2026-11-30 02:45 (local time).
 - Composers and regions: out/bias_chapter/nationality_merged_persons.csv (5d208200, frozen), only composers with a merged nationality. A composer with n merged labels counts 1/n in each (as in results/table10_representation.csv). The nine kept regions (England, Flanders and so on) are first merged into their countries, then mapped to the six UN M49 regions with validation/region_map.csv (db5bf4e1). The regional totals equal the merged rows of results/table8_regions.csv (checked by the script).
 - The eight lists: IMSLP solo piano list; GiantMIDI candidate list (2026 re-run); GiantMIDI-Piano composer list; PBSCR (full metadata); PBSCR 100-composer list (the 100 keys of raw/pbscr/100_class_list.txt); MAESTRO; SMD; MAPS (MUS subset).
 - Year sources:

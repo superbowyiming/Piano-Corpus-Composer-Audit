@@ -73,13 +73,20 @@ PREVIOUS_REVIEW_SHA = "76042586"
 # rejects that another key still matches stays, and only its key-related columns may change (MB columns must not)
 KEY_COLUMN_PREFIXES = ("in_", "n_rows_", "src_keys_", "method_", "confidence_", "src_year_first_", "src_nationality_", "src_birth_", "src_death_")
 KEY_COLUMNS_OTHER = {"any_year_conflict"}
-EXPECTED_ARRANGER_ROWS_WITH_GID = 46  # 2026-11-29: 47 before; the Paganini / Franz Liszt row no longer has an arranger
+EXPECTED_ARRANGER_ROWS_WITH_GID = 47  # 2026-11-30: 46 before (Liszt is the arranger of the Tristan Liebestod row); 2026-11-29: 47 before that, the Paganini / Franz Liszt row lost its arranger
 # 2026-11-29 (author's decision of 2026-11-28): the MAESTRO row "Niccolo Paganini / Franz Liszt" is credited to Liszt
 # (overrides/composer_overrides.csv row 20). Only the MAESTRO columns of these two composers may differ from the old table
 # and from the previous r3 table, and they must equal these values.
 MAESTRO_CHANGE_2026_11_29 = {
-    "2cd475bb-1abd-40c4-9904-6d4b691c752c": {"in_maestro": "yes", "n_rows_maestro": "136", "n_rows_maestro_arranger": "17"},  # Franz Liszt
+    "2cd475bb-1abd-40c4-9904-6d4b691c752c": {"in_maestro": "yes", "n_rows_maestro": "136", "n_rows_maestro_arranger": "18"},  # Franz Liszt (2026-11-30: arranger rows 17 -> 18)
     "d581b2f2-f945-4566-a249-2d0171466993": {"in_maestro": "no", "n_rows_maestro": "0", "method_maestro": "", "n_rows_maestro_arranger": "0"},  # Niccolo Paganini
+}
+# 2026-11-30 (author's decision, RDA rule, validation/en/arrangement_rule_rda.md): MAESTRO "Franz Liszt, Tristan and Isolde -
+# Liebestod, S.447" is credited to Wagner with Liszt as arranger (override row 30) and "Franz Schubert, Valse-Caprice No. 6 from
+# Soirees de Vienne" to Liszt (override row 31); Liszt's MAESTRO row count stays 136 (one row out, one in)
+MAESTRO_CHANGE_2026_11_30 = {
+    "eefd7c1e-abcf-4ccc-ba60-0fd435c9061f": {"in_maestro": "yes", "n_rows_maestro": "3", "n_rows_maestro_arranger": "0"},  # Richard Wagner (2 before)
+    "f91e3a88-24ee-4563-8963-fab73d2765ed": {"in_maestro": "yes", "n_rows_maestro": "196", "n_rows_maestro_arranger": "0"},  # Franz Schubert (197 before)
 }
 MB_COLUMNS = ["mb_name_latin", "mb_name", "mb_sort_name", "mb_birth_year", "mb_death_year", "mb_ended", "nationality_approx",
               "nationality_note", "mb_area", "mb_area_type", "mb_area_ended", "mb_area_country", "mb_birth_place",
@@ -321,9 +328,9 @@ def main() -> None:
     # 2026-11-29: the two composers of the MAESTRO change are compared without their MAESTRO columns, which are checked here
     mae_cols = [c for c in MASTER_COLUMNS[1:] if "maestro" in c]
     non_mae_cols = [c for c in MASTER_COLUMNS[1:] if c not in mae_cols]
-    changed_gids = set(MAESTRO_CHANGE_2026_11_29)
+    changed_gids = set(MAESTRO_CHANGE_2026_11_29) | set(MAESTRO_CHANGE_2026_11_30)
     check(changed_gids <= set(gids) and changed_gids <= set(old["mb_gid"]), "2026-11-29: Liszt or Paganini not in both tables")
-    for g, vals in MAESTRO_CHANGE_2026_11_29.items():
+    for g, vals in {**MAESTRO_CHANGE_2026_11_29, **MAESTRO_CHANGE_2026_11_30}.items():
         for c, v in vals.items():
             check(new_i.at[g, c] == v, f"2026-11-29: {new_i.at[g, 'mb_name_latin']} {c} is {new_i.at[g, c]!r}, expected {v!r}")
         check((new_i.loc[g, non_mae_cols].values == old_i.loc[g, non_mae_cols].values).all(), f"2026-11-29: {g} changed outside the MAESTRO columns (old table)")
@@ -436,6 +443,10 @@ def main() -> None:
         ["新旧都有的作曲家，MAESTRO 的列（in_maestro、n_rows_maestro、method_maestro）", "逐个相同"],
         ["n_rows 合计", f"IMSLP {EXPECTED_USABLE_ROWS['IMSLP']:,}、MAESTRO {EXPECTED_USABLE_ROWS['MAESTRO']:,}、GiantMIDI {EXPECTED_USABLE_ROWS['GiantMIDI']:,}"],
         ["MAESTRO 有 gid 的改编行", f"{EXPECTED_ARRANGER_ROWS_WITH_GID}"],
+        ["2026-11-30 MAESTRO change (author's decision, RDA rule in validation/en/arrangement_rule_rda.md)",
+         "Liszt's Tristan Liebestod S.447 row credited to Wagner with Liszt as arranger, and the Schubert row of Liszt's Soirees de Vienne No. 6 credited "
+         "to Liszt; Wagner n_rows_maestro 2 -> 3, Schubert 197 -> 196, Liszt 136 (unchanged) and n_rows_maestro_arranger 17 -> 18; these three are "
+         "compared without their MAESTRO columns in the three checks above; MAESTRO arranger rows with a gid 46 -> 47"],
         ["2026-11-29 MAESTRO change (author's decision of 2026-11-28: the row Niccolo Paganini / Franz Liszt is credited to Liszt)",
          "Franz Liszt and Niccolo Paganini are compared without their MAESTRO columns in the three checks above; their MAESTRO columns "
          "equal the expected values (Liszt n_rows_maestro 135 -> 136, n_rows_maestro_arranger 18 -> 17; Paganini in_maestro yes -> no, "

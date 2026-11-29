@@ -64,7 +64,8 @@ RAW_MANUAL = BASE / "raw" / "composers_manually_checked.csv"
 TABLE8 = BASE / "results" / "table8_regions.csv"
 FROZEN_DIR = BASE / "archive" / "frozen_2026-11-27"
 # 2026-11-29 data change (MAESTRO Paganini / Liszt credited to Liszt; MAPS br and bk added): b06ba8c3 and acaf0568 before
-SHA = {PERSONS: "5d208200", REGIONMAP: "db5bf4e1", MASTER: "62bf6292", LIST100: "600c61ff",
+SHA = {PERSONS: "5d208200", REGIONMAP: "db5bf4e1", MASTER: "324742b5",  # 2026-11-30 (62bf6292 on 2026-11-29)
+       LIST100: "600c61ff",
        full.RESPONSES: "73c5f137", nprobe.RESPONSES: "a3f498a6", WD_DIR / "main.json": "e8f72d8c"}
 FIG_GROUP = {"England": "United Kingdom", "Scotland": "United Kingdom", "Wales": "United Kingdom", "Northern Ireland": "United Kingdom",
              "Flanders": "Belgium", "Wallonie": "Belgium", "Québec": "Canada", "País Vasco": "Spain", "Galicia": "Spain"}

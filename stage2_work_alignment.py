@@ -634,6 +634,10 @@ def main() -> None:
             role = roles.loc[(composer, title)]
             main_name, arranger, source = role["composer_main"], role["arranger"], role["roles_source"]
             row_type = "arrangement" if arranger else "new_work_on_others_theme"
+        elif (composer, title) in roles.index:  # 2026-11-30: one piece of a single-composer string re-credited by title (RDA rule)
+            role = roles.loc[(composer, title)]
+            main_name, arranger, source = role["composer_main"], role["arranger"], role["roles_source"]
+            row_type = "arrangement" if arranger else "new_work_on_others_theme"
         else:
             main_name, arranger, source, row_type = composer, "", "single", "single"
         if not main_name:
