@@ -7,15 +7,15 @@ PBSCR 100-composer list,outside Europe,100,3,34.2,22.1,0.09,0.14,
 PBSCR 100-composer list,Latin America and the Caribbean,100,0.50,14.2,9.5,0.04,0.05,
 PBSCR 100-composer list,Northern America,100,2.50,16.8,11.6,0.15,0.22,
 PBSCR 100-composer list,Asia,100,0,2.3,0.5,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
-MAESTRO,outside Europe,43,1,14.7,8.8,0.07,0.11,
-MAESTRO,Latin America and the Caribbean,43,0,6.1,3.9,0.00,,too few (era-adjusted expected count below 5)
-MAESTRO,Northern America,43,1,7.2,4.5,0.14,,too few (era-adjusted expected count below 5)
-MAESTRO,Asia,43,0,1.0,0.2,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+MAESTRO,outside Europe,42,1,14.4,8.6,0.07,0.12,
+MAESTRO,Latin America and the Caribbean,42,0,6.0,3.8,0.00,,too few (era-adjusted expected count below 5)
+MAESTRO,Northern America,42,1,7.1,4.4,0.14,,too few (era-adjusted expected count below 5)
+MAESTRO,Asia,42,0,1.0,0.2,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
 SMD,outside Europe,11,0,3.8,2.4,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
 SMD,Latin America and the Caribbean,11,0,1.6,1.1,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
 SMD,Northern America,11,0,1.9,1.2,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
 SMD,Asia,11,0,0.3,0.1,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
-MAPS (MUS subset),outside Europe,18,0,6.2,3.3,0.00,,too few (era-adjusted expected count below 5)
-MAPS (MUS subset),Latin America and the Caribbean,18,0,2.6,1.4,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
-MAPS (MUS subset),Northern America,18,0,3.0,1.8,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
-MAPS (MUS subset),Asia,18,0,0.4,0.1,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+MAPS (MUS subset),outside Europe,23,0,7.9,4.5,0.00,,too few (era-adjusted expected count below 5)
+MAPS (MUS subset),Latin America and the Caribbean,23,0,3.3,1.9,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+MAPS (MUS subset),Northern America,23,0,3.9,2.4,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+MAPS (MUS subset),Asia,23,0,0.5,0.1,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)

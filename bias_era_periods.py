@@ -8,7 +8,9 @@ nationality categories in bias_nationality_merged.py and as source (b) of bias_e
   - IMSLP solo piano list, GiantMIDI candidate list (2026 re-run), PBSCR: the key itself, letter for letter;
   - GiantMIDI-Piano composer list: its split key "Surname, Given" if that is an IMSLP member, otherwise the single IMSLP
     category link of its MusicBrainz composer;
-  - MAESTRO, SMD, MAPS: the single IMSLP category link of the MusicBrainz composer.
+  - MAESTRO, SMD, MAPS: the single IMSLP category link of the MusicBrainz composer; since 2026-11-29, for the MAPS
+    composers of br and bk with no IMSLP link in MusicBrainz (or no MusicBrainz entry), the IMSLP key from the archived
+    IMSLP category page, as listed in bias_new_corpora.MAPS_PREFIX (same as bias_nationality_merged.py).
 The MusicBrainz IMSLP links are read from the local database (read-only session, SELECT only, closed).
 Check: the IMSLP nationality categories of that key equal the column "IMSLP 原标签" of the merged table for every row.
 Then the IMSLP period categories of the key (saved crawl out/bias_chapter/imslp_period_probe/responses.json) and the
@@ -34,6 +36,7 @@ import psycopg2
 with contextlib.redirect_stdout(io.StringIO()):
     import bias_imslp_nationality_full as full
     import bias_imslp_nationality_probe as nprobe
+    import bias_new_corpora as nc
 from bias_wikidata_probe import normalize_p839
 from stage1_composer_alignment import DB_CONFIG
 from stage1_r3_review import load_reviewed_map
@@ -42,7 +45,8 @@ BASE = Path(__file__).resolve().parent
 OUT = BASE / "out" / "bias_chapter" / "era_periods_persons.csv"
 PERSONS = BASE / "out" / "bias_chapter" / "nationality_merged_persons.csv"
 MASTER = BASE / "out" / "stage3_composer_r3" / "composer_master.csv"
-SHA = {PERSONS: "b06ba8c3", full.RESPONSES: "73c5f137", nprobe.RESPONSES: "a3f498a6", MASTER: "acaf0568"}
+# 2026-11-29 data change (MAESTRO Paganini / Liszt credited to Liszt; MAPS br and bk added): b06ba8c3 and acaf0568 before
+SHA = {PERSONS: "5d208200", full.RESPONSES: "73c5f137", nprobe.RESPONSES: "a3f498a6", MASTER: "62bf6292"}
 FROZEN_DIR = BASE / "archive" / "frozen_2026-11-27"
 GROUP_OF = {"Ancient": "Renaissance or earlier", "Medieval": "Renaissance or earlier", "Renaissance": "Renaissance or earlier",
             "Baroque": "Baroque", "Classical": "Classical", "Romantic": "Romantic", "Early 20th century": "Early 20th century",
@@ -134,6 +138,9 @@ def main() -> None:
         ks = gid_keys.get(g, set()) if g else set()
         return next(iter(ks)) if len(ks) == 1 else ""
 
+    # 2026-11-29: MAPS composers listed per prefix (br, bk) with their IMSLP key from the archived IMSLP category page
+    maps_listed = {e["key"]: e for lab, _, _ in nc.MAPS_PREFIX.values() if isinstance(lab, list) for e in lab}
+
     out, missing = [], []
     for r in rows:
         name, key, gid = r["名单"], r["key"], r["mb_gid"]
@@ -144,6 +151,11 @@ def main() -> None:
             ik, how = (k1, "split key") if k1 in universe else (via_link(gid), "MB IMSLP link")
         elif name in LINK_LISTS:
             ik, how = via_link(gid), "MB IMSLP link"
+            if name == "MAPS（MUS 子集）" and key in maps_listed:
+                e = maps_listed[key]
+                check(not (ik and e["imslp_key"]) or ik == e["imslp_key"], f"MAPS {key}: MB IMSLP link and IMSLP key differ")
+                if not ik and e["imslp_key"]:
+                    ik, how = e["imslp_key"], "IMSLP key from the archived IMSLP category page"
         else:
             stop(f"unknown list {name!r}")
         if not ik:

@@ -66,13 +66,28 @@ SMD_SUGGEST = {
 }
 
 # MAPS：piece_code 的字母前缀 -> (建议的作曲家 mb_name_latin 或 None, 依据, 把握程度)。全部是推测。
+# 2026-11-29 (author's decision): br and bk are assigned. A value may now hold a list of composers instead of one
+# mb_name_latin: each item is a dict with key (the person key in out/bias_chapter/nationality_merged_persons.csv),
+# mb_gid (full MusicBrainz id, or "" if there is none) and imslp_key (the IMSLP category key from the archived IMSLP page,
+# used for IMSLP categories when the MusicBrainz entry has no IMSLP link, or "" if there is none). The other prefixes keep
+# one mb_name_latin and give the same results as before. Sources: validation/en/maps_prefixes_sources.csv; reasoning
+# record: validation/en/maps_br_bk_identification_log.md. bias_new_corpora.py and bias_new_corpora_step2.py were not
+# rerun after this change and expect one mb_name_latin per prefix.
 MAPS_PREFIX = {
     "alb": ("Isaac Albéniz", "推测：alb 像 Albéniz；alb_esp、alb_se 像《西班牙》Op.165、《西班牙组曲》", "中"),
     "appass": ("Ludwig van Beethoven", "推测：appass 像 Appassionata（Beethoven Op.57）", "中"),
     "bach": ("Johann Sebastian Bach", "推测：bach_846、847、850 对得上 BWV 846、847、850", "高"),
-    "bk": (None, "推测不了：bk_xmas 像圣诞曲，bk 是谁的缩写没有依据", WAIT),
+    "bk": ([{"key": "bk: Lichner, Heinrich", "mb_gid": "e3877cf0-6855-41cf-85b2-fcbac3780552", "imslp_key": "Lichner, Heinrich"},
+            {"key": "bk: Keller, Ferd. (unidentified)", "mb_gid": "", "imslp_key": ""},
+            {"key": "bk: Leonard, Robert", "mb_gid": "45888e35-611f-4968-9c6b-b9255b7247da", "imslp_key": "Leonard, Robert"},
+            {"key": "bk: Heller, Max Paul", "mb_gid": "", "imslp_key": "Heller, Max Paul"},
+            {"key": "bk: Lange, Gustav", "mb_gid": "e901439c-78ea-4674-bbe7-462492de9a08", "imslp_key": "Lange, Gustav"}],
+           "archived piano-midi.de page xmas.htm (Wayback 20080914153549): bk_xmas1 to bk_xmas5 are five pieces by Heinrich Lichner, "
+           "Ferd. Keller, Robert Leonard, M. P. Heller and Gustav Lange; confirmed by the author 2026-11-29 (Keller unidentified)", "中"),
     "bor": ("Alexander Borodin", "推测：bor_ps 像 Borodin《小组曲》（Petite Suite）", "中"),
-    "br": (None, "推测不了：br 可能是 Brahms，也可能是别人；im 的意思不明", WAIT),
+    "br": ([{"key": "br", "mb_gid": "c70d12a2-24fe-4f83-a6e6-57d84f8efb51", "imslp_key": "Brahms, Johannes"}],
+           "archived piano-midi.de page brahms.htm (Wayback 20080407194246): br_im2, br_im5, br_im6 are Nos. 2, 5 and 6 of "
+           "7 Fantasia, Opus 116 by Brahms; confirmed by the author 2026-11-29", "高"),
     "burg": ("Friedrich Burgmüller", "推测：burg_perlen、burg_quelle 像 Burgmüller 练习曲的曲名（Les perles、La source）；"
              "Burgmüller 有 Friedrich、Norbert 两位，按常见的钢琴教学曲推成 Friedrich", "中"),
     "chp": ("Frédéric Chopin", "推测：chp_op18、op31 对得上 Chopin 的作品号", "高"),

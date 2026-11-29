@@ -102,14 +102,14 @@ overrides：读取 E:\MusicBrainz 5th November Database\overrides\composer_overr
 - `Caldwell, Anne` → `Anne Caldwell`，1867-1936，method=imslp_url，confidence=high
 
 ## MAESTRO
-- 作曲家 key 总数：44
-- 有 mb_gid 的 key：44（高置信度 44，低置信度 0）
+- 作曲家 key 总数：43
+- 有 mb_gid 的 key：43（高置信度 43，低置信度 0）
 - 排除 key / 行：0 / 0
 - 行加权覆盖率（排除项不计入分母）：高置信度 1,276/1,276 (100.00%)；高加低 1,276/1,276 (100.00%)
-- method 数量：{'alias': 10, 'name': 34}
+- method 数量：{'alias': 10, 'name': 33}
 
 ### n_rows 分层命中率（有 mb_gid，高加低）
-- 1：16/16 (100.00%)
+- 1：15/15 (100.00%)
 - 2 到 9：13/13 (100.00%)
 - 10 到 99：10/10 (100.00%)
 - 100 以上：5/5 (100.00%)
@@ -124,7 +124,6 @@ overrides：读取 E:\MusicBrainz 5th November Database\overrides\composer_overr
 - `Wolfgang Amadeus Mozart` → `Wolfgang Amadeus Mozart`，1756-1791，method=name，confidence=high
 - `Johann Sebastian Bach` → `Johann Sebastian Bach`，1685-1750，method=name，confidence=high
 - `Fritz Kreisler` → `Fritz Kreisler`，1875-1962，method=name，confidence=high
-- `Pyotr Ilyich Tchaikovsky` → `Пётр Ильич Чайковский`，1840-1893，method=alias，confidence=high
 - `Claude Debussy` → `Claude Debussy`，1862-1918，method=name，confidence=high
 - `Richard Wagner` → `Richard Wagner`，1813-1883，method=name，confidence=high
 - `Leoš Janáček` → `Leoš Janáček`，1854-1928，method=name，confidence=high
@@ -133,10 +132,10 @@ overrides：读取 E:\MusicBrainz 5th November Database\overrides\composer_overr
 - `Mily Balakirev` → `Милий Алексеевич Балакирев`，1837-1910，method=alias，confidence=high
 - `Sergei Rachmaninoff` → `Сергей Васильевич Рахманинов`，1873-1943，method=alias，confidence=high
 - `Vladimir Horowitz` → `Vladimir Horowitz`，1903-1989，method=name，confidence=high
+- `Pyotr Ilyich Tchaikovsky` → `Пётр Ильич Чайковский`，1840-1893，method=alias，confidence=high
 - `Percy Grainger` → `Percy Grainger`，1882-1961，method=name，confidence=high
-- `Orlando Gibbons` → `Orlando Gibbons`，1583-1625，method=name，confidence=high
 - `Modest Mussorgsky` → `Модест Петрович Мусоргский`，1839-1881，method=alias，confidence=high
-- `Nikolai Rimsky-Korsakov` → `Николай Андреевич Римский‐Корсаков`，1844-1908，method=alias，confidence=high
+- `Orlando Gibbons` → `Orlando Gibbons`，1583-1625，method=name，confidence=high
 - `Alban Berg` → `Alban Berg`，1885-1935，method=name，confidence=high
 - `Frédéric Chopin` → `Fryderyk Chopin`，1810-1849，method=alias，confidence=high
 - `Domenico Scarlatti` → `Domenico Scarlatti`，1685-1757，method=name，confidence=high
@@ -149,6 +148,7 @@ overrides：读取 E:\MusicBrainz 5th November Database\overrides\composer_overr
 - `Johannes Brahms` → `Johannes Brahms`，1833-1897，method=name，confidence=high
 - `Georges Bizet` → `Georges Bizet`，1838-1875，method=name，confidence=high
 - `Johann Pachelbel` → `Johann Pachelbel`，1653-1706，method=name，confidence=high
+- `Carl Maria von Weber` → `Carl Maria von Weber`，1786-1826，method=name，confidence=high
 
 ## GiantMIDI
 - 作曲家 key 总数：27,427

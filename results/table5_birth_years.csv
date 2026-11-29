@@ -11,18 +11,18 @@ IMSLP solo piano list,1950-1999,98,10485,0.93,3.38
 IMSLP solo piano list,2000 or later,4,10485,0.04,0.14
 IMSLP solo piano list,"matched, no MusicBrainz birth year",166,10485,1.58,
 IMSLP solo piano list,not matched to MusicBrainz,7419,10485,70.76,
-MAESTRO,before 1600,1,44,2.27,2.27
-MAESTRO,1600-1649,0,44,0.00,0.00
-MAESTRO,1650-1699,6,44,13.64,13.64
-MAESTRO,1700-1749,2,44,4.55,4.55
-MAESTRO,1750-1799,6,44,13.64,13.64
-MAESTRO,1800-1849,16,44,36.36,36.36
-MAESTRO,1850-1899,12,44,27.27,27.27
-MAESTRO,1900-1949,1,44,2.27,2.27
-MAESTRO,1950-1999,0,44,0.00,0.00
-MAESTRO,2000 or later,0,44,0.00,0.00
-MAESTRO,"matched, no MusicBrainz birth year",0,44,0.00,
-MAESTRO,not matched to MusicBrainz,0,44,0.00,
+MAESTRO,before 1600,1,43,2.33,2.33
+MAESTRO,1600-1649,0,43,0.00,0.00
+MAESTRO,1650-1699,6,43,13.95,13.95
+MAESTRO,1700-1749,2,43,4.65,4.65
+MAESTRO,1750-1799,5,43,11.63,11.63
+MAESTRO,1800-1849,16,43,37.21,37.21
+MAESTRO,1850-1899,12,43,27.91,27.91
+MAESTRO,1900-1949,1,43,2.33,2.33
+MAESTRO,1950-1999,0,43,0.00,0.00
+MAESTRO,2000 or later,0,43,0.00,0.00
+MAESTRO,"matched, no MusicBrainz birth year",0,43,0.00,
+MAESTRO,not matched to MusicBrainz,0,43,0.00,
 GiantMIDI candidate list (2026 re-run),before 1600,661,27386,2.41,9.02
 GiantMIDI candidate list (2026 re-run),1600-1649,239,27386,0.87,3.26
 GiantMIDI candidate list (2026 re-run),1650-1699,379,27386,1.38,5.17
@@ -59,18 +59,18 @@ SMD,1950-1999,,11,,
 SMD,2000 or later,,11,,
 SMD,"matched, no MusicBrainz birth year",,11,,
 SMD,not matched to MusicBrainz,,11,,
-MAPS (MUS subset),before 1600,,18,,
-MAPS (MUS subset),1600-1649,,18,,
-MAPS (MUS subset),1650-1699,1,18,5.56,5.56
-MAPS (MUS subset),1700-1749,1,18,5.56,5.56
-MAPS (MUS subset),1750-1799,3,18,16.67,16.67
-MAPS (MUS subset),1800-1849,9,18,50.00,50.00
-MAPS (MUS subset),1850-1899,4,18,22.22,22.22
-MAPS (MUS subset),1900-1949,,18,,
-MAPS (MUS subset),1950-1999,,18,,
-MAPS (MUS subset),2000 or later,,18,,
-MAPS (MUS subset),"matched, no MusicBrainz birth year",,18,,
-MAPS (MUS subset),not matched to MusicBrainz,,18,,
+MAPS (MUS subset),before 1600,0,24,0.00,0.00
+MAPS (MUS subset),1600-1649,0,24,0.00,0.00
+MAPS (MUS subset),1650-1699,1,24,4.17,4.76
+MAPS (MUS subset),1700-1749,1,24,4.17,4.76
+MAPS (MUS subset),1750-1799,3,24,12.50,14.29
+MAPS (MUS subset),1800-1849,12,24,50.00,57.14
+MAPS (MUS subset),1850-1899,4,24,16.67,19.05
+MAPS (MUS subset),1900-1949,0,24,0.00,0.00
+MAPS (MUS subset),1950-1999,0,24,0.00,0.00
+MAPS (MUS subset),2000 or later,0,24,0.00,0.00
+MAPS (MUS subset),"matched, no MusicBrainz birth year",1,24,4.17,
+MAPS (MUS subset),not matched to MusicBrainz,2,24,8.33,
 PBSCR (full metadata),before 1600,34,3726,0.91,2.00
 PBSCR (full metadata),1600-1649,21,3726,0.56,1.24
 PBSCR (full metadata),1650-1699,60,3726,1.61,3.54

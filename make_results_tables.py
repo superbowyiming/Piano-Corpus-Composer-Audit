@@ -17,6 +17,13 @@ Sources (all in this repository):
   out/bias_chapter/imslp_nationality_full.md      section D (how the GiantMIDI-Piano composer list reaches IMSLP categories)
   validation/en/manual_checked_vs_mb_review_r3.csv English copy of the classification table (error rows)
 Percentages are rounded directly from the raw fractions to two decimals, as in the reports.
+
+2026-11-29 data change (MAESTRO row Paganini / Liszt credited to Liszt, author's decision of 2026-11-28; MAPS prefixes br and bk
+assigned, author's decision of 2026-11-29): bias_new_corpora.py and bias_new_corpora_step2.py were not rerun, so new_corpora.md,
+new_corpora_step2.md and imslp_nationality_2022.md still have the old MAESTRO and MAPS numbers. The MAESTRO and MAPS rows that
+used to be read from them (table 1 coverage, table 4 MAESTRO, table 5 MAPS, the table 5 check of birth-year counts) are now
+computed from out/bias_chapter/nationality_merged_persons.csv and the master table, as for PBSCR since 2026-11-26; the
+differences from those reports are printed, not asserted. Other rows are read and checked as before.
 """
 from __future__ import annotations
 
@@ -49,9 +56,9 @@ PD = BC / "imslp_page_dates.md"
 NCR3 = BC / "nationality_comparison_r3.md"
 FULL = BC / "imslp_nationality_full.md"
 EN_CLASS = BASE / "validation" / "en" / "manual_checked_vs_mb_review_r3.csv"
-SOURCES_SHA = {NM: "894afda6", PERSONS: "b06ba8c3",  # 2026-11-27 after the PBSCR new-only review (ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
-               NC: "5465ee2b", S2: "2d4ef46a", ERA: "81199dc0",
-               N22: "deb35b66", PD: "6d809fc4", NCR3: "00b345ac", EN_CLASS: "0d64463f",
+SOURCES_SHA = {NM: "c98a20e8", PERSONS: "5d208200",  # 2026-11-29 data change (894afda6, b06ba8c3 on 2026-11-27; ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
+               NC: "5465ee2b", S2: "2d4ef46a", ERA: "4103fbae",  # ERA 81199dc0 before 2026-11-29
+               N22: "deb35b66", PD: "6d809fc4", NCR3: "2455d441", EN_CLASS: "0d64463f",  # NCR3 00b345ac before 2026-11-29
                FULL: "fb65ef95"}
 CATMAP = BASE / "validation" / "imslp_category_map.csv"
 REGIONMAP = BASE / "validation" / "region_map.csv"
@@ -64,7 +71,7 @@ ACC_J = BASE / "validation" / "nationality_accuracy_judgments.csv"
 WD_MAIN = BASE / "out" / "bias_chapter" / "wikidata_probe" / "main.json"
 WD_RECOUNT = BASE / "bias_wikidata_recount.py"
 # 2026-11-26: PBSCR's own map and review; inputs of table 11
-SOURCES_SHA.update({MASTER: "acaf0568", PBSCR_MAP: "9ce7c76b", PBSCR_REVIEW: "54d537cd", TALLIES: "59872c7e",
+SOURCES_SHA.update({MASTER: "62bf6292", PBSCR_MAP: "9ce7c76b", PBSCR_REVIEW: "54d537cd", TALLIES: "59872c7e",
                     UNM_J: "c0ecf5a2", ACC_J: "40397286", WD_MAIN: "e8f72d8c", WD_RECOUNT: "f72fcc4b"})
 ERROR_SIDE = BASE / "out" / "bias_chapter" / "giantmidi_error_side.csv"
 PBSCR_JUDG = BASE / "validation" / "pbscr_new_only_judgments.csv"
@@ -74,7 +81,10 @@ SOURCES_SHA.update({ERROR_SIDE: "7c73c2d0", PBSCR_JUDG: "e14b3a8c", WD_REPORT: "
 SIDES = ["MusicBrainz matched the wrong person", "MusicBrainz match right, MusicBrainz nationality wrong",
          "GiantMIDI-Piano composer list label wrong", "cannot tell"]
 ERA_PERIODS = BASE / "out" / "bias_chapter" / "era_periods_persons.csv"
-SOURCES_SHA.update({ERA_PERIODS: "6ca629d8"})  # 2026-11-27, written by bias_era_periods.py
+SOURCES_SHA.update({ERA_PERIODS: "00ecbc60"})  # written by bias_era_periods.py; 2026-11-29 (6ca629d8 on 2026-11-27)
+# 2026-11-29: lists whose table 1, 4 and 5 rows are computed from the person-level and master tables instead of being read
+# from reports that were not rerun (new_corpora.md, new_corpora_step2.md, imslp_nationality_2022.md)
+FROM_PERSONS_2026_11_29 = {"MAESTRO", "MAPS（MUS 子集）"}
 PERIOD_GROUPS = ["Renaissance or earlier", "Baroque", "Classical", "Romantic", "Early 20th century", "Modern"]
 PERIOD_RANGES = {"Renaissance or earlier": "Ancient before 0 to 476; Medieval 476-1400; Renaissance 1400-1600", "Baroque": "1600-1760",
                  "Classical": "1730-1820", "Romantic": "1815-1910", "Early 20th century": "1900-1945", "Modern": "1945 to present"}
@@ -234,8 +244,27 @@ def main() -> None:
     pmap = load_reviewed_pbscr()
     pmap = pmap[~pmap["source_key"].map(is_excluded)].reset_index(drop=True)
     pb_matched = int((pmap["usable_for_corpus"] == "yes").sum())
+    persons_t1: dict[str, list[dict]] = defaultdict(list)  # 2026-11-29: MAESTRO and MAPS rows of table 1 from the person-level table
+    with open(PERSONS, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            persons_t1[r["名单"]].append(r)
     for i, name in enumerate(LISTS7):
         den, mb, merged = int(cell(summ[name][1])[0]), int(cell(summ[name][2])[0]), cell(summ[name][5])
+        if name in FROM_PERSONS_2026_11_29:
+            ps = persons_t1[name]
+            p_matched = sum(1 for r in ps if r["mb_gid"])
+            p_mb = sum(1 for r in ps if r["MB 国籍原值"])
+            p_merged = sum(1 for r in ps if r["来源"] != "无")
+            check(len(ps) == den and p_mb == mb and p_merged == int(merged[0]), f"table1 {name}: person-level table differs from nationality_merged.md")
+            print(f"table1 {name} new_corpora.md -> person-level table: composers {cell(cov['分母'][i])[0]} -> {den}; "
+                  f"matched {cov['MB 配上率'][i]} -> {p_matched}; MB nationality {cov['MB 国籍覆盖率'][i]} -> {p_mb}")
+            note = {"MAESTRO": "row Niccolò Paganini / Franz Liszt credited to Liszt (author's decision 2026-11-28)",
+                    "MAPS（MUS 子集）": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the author on 2026-11-27; "
+                                       "prefixes br (Brahms) and bk (five composers, one unidentified) added and confirmed by the author on 2026-11-29"}[name]
+            check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
+            t1.append([EN[name], den, p_matched, pct(p_matched, den), mb, pct(mb, den), int(merged[0]), merged[1], note])
+            findings[f"t1 {name}"] = (p_matched / den * 100, mb / den * 100, int(merged[0]) / den * 100)
+            continue
         check(int(cell(cov["分母"][i])[0]) == den, f"table1 {name}: denominator differs between reports")
         mt = re.match(r"([\d,]+)(?:/([\d,]+))?（([\d.]+)%）|([\d,]+)（报告没写百分比）", cov["MB 配上率"][i])
         check(bool(mt), f"table1 {name}: cannot read matched cell {cov['MB 配上率'][i]!r}")
@@ -250,10 +279,7 @@ def main() -> None:
         else:
             check(int(n_mb) == mb and pct(mb, den) == p_mb, f"table1 {name}: MB nationality differs from new_corpora.md")
         check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
-        note = {"SMD": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the author on 2026-11-25",
-                "MAPS（MUS 子集）": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the author on 2026-11-27"}.get(name, "")
-        if name == "MAPS（MUS 子集）":
-            note += "; 8 pieces of unknown origin (prefixes bk, br) not counted"
+        note = {"SMD": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the author on 2026-11-25"}.get(name, "")
         t1.append([EN[name], den, matched, pct(matched, den), mb, pct(mb, den), int(merged[0]), merged[1], note])
         findings[f"t1 {name}"] = (matched / den * 100, mb / den * 100, int(merged[0]) / den * 100)
     write("table1_coverage.csv", ["list", "composers", "matched_to_musicbrainz", "matched_percent",
@@ -338,7 +364,15 @@ def main() -> None:
         w_, p = cell(b_share[name])
         den = int(with_cat[name][0])
         check(pct(Fraction(w_), den) == p, f"table4 {name}: Brazilian share")
-        t4.append(["share of Brazilian people", EN[name], num(Fraction(w_)), den, p, int(cell(b_count[name])[0]),
+        bc = int(cell(b_count[name])[0])
+        if name in FROM_PERSONS_2026_11_29:  # 2026-11-29: MAESTRO from the person-level table (raw IMSLP categories, 1/n)
+            cats_l = [r["IMSLP 原标签"].split("; ") for r in persons_t1[name] if r["IMSLP 原标签"]]
+            w_new = sum((Fraction(1, len(c)) for c in cats_l if "Brazilian people" in c), Fraction(0))
+            den_new, bc_new = len(cats_l), sum(1 for c in cats_l if "Brazilian people" in c)
+            print(f"table4 {name} imslp_nationality_2022.md -> person-level table: with a category {den} -> {den_new}; "
+                  f"Brazilian weighted {w_} -> {num(w_new)}; count {bc} -> {bc_new}")
+            w_, den, bc, p = w_new, den_new, bc_new, pct(w_new, den_new)
+        t4.append(["share of Brazilian people", EN[name], num(Fraction(w_)), den, p, bc,
                    "Brazilian people weighted 1/n among composers with at least one IMSLP nationality category; count = composers with the category"])
         findings[f"t4 share {name}"] = float(Fraction(w_)) / den * 100
     ov = {r[0].strip("\u3000 "): r[1] for r in table(n22, "## 4. 只对 Brazilian people（IMSLP 国籍分类）：名单之间的重叠（逐字对 key）")}
@@ -392,7 +426,7 @@ def main() -> None:
             s += int(n)
         check(s == dens[name], f"table5 {name}: groups do not add up")
     findings["t5 MAESTRO after 1900"] = [r for r in t5 if r[0] == "MAESTRO" and r[1] in ("1900-1949", "1950-1999", "2000 or later")]
-    for name, rows, den in (("SMD", table(nc, "### F.1 "), 11), ("MAPS（MUS 子集）", table(s2, "### C.5 MB 出生年，50 年一组"), 18)):
+    for name, rows, den in (("SMD", table(nc, "### F.1 "), 11),):  # 2026-11-29: MAPS is computed below from the person-level table
         got = {r[0]: cell(r[1])[0] for r in rows}
         pcs = {r[0]: r[2].rstrip("%") for r in rows}
         check(set(got) <= set(groups5) | {"MB 没有出生年", "没配 MB"}, f"table5 {name}: unknown group")
@@ -410,6 +444,20 @@ def main() -> None:
     with open(MASTER, encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             master_birth[r["mb_gid"]] = r["mb_birth_year"]
+    # MAPS (2026-11-29): MB birth years from the master table for the composers of the person-level table
+    # (new_corpora_step2.md C.5 has the 18 composers before br and bk; differences are printed)
+    old_maps = {r[0]: cell(r[1])[0] for r in table(s2, "### C.5 MB 出生年，50 年一组")}
+    maps_ps = persons_t1["MAPS（MUS 子集）"]
+    cnt = Counter()
+    for r in maps_ps:
+        g = r["mb_gid"]
+        check(not g or g in master_birth, f"table5 MAPS {r['key']}: MB id not in the master table")
+        cnt["没配上 MB" if not g else ("配上了但 MB 没有出生年" if not master_birth[g] else era_group(int(master_birth[g])))] += 1
+    check(sum(cnt.values()) == len(maps_ps) and set(cnt) <= set(groups5), "table5 MAPS: groups")
+    for g in groups5:
+        t5.append([EN["MAPS（MUS 子集）"], grp_en.get(g, g), cnt.get(g, 0), len(maps_ps), pct(cnt.get(g, 0), len(maps_ps))])
+    diff = {g: (old_maps.get({"配上了但 MB 没有出生年": "MB 没有出生年", "没配上 MB": "没配 MB"}.get(g, g), "0"), cnt.get(g, 0)) for g in groups5}
+    print("table5 MAPS new_corpora_step2.md C.5 -> person-level table:", {g: f"{a}->{b}" for g, (a, b) in diff.items() if str(a) != str(b)})
     keys100_t5 = [normalize_p839(l) for l in LIST100.read_text(encoding="utf-8").splitlines() if l.strip()]
     pb_birth = {}
     for k, u, g, b in zip(pmap["source_key"], pmap["usable_for_corpus"], pmap["mb_gid"], pmap["mb_birth_year"]):
@@ -444,6 +492,9 @@ def main() -> None:
         if name == "PBSCR 元数据全集":
             print(f"table5 PBSCR composers with an MB birth year: borrowed {cell(by_year_cov[i].split('（')[0])[0]} -> own {with_year[EN[name]]}")
             continue
+        if name in FROM_PERSONS_2026_11_29:  # 2026-11-29: new_corpora.md has the numbers before the data change
+            print(f"table5 {name} composers with an MB birth year: new_corpora.md {cell(by_year_cov[i].split('（')[0])[0]} -> {with_year[EN[name]]}")
+            continue
         check(with_year[EN[name]] == int(cell(by_year_cov[i].split("（")[0])[0]), f"table5 {name}: birth-year denominator differs from new_corpora.md")
     sec2 = {(EN[name], grp_en.get(r[0], r[0])): cell(r[i + 1]) for i, name in enumerate(era_lists) for r in era2[:-1]}
     for r in t5:
@@ -456,7 +507,7 @@ def main() -> None:
             r.append(p)
     imslp19 = sum(r[2] for r in t5 if r[0] == EN["IMSLP 钢琴曲表"] and r[1] in ("1800-1849", "1850-1899"))
     maestro19 = sum(r[2] for r in t5 if r[0] == "MAESTRO" and r[1] in ("1800-1849", "1850-1899"))
-    check((imslp19, with_year[EN["IMSLP 钢琴曲表"]], maestro19, with_year["MAESTRO"]) == (2239, 2900, 28, 44), "table5: 19th-century check")
+    check((imslp19, with_year[EN["IMSLP 钢琴曲表"]], maestro19, with_year["MAESTRO"]) == (2239, 2900, 28, 43), "table5: 19th-century check")  # 2026-11-29: MAESTRO 44 -> 43
     write("table5_birth_years.csv", ["list", "musicbrainz_birth_year", "composers", "denominator", "percent", "percent_of_composers_with_birth_year"], t5)
 
     # ---------------- table 6: PBSCR 100-composer list ----------------
@@ -599,7 +650,8 @@ def main() -> None:
             expected = Fraction(has) * Fraction(i) / Fraction(has_ref)
             t10.append([EN[name], reg, pct(c, has), pct(i, has_ref), ratio, num(c), has, f"{float(expected):.1f}"])
             expected_check[(EN[name], reg)] = f"{float(expected):.1f}"
-    check(expected_check[("MAESTRO", "outside Europe")] == "15.1", f"table10: MAESTRO outside Europe expected {expected_check[('MAESTRO', 'outside Europe')]}")
+    # 2026-11-29: 15.1 before (MAESTRO 44 -> 43 composers)
+    check(expected_check[("MAESTRO", "outside Europe")] == "14.7", f"table10: MAESTRO outside Europe expected {expected_check[('MAESTRO', 'outside Europe')]}")
     check(expected_check[(PB100, "outside Europe")] == ("34.2" if region_counts[(PB100, "merged")][1] == 100 else expected_check[(PB100, "outside Europe")]),
           "table10: PBSCR 100 outside Europe expected")
     write("table10_representation.csv", ["list", "region", "corpus_percent", "imslp_solo_piano_list_percent", "ratio",

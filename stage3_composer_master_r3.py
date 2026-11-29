@@ -73,7 +73,14 @@ PREVIOUS_REVIEW_SHA = "76042586"
 # rejects that another key still matches stays, and only its key-related columns may change (MB columns must not)
 KEY_COLUMN_PREFIXES = ("in_", "n_rows_", "src_keys_", "method_", "confidence_", "src_year_first_", "src_nationality_", "src_birth_", "src_death_")
 KEY_COLUMNS_OTHER = {"any_year_conflict"}
-EXPECTED_ARRANGER_ROWS_WITH_GID = 47
+EXPECTED_ARRANGER_ROWS_WITH_GID = 46  # 2026-11-29: 47 before; the Paganini / Franz Liszt row no longer has an arranger
+# 2026-11-29 (author's decision of 2026-11-28): the MAESTRO row "Niccolo Paganini / Franz Liszt" is credited to Liszt
+# (overrides/composer_overrides.csv row 20). Only the MAESTRO columns of these two composers may differ from the old table
+# and from the previous r3 table, and they must equal these values.
+MAESTRO_CHANGE_2026_11_29 = {
+    "2cd475bb-1abd-40c4-9904-6d4b691c752c": {"in_maestro": "yes", "n_rows_maestro": "136", "n_rows_maestro_arranger": "17"},  # Franz Liszt
+    "d581b2f2-f945-4566-a249-2d0171466993": {"in_maestro": "no", "n_rows_maestro": "0", "method_maestro": "", "n_rows_maestro_arranger": "0"},  # Niccolo Paganini
+}
 MB_COLUMNS = ["mb_name_latin", "mb_name", "mb_sort_name", "mb_birth_year", "mb_death_year", "mb_ended", "nationality_approx",
               "nationality_note", "mb_area", "mb_area_type", "mb_area_ended", "mb_area_country", "mb_birth_place",
               "mb_birth_country"]
@@ -279,7 +286,7 @@ def main() -> None:
     check(len(aligned) == 1276, f"maestro_aligned.csv 有 {len(aligned)} 行，应是 1,276")
     arr = aligned[aligned["arranger"] != ""]
     arr_with_gid = arr[arr["arranger_mb_gid"] != ""]
-    check(len(arr_with_gid) == EXPECTED_ARRANGER_ROWS_WITH_GID, f"MAESTRO 有 gid 的改编行 {len(arr_with_gid)}，应是 47")
+    check(len(arr_with_gid) == EXPECTED_ARRANGER_ROWS_WITH_GID, f"MAESTRO 有 gid 的改编行 {len(arr_with_gid)}，应是 {EXPECTED_ARRANGER_ROWS_WITH_GID}")
     arr_counts = arr_with_gid.groupby("arranger_mb_gid").agg(arranger=("arranger", "first"), n=("arranger", "size")).reset_index()
     in_master = arr_counts["arranger_mb_gid"].isin(set(gids))
     arranger_only = arr_counts[~in_master].sort_values(["n", "arranger"], ascending=[False, True])
@@ -307,14 +314,23 @@ def main() -> None:
         check(master[col].str.fullmatch(r"((\d{1,4}|unknown)(; (\d{1,4}|unknown))*)?").all(), f"{col} 有既不是整数也不是 unknown 的值")
     check(all(isinstance(v, str) for col in master.columns for v in master[col]), "总表里有不是文字的值")
     check(int(master["n_rows_maestro_arranger"].astype(int).sum()) + int(arranger_only["n"].sum()) == EXPECTED_ARRANGER_ROWS_WITH_GID,
-          "改编行在总表和只当改编者两部分的合计不是 47")
+          f"改编行在总表和只当改编者两部分的合计不是 {EXPECTED_ARRANGER_ROWS_WITH_GID}")
 
     # ---- comparison with the old table
     new_i = master.set_index("mb_gid")
+    # 2026-11-29: the two composers of the MAESTRO change are compared without their MAESTRO columns, which are checked here
+    mae_cols = [c for c in MASTER_COLUMNS[1:] if "maestro" in c]
+    non_mae_cols = [c for c in MASTER_COLUMNS[1:] if c not in mae_cols]
+    changed_gids = set(MAESTRO_CHANGE_2026_11_29)
+    check(changed_gids <= set(gids) and changed_gids <= set(old["mb_gid"]), "2026-11-29: Liszt or Paganini not in both tables")
+    for g, vals in MAESTRO_CHANGE_2026_11_29.items():
+        for c, v in vals.items():
+            check(new_i.at[g, c] == v, f"2026-11-29: {new_i.at[g, 'mb_name_latin']} {c} is {new_i.at[g, c]!r}, expected {v!r}")
+        check((new_i.loc[g, non_mae_cols].values == old_i.loc[g, non_mae_cols].values).all(), f"2026-11-29: {g} changed outside the MAESTRO columns (old table)")
     touched = set()  # gids that received a new key from IMSLP or GiantMIDI
     for s, k in new_keys.items():
         touched |= set(k["mb_gid"])
-    untouched = sorted(set(both) - touched - rejected_gids)
+    untouched = sorted(set(both) - touched - rejected_gids - changed_gids)
     differs = (new_i.loc[untouched, MASTER_COLUMNS[1:]].values != old_i.loc[untouched, MASTER_COLUMNS[1:]].values)
     check(not differs.any(), f"没有新 key、也不是 reject 涉及的 {len(untouched)} 位作曲家里有 {int(differs.any(axis=1).sum())} 位的列变了")
     # previous version of this table: only composers named in a reject row may drop out or change
@@ -346,11 +362,14 @@ def main() -> None:
         changed = [c for c in MASTER_COLUMNS[1:] if new_i.at[g, c] != prev_i.at[g, c]]
         check(bool(changed) and set(changed) <= set(key_cols), f"{new_i.at[g, 'mb_name_latin']} 变了和来源 key 无关的列，或者一列都没变：{changed}")
         partial_changes[g] = [(c, prev_i.at[g, c], new_i.at[g, c]) for c in changed]
-    stay = sorted(set(gids) - round_gids)
+    stay = sorted(set(gids) - round_gids - changed_gids)
+    for g in sorted(changed_gids):
+        check((new_i.loc[g, non_mae_cols].values == prev_i.loc[g, non_mae_cols].values).all(), f"2026-11-29: {g} changed outside the MAESTRO columns (previous r3 table)")
     prev_diff = (new_i.loc[stay, MASTER_COLUMNS[1:]].values != prev_i.loc[stay, MASTER_COLUMNS[1:]].values)
     check(not prev_diff.any(), f"不涉及这一轮 reject 的 {len(stay)} 位作曲家里有 {int(prev_diff.any(axis=1).sum())} 位和上一版 r3 总表不同")
     rejected_still = sorted(rejected_gids & set(gids))  # named in a reject row but still used by another key
-    mae = (new_i.loc[both, MAESTRO_COLUMNS].values != old_i.loc[both, MAESTRO_COLUMNS].values)
+    both_kept = sorted(set(both) - changed_gids)
+    mae = (new_i.loc[both_kept, MAESTRO_COLUMNS].values != old_i.loc[both_kept, MAESTRO_COLUMNS].values)
     check(not mae.any(), "新旧都有的作曲家，MAESTRO 的列变了")
     touched_old = sorted(touched & set(both))
     lost = sorted(set(old["mb_gid"]) - set(gids))
@@ -416,7 +435,11 @@ def main() -> None:
         ["这一轮 reject 配到、但别的 key 仍配到的作曲家", f"{len(partial)} 位；MB 的 {len(MB_COLUMNS)} 列和上一版相同，变了的只有和来源 key 有关的列（第 4.2 节）"],
         ["新旧都有的作曲家，MAESTRO 的列（in_maestro、n_rows_maestro、method_maestro）", "逐个相同"],
         ["n_rows 合计", f"IMSLP {EXPECTED_USABLE_ROWS['IMSLP']:,}、MAESTRO {EXPECTED_USABLE_ROWS['MAESTRO']:,}、GiantMIDI {EXPECTED_USABLE_ROWS['GiantMIDI']:,}"],
-        ["MAESTRO 有 gid 的改编行", "47"],
+        ["MAESTRO 有 gid 的改编行", f"{EXPECTED_ARRANGER_ROWS_WITH_GID}"],
+        ["2026-11-29 MAESTRO change (author's decision of 2026-11-28: the row Niccolo Paganini / Franz Liszt is credited to Liszt)",
+         "Franz Liszt and Niccolo Paganini are compared without their MAESTRO columns in the three checks above; their MAESTRO columns "
+         "equal the expected values (Liszt n_rows_maestro 135 -> 136, n_rows_maestro_arranger 18 -> 17; Paganini in_maestro yes -> no, "
+         "n_rows_maestro 1 -> 0) and all their other columns are unchanged; MAESTRO arranger rows with a gid 47 -> 46"],
         ["2026-11-20 按新数字改了的自检", "n_rows 合计 IMSLP 26,992、GiantMIDI 127,559 → 26,927、127,445；\"旧对照表 usable 的 key 仍 usable\"和\"新旧都有的作曲家逐列相同\"两条，"
          "把复核修正表 reject 的 key 和它们配到的作曲家除外；新加\"和上一版 r3 总表比，不涉及 reject 的作曲家逐列相同\"一条"],
         ["最后一轮（2026-11-20）按新数字改了的自检", "n_rows 合计 IMSLP 26,927、GiantMIDI 127,445 → 26,888、127,253；上一版 r3 总表换成 archive/review_r5_pre/composer_master.csv（2a690e30）；"

@@ -37,9 +37,9 @@ RAW_REPRO = BASE_DIR / "raw" / "full_music_pieces.tsv"
 RAW_MANUAL = BASE_DIR / "raw" / "composers_manually_checked.csv"
 OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "era_comparison.md"
 
-NEW_MASTER_SHA = "acaf0568"  # 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
-EXPECTED_USABLE = {"IMSLP": 3066, "MAESTRO": 44, "repro": 8112, "manual": 1625}  # 2026-11-21 (before: 3069, 44, 8119, 1625; then 3088, 44, 8170, 1625; first: 3101, 44, 8192, 1626); same as nationality_comparison_r3.md
-EXPECTED_DEN = {"IMSLP": 10485, "MAESTRO": 44, "repro": 27386, "manual": 2783}
+NEW_MASTER_SHA = "62bf6292"  # 2026-11-29 after the MAESTRO change (acaf0568 before); 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
+EXPECTED_USABLE = {"IMSLP": 3066, "MAESTRO": 43, "repro": 8112, "manual": 1625}  # 2026-11-29: MAESTRO 44 -> 43 (Paganini / Liszt row credited to Liszt); 2026-11-21 (before: 3069, 44, 8119, 1625; then 3088, 44, 8170, 1625; first: 3101, 44, 8192, 1626); same as nationality_comparison_r3.md
+EXPECTED_DEN = {"IMSLP": 10485, "MAESTRO": 43, "repro": 27386, "manual": 2783}  # 2026-11-29: MAESTRO 44 -> 43
 EXPECTED_DEN_ROWS = {"IMSLP": 53825, "MAESTRO": 1276, "repro": 212614}
 LABELS = {"IMSLP": "IMSLP", "MAESTRO": "MAESTRO", "repro": "GiantMIDI 候选表（2026 年复现）", "manual": "GiantMIDI 作者人工核对的作曲家表"}
 SHORT = {"IMSLP": "IMSLP", "MAESTRO": "MAESTRO", "repro": "复现表", "manual": "人工核对表"}
@@ -255,6 +255,8 @@ def main() -> None:
         ["2026-11-20 按新数字改了的自检", "配上 MB 的 key 3,101、44、8,192、1,626 → 3,088、44、8,170、1,625；新总表指纹 8b82291d → 2a690e30"],
         ["最后一轮（2026-11-20）按新数字改了的自检", "配上 MB 的 key 3,088、44、8,170、1,625 → 3,069、44、8,119、1,625；新总表指纹 2a690e30 → 0940acdb"],
         ["2026-11-21 按新数字改了的自检", "配上 MB 的 key 3,069、44、8,119、1,625 → 3,066、44、8,112、1,625；新总表指纹 0940acdb → acaf0568"],
+        ["2026-11-29 MAESTRO change (author's decision of 2026-11-28: the row Niccolo Paganini / Franz Liszt is credited to Liszt)",
+         "MAESTRO matched keys and denominator 44 -> 43; master fingerprint acaf0568 -> 62bf6292"],
     ]))
     w("")
 

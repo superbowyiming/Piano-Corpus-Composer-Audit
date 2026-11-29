@@ -9,7 +9,7 @@
 
 单元测试：解析函数 108/108 条通过，合集规则自检 15/15 条通过，override 键 5/5 条通过。
 
-生成时间：2026-11-16 23:48。由 stage2_work_alignment.py 自动生成。数据库连接是只读的。第四次运行的自动接受结果已经人工验收（见第 7 节）；这一轮的结果没有另外验收。
+生成时间：2026-11-29 22:31。由 stage2_work_alignment.py 自动生成。数据库连接是只读的。第四次运行的自动接受结果已经人工验收（见第 7 节）；这一轮的结果没有另外验收。
 
 ## 0. 先看这几个数
 
@@ -91,13 +91,12 @@ MAESTRO 共 856 个（canonical_composer, canonical_title）组合，1,276 行�
 
 - 自动检查：override 写着 is_arrangement = yes 的组合 10 个，结果不是 yes 的：**0** 个（必须是 0）。
 
-composer_main 和所配作品没有 composer、arranger、instrument arranger 关系的人工决定（3 个，照你的决定仍然写入并应用，单独列出）：
+composer_main 和所配作品没有 composer、arranger、instrument arranger 关系的人工决定（2 个，照你的决定仍然写入并应用，单独列出）：
 
 | composer_main | arranger | MAESTRO 标题 | 行数 | 所配作品 | 作品的 composer | 作品上的改编关系 | is_arrangement | note |
 |---|---|---|---|---|---|---|---|---|
 | Charles Gounod | Franz Liszt | Faust Waltz | 1 | Valse de l’opéra “Faust”, S. 407 | Franz Liszt | （没有） | yes | [sure] |
 | Franz Schubert |  | Valse-Caprice No. 6 from Soirees de Vienne | 1 | Soirées de Vienne, S. 427: No. 6 in A minor. Allegro con strepito | Franz Liszt | （没有） | no | [sure] the piece is Liszt's Soirees de Vienne; MAESTRO lists Schubert only |
-| Niccolò Paganini | Franz Liszt | Etude No. 6 in A Minor | 1 | Grandes études de Paganini, S. 141: No. 6. Variations in A minor | Franz Liszt | （没有） | yes | [sure] |
 
 2026-11-16 从 work_overrides_proposed_maestro.csv（已移到 archive/stage2_r5/）导入 177 行，写入 177 行，没写入 0 行；组合在 work_map 里找不到的 0 行。
 
@@ -285,7 +284,6 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 | Johann Sebastian Bach | Franz Liszt | Prelude and Fugue in A Minor, S.462/1 | Preludes and Fugues by J. S. Bach, S. 462: No. 1 in A minor, BWV 543 | for piano, Liszt | yes | exact_catalog | no |  |
 | Johann Sebastian Bach | Myra Hess | Jesu, Joy of Man’s Desiring, BWV 147 | Jesu, Joy of Man’s Desire, from BWV 147 | for piano, Myra Hess | unknown | override_use_work_gid | no |  |
 | Mikhail Glinka | Mily Balakirev | Lark | The Lark | Balakirev's transcription for piano solo | yes | fuzzy | no |  |
-| Niccolò Paganini | Franz Liszt | Etude No. 6 in A Minor | Grandes études de Paganini, S. 141: No. 6. Variations in A minor |  | no | override_use_work_gid | no |  |
 | Nikolai Rimsky-Korsakov | Sergei Rachmaninoff | The Flight of the Bunble-Bee | Flight of the Bumblebee, TN iii/9 | for piano solo, Rachmaninov | yes | fuzzy | no |  |
 | Pyotr Ilyich Tchaikovsky | Mikhail Pletnev | Andante Maestoso from "Nutcracker Suite" | Klaviersuite aus “Nussknacker” | for piano, Pletnev | yes | override_use_work_gid | no |  |
 | Pyotr Ilyich Tchaikovsky | Mikhail Pletnev | Concert Suite from the Ballet Nutcracker | Klaviersuite aus “Nussknacker” | for piano, Pletnev | yes | fuzzy | no |  |
@@ -330,7 +328,7 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 - 解析函数单元测试：108/108 通过（stage2_title_parser.py，测试不过脚本会停）。
 - 合集规则自检：15/15 通过（stage2_work_alignment.py 的 collection_rule_tests，不过脚本会停）。
 - link_type 按（名字, 两端类型）查到并断言唯一：{'composer': 168, 'arranger': 293, 'instrument arranger': 282, 'orchestrator': 164, 'parts': 281}。
-- 候选池：50 个人（作曲家和改编者），载入 56,966 个作品（含上级作品）。
+- 候选池：49 个人（作曲家和改编者），载入 55,813 个作品（含上级作品）。
 - work_overrides：读到 189 条，应用 189 条。
 
 ## 3. 匹配方式的分布
@@ -359,8 +357,8 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 | 行的类型 | 组合数 | 配到作品 | 自动接受 |
 |---|---|---|---|
 | single | 807 | 787 | 643 |
-| arrangement | 43 | 41 | 21 |
-| new_work_on_others_theme | 6 | 5 | 3 |
+| arrangement | 42 | 40 | 21 |
+| new_work_on_others_theme | 7 | 6 | 3 |
 
 粒度和改编标记（配到作品的组合）：
 
@@ -369,12 +367,12 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 | granularity = part | 425 |
 | granularity = whole | 399 |
 | granularity = partial_movements | 9 |
-| is_arrangement = yes | 50 |
+| is_arrangement = yes | 49 |
 | 　其中单个作曲家的行、只通过 arranger 或 instrument arranger 关系配到（补充点 A） | 5 |
 
 ## 4. 模糊兜底的分数
 
-走到模糊兜底这一步的组合有 161 个。打分取 token_sort_ratio 和 WRatio 中较高的一个，打分前去掉了作品号。
+走到模糊兜底这一步的组合有 160 个。打分取 token_sort_ratio 和 WRatio 中较高的一个，打分前去掉了作品号。
 "第二名"指另一个不同的作品：和第一名同名的重复条目、它的上级或下级、带外人目录号而被排到后面的候选，都不算第二名。
 
 | 第一名分数 | 组合数 |
@@ -383,7 +381,7 @@ composer_main 和所配作品没有 composer、arranger、instrument arranger �
 | 95-99.9 | 16 |
 | 90-94.9 | 53 |
 | 85-89.9 | 12 |
-| 85.5（恰好） | 46 |
+| 85.5（恰好） | 45 |
 | 80-84.9 | 2 |
 | 70-79.9 | 2 |
 | <70 | 6 |

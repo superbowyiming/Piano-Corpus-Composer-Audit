@@ -53,11 +53,23 @@ MAESTRO_MAP = BASE / "out" / "stage1_composer" / "composer_map_maestro.csv"
 FROZEN_2026_11_25 = {"validation/manual_checked_vs_mb_review_r3.csv": "84913f4c", "bias_nationality_comparison_r3.py": "f71d5bf9",
                      "out/bias_chapter/nationality_comparison_r3.md": "00b345ac"}
 assert set(FROZEN_2026_11_25) <= set(full.FROZEN) and len(full.FROZEN) == 14
-FROZEN = {**full.FROZEN, **FROZEN_2026_11_25}
+# 2026-11-29 data change (MAESTRO row Paganini / Liszt credited to Liszt): the r3 master table, its report, the nationality
+# and era comparisons and their three scripts were rewritten; their new fingerprints replace the earlier ones here
+FROZEN_2026_11_29 = {
+    "out/stage3_composer_r3/composer_master.csv": "62bf6292",
+    "out/stage3_composer_r3/composer_master_report.md": "e6d5a251",
+    "out/bias_chapter/nationality_comparison_r3.md": "2455d441",
+    "out/bias_chapter/era_comparison.md": "4103fbae",
+    "stage3_composer_master_r3.py": "e7f1db3c",
+    "bias_nationality_comparison_r3.py": "6ebcbc3f",
+    "bias_era_comparison.py": "cefff475",
+}
+assert set(FROZEN_2026_11_29) <= set(full.FROZEN) and len(FROZEN_2026_11_29) == 7
+FROZEN = {**full.FROZEN, **FROZEN_2026_11_25, **FROZEN_2026_11_29}
 LISTS = ["IMSLP 钢琴曲表", "GiantMIDI 候选表（2026 年复现）", "GiantMIDI 作者作曲家表", "MAESTRO", "SMD", "MAPS（MUS 子集）", "PBSCR 元数据全集"]
 EXPECTED = {"IMSLP 钢琴曲表": (10485, 2830, 5507, 2148), "GiantMIDI 候选表（2026 年复现）": (27386, 7454, 14281, 5651),
-            "GiantMIDI 作者作曲家表": (2783, 1557, 952, 274), "MAESTRO": (44, 44, 0, 0), "SMD": (11, 11, 0, 0),
-            "MAPS（MUS 子集）": (18, 18, 0, 0), "PBSCR 元数据全集": (3726, 1654, 1484, 588)}  # 2026-11-27 after the new-only review (2026-11-26: 1654, 1485, 587; borrowed: 1623, 1508, 595)
+            "GiantMIDI 作者作曲家表": (2783, 1557, 952, 274), "MAESTRO": (43, 43, 0, 0), "SMD": (11, 11, 0, 0),
+            "MAPS（MUS 子集）": (24, 21, 2, 1), "PBSCR 元数据全集": (3726, 1654, 1484, 588)}  # 2026-11-29: MAESTRO (44, 44, 0, 0) -> (43, 43, 0, 0) after Paganini / Liszt was credited to Liszt; MAPS (18, 18, 0, 0) -> (24, 21, 2, 1) with br and bk; 2026-11-27 after the new-only review (2026-11-26: 1654, 1485, 587; borrowed: 1623, 1508, 595)
 NATCOMP_COL = {"IMSLP 钢琴曲表": 1, "MAESTRO": 2, "GiantMIDI 候选表（2026 年复现）": 3, "GiantMIDI 作者作曲家表": 4}
 TOP = 25
 # 图用的分组（用户 2026-11-25）：MB 保留的 9 个 Subdivision 并进今天所属的国家，其余标签不变
@@ -174,16 +186,25 @@ def main() -> None:
     with open(BASE / nc.RAW["MAPS"], encoding="utf-8-sig", newline="") as f:
         maps = list(csv.DictReader(f))
     maps_people: dict[str, set] = defaultdict(set)
+    maps_listed: dict[str, dict] = {}  # 2026-11-29: br and bk, one entry per composer (see bias_new_corpora.MAPS_PREFIX)
     for r in maps:
         p = nc.maps_prefix(r["piece_code"])
         lab, _, conf = nc.MAPS_PREFIX[p]
         if conf == nc.WAIT or not lab:
             continue
+        if isinstance(lab, list):
+            for spec in lab:
+                check(set(spec) == {"key", "mb_gid", "imslp_key"} and spec["key"].startswith(p), f"MAPS {p}: composer entry {spec}")
+                maps_listed.setdefault(spec["key"], {**spec, "prefix": p})
+            continue
         gs = by_name[lab]
         check(len(gs) == 1, f"MAPS {p} 的建议作曲家不唯一")
         maps_people[gs[0]].add(p)
 
-    need = sorted(set(au.loc[au["usable"], "mb_gid"]) | set(maestro["mb_gid"]) | set(smd_people) | set(maps_people))
+    listed_gids = [e["mb_gid"] for e in maps_listed.values() if e["mb_gid"]]
+    check(len(listed_gids) == len(set(listed_gids)) and not set(listed_gids) & set(maps_people), "MAPS br, bk: a composer is listed twice")
+    check(all(g in master.index for g in listed_gids), "MAPS br, bk: an MB id is not in the master table")
+    need = sorted(set(au.loc[au["usable"], "mb_gid"]) | set(maestro["mb_gid"]) | set(smd_people) | set(maps_people) | set(listed_gids))
     conn = psycopg2.connect(**DB_CONFIG)
     try:
         conn.set_session(readonly=True, autocommit=True)
@@ -219,6 +240,17 @@ def main() -> None:
                           cats=sorted(key_cats.get(via_link(g), ())) if via_link(g) else []) for g, sps in sorted(smd_people.items())]
     people["MAPS（MUS 子集）"] = [dict(key="; ".join(sorted(ps)), gid=g, mb=master.at[g, "nationality_approx"],
                                    cats=sorted(key_cats.get(via_link(g), ())) if via_link(g) else []) for g, ps in sorted(maps_people.items())]
+    # 2026-11-29: br and bk. IMSLP categories through the MB composer's IMSLP link as for the other prefixes; where the MB entry
+    # has no IMSLP link (Leonard, Robert) or there is no MB entry (Heller, Max Paul), by the IMSLP key taken from the archived
+    # IMSLP category page, looked up letter for letter as for the IMSLP solo piano list
+    for k, e in sorted(maps_listed.items()):
+        g, ik = e["mb_gid"], e["imslp_key"]
+        link = via_link(g) if g else ""
+        check(not (link and ik) or link == ik, f"MAPS {k}: the MB IMSLP link {link!r} differs from the IMSLP key {ik!r}")
+        check(not ik or ik in universe, f"MAPS {k}: IMSLP key {ik!r} not in the saved IMSLP category data")
+        ck = link or ik
+        people["MAPS（MUS 子集）"].append(dict(key=k, gid=g, mb=master.at[g, "nationality_approx"] if g else "",
+                                            cats=sorted(key_cats.get(ck, ())) if ck else []))
     # PBSCR (2026-11-26): its own MB matching (out/stage1_composer/composer_map_pbscr.csv with validation/pbscr_review.csv),
     # no longer the IMSLP and GiantMIDI maps; MB nationality from the master table, or build_mb_part for composers not in it
     pb = json.loads((BASE / nc.RAW["PBSCR"]).read_text(encoding="utf-8"))
@@ -285,13 +317,17 @@ def main() -> None:
     w("## 数据来源说明")
     w("")
     w("- **名单**：IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表（作者论文称人工核对过）、MAESTRO、SMD、"
-      "MAPS（MUS 子集，不含 bk、br 开头的 8 首）、PBSCR 元数据全集；分母和去掉非人名的口径和 CLAUDE.md 第 0 节相同。")
+      "MAPS (MUS subset; since 2026-11-29 including the prefixes br and bk, author's decision of 2026-11-29: br is Brahms, bk counts five composers, Keller unidentified)、PBSCR 元数据全集；分母和去掉非人名的口径和 CLAUDE.md 第 0 节相同。")
     w("- **国籍来源**：MB 国籍（nationality_approx，取自冻结的 composer_master.csv；GiantMIDI 作者作曲家表照 bias_nationality_comparison_r3.py 用 build_mb_part 从 MB 取）；"
       "IMSLP 国籍分类（前几轮存盘的成员名单，130 个分类），经对照表对到合并标签。Wikidata 公民身份（P27）不用。")
     w("- **配对方式**：MB 经本项目的配对（冻结的 r3 对照表套用复核修正表；MAESTRO 用现有对照表；SMD、MAPS 用聊天里的 Claude 2026-11-23 核对过的建议作曲家；"
       "PBSCR 2026-11-26 起用自己的配对：out/stage1_composer/composer_map_pbscr.csv 套用 validation/pbscr_review.csv，"
       f"不在冻结总表里的 {pbscr_not_in_master} 位 MB 作曲家用 build_mb_part 取国籍）。IMSLP 分类逐字对 IMSLP key；"
-      "GiantMIDI 作者作曲家表先逐字对 key、再经 MB 作曲家的 IMSLP 链接，MAESTRO、SMD、MAPS 经 MB 作曲家的 IMSLP 链接（只认正好一个分类页），和以前的脚本相同。")
+      "GiantMIDI 作者作曲家表先逐字对 key、再经 MB 作曲家的 IMSLP 链接，MAESTRO、SMD、MAPS 经 MB 作曲家的 IMSLP 链接（只认正好一个分类页），和以前的脚本相同。"
+      " Since 2026-11-29 the MAPS composers of br and bk are those confirmed by the author (full MB ids in bias_new_corpora.MAPS_PREFIX);"
+      " for MAPS composers with no IMSLP link in MusicBrainz, the IMSLP key is taken from the archived IMSLP category page and IMSLP"
+      " categories are looked up by that key (Leonard, Robert; Heller, Max Paul, who has no MB entry). MAESTRO since 2026-11-29: the row"
+      " Niccolo Paganini / Franz Liszt is credited to Liszt (author's decision of 2026-11-28).")
     w("- **对照表**：规则 1 对到 MB 的国家名；规则 2 对到 MB 保留的 Subdivision（England、Scotland、Wales、Flanders、Wallonie、Galicia、País Vasco）和 "
       "United Kingdom、Ireland；规则 3 把历史或地区标签并进今天的国家，Soviet people 对到 Soviet Union；规则 4（Unaffiliated people、Other nationality people）算没有国籍；"
       "规则 5 找不到对应 MB 国家名的保留原标签，单列。")
@@ -448,7 +484,8 @@ def main() -> None:
     check(after == before, "运行中冻结文件的指纹变了")
     w("## 自检")
     w("")
-    w("- 14 个冻结文件开始和结束的指纹和 CLAUDE.md 第 0 节相同；对照表 130 行，和存盘的 130 个 IMSLP 国籍分类一一对应。")
+    w("- 14 个冻结文件开始和结束的指纹和 CLAUDE.md 第 0 节相同；对照表 130 行，和存盘的 130 个 IMSLP 国籍分类一一对应。"
+      " Since 2026-11-29, seven of the 14 have the fingerprints of the data change of 2026-11-29 (FROZEN_2026_11_29 in this script).")
     w("- 七个名单的三组人数和预期相同；IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表、MAESTRO 只用 MB 的分布和 "
       "nationality_comparison_r3.md 2.1 节逐行相同；PBSCR 2026-11-26 起用自己的配对，不再和 new_corpora_step2.md E.2a 节（借用办法时的数）核对；"
       "每个名单分摊后的合计等于有国籍的人数。")

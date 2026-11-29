@@ -40686,7 +40686,6 @@ MAESTRO,Mikhail Glinka,e539699a-5cb3-4f73-b60f-691b1499d0af,Russia,Russian peopl
 MAESTRO,Mily Balakirev,482dc0a4-0c39-40dc-9d6d-ca250a5ef833,Russia,Russian people,Russia,MB,Russia=1
 MAESTRO,Modest Mussorgsky,c1380b12-3909-47d8-a5fd-d20e76123310,Russia,Russian people,Russia,MB,Russia=1
 MAESTRO,Muzio Clementi,25f46ed2-ac8a-4428-ad09-5a3fa5162086,England,English people; Italian people,England,MB,England=1
-MAESTRO,Niccolò Paganini,d581b2f2-f945-4566-a249-2d0171466993,Italy,Italian people,Italy,MB,Italy=1
 MAESTRO,Nikolai Medtner,8c806f4e-850e-4bdc-bc80-82d86dd3227d,Russia,Russian people,Russia,MB,Russia=1
 MAESTRO,Nikolai Rimsky-Korsakov,4cfe7051-f649-4d07-83b3-7a732abe7249,Russia,Russian people,Russia,MB,Russia=1
 MAESTRO,Orlando Gibbons,50b144fd-2012-4cd9-be65-62a09c3ddb44,United Kingdom,English people,United Kingdom,MB,United Kingdom=1
@@ -40726,6 +40725,12 @@ MAPS（MUS 子集）,muss,c1380b12-3909-47d8-a5fd-d20e76123310,Russia,Russian pe
 MAPS（MUS 子集）,mos,d7b6ee3a-1035-4895-9f12-91040301dadd,Germany,German people; Polish people,Germany,MB,Germany=1
 MAPS（MUS 子集）,gra,e378c6b3-7d74-48b5-ab04-9aac0df7562c,Spain,Catalan people; Spanish people,Spain,MB,Spain=1
 MAPS（MUS 子集）,schu; schub; schuim; schumm,f91e3a88-24ee-4563-8963-fab73d2765ed,Austria,Austrian people,Austria,MB,Austria=1
+MAPS（MUS 子集）,"bk: Heller, Max Paul",,,German people,Germany,IMSLP,Germany=1
+MAPS（MUS 子集）,"bk: Keller, Ferd. (unidentified)",,,,,无,
+MAPS（MUS 子集）,"bk: Lange, Gustav",e901439c-78ea-4674-bbe7-462492de9a08,Germany,German people,Germany,MB,Germany=1
+MAPS（MUS 子集）,"bk: Leonard, Robert",45888e35-611f-4968-9c6b-b9255b7247da,,German people,Germany,IMSLP,Germany=1
+MAPS（MUS 子集）,"bk: Lichner, Heinrich",e3877cf0-6855-41cf-85b2-fcbac3780552,Germany,German people,Germany,MB,Germany=1
+MAPS（MUS 子集）,br,c70d12a2-24fe-4f83-a6e6-57d84f8efb51,Germany,German people,Germany,MB,Germany=1
 PBSCR 元数据全集,"Charbonnet, Alice Ellen",,,American people; Australian people; French people,Australia; France; United States,IMSLP,Australia=0.3333; France=0.3333; United States=0.3333
 PBSCR 元数据全集,"Dorn, Otto",,,German people,Germany,IMSLP,Germany=1
 PBSCR 元数据全集,"Beliczay, Gyula",,,Hungarian people,Hungary,IMSLP,Hungary=1

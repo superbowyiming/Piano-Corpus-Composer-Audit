@@ -2,11 +2,11 @@
 
 Purpose A (conference presentation and thesis corpus chapter). Read only: no frozen file, table, figure or document was changed; no network (saved responses only); the local MusicBrainz database was read once, read-only, for the IMSLP links of the GiantMIDI-Piano composer list. This report prepares a table of composers by era and region; it does not make that table.
 
-- Script: bias_era_sources.py (SHA-256 5c8b0b8a), run 2026-11-27 20:19 (local time).
-- Composers and regions: out/bias_chapter/nationality_merged_persons.csv (b06ba8c3, frozen), only composers with a merged nationality. A composer with n merged labels counts 1/n in each (as in results/table10_representation.csv). The nine kept regions (England, Flanders and so on) are first merged into their countries, then mapped to the six UN M49 regions with validation/region_map.csv (db5bf4e1). The regional totals equal the merged rows of results/table8_regions.csv (checked by the script).
+- Script: bias_era_sources.py (SHA-256 405a4c54), run 2026-11-29 22:44 (local time).
+- Composers and regions: out/bias_chapter/nationality_merged_persons.csv (5d208200, frozen), only composers with a merged nationality. A composer with n merged labels counts 1/n in each (as in results/table10_representation.csv). The nine kept regions (England, Flanders and so on) are first merged into their countries, then mapped to the six UN M49 regions with validation/region_map.csv (db5bf4e1). The regional totals equal the merged rows of results/table8_regions.csv (checked by the script).
 - The eight lists: IMSLP solo piano list; GiantMIDI candidate list (2026 re-run); GiantMIDI-Piano composer list; PBSCR (full metadata); PBSCR 100-composer list (the 100 keys of raw/pbscr/100_class_list.txt); MAESTRO; SMD; MAPS (MUS subset).
 - Year sources:
-  - (a) MusicBrainz birth year of the usable match: frozen composer master table, or the reviewed match table of the list for composers not in the master table. Composers with an MB birth year (all composers, not only those with a nationality) equal the existing reports: IMSLP solo piano list 2,900, GiantMIDI candidate list (2026 re-run) 7,330, GiantMIDI-Piano composer list 1,589, MAESTRO 44, PBSCR (full metadata) 1,696.
+  - (a) MusicBrainz birth year of the usable match: frozen composer master table, or the reviewed match table of the list for composers not in the master table. Composers with an MB birth year (all composers, not only those with a nationality) equal the existing reports: IMSLP solo piano list 2,900, GiantMIDI candidate list (2026 re-run) 7,330, GiantMIDI-Piano composer list 1,589, MAESTRO 43, PBSCR (full metadata) 1,696.
   - (b) IMSLP period category: members of the 8 subcategories of Category:People by time period, saved crawl of 2026-11-22 (out/bias_chapter/imslp_period_probe/responses.json). Joined to the key as the IMSLP nationality categories are: letter for letter for the IMSLP list, the GiantMIDI re-run and PBSCR; for the GiantMIDI-Piano composer list its split key "Surname, Given", or, if that key is not an IMSLP member, the single IMSLP category link of its MusicBrainz composer. The script checks that this join gives the same IMSLP nationality categories as the merged table for every composer of these lists.
   - (c) Earliest work year in the list: the first year of each work (stage 1 first_year) and the earliest over the composer's works. IMSLP list: the Year column (composition or first publication). PBSCR: the work fields "Year/Date of Composition", "First Publication", "First Publication." (stage1_composer_alignment_pbscr.py). Not available for the other lists.
   - (d) Birth year in the list: GiantMIDI re-run (birth column, first row of the composer) and GiantMIDI-Piano composer list (birth column); "unknown" and empty are no year, "A or B" is read as A (bias_era_comparison.parse_birth). Not available for the other lists.
@@ -99,17 +99,17 @@ Not available for this list: (d) birth year in the list.
 
 ### 1.6 MAESTRO
 
-Composers with a merged nationality: 44 of 44.
+Composers with a merged nationality: 43 of 43.
 
 | Region | With nationality | (a) MusicBrainz birth year |
 |---|---|---|
-| Europe | 42 | 42 (100.00%) |
+| Europe | 41 | 41 (100.00%) |
 | Northern America | 2 | 2 (100.00%) |
 | Latin America and the Caribbean | 0 | 0 |
 | Asia | 0 | 0 |
 | Africa | 0 | 0 |
 | Oceania | 0 | 0 |
-| all regions | 44 | 44 (100.00%) |
+| all regions | 43 | 43 (100.00%) |
 
 ### 1.7 SMD
 
@@ -127,17 +127,17 @@ Composers with a merged nationality: 11 of 11.
 
 ### 1.8 MAPS (MUS subset)
 
-Composers with a merged nationality: 18 of 18.
+Composers with a merged nationality: 23 of 24.
 
 | Region | With nationality | (a) MusicBrainz birth year |
 |---|---|---|
-| Europe | 18 | 18 (100.00%) |
+| Europe | 23 | 21 (91.30%) |
 | Northern America | 0 | 0 |
 | Latin America and the Caribbean | 0 | 0 |
 | Asia | 0 | 0 |
 | Africa | 0 | 0 |
 | Oceania | 0 | 0 |
-| all regions | 18 | 18 (100.00%) |
+| all regions | 23 | 21 (91.30%) |
 
 ## 2. IMSLP period categories
 

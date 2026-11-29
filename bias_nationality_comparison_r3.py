@@ -74,11 +74,22 @@ PREVIOUS_REVIEW_SHA = "76042586"
 REVIEW_SOURCE = {"IMSLP": "imslp", "MAESTRO": None, "repro": "giantmidi", "manual": "manual_checked"}
 SAME_SECTIONS = ["## 1. 人工核对表怎么连到 MB", "## 2. 主表：按作曲家数", "## 3. 副表：按行数", "## 4. 作者自己写的国籍", "## 5. 重叠",
                  "## 7. 和旧版比", "## 附录 B. 名字栏写成"]  # 2026-11-25 (before: 1, 4, 6.1 to 6.5, A, B against review_r6_pre)
+# 2026-11-29 (author's decision of 2026-11-28): the MAESTRO row "Niccolo Paganini / Franz Liszt" is credited to Liszt, so
+# MAESTRO has 43 composers (44 before). The report is now also compared with the frozen version of 2026-11-27
+# (archive/frozen_2026-11-27/nationality_comparison_r3.md, 00b345ac): sections 1, 4, 6, appendices A and B must be identical;
+# in sections 2, 3, 5 and 7 a line may differ only in MAESTRO cells (a table column headed MAESTRO or a row named MAESTRO)
+# or, outside tables, only if both versions of the line mention MAESTRO. Sections 2, 3, 5 and 7 are no longer compared
+# with the report before 2026-11-25.
+FROZEN_REPORT_2026_11_27 = BASE_DIR / "archive" / "frozen_2026-11-27" / "nationality_comparison_r3.md"
+FROZEN_REPORT_2026_11_27_SHA = "00b345ac"
+SAME_SECTIONS_2026_11_29 = ["## 1. 人工核对表怎么连到 MB", "## 4. 作者自己写的国籍", "## 6. 人工核对表和 MB 不一致的分类", "## 附录 A.", "## 附录 B. 名字栏写成"]
+MAESTRO_SECTIONS_2026_11_29 = ["## 2. 主表：按作曲家数", "## 3. 副表：按行数", "## 5. 重叠", "## 7. 和旧版比"]
+MAESTRO_DROP_2026_11_29 = {"IMSLP": 0, "MAESTRO": 1, "repro": 0, "manual": 0}  # Paganini's MAESTRO key (MB nationality Italy)
 
 OLD_REPORT_SHA = "6ed4db4c"
-NEW_MASTER_SHA = "acaf0568"  # 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
-EXPECTED_NEW_NAT_DEN = {"IMSLP": 2830, "MAESTRO": 44, "repro": 7454}  # out/stage3_composer_r3/composer_master_report.md section 6 (before: 2833, 44, 7459; then 2852, 44, 7505; first: 2865, 44, 7527)
-EXPECTED_NEW_USABLE = {"IMSLP": 3066, "MAESTRO": 44, "repro": 8112, "manual": 1625}  # 2026-11-21 (before: 3069, 44, 8119, 1625; then 3088, 44, 8170, 1625; first: 3101, 44, 8192, 1626)
+NEW_MASTER_SHA = "62bf6292"  # 2026-11-29 after the MAESTRO change (acaf0568 before); 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
+EXPECTED_NEW_NAT_DEN = {"IMSLP": 2830, "MAESTRO": 43, "repro": 7454}  # 2026-11-29: MAESTRO 44 -> 43;  # out/stage3_composer_r3/composer_master_report.md section 6 (before: 2833, 44, 7459; then 2852, 44, 7505; first: 2865, 44, 7527)
+EXPECTED_NEW_USABLE = {"IMSLP": 3066, "MAESTRO": 43, "repro": 8112, "manual": 1625}  # 2026-11-29: MAESTRO 44 -> 43;  # 2026-11-21 (before: 3069, 44, 8119, 1625; then 3088, 44, 8170, 1625; first: 3101, 44, 8192, 1626)
 COUNTRIES = ["France", "Germany", "United States", "Italy", "Russia", "Poland"]
 LABELS = old_nc.LABELS
 SHORT = {"IMSLP": "IMSLP", "MAESTRO": "MAESTRO", "repro": "复现表", "manual": "人工核对表"}
@@ -153,6 +164,36 @@ def section(text: str, head: str) -> list[str]:
     return (head + body.split("\n## ", 1)[0]).rstrip("\n").split("\n")
 
 
+def maestro_only_diff(new: list[str], old: list[str]) -> tuple[bool, int]:
+    """2026-11-29: True if two versions of a section differ only in MAESTRO cells; also the number of differing lines."""
+    if len(new) != len(old):
+        return False, -1
+    header: list[str] = []
+    n_diff = 0
+    for a, b in zip(new, old):
+        is_row = a.startswith("|") and b.startswith("|")
+        cells_a = [c.strip() for c in a.strip().strip("|").split("|")] if is_row else []
+        cells_b = [c.strip() for c in b.strip().strip("|").split("|")] if is_row else []
+        if not a.startswith("|"):
+            header = []
+        elif not header:
+            header = cells_a  # first row of a table; the check below requires it to be unchanged or a MAESTRO-only change
+        if a == b:
+            continue
+        n_diff += 1
+        if is_row and len(cells_a) == len(cells_b):
+            if cells_a[0] == cells_b[0] == "MAESTRO":
+                continue
+            bad = [i for i, (x, y) in enumerate(zip(cells_a, cells_b)) if x != y and not (i < len(header) and "MAESTRO" in header[i])]
+            if bad:
+                return False, n_diff
+            continue
+        if not is_row and "MAESTRO" in a and "MAESTRO" in b:
+            continue
+        return False, n_diff
+    return True, n_diff
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=OUT_FILE)
@@ -196,7 +237,8 @@ def main() -> None:
     old_cats, old_disagree = compare(old_man_all, strict)
     check(dict(old_cats) == old_nc.EXPECTED_MANUAL_CATS, f"旧版人工核对表和 MB 的比较 {dict(old_cats)}，和旧脚本的断言不同")
     old_nat_den = {s: old_keys[s][TOTAL] - old_keys[s][EMPTY] - old_keys[s][UNMATCHED] for s in LABELS}
-    check(old_nat_den == old_nc.EXPECTED_NAT_DEN, f"旧版只算有国籍的分母 {old_nat_den}")
+    # 2026-11-29: the old version's MAESTRO column is recomputed from the current MAESTRO map, which has 43 composers
+    check(old_nat_den == {**old_nc.EXPECTED_NAT_DEN, "MAESTRO": 43}, f"旧版只算有国籍的分母 {old_nat_den}")
     review = old_nc.load_review(old_disagree)  # all checks of the old script on the classification table
     check(sha8(REVIEW) == "c0074352", "旧分类表的指纹变了")
     old_by_name = old_man_all.set_index("composer_name")
@@ -244,7 +286,7 @@ def main() -> None:
     round_nat = {s: int(sum(1 for _, x in round_rows.iterrows() if x["source"] == REVIEW_SOURCE[s] and x["action"] == "reject"
                             and x["mb_gid"] in prev_master.index and prev_master.at[x["mb_gid"], "nationality_approx"] != "")) for s in LABELS}
     for s in LABELS:
-        check(nat_den[s] == PREVIOUS_NAT_DEN[s] - round_nat[s],
+        check(nat_den[s] == PREVIOUS_NAT_DEN[s] - round_nat[s] - MAESTRO_DROP_2026_11_29[s],
               f"{s} 有国籍的作曲家 {nat_den[s]}，不等于上一版 {PREVIOUS_NAT_DEN[s]} 减这一轮 reject 里 MB 有国籍的 {round_nat[s]}")
 
     # ---- self-checks
@@ -375,8 +417,8 @@ def main() -> None:
         ["第 4 节（作者自己写的国籍，只用原表）", "和旧报告第 4 节逐行相同"],
         ["新分类表", f"{len(review_r3)} 行，和附录 A 一一对应、国籍逐行相同，category 计数和预期相同；和旧分类表比：两表都有 {len(rev_common)} 行（其中 {len(rev_changed)} 行按用户 2026-11-20 的决定，以及 2026-11-25 聊天里的 Claude 上网查证的结果（用户同意）改了，第 6.5 节；其余逐格相同），去掉 {len(rev_only_old)} 行，加上 {len(rev_only_new)} 行（第 6.3、6.4 节）"],
         ["人工核对表有国籍、一致、不一致", f"{nat_den['manual']:,}、{cats['agree']:,}、{cats['disagree']}，和预期相同"],
-        ["第 1、2、3、4、5、7 节和附录 B，和 2026-11-25 改分类表之前的上一版报告（archive/web_check_pre_2026-11-25/nationality_comparison_r3.md，ae9da0e7）",
-         "逐字相同（第 6 节和附录 A 写分类，随分类表变，不在比较范围里）"],
+        ["第 1、4 节和附录 B，和 2026-11-25 改分类表之前的上一版报告（archive/web_check_pre_2026-11-25/nationality_comparison_r3.md，ae9da0e7）",
+         "逐字相同（第 6 节和附录 A 写分类，随分类表变，不在比较范围里；第 2、3、5、7 节 2026-11-29 起只和 2026-11-27 的冻结版比，见下面 2026-11-29 一行）"],
         ["2026-11-20 按新数字改了的自检", "usable 3,101、44、8,192、1,626 → 3,088、44、8,170、1,625；有国籍 2,865、44、7,527 → 2,852、44、7,505；"
          "新分类表 category 计数（错误 18 → 19，其中高 9 → 10；可能不是同一个人 4 → 2）和指纹；新总表指纹；"
          "和上一版逐字相同的检查从第 2、3、4、5、7 节缩小到第 4 节（这次 reject 必然改变其余各节）；新旧分类表都有的行允许 Gerald Tyrwhitt 一行不同"],
@@ -386,6 +428,11 @@ def main() -> None:
         ["有国籍的作曲家比上一版少的人数", "；".join(f"{SHORT[s]} {PREVIOUS_NAT_DEN[s]:,} → {nat_den[s]:,}（这一轮 reject 里 MB 有国籍的 {round_nat[s]} 个）" for s in LABELS) + "，正好相等"],
         ["2026-11-21 按新数字改了的自检", "usable 3,069、44、8,119、1,625 → 3,066、44、8,112、1,625；有国籍 2,833、44、7,459 → 2,830、44、7,454；新总表指纹 0940acdb → acaf0568；"
          "上一版报告换成 archive/review_r6_pre/（c36297d3），比较的各节不变；新加\"有国籍的人数比上一版少的，正好是这一轮 reject 里 MB 有国籍的 key 数\"一条"],
+        ["2026-11-29 MAESTRO change (author's decision of 2026-11-28: the row Niccolo Paganini / Franz Liszt is credited to Liszt)",
+         "MAESTRO usable and with a nationality 44 -> 43 (the old version's MAESTRO column is recomputed from the current MAESTRO map, so it is 43 too); "
+         "master fingerprint acaf0568 -> 62bf6292; the drop since the previous version also subtracts Paganini's MAESTRO key; "
+         "against the frozen report of 2026-11-27 (00b345ac): sections 1, 4, 6 and appendices A and B identical, sections 2, 3, 5 and 7 differ only in MAESTRO cells; "
+         "sections 2, 3, 5 and 7 are no longer compared with the report before 2026-11-25"],
         ["2026-11-25 按新分类表改了的自检", "分类表 12 行按聊天里的 Claude 上网查证的结果改了 category、confidence、note（用户同意）：新分类表指纹 72a9d82d → 84913f4c；"
          "category 计数 错误 19 → 16（其中高 10 → 13、中 9 → 3）、移民或出生地 70 → 73；新旧分类表都有的行允许 11 行不同（以前只有 Gerald Tyrwhitt）；"
          "上一版报告换成 archive/web_check_pre_2026-11-25/（ae9da0e7），逐字相同的检查改成第 1、2、3、4、5、7 节和附录 B"],
@@ -698,7 +745,19 @@ def main() -> None:
     check(sha8(PREVIOUS_REPORT) == PREVIOUS_REPORT_SHA, f"上一版报告的指纹不是 {PREVIOUS_REPORT_SHA}")
     previous = PREVIOUS_REPORT.read_text(encoding="utf-8")
     for head in SAME_SECTIONS:
+        if head in MAESTRO_SECTIONS_2026_11_29:  # 2026-11-29: the MAESTRO cells of these sections changed
+            continue
         check(section(text, head) == section(previous, head), f"{head} 和上一版报告不是逐字相同")
+    check(sha8(FROZEN_REPORT_2026_11_27) == FROZEN_REPORT_2026_11_27_SHA, "2026-11-29: the frozen report of 2026-11-27 changed")
+    frozen = FROZEN_REPORT_2026_11_27.read_text(encoding="utf-8")
+    for head in SAME_SECTIONS_2026_11_29:
+        check(section(text, head) == section(frozen, head), f"2026-11-29: {head} differs from the frozen report of 2026-11-27")
+    maestro_lines = {}
+    for head in MAESTRO_SECTIONS_2026_11_29:
+        ok, n_diff = maestro_only_diff(section(text, head), section(frozen, head))
+        check(ok, f"2026-11-29: {head} differs from the frozen report of 2026-11-27 outside the MAESTRO cells")
+        maestro_lines[head] = n_diff
+    print("2026-11-29: lines differing only in MAESTRO cells:", maestro_lines)
     check("—" not in text, "报告里有 em dash")
     check(not re.search(r"\b1\d{3}\.0\b", text), "报告里有带 .0 的年份")
     args.out.parent.mkdir(parents=True, exist_ok=True)

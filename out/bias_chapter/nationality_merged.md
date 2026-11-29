@@ -2,7 +2,7 @@
 
 **服务于用途 A（会议报告和博士论文的语料库章节）。** 不联网，只读存盘结果和本地 MB 库；没有改冻结数据和任何现有文件。
 
-- 脚本：bias_nationality_merged.py（SHA-256 前 8 位 c630e262），运行时间 2026-11-27 00:12（本机时间）。
+- 脚本：bias_nationality_merged.py（SHA-256 前 8 位 cf291eb4），运行时间 2026-11-29 22:40（本机时间）。
 - 逐人表：out/bias_chapter/nationality_merged_persons.csv。对照表：validation/imslp_category_map.csv（76201c4a）。
 
 ## 用户 2026-11-24 的决定
@@ -11,9 +11,9 @@
 
 ## 数据来源说明
 
-- **名单**：IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表（作者论文称人工核对过）、MAESTRO、SMD、MAPS（MUS 子集，不含 bk、br 开头的 8 首）、PBSCR 元数据全集；分母和去掉非人名的口径和 CLAUDE.md 第 0 节相同。
+- **名单**：IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表（作者论文称人工核对过）、MAESTRO、SMD、MAPS (MUS subset; since 2026-11-29 including the prefixes br and bk, author's decision of 2026-11-29: br is Brahms, bk counts five composers, Keller unidentified)、PBSCR 元数据全集；分母和去掉非人名的口径和 CLAUDE.md 第 0 节相同。
 - **国籍来源**：MB 国籍（nationality_approx，取自冻结的 composer_master.csv；GiantMIDI 作者作曲家表照 bias_nationality_comparison_r3.py 用 build_mb_part 从 MB 取）；IMSLP 国籍分类（前几轮存盘的成员名单，130 个分类），经对照表对到合并标签。Wikidata 公民身份（P27）不用。
-- **配对方式**：MB 经本项目的配对（冻结的 r3 对照表套用复核修正表；MAESTRO 用现有对照表；SMD、MAPS 用聊天里的 Claude 2026-11-23 核对过的建议作曲家；PBSCR 2026-11-26 起用自己的配对：out/stage1_composer/composer_map_pbscr.csv 套用 validation/pbscr_review.csv，不在冻结总表里的 47 位 MB 作曲家用 build_mb_part 取国籍）。IMSLP 分类逐字对 IMSLP key；GiantMIDI 作者作曲家表先逐字对 key、再经 MB 作曲家的 IMSLP 链接，MAESTRO、SMD、MAPS 经 MB 作曲家的 IMSLP 链接（只认正好一个分类页），和以前的脚本相同。
+- **配对方式**：MB 经本项目的配对（冻结的 r3 对照表套用复核修正表；MAESTRO 用现有对照表；SMD、MAPS 用聊天里的 Claude 2026-11-23 核对过的建议作曲家；PBSCR 2026-11-26 起用自己的配对：out/stage1_composer/composer_map_pbscr.csv 套用 validation/pbscr_review.csv，不在冻结总表里的 47 位 MB 作曲家用 build_mb_part 取国籍）。IMSLP 分类逐字对 IMSLP key；GiantMIDI 作者作曲家表先逐字对 key、再经 MB 作曲家的 IMSLP 链接，MAESTRO、SMD、MAPS 经 MB 作曲家的 IMSLP 链接（只认正好一个分类页），和以前的脚本相同。 Since 2026-11-29 the MAPS composers of br and bk are those confirmed by the author (full MB ids in bias_new_corpora.MAPS_PREFIX); for MAPS composers with no IMSLP link in MusicBrainz, the IMSLP key is taken from the archived IMSLP category page and IMSLP categories are looked up by that key (Leonard, Robert; Heller, Max Paul, who has no MB entry). MAESTRO since 2026-11-29: the row Niccolo Paganini / Franz Liszt is credited to Liszt (author's decision of 2026-11-28).
 - **对照表**：规则 1 对到 MB 的国家名；规则 2 对到 MB 保留的 Subdivision（England、Scotland、Wales、Flanders、Wallonie、Galicia、País Vasco）和 United Kingdom、Ireland；规则 3 把历史或地区标签并进今天的国家，Soviet people 对到 Soviet Union；规则 4（Unaffiliated people、Other nationality people）算没有国籍；规则 5 找不到对应 MB 国家名的保留原标签，单列。
 - **不一致**：两边都有时，MB 国籍不在对照后的 IMSLP 标签里就算不一致，按标签逐字比较。England 和 United Kingdom 这类在 nationality_approx 里本来就是不同标签，也算不一致。
 - 百分比从原始分数舍入，两位小数。
@@ -234,38 +234,38 @@ MB 有国籍、对照后也有 IMSLP 标签的 1,537 人里，不一致 154 人�
 
 | 组 | 人数 | 占全部作曲家 |
 |---|---|---|
-| MB 有国籍 | 44 | 100.00% |
+| MB 有国籍 | 43 | 100.00% |
 | MB 没有国籍、有至少一个 IMSLP 国籍分类 | 0 | 0.00% |
 | 两边都没有 | 0 | 0.00% |
-| 合计 | 44 | 100.00% |
+| 合计 | 43 | 100.00% |
 
-第二组里只有规则 4 分类（Unaffiliated people、Other nationality people）的 0 人，对照后算没有国籍。所以有国籍的是 44 人（100.00%）：来自 MB 44，来自 IMSLP 0。
+第二组里只有规则 4 分类（Unaffiliated people、Other nationality people）的 0 人，对照后算没有国籍。所以有国籍的是 43 人（100.00%）：来自 MB 43，来自 IMSLP 0。
 
 ### 2、3. 合并后的分布（按 1/n 计），旁边并列只用 MB 国籍
 
-分母：占全部作曲家用 44（含两边都没有的）；占有国籍的用 44；只用 MB 的比例用 MB 有国籍的 44。只用 MB 的数字和 nationality_comparison_r3.md 2.1 节逐行相同（81 个国籍，加合计行）。按合计从多到少，列前 25 个，其余合成一行。
+分母：占全部作曲家用 43（含两边都没有的）；占有国籍的用 43；只用 MB 的比例用 MB 有国籍的 43。只用 MB 的数字和 nationality_comparison_r3.md 2.1 节逐行相同（81 个国籍，加合计行）。按合计从多到少，列前 25 个，其余合成一行。
 
 | 合并后的标签 | 来自 MB | 来自 IMSLP | 合计 | 占全部作曲家 | 占有国籍的 | 只用 MB：人数 | 只用 MB：占 MB 有国籍的 |
 |---|---|---|---|---|---|---|---|
-| Germany | 8 | 0 | 8 | 18.18% | 18.18% | 8 | 18.18% |
-| Russia | 8 | 0 | 8 | 18.18% | 18.18% | 8 | 18.18% |
-| Austria | 6 | 0 | 6 | 13.64% | 13.64% | 6 | 13.64% |
-| France | 6 | 0 | 6 | 13.64% | 13.64% | 6 | 13.64% |
-| Italy | 3 | 0 | 3 | 6.82% | 6.82% | 3 | 6.82% |
-| United Kingdom | 3 | 0 | 3 | 6.82% | 6.82% | 3 | 6.82% |
-| Spain | 2 | 0 | 2 | 4.55% | 4.55% | 2 | 4.55% |
-| United States | 2 | 0 | 2 | 4.55% | 4.55% | 2 | 4.55% |
-| Czechia | 1 | 0 | 1 | 2.27% | 2.27% | 1 | 2.27% |
-| England | 1 | 0 | 1 | 2.27% | 2.27% | 1 | 2.27% |
-| Hungary | 1 | 0 | 1 | 2.27% | 2.27% | 1 | 2.27% |
-| Norway | 1 | 0 | 1 | 2.27% | 2.27% | 1 | 2.27% |
-| Poland | 1 | 0 | 1 | 2.27% | 2.27% | 1 | 2.27% |
-| Romania | 1 | 0 | 1 | 2.27% | 2.27% | 1 | 2.27% |
-| 合计（有国籍） | 44 | 0 | 44 | 100.00% | 100.00% | 44 | 100.00% |
+| Germany | 8 | 0 | 8 | 18.60% | 18.60% | 8 | 18.60% |
+| Russia | 8 | 0 | 8 | 18.60% | 18.60% | 8 | 18.60% |
+| Austria | 6 | 0 | 6 | 13.95% | 13.95% | 6 | 13.95% |
+| France | 6 | 0 | 6 | 13.95% | 13.95% | 6 | 13.95% |
+| United Kingdom | 3 | 0 | 3 | 6.98% | 6.98% | 3 | 6.98% |
+| Italy | 2 | 0 | 2 | 4.65% | 4.65% | 2 | 4.65% |
+| Spain | 2 | 0 | 2 | 4.65% | 4.65% | 2 | 4.65% |
+| United States | 2 | 0 | 2 | 4.65% | 4.65% | 2 | 4.65% |
+| Czechia | 1 | 0 | 1 | 2.33% | 2.33% | 1 | 2.33% |
+| England | 1 | 0 | 1 | 2.33% | 2.33% | 1 | 2.33% |
+| Hungary | 1 | 0 | 1 | 2.33% | 2.33% | 1 | 2.33% |
+| Norway | 1 | 0 | 1 | 2.33% | 2.33% | 1 | 2.33% |
+| Poland | 1 | 0 | 1 | 2.33% | 2.33% | 1 | 2.33% |
+| Romania | 1 | 0 | 1 | 2.33% | 2.33% | 1 | 2.33% |
+| 合计（有国籍） | 43 | 0 | 43 | 100.00% | 100.00% | 43 | 100.00% |
 
 ### 4. 两边都有但不一致
 
-MB 有国籍、对照后也有 IMSLP 标签的 44 人里，不一致 3 人（6.82%）；照决定都用 MB。
+MB 有国籍、对照后也有 IMSLP 标签的 43 人里，不一致 3 人（6.98%）；照决定都用 MB。
 
 | MB 国籍 | IMSLP 原标签 | 人数 |
 |---|---|---|
@@ -317,32 +317,32 @@ MB 有国籍、对照后也有 IMSLP 标签的 11 人里，不一致 0 人（0.0
 
 | 组 | 人数 | 占全部作曲家 |
 |---|---|---|
-| MB 有国籍 | 18 | 100.00% |
-| MB 没有国籍、有至少一个 IMSLP 国籍分类 | 0 | 0.00% |
-| 两边都没有 | 0 | 0.00% |
-| 合计 | 18 | 100.00% |
+| MB 有国籍 | 21 | 87.50% |
+| MB 没有国籍、有至少一个 IMSLP 国籍分类 | 2 | 8.33% |
+| 两边都没有 | 1 | 4.17% |
+| 合计 | 24 | 100.00% |
 
-第二组里只有规则 4 分类（Unaffiliated people、Other nationality people）的 0 人，对照后算没有国籍。所以有国籍的是 18 人（100.00%）：来自 MB 18，来自 IMSLP 0。
+第二组里只有规则 4 分类（Unaffiliated people、Other nationality people）的 0 人，对照后算没有国籍。所以有国籍的是 23 人（95.83%）：来自 MB 21，来自 IMSLP 2。
 
 ### 2、3. 合并后的分布（按 1/n 计），旁边并列只用 MB 国籍
 
-分母：占全部作曲家用 18（含两边都没有的）；占有国籍的用 18；只用 MB 的比例用 MB 有国籍的 18。只用 MB 的数字这个名单没有可比的旧表。按合计从多到少，列前 25 个，其余合成一行。
+分母：占全部作曲家用 24（含两边都没有的）；占有国籍的用 23；只用 MB 的比例用 MB 有国籍的 21。只用 MB 的数字这个名单没有可比的旧表。按合计从多到少，列前 25 个，其余合成一行。
 
 | 合并后的标签 | 来自 MB | 来自 IMSLP | 合计 | 占全部作曲家 | 占有国籍的 | 只用 MB：人数 | 只用 MB：占 MB 有国籍的 |
 |---|---|---|---|---|---|---|---|
-| Germany | 6 | 0 | 6 | 33.33% | 33.33% | 6 | 33.33% |
-| Austria | 3 | 0 | 3 | 16.67% | 16.67% | 3 | 16.67% |
-| Russia | 3 | 0 | 3 | 16.67% | 16.67% | 3 | 16.67% |
-| Spain | 2 | 0 | 2 | 11.11% | 11.11% | 2 | 11.11% |
-| France | 1 | 0 | 1 | 5.56% | 5.56% | 1 | 5.56% |
-| Hungary | 1 | 0 | 1 | 5.56% | 5.56% | 1 | 5.56% |
-| Norway | 1 | 0 | 1 | 5.56% | 5.56% | 1 | 5.56% |
-| Poland | 1 | 0 | 1 | 5.56% | 5.56% | 1 | 5.56% |
-| 合计（有国籍） | 18 | 0 | 18 | 100.00% | 100.00% | 18 | 100.00% |
+| Germany | 9 | 2 | 11 | 45.83% | 47.83% | 9 | 42.86% |
+| Austria | 3 | 0 | 3 | 12.50% | 13.04% | 3 | 14.29% |
+| Russia | 3 | 0 | 3 | 12.50% | 13.04% | 3 | 14.29% |
+| Spain | 2 | 0 | 2 | 8.33% | 8.70% | 2 | 9.52% |
+| France | 1 | 0 | 1 | 4.17% | 4.35% | 1 | 4.76% |
+| Hungary | 1 | 0 | 1 | 4.17% | 4.35% | 1 | 4.76% |
+| Norway | 1 | 0 | 1 | 4.17% | 4.35% | 1 | 4.76% |
+| Poland | 1 | 0 | 1 | 4.17% | 4.35% | 1 | 4.76% |
+| 合计（有国籍） | 21 | 2 | 23 | 95.83% | 100.00% | 21 | 100.00% |
 
 ### 4. 两边都有但不一致
 
-MB 有国籍、对照后也有 IMSLP 标签的 18 人里，不一致 0 人（0.00%）；照决定都用 MB。
+MB 有国籍、对照后也有 IMSLP 标签的 21 人里，不一致 0 人（0.00%）；照决定都用 MB。
 
 ### 5. 对照表规则 5 单列的标签
 
@@ -423,9 +423,9 @@ MB 有国籍、对照后也有 IMSLP 标签的 1,630 人里，不一致 163 人�
 | IMSLP 钢琴曲表 | 10,485 | 2,830 | 5,507 | 2,148 | 8,329（79.44%） | 2,793 | 287 |
 | GiantMIDI 候选表（2026 年复现） | 27,386 | 7,454 | 14,281 | 5,651 | 21,717（79.30%） | 7,272 | 888 |
 | GiantMIDI 作者作曲家表 | 2,783 | 1,557 | 952 | 274 | 2,508（90.12%） | 1,537 | 154 |
-| MAESTRO | 44 | 44 | 0 | 0 | 44（100.00%） | 44 | 3 |
+| MAESTRO | 43 | 43 | 0 | 0 | 43（100.00%） | 43 | 3 |
 | SMD | 11 | 11 | 0 | 0 | 11（100.00%） | 11 | 0 |
-| MAPS（MUS 子集） | 18 | 18 | 0 | 0 | 18（100.00%） | 18 | 0 |
+| MAPS（MUS 子集） | 24 | 21 | 2 | 1 | 23（95.83%） | 21 | 0 |
 | PBSCR 元数据全集 | 3,726 | 1,654 | 1,484 | 588 | 3,138（84.22%） | 1,630 | 163 |
 
 ## 图用的分组
@@ -576,5 +576,5 @@ MB 有国籍、对照后也有 IMSLP 标签的 1,630 人里，不一致 163 人�
 
 ## 自检
 
-- 14 个冻结文件开始和结束的指纹和 CLAUDE.md 第 0 节相同；对照表 130 行，和存盘的 130 个 IMSLP 国籍分类一一对应。
+- 14 个冻结文件开始和结束的指纹和 CLAUDE.md 第 0 节相同；对照表 130 行，和存盘的 130 个 IMSLP 国籍分类一一对应。 Since 2026-11-29, seven of the 14 have the fingerprints of the data change of 2026-11-29 (FROZEN_2026_11_29 in this script).
 - 七个名单的三组人数和预期相同；IMSLP 钢琴曲表、GiantMIDI 候选表（2026 年复现）、GiantMIDI 作者作曲家表、MAESTRO 只用 MB 的分布和 nationality_comparison_r3.md 2.1 节逐行相同；PBSCR 2026-11-26 起用自己的配对，不再和 new_corpora_step2.md E.2a 节（借用办法时的数）核对；每个名单分摊后的合计等于有国籍的人数。

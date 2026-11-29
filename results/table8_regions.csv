@@ -41,27 +41,27 @@ PBSCR 100-composer list,merged,Asia,0,100,100,0.00
 PBSCR 100-composer list,merged,Africa,0,100,100,0.00
 PBSCR 100-composer list,merged,Oceania,0,100,100,0.00
 PBSCR 100-composer list,merged,outside Europe,3,100,100,3.00
-MAESTRO,musicbrainz_only,Europe,42,44,44,95.45
-MAESTRO,musicbrainz_only,Northern America,2,44,44,4.55
-MAESTRO,musicbrainz_only,Latin America and the Caribbean,0,44,44,0.00
-MAESTRO,musicbrainz_only,Asia,0,44,44,0.00
-MAESTRO,musicbrainz_only,Africa,0,44,44,0.00
-MAESTRO,musicbrainz_only,Oceania,0,44,44,0.00
-MAESTRO,musicbrainz_only,outside Europe,2,44,44,4.55
-MAESTRO,imslp_category_only,Europe,41.50,44,44,94.32
-MAESTRO,imslp_category_only,Northern America,2,44,44,4.55
-MAESTRO,imslp_category_only,Latin America and the Caribbean,0,44,44,0.00
-MAESTRO,imslp_category_only,Asia,0,44,44,0.00
-MAESTRO,imslp_category_only,Africa,0,44,44,0.00
-MAESTRO,imslp_category_only,Oceania,0.50,44,44,1.14
-MAESTRO,imslp_category_only,outside Europe,2.50,44,44,5.68
-MAESTRO,merged,Europe,42,44,44,95.45
-MAESTRO,merged,Northern America,2,44,44,4.55
-MAESTRO,merged,Latin America and the Caribbean,0,44,44,0.00
-MAESTRO,merged,Asia,0,44,44,0.00
-MAESTRO,merged,Africa,0,44,44,0.00
-MAESTRO,merged,Oceania,0,44,44,0.00
-MAESTRO,merged,outside Europe,2,44,44,4.55
+MAESTRO,musicbrainz_only,Europe,41,43,43,95.35
+MAESTRO,musicbrainz_only,Northern America,2,43,43,4.65
+MAESTRO,musicbrainz_only,Latin America and the Caribbean,0,43,43,0.00
+MAESTRO,musicbrainz_only,Asia,0,43,43,0.00
+MAESTRO,musicbrainz_only,Africa,0,43,43,0.00
+MAESTRO,musicbrainz_only,Oceania,0,43,43,0.00
+MAESTRO,musicbrainz_only,outside Europe,2,43,43,4.65
+MAESTRO,imslp_category_only,Europe,40.50,43,43,94.19
+MAESTRO,imslp_category_only,Northern America,2,43,43,4.65
+MAESTRO,imslp_category_only,Latin America and the Caribbean,0,43,43,0.00
+MAESTRO,imslp_category_only,Asia,0,43,43,0.00
+MAESTRO,imslp_category_only,Africa,0,43,43,0.00
+MAESTRO,imslp_category_only,Oceania,0.50,43,43,1.16
+MAESTRO,imslp_category_only,outside Europe,2.50,43,43,5.81
+MAESTRO,merged,Europe,41,43,43,95.35
+MAESTRO,merged,Northern America,2,43,43,4.65
+MAESTRO,merged,Latin America and the Caribbean,0,43,43,0.00
+MAESTRO,merged,Asia,0,43,43,0.00
+MAESTRO,merged,Africa,0,43,43,0.00
+MAESTRO,merged,Oceania,0,43,43,0.00
+MAESTRO,merged,outside Europe,2,43,43,4.65
 SMD,musicbrainz_only,Europe,11,11,11,100.00
 SMD,musicbrainz_only,Northern America,0,11,11,0.00
 SMD,musicbrainz_only,Latin America and the Caribbean,0,11,11,0.00
@@ -83,27 +83,27 @@ SMD,merged,Asia,0,11,11,0.00
 SMD,merged,Africa,0,11,11,0.00
 SMD,merged,Oceania,0,11,11,0.00
 SMD,merged,outside Europe,0,11,11,0.00
-MAPS (MUS subset),musicbrainz_only,Europe,18,18,18,100.00
-MAPS (MUS subset),musicbrainz_only,Northern America,0,18,18,0.00
-MAPS (MUS subset),musicbrainz_only,Latin America and the Caribbean,0,18,18,0.00
-MAPS (MUS subset),musicbrainz_only,Asia,0,18,18,0.00
-MAPS (MUS subset),musicbrainz_only,Africa,0,18,18,0.00
-MAPS (MUS subset),musicbrainz_only,Oceania,0,18,18,0.00
-MAPS (MUS subset),musicbrainz_only,outside Europe,0,18,18,0.00
-MAPS (MUS subset),imslp_category_only,Europe,18,18,18,100.00
-MAPS (MUS subset),imslp_category_only,Northern America,0,18,18,0.00
-MAPS (MUS subset),imslp_category_only,Latin America and the Caribbean,0,18,18,0.00
-MAPS (MUS subset),imslp_category_only,Asia,0,18,18,0.00
-MAPS (MUS subset),imslp_category_only,Africa,0,18,18,0.00
-MAPS (MUS subset),imslp_category_only,Oceania,0,18,18,0.00
-MAPS (MUS subset),imslp_category_only,outside Europe,0,18,18,0.00
-MAPS (MUS subset),merged,Europe,18,18,18,100.00
-MAPS (MUS subset),merged,Northern America,0,18,18,0.00
-MAPS (MUS subset),merged,Latin America and the Caribbean,0,18,18,0.00
-MAPS (MUS subset),merged,Asia,0,18,18,0.00
-MAPS (MUS subset),merged,Africa,0,18,18,0.00
-MAPS (MUS subset),merged,Oceania,0,18,18,0.00
-MAPS (MUS subset),merged,outside Europe,0,18,18,0.00
+MAPS (MUS subset),musicbrainz_only,Europe,21,21,24,100.00
+MAPS (MUS subset),musicbrainz_only,Northern America,0,21,24,0.00
+MAPS (MUS subset),musicbrainz_only,Latin America and the Caribbean,0,21,24,0.00
+MAPS (MUS subset),musicbrainz_only,Asia,0,21,24,0.00
+MAPS (MUS subset),musicbrainz_only,Africa,0,21,24,0.00
+MAPS (MUS subset),musicbrainz_only,Oceania,0,21,24,0.00
+MAPS (MUS subset),musicbrainz_only,outside Europe,0,21,24,0.00
+MAPS (MUS subset),imslp_category_only,Europe,23,23,24,100.00
+MAPS (MUS subset),imslp_category_only,Northern America,0,23,24,0.00
+MAPS (MUS subset),imslp_category_only,Latin America and the Caribbean,0,23,24,0.00
+MAPS (MUS subset),imslp_category_only,Asia,0,23,24,0.00
+MAPS (MUS subset),imslp_category_only,Africa,0,23,24,0.00
+MAPS (MUS subset),imslp_category_only,Oceania,0,23,24,0.00
+MAPS (MUS subset),imslp_category_only,outside Europe,0,23,24,0.00
+MAPS (MUS subset),merged,Europe,23,23,24,100.00
+MAPS (MUS subset),merged,Northern America,0,23,24,0.00
+MAPS (MUS subset),merged,Latin America and the Caribbean,0,23,24,0.00
+MAPS (MUS subset),merged,Asia,0,23,24,0.00
+MAPS (MUS subset),merged,Africa,0,23,24,0.00
+MAPS (MUS subset),merged,Oceania,0,23,24,0.00
+MAPS (MUS subset),merged,outside Europe,0,23,24,0.00
 IMSLP solo piano list,musicbrainz_only,Europe,2213,2830,10485,78.20
 IMSLP solo piano list,musicbrainz_only,Northern America,448,2830,10485,15.83
 IMSLP solo piano list,musicbrainz_only,Latin America and the Caribbean,121,2830,10485,4.28
