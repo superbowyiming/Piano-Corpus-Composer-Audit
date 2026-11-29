@@ -34,41 +34,43 @@ What the tables are:
 
 ## Fixed translations
 
-| Chinese | English |
+Each recurring Chinese value of the originals was always translated with the same English term. Because every copy has the same rows, row order and column order as its original, the original value of any cell is in the same row and column of the original file. (Until 2026-11-30 this section printed the Chinese terms next to their English translations; it now names only the English terms and the columns where they occur, so that this folder contains no Chinese text.)
+
+Values that fill a whole cell:
+
+| English term | Columns where it occurs (original files) |
 |---|---|
-| 错误 | error |
-| 移民或出生地 | emigration or birthplace |
-| 历史疆域 | historical territory |
-| 可能不是同一个人 | possibly a different person |
-| 存疑 | uncertain |
-| 高 / 中 / 低 | high / medium / low |
-| 符合 | consistent |
-| 标准不同 | different standard |
-| 判断不了 | cannot judge |
-| 无 | none |
-| 强 / 弱 | strong / weak |
-| 两边都行 | both acceptable |
-| 两边都不对 | neither |
-| 人工核对表 | the GiantMIDI-Piano composer list |
-| 聊天里的 Claude | Claude (in chat) |
-| 凭知识 | from general knowledge, not checked |
-| 已上网查证 | checked online |
-| 待核对 | to be checked (SMD status); not assigned (MAPS confidence of bk and br) |
-| 推测不了 | cannot be inferred |
+| error; emigration or birthplace; historical territory; possibly a different person; uncertain | `category` of `manual_checked_vs_mb_review_r3.csv` and `manual_checked_vs_mb_review.csv` |
+| high / medium / low | `confidence` of the same two tables; `confidence` (high, medium) of `maps_prefixes.csv` |
+| both acceptable; neither; the GiantMIDI-Piano composer list | `follows_principle` of the same two classification tables (which side follows the nationality principle) |
+| consistent; different standard; cannot judge; none | the three judgement columns of `nationality_accuracy_judgments.csv` (MusicBrainz nationality, Wikidata citizenship, IMSLP nationality category) |
+| strong / weak | `imslp_evidence_strength` of `nationality_accuracy_judgments.csv` |
+| sample 1 / sample 2 | `sample` of `nationality_accuracy_judgments.csv` |
+| yes / very likely / possibly / cannot judge | `judgment` of `unmatched_audit_judgments.csv` |
+| to be checked | `status` of `smd_composers.csv` (the author's confirmation is in the extra column `author_check`) |
+| not assigned | `confidence` of `maps_prefixes.csv`, for the prefixes bk and br (assigned later, on 2026-11-29; see `author_check`) |
 
-Other recurring terms:
+Phrases that occur inside notes, reasons and evidence:
 
-| Chinese | English |
+| English term | Columns where it occurs (original files) |
 |---|---|
-| 已查证 | checked |
-| 推测 | inferred |
-| 没有逐个查证 | not checked one by one |
-| 据报告判断，高把握 | judged from the report, high confidence |
-| 较高把握 | fairly high confidence |
-| 是 / 很可能 / 可能 / 无法判断 | yes / very likely / possibly / cannot judge |
-| 样本1 / 样本2 | sample 1 / sample 2 |
-| GiantMIDI 候选表（2026 年复现）, 复现表 | GiantMIDI candidate list (our 2026 re-run) |
+| error | `note` of the two classification tables |
+| the GiantMIDI-Piano composer list (for the project's earlier short name of this list) | `note` of the two classification tables |
+| Claude (in chat) | `note` of `manual_checked_vs_mb_review_r3.csv`; `reason` and `evidence` of `stage1_r3_review.csv` |
+| from general knowledge, not checked | `note` of `nationality_accuracy_judgments.csv`; `reason` of `stage1_r3_review.csv` |
+| checked online | `note` of `manual_checked_vs_mb_review_r3.csv` and of `nationality_accuracy_judgments.csv` |
+| checked | `reason` of `stage1_r3_review.csv` |
+| inferred; cannot be inferred | `note` of `manual_checked_vs_mb_review_r3.csv`; `evidence` of `maps_prefixes.csv` |
+| not checked one by one | `note` of `manual_checked_vs_mb_review_r3.csv` |
+| judged from the report, high confidence; fairly high confidence | `reason` of `stage1_r3_review.csv` |
+| GiantMIDI candidate list (our 2026 re-run) (for the project's short name "re-run list") | `note` of `unmatched_audit_judgments.csv` |
 
-Column names of `nationality_accuracy_judgments.csv`: 样本号 sample_no; 样本 sample; MB国籍判断 mb_nationality_judgement; Wikidata公民身份判断 wikidata_citizenship_judgement; IMSLP国籍分类判断 imslp_category_judgement; IMSLP证据强弱 imslp_evidence_strength; 说明 note. Column names of `smd_composers.csv`: 作曲家写法 composer_spelling; 文件数 files; 建议的 MB 作曲家 suggested_mb_composer; MB 生卒年 mb_birth_death; 配对依据 matching_evidence; 状态 status. Column names of `maps_prefixes.csv`: 前缀 prefix; piece_code 数 n_piece_codes; 录音行数 n_recording_rows; 建议的作曲家 suggested_composer; 依据 evidence; 把握程度 confidence; piece_code piece_codes. The other tables already have English column names.
+Column names. The English copies use these column names, in the column order of the originals:
+
+- `nationality_accuracy_judgments.csv`: sample_no, sample, key, mb_nationality_judgement, wikidata_citizenship_judgement, imslp_category_judgement, imslp_evidence_strength, note (the original has Chinese names for all columns except key).
+- `smd_composers.csv`: composer_spelling, files, suggested_mb_composer, mb_gid, mb_birth_death, matching_evidence, status, and the extra column author_check (the original has Chinese names for all columns except mb_gid).
+- `maps_prefixes.csv`: prefix, n_piece_codes, n_recording_rows, suggested_composer, evidence, confidence, piece_codes, and the extra column author_check (the original has Chinese names for its first six columns and the name piece_code for the seventh).
+
+The other tables already have English column names.
 
 A note written in the first person ("I do not know this person") is the judgement of Claude (in chat), translated as written.
