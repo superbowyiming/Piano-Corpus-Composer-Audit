@@ -1,6 +1,6 @@
 # Examining Dataset Selection and Bias in Classical Piano Corpora: A Decolonial Perspective
 
-Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`); documents, source labels and the notes of tables 1, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-11-30_v3/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
+Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`); documents, source labels and the notes of tables 1, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-11-30_v4/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
 
 ## 1. What was analysed
 

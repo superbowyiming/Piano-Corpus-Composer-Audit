@@ -1,0 +1,24 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>00447nz  a2200121n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">no2008104794</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250805055123.2</marcxml:controlfield>
+  <marcxml:controlfield tag="008">080718n| azannaabn          |n aaa     c</marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">no2008104794</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">PPi-MA</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Grünfeld, Alfred.</marcxml:subfield>
+    <marcxml:subfield code="t">Soirée de Vienne</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Thibaudet, J.-Y. Aria [SR] p2007:</marcxml:subfield>
+    <marcxml:subfield code="b">insert (Soirée de Vienne : concert paraphrase on waltz themes by Johann Strauss (from Die Fledermaus and other works))</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

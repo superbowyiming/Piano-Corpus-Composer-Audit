@@ -550,8 +550,13 @@ def main() -> None:
     order = {"high": 0, "medium": 1}
     errs = sorted((r for r in cls if r["category"] == "error"), key=lambda r: (order[r["confidence"]], r["composer_name"]))
     check(len(errs) == 16, "table7: error rows")
+    # The classification table (validation/en/, not changed) says "Checked by the user" in the note of
+    # Charles Collin; table 7 writes "the author" instead, the rest of the note unchanged (2026-11-30).
+    by_user = [r for r in errs if r["note"].startswith("Checked by the user: ")]
+    check(len(by_user) == 1 and by_user[0]["composer_name"] == "Charles Collin", "table7: note checked by the user")
     for r in errs:
-        t7.append(["error row", "error", r["confidence"], r["composer_name"], r["manual_nationality"], r["mb_nationality_approx"], "", "", "", r["note"]])
+        note = r["note"].replace("Checked by the user: ", "Checked by the author: ", 1) if r is by_user[0] else r["note"]
+        t7.append(["error row", "error", r["confidence"], r["composer_name"], r["manual_nationality"], r["mb_nationality_approx"], "", "", "", note])
     findings["t7"] = (cat_n["error"], err_conf["high"])
     write("table7_giantmidi_errors.csv", ["row_type", "category", "confidence", "composer_name", "nationality_in_giantmidi_piano_composer_list",
                                           "musicbrainz_nationality", "composers", "denominator", "percent", "note"], t7)

@@ -371,6 +371,8 @@ def main() -> None:
     ax.set_xlim(0, max(vals) * 1.2)
     ax.set_xlabel("Composers", color=MUTED)
     style(ax)
+    # 119: the count of classification rows without a citable source, from out/checks/knowledge_labels_2026-11-30.md
+    # (section A.2, line 72, column "Class (3) or (4)" of validation/manual_checked_vs_mb_review_r3.csv; rows listed in appendix 2, line 835).
     header(fig, "Nationality disagreements: GiantMIDI-Piano composer list vs MusicBrainz",
            f"The {cats[0]['denominator']} composers whose nationality differs between the two, by class. "
            f"Each row records its reason; 119 of the {cats[0]['denominator']} rows have no citable source yet, "

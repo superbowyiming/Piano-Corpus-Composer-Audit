@@ -99,7 +99,7 @@ Checked numbers: 87; agree: 87; disagree: 0. Number tokens of the summary not co
 | Text | Why |
 |---|---|
 | 2 December 2026 | date of the summary |
-| frozen_2026-11-30, frozen_2026-11-30_v3 | folder names |
+| frozen_2026-11-30, frozen_2026-11-30_v4 | folder names |
 | knowledge_labels_2026-11-30 | file name |
 | updated on 2026-11-30 (first paragraph) | date of this round of updates (document date) |
 | 2026 re-run | name of a list |

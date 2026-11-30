@@ -9,7 +9,7 @@
 
 ---
 
-## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/（现行参照），见本节末尾'Docs round v2'和'Docs round v3'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
+## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'和'Docs round v4'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
 
 **以后论文里的数字以下面这些文件为准；改其中任何一个（包括重跑写它们的脚本）都要先问用户。** 下一步是写稿。
 
@@ -297,6 +297,15 @@
 - **fig9：** make_results_figures.py 的图注改为 "Each row records its reason; 119 of the 130 rows have no citable source yet, so these counts are not yet checked conclusions."（130 取自表）。整个脚本跑到草稿目录，只把 fig9 的 PNG 和 SVG 拷回 results/figures/；其他图的 PNG 重画后逐字节相同，SVG 每次重画都会因内部 id 不同而变，所以没有替换，原文件不动。fig9 SVG 除图注外 22 个文字标签和改前相同。
 - **还写着判断人、没改的（作者决定这一轮只报告）：** results/figures/README.md 第 3 行（"which Claude Code wrote"）和第 15 行（fig9 说明 "classification drafted by Claude (in chat)"）；results/table7_giantmidi_errors.csv 第 12 行 Charles Collin 的 note（"Checked by the user: ..."）。
 - **文档：** docs/METHODS.md 4.7 网址存档一段、docs/supervisor_summary_2026-12-02.md 第 5 节（两种口径）和第一段的冻结集路径、validation/en/README.md 列说明。README.md、results/README.md 没有这些计数，没改。核对清单 87 个数字全部一致。备份在 out/checks/backup_2026-11-30_v3/。
+
+### Docs round v4: figures README, table7 note, source of 119 (2026-11-30, after commit b48169b)
+
+- **Purpose A.** No network; no data, match, nationality, judgement value, judged_by column or validation/ or overrides/ table changed. Backups: out/checks/backup_2026-11-30_v4/.
+- **results/figures/README.md:** fig9 一行改成和 fig9 图注一致（"Each row records its reason; 119 of the 130 rows have no citable source yet, so these counts are not yet checked conclusions."）；第 3 行 "which Claude Code wrote" 照作者要求保留。其他图的说明逐个对过画图脚本和 results/README.md，没有不一致（fig4 MAESTRO 仍是 13 个国家，fig8 参考线 2.68%）。
+- **table7 第 12 行 Charles Collin 的 note：** "Checked by the user" 改为 "Checked by the author"。这条 note 不是脚本写死的，是从 validation/en/manual_checked_vs_mb_review_r3.csv 抄的；判断表不能改，所以在 make_results_tables.py 里只对这一条做替换（断言正好一条、是 Charles Collin）。重跑：table7 只有这一格变（fc689cf7 -> 6656aa97），其余 13 张表逐字节不变；没有脚本写死 table7 的指纹。make_results_tables.py 838e73f8 -> 279a9cbf。分类表本身和 out/bias_chapter/giantmidi_error_side.csv 里仍写 "Checked by the user"。
+- **make_results_figures.py：** 写死 119 的地方加了注释，指向 out/checks/knowledge_labels_2026-11-30.md 第 A.2 节第 72 行（"Class (3) or (4)" 一列）和附录 2 第 835 行；数值不变。画图脚本整个跑到草稿目录：10 张 PNG 和 results/figures/ 逐字节相同，图没有替换。
+- **要点：** 第一段的冻结集路径改为 archive/frozen_2026-11-30_v4/；核对清单 87 个数字全部一致。
+- **新冻结集：** archive/frozen_2026-11-30_v4/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v3/）。这是现行参照冻结集；以前的冻结集不变。
 
 ---
 
