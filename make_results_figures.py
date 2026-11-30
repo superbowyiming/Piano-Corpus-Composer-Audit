@@ -1,7 +1,7 @@
 """Draw the figures in results/figures/ from the tables in results/ (purpose A: conference presentation and GitHub).
 
 Reads results/table*.csv and, for the caption of figure 9, validation/en/table7_classification_sources.csv
-(2026-11-30, with the rows of the second round); writes PNG (200 dpi) and SVG files to results/figures/. No network, no database.
+(2026-11-30, with the rows of the second and third rounds); writes PNG (200 dpi) and SVG files to results/figures/. No network, no database.
 Needs matplotlib. On this machine run it with the miniconda base interpreter:
     C:\\Users\\Symin\\miniconda3\\python.exe make_results_figures.py
 """
@@ -64,8 +64,8 @@ def display(name: str) -> str:
 def table7_sourcing(n_rows: int) -> dict[str, int]:
     """Rows of the classification behind table 7 by status, from validation/en/table7_classification_sources.csv.
 
-    The rows appended in the second round (2026-11-30) replace earlier ones: "Recheck of line N" replaces the support of
-    line N, and "Author correction ...; replaces line N" replaces the fact of line N (an "added fact" is a new fact).
+    The rows appended in the second and third rounds (2026-11-30) replace earlier ones: "Recheck of line N" and "City to
+    country for line N" replace the support of line N (the last such row counts), and "Author correction ...; replaces line N" replaces the fact of line N (an "added fact" is a new fact).
     Supported: every fact yes; contradicted: any fact no; partly supported: every key fact yes or partial; unsourced:
     the rest. The same rule as external/sources_2026-11-30_table7b/scripts/build_sources_v2.py."""
     import re
@@ -78,7 +78,7 @@ def table7_sourcing(n_rows: int) -> dict[str, int]:
         for ln, r in enumerate(csv.DictReader(fh), 2):
             if r["source_table"] != "validation/manual_checked_vs_mb_review_r3.csv":
                 continue
-            m = re.match(r"Recheck of line (\d+)", r["notes"])
+            m = re.match(r"(?:Recheck of line|City to country for line) (\d+)", r["notes"])  # the last row for a line counts
             c = re.match(r"Author correction, [^;]*; (replaces line (\d+)|added fact)", r["notes"])
             if m:
                 rech[int(m.group(1))] = r
@@ -427,8 +427,8 @@ def main() -> None:
     st = table7_sourcing(int(cats[0]["denominator"]))
     header(fig, "Nationality disagreements: GiantMIDI-Piano composer list vs MusicBrainz",
            f"The {cats[0]['denominator']} composers whose nationality differs between the two, by class. "
-           f"Facts of the reasons checked against saved IMSLP and Wikipedia pages: {st['supported']} rows supported, "
-           f"{st['partly supported']} partly supported, {st['unsourced']} unsourced, {st['contradicted']} contradicted (after the author's corrections).",
+           f"Facts of the reasons checked against saved IMSLP and Wikipedia pages (places by today's country): {st['supported']} rows "
+           f"supported, {st['partly supported']} partly supported, {st['unsourced']} unsourced, {st['contradicted']} contradicted.",
            "results/table7_giantmidi_errors.csv")
     save(fig, "fig9_giantmidi_disagreements")
 

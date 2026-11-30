@@ -1,0 +1,24 @@
+row_type,category,confidence,composer_name,nationality_in_giantmidi_piano_composer_list,musicbrainz_nationality,composers,denominator,percent,note
+count,error,,,,,16,130,12.31,
+count,error,high,,,,13,130,10.00,
+count,error,medium,,,,3,130,2.31,
+count,emigration or birthplace,,,,,73,130,56.15,
+count,historical territory,,,,,31,130,23.85,
+count,possibly a different person,,,,,2,130,1.54,
+count,uncertain,,,,,8,130,6.15,
+error row,error,high,Alberto Williams,Irish,Argentina,,,,"Argentine composer, born in Buenos Aires, worked in Argentina all his life; his biographer Pickenhayn says his parents were born in Argentina and his paternal grandparents were English; his English Wikipedia article has the category ""Argentine people of Irish descent""; the GiantMIDI label probably comes from this descent category, not from his nationality (checked online)"
+error row,error,high,André Messager,British,France,,,,"French composer; held a post at Covent Garden, London, 1901 to 1906, but remained French"
+error row,error,high,Ata Ghavidel,Italian,Iran,,,,"The GiantMIDI-Piano composer list gives 1320-1360; IMSLP lists him in Iranian people, with works written in 2017-2018 (checked online); the MB entry is a contemporary composer born in 1988"
+error row,error,high,Charles Collin,British,France,,,,Checked by the author: there are two people named Charles Collin. GiantMIDI includes the French organist of 1827-1911; the GiantMIDI-Piano composer list uses the dates and nationality of the one of 1874-1923 (who wrote only vocal music and no piano pieces). This error appears only in the GiantMIDI-Piano composer list
+error row,error,high,Charles Hubert Hastings Parry,Spanish,United Kingdom,,,,British composer
+error row,error,high,Charles-Ferdinand Lenepveu,British,France,,,,"French composer, Prix de Rome winner"
+error row,error,high,Ede Poldini,Belgian,Hungary,,,,"Hungarian composer, born in Pest in 1869, lived near Vevey, Switzerland from 1908 (checked online); no connection with Belgium found; the dates in the GiantMIDI-Piano composer list are also wrong"
+error row,error,high,Francis Poulenc,British,France,,,,French composer
+error row,error,high,Gerald Tyrwhitt,Indian,United Kingdom,,,,"Tyrwhitt, Gerald on IMSLP is the British composer Lord Berners (1883-1950); the piano piece Le poisson d'or was written in 1915 (checked online); both 1767-1848 and Indian in the GiantMIDI-Piano composer list are wrong"
+error row,error,high,Gustav Saenger,Spanish,United States,,,,"American violinist and editor, born in New York in 1865, died in New York in 1935, long an editor at Carl Fischer (checked online); no connection with Spain found"
+error row,error,high,Johannes Brahms,British,Germany,,,,German composer
+error row,error,high,Nikolay Rimsky-Korsakov,American,Russia,,,,Russian composer
+error row,error,high,Vinzenz Lachner,American,Germany,,,,"German composer and conductor, born in Rain am Lech, long Kapellmeister in Mannheim, died in Karlsruhe (checked online); no connection with the United States found"
+error row,error,medium,Eduardo Souto,Portuguese,Brazil,,,,"Brazilian composer, born in 1882 in São Vicente, São Paulo state (some sources say Santos), died in 1942 in Rio de Janeiro (checked online; IMSLP also gives 1882-1942); the death year 1934 in the GiantMIDI-Piano composer list is wrong; the source of Portuguese was not found"
+error row,error,medium,Enrique Soro,Italian,Chile,,,,"Born in 1884 in Concepción, Chile; his father was the Italian composer José Soro Sforza, who had settled there; studied in Milan, then returned to Chile and worked mainly in Chile (checked online); Italian matches his father's nationality"
+error row,error,medium,Ernest Bucalossi,Italian,United Kingdom,,,,Born in London in 1863; his father Procida Bucalossi was born in Florence; worked in London theatres throughout (checked online); Italian matches his father's nationality

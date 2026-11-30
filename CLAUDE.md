@@ -9,7 +9,7 @@
 
 ---
 
-## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'和'Table 7 sources, second round (v6)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
+## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/，地名归属之后是 archive/frozen_2026-11-30_v7/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'、'Table 7 sources, second round (v6)'和'Table 7 sources, third round: places (v7)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
 
 **以后论文里的数字以下面这些文件为准；改其中任何一个（包括重跑写它们的脚本）都要先问用户。** 下一步是写稿。
 
@@ -327,6 +327,16 @@
 - **table7：** make_results_tables.py 读更正文件，把 Williams、Messager 的 note 写成更正后的文字（断言正好这两条）；table7 6656aa97 -> 944f5709，只这两格变，其余 13 张表逐字节不变；make_results_tables.py 279a9cbf -> 6135ca17。分类表和 giantmidi_error_side.csv 本身没改。
 - **fig9 和文档：** make_results_figures.py 的 table7_sourcing 按第二轮规则算；图注改为 64、61、5、0（after the author's corrections）；只重画 fig9，其他 9 张 PNG 逐字节相同，fig9 SVG 除图注两行外 22 个文字标签不变。README.md、results/README.md、docs/METHODS.md（4.7 新加 'Second round' 段，6.2、5.2、局限第 9 条）、results/figures/README.md、validation/en/README.md、要点（第一段 v6 路径；第 5 节两条）。"等作者决定"一类的话已删。核对清单 97 个数字全部一致。备份在 out/checks/backup_2026-11-30_v6/。
 - **新冻结集：** archive/frozen_2026-11-30_v6/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v5/）。这是现行参照冻结集；以前的冻结集不变。
+
+### Table 7 sources, third round: places (v7) (2026-11-30, after commit b5d0c0e)
+
+- **地名规则（作者早先定的，这一轮落实）：** 地名保留原文，同时归属到它今天所在的国家；归属要有来源：首选本地 MB 的地区层级（area 的 part of 关系，是关于地方的数据，不算循环），查不到或到不了国家的用该地的 Wikipedia 条目（英文优先）。理由里写到的历史所属（如"当时属于普鲁士"）另作一条事实，沿用原来的判断。
+- **Internal record (not for outward documents):** the 24 rows appended to validation/en/table7_classification_sources.csv in this round ("City to country for line N") were filled by Claude Code on 2026-11-30 from the MusicBrainz area hierarchy (external/sources_2026-11-30_table7c/mb_area_queries.json) and the archived place pages.
+- **做法：** 来源表前 819 行不变（指纹 3640dfd3），追加 24 行，共 843 行；"City to country for line N"和"Recheck of line N"一样取代第 N 行的支撑，同一行有几条时以最后一条为准（build_sources_v3.py、make_results_figures.py 和核对脚本都按这个规则）。抓取 external/sources_2026-11-30_table7c/：12 个请求，Wikipedia 地名条目 en 10（成功 9，Soposhyn 404）、uk 1、pl 1；manifest.csv；scripts/（fetch.py、mb_area_query.py、facts_v3.py、build_sources_v3.py）。validation/en/web_sources_archive.csv 没有这一类 partial，没有追加。
+- **结果：** 24 条：19 条 yes，3 条仍 partial（Shaporin、Shcherbachyov、Veprik：出生地和工作地在两个国家），2 条 no：Korngold（Brünn 今属捷克，理由写 Austria）、Pabst（Königsberg 今属俄罗斯，理由写 Germany），等作者决定，判断没改。130 行：supported 73、partly 50、unsourced 5、contradicted 2（上一轮 64、61、5、0）；16 个错误不变（6、10、0、0）。table7 三个版本：全部 16/73/31/2/8；只算 supported 6/49/10/1/7（73）；supported 加 partly 16/67/30/2/8（123）。报告 out/checks/table7_sourcing_v3_2026-11-30.md。
+- **fig9 和文档：** 图注改为 73、50、5、2（places by today's country）；只重画 fig9，其他 9 张 PNG 逐字节相同，SVG 除图注外 22 个文字标签不变。README.md、results/README.md、docs/METHODS.md（4.7 新加 'Third round' 段写地名规则，6.2、5.2、局限第 9 条）、results/figures/README.md、validation/en/README.md、要点（第一段 v7 路径；第 5 节一条）。核对清单 98 个数字全部一致。备份在 out/checks/backup_2026-11-30_v7/。
+- **Wesly：** 调查中，结论见报告 out/checks/wesly_identity_2026-11-30.md（只读调查；对外文档不写，等作者决定）。
+- **新冻结集：** archive/frozen_2026-11-30_v7/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v6/）。这是现行参照冻结集；以前的冻结集不变。
 
 ---
 
