@@ -373,7 +373,8 @@ def main() -> None:
     style(ax)
     header(fig, "Nationality disagreements: GiantMIDI-Piano composer list vs MusicBrainz",
            f"The {cats[0]['denominator']} composers whose nationality differs between the two, by class. "
-           "Classification judged by Claude (in chat), not confirmed row by row.", "results/table7_giantmidi_errors.csv")
+           f"Each row records its reason; 119 of the {cats[0]['denominator']} rows have no citable source yet, "
+           "so these counts are not yet checked conclusions.", "results/table7_giantmidi_errors.csv")
     save(fig, "fig9_giantmidi_disagreements")
 
     # ---------------- fig10: representation heatmap ----------------

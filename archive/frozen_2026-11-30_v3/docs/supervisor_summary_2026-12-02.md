@@ -1,0 +1,63 @@
+# Examining Dataset Selection and Bias in Classical Piano Corpora: A Decolonial Perspective
+
+Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`); documents, source labels and the notes of tables 1, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-11-30_v3/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
+
+## 1. What was analysed
+
+| List | Composers | Matched to MusicBrainz |
+|---|---|---|
+| IMSLP solo piano list (reference) | 10,485 | 3,066 |
+| GiantMIDI candidate list (2026 re-run) | 27,386 | 8,112 |
+| GiantMIDI-Piano composer list | 2,783 | 1,625 |
+| PBSCR full metadata | 3,726 | 1,751 |
+| PBSCR 100-composer list | 100 | 94 |
+| MAESTRO | 43 | 43 |
+| SMD | 11 | 11 |
+| MAPS (MUS subset) | 24 | 22 |
+
+(Tables 1 and 9.) The five corpora compared with the reference are the GiantMIDI-Piano composer list, the PBSCR 100-composer list, MAESTRO, SMD and MAPS.
+
+## 2. Method
+
+- **Unit:** the composer; each counts once, whatever the number of pieces or recordings.
+- **Matching:** each list is matched on its own to MusicBrainz by exact name rules, with manual review (119 matches removed, 2 added). The composers of MAESTRO, SMD and MAPS were assigned from cited sources and checked by the author (MAESTRO 2026-11-26, SMD 2026-11-25, MAPS 2026-11-27 and 2026-11-29).
+- **Nationality:** MusicBrainz where it has one, otherwise IMSLP nationality categories; n labels count 1/n each.
+- **Region:** the six UN M49 regions; "outside Europe" is the other five.
+- **Era:** IMSLP period categories with IMSLP's own year ranges; m periods count 1/m each, so nationality by period weighs 1/(n×m).
+- **Baseline:** the IMSLP solo piano list, that is, the composers that can be found on IMSLP, not all composers.
+- **Expected and ratio:** expected = corpus composers with a nationality × the IMSLP share of the region; ratio = actual / expected. Era-adjusted: the same, period by period, added up. No ratio when the expected count is below 5.
+- **Pieces by two people:** RDA's distinction: an arrangement is credited to the original composer, an adaptation (a new work, such as variations) to the author of the piano piece.
+- **Sources:** every judgement that affects the data records its source (a saved page, a web address, or a report or table in the repository) or a stated rule; judgements without one are listed in `out/checks/knowledge_labels_2026-11-30.md` and are not used for conclusions.
+
+## 3. Main findings
+
+1. **Europe:** 65.8% of composers with a nationality in the IMSLP list, but 78.9% in the GiantMIDI-Piano composer list, 95.3% in MAESTRO, 97.0% in the PBSCR 100-composer list and 100.0% in SMD and MAPS (table 10).
+2. **Outside Europe, ratio of actual to expected, overall and era-adjusted** (table 14): GiantMIDI-Piano composer list 0.61 and 0.69, PBSCR 100-composer list 0.09 and 0.14, MAESTRO 0.07 and 0.12. Era explains little. Table 14 leaves out Horowitz (no IMSLP period); counted in Early 20th century, MAESTRO would have 0.14 and 0.22.
+3. **Romantic is the largest period in every list** (table 13): 52.78% of the IMSLP list, 84.50% of the PBSCR 100-composer list. Among Romantic composers, 23.93% of the IMSLP list are from outside Europe, against 15.58% of the GiantMIDI-Piano composer list and none of the 25 in MAESTRO.
+4. **Three selection mechanisms:**
+   - *GiantMIDI-Piano was built from an earlier IMSLP snapshot.* Brazilian people are 1.3% of composers with an IMSLP category in the authors' 2022 candidate list but 5.0% in our 2026 re-run, where 82.8% of them are not in the 2022 list. In a sample, those added have IMSLP pages created from 2020-04-11, against 2020-01-26 or earlier for the others (table 4); the dates cannot show when the authors collected their data.
+   - *MAPS comes from a single website,* B. Krueger's piano-midi.de (MAPS documentation); all 23 composers with a nationality are European.
+   - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have available on IMSLP" and then reviewed the list by hand and kept the top 100 (Jain, Bunn, Pham and Tsai 2024, TISMIR 7(1), section 4.1). It selects unevenly (table 6): 2.68% of all PBSCR composers, 8.84% of Russian people, 0.93% of American people, none of the 14 Brazilian people.
+
+## 4. Robustness
+
+- Under two simpler rules for pieces by two people, MAESTRO has 43 to 46 composers and 1 to 2 from outside Europe; SMD and MAPS have none from outside Europe. The conclusions do not change (METHODS 3.10).
+- MAESTRO: 2 of 43 composers from outside Europe (table 10).
+
+## 5. Limitations and open items
+
+- **Low MusicBrainz coverage:** 29.2% of the IMSLP list. A sample of unmatched composers suggests most are not in MusicBrainz at all, but part of it lacks archived sources (below).
+- **Nationality** is what one source records, not a checked nationality.
+- **Counts without archived sources** (`out/checks/knowledge_labels_2026-11-30.md`): 119 of the 130 classification rows behind table 7; in table 11, 7 rows of the unmatched sample, 1 row of the nationality accuracy sample, and the three random-sample rows, which are tallies only. Not cited as conclusions until sourced.
+- **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after the judgements; the saved pages show all the facts used for 51 and 24 of these rows, and at least the key facts for 58 and 35 (`validation/en/web_sources_archive.csv`).
+- **The 16 GiantMIDI-side nationality errors** (table 7) have no archived sources yet.
+- **RDA** is an Anglo-American library standard; choosing it is a cultural position.
+- **Hawaii and Basque:** Jack Ailau's IMSLP category Hawaiian people is mapped to the United States (Northern America); a cultural-region reading would place him in Polynesia, which Wikipedia calls "a subregion of Oceania" that includes the Hawaiian Islands (article "Polynesia", saved 2026-11-30). Basque people is counted in Spain; IMSLP also classifies its members as Spanish or French.
+
+## 6. Next steps
+
+The conference presentation; archiving sources for section 5; after the conference, the work level (Purpose B).
+
+## 7. AI use
+
+The analysis code was written and run by Claude Code, an AI coding assistant, under the author's direction. Every judgement that affects the data records its source (a saved page, a web address, or a report or table in the repository) or a stated rule. Judgements without one are listed in out/checks/knowledge_labels_2026-11-30.md and are not used for conclusions.

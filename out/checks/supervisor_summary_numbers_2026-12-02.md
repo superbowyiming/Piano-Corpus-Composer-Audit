@@ -2,7 +2,7 @@
 
 Purpose A. Written by a one-off check script (read only; not kept in the project). Each row is one number of `docs/supervisor_summary_2026-12-02.md`: the number as written, the line of the summary, the sentence, the source (file and cell, or line of README.md, docs/METHODS.md or the audit report) and the value read there. A number agrees when it appears in that line of the summary and the source gives the same value (for rounded README values, the unrounded table value is shown).
 
-Checked numbers: 85; agree: 85; disagree: 0. Number tokens of the summary not covered by a check: 0.
+Checked numbers: 87; agree: 87; disagree: 0. Number tokens of the summary not covered by a check: 0.
 
 | # | Number | Summary line | Sentence | Source | Value in source | Agrees |
 |---|---|---|---|---|---|---|
@@ -81,23 +81,25 @@ Checked numbers: 85; agree: 85; disagree: 0. Number tokens of the summary not co
 | 73 | 2026-11-29 | 23 | - **Matching:** each list is matched on its own to MusicBrainz by exact name rules, with manual review (119 matches removed, 2 added). The composers of MAEST... | results/table1_coverage.csv, MAPS note: '...added and confirmed by the author on 2026-11-29'; docs/METHODS.md line 180 | 2026-11-29 | yes |
 | 74 | 66 | 52 | - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after ... | validation/en/web_sources_archive.csv: distinct rows of validation/stage1_r3_review.csv | 66 | yes |
 | 75 | 35 | 52 | - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after ... | validation/en/web_sources_archive.csv: distinct rows of validation/pbscr_new_only_judgments.csv | 35 | yes |
-| 76 | 58 | 52 | - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after ... | validation/en/web_sources_archive.csv: rows of validation/stage1_r3_review.csv with supports_judgement = yes for at least one address | 58 | yes |
-| 77 | 34 | 52 | - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after ... | validation/en/web_sources_archive.csv: rows of validation/pbscr_new_only_judgments.csv with supports_judgement = yes for at least one address | 34 | yes |
-| 78 | 2026-11-30 | 52 | - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after ... | external/sources_2026-11-30_docs/manifest.csv, column fetched_at of every saved page | 2026-11-30 | yes |
-| 79 | 2026-11-30 | 55 | - **Hawaii and Basque:** Jack Ailau's IMSLP category Hawaiian people is mapped to the United States (Northern America); a cultural-region reading would place... | external/sources_2026-11-30_docs/manifest.csv, row https://en.wikipedia.org/wiki/Polynesia, column fetched_at | 2026-11-30 | yes |
-| 80 | 2024 | 40 | - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have availab... | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html: 'Year: 2024' | 2024 | yes |
-| 81 | 7 | 40 | - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have availab... | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html: meta citation_volume | 7 | yes |
-| 82 | 1 | 40 | - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have availab... | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html: meta citation_issue | 1 | yes |
-| 83 | 4.1 | 40 | - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have availab... | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html: section heading '4.1 100-Class labeled data', which contains the quoted sentence | 4.1 | yes |
-| 84 | 100 | 40 | - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have availab... | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html, section 4.1: 'selected the top 100' | 100 | yes |
-| 85 | (quotation) | 40 | "first ranked all composers by the total amount of bootleg score data they have available on IMSLP" | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html, section 4.1 | found | yes |
+| 76 | 51 | 52 | - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after ... | validation/en/web_sources_archive.csv: rows of validation/stage1_r3_review.csv whose every address has supports_judgement = yes (all facts) | 51 | yes |
+| 77 | 24 | 52 | - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after ... | validation/en/web_sources_archive.csv: rows of validation/pbscr_new_only_judgments.csv whose every address has supports_judgement = yes (all facts) | 24 | yes |
+| 78 | 58 | 52 | - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after ... | validation/en/web_sources_archive.csv: rows of validation/stage1_r3_review.csv with yes or partial for at least one address (key facts) | 58 | yes |
+| 79 | 35 | 52 | - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after ... | validation/en/web_sources_archive.csv: rows of validation/pbscr_new_only_judgments.csv with yes or partial for at least one address (key facts) | 35 | yes |
+| 80 | 2026-11-30 | 52 | - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after ... | external/sources_2026-11-30_docs/manifest.csv, column fetched_at of every saved page | 2026-11-30 | yes |
+| 81 | 2026-11-30 | 55 | - **Hawaii and Basque:** Jack Ailau's IMSLP category Hawaiian people is mapped to the United States (Northern America); a cultural-region reading would place... | external/sources_2026-11-30_docs/manifest.csv, row https://en.wikipedia.org/wiki/Polynesia, column fetched_at | 2026-11-30 | yes |
+| 82 | 2024 | 40 | - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have availab... | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html: 'Year: 2024' | 2024 | yes |
+| 83 | 7 | 40 | - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have availab... | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html: meta citation_volume | 7 | yes |
+| 84 | 1 | 40 | - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have availab... | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html: meta citation_issue | 1 | yes |
+| 85 | 4.1 | 40 | - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have availab... | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html: section heading '4.1 100-Class labeled data', which contains the quoted sentence | 4.1 | yes |
+| 86 | 100 | 40 | - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have availab... | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html, section 4.1: 'selected the top 100' | 100 | yes |
+| 87 | (quotation) | 40 | "first ranked all composers by the total amount of bootleg score data they have available on IMSLP" | external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html, section 4.1 | found | yes |
 
 ## Not checked as numbers
 
 | Text | Why |
 |---|---|
 | 2 December 2026 | date of the summary |
-| frozen_2026-11-30, frozen_2026-11-30_v2 | folder names |
+| frozen_2026-11-30, frozen_2026-11-30_v3 | folder names |
 | knowledge_labels_2026-11-30 | file name |
 | updated on 2026-11-30 (first paragraph) | date of this round of updates (document date) |
 | 2026 re-run | name of a list |
