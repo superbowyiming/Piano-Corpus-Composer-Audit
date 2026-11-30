@@ -2,10 +2,10 @@ row_type,category,confidence,composer_name,nationality_in_giantmidi_piano_compos
 count,error,,,,,16,130,12.31,
 count,error,high,,,,13,130,10.00,
 count,error,medium,,,,3,130,2.31,
-count,emigration or birthplace,,,,,73,130,56.15,
+count,emigration or birthplace,,,,,74,130,56.92,
 count,historical territory,,,,,31,130,23.85,
 count,possibly a different person,,,,,2,130,1.54,
-count,uncertain,,,,,8,130,6.15,
+count,uncertain,,,,,7,130,5.38,
 error row,error,high,Alberto Williams,Irish,Argentina,,,,"Argentine composer, born in Buenos Aires, worked in Argentina all his life; his biographer Pickenhayn says his parents were born in Argentina and his paternal grandparents were English; his English Wikipedia article has the category ""Argentine people of Irish descent""; the GiantMIDI label probably comes from this descent category, not from his nationality (checked online)"
 error row,error,high,André Messager,British,France,,,,"French composer; held a post at Covent Garden, London, 1901 to 1906, but remained French"
 error row,error,high,Ata Ghavidel,Italian,Iran,,,,"The GiantMIDI-Piano composer list gives 1320-1360; IMSLP lists him in Iranian people, with works written in 2017-2018 (checked online); the MB entry is a contemporary composer born in 1988"

@@ -1,4 +1,5 @@
 ﻿key,list,mb_name,mb_birth_year,wikidata_birth_year,gap_years,method
+"Wesly, Émile",IMSLP solo piano list,Émile Wesly,1887,1858,29,sort_name
 "Coenen, Louis",IMSLP solo piano list,Louis Coenen,1856,1834,22,r2_rule1
 "Michiels, Gustave",IMSLP solo piano list,Gustave Michiels,1861,1845,16,imslp_url
 "Sepúlveda, María Luisa",IMSLP solo piano list,María Luisa Sepúlveda,1898,1883,15,r2_rule1
@@ -12,6 +13,7 @@
 "Losy, Jan Antonín",GiantMIDI candidate list (2026 re-run),Jan Antonín Losy,1686,1650,36,sort_name
 "Cooke, Robert",GiantMIDI candidate list (2026 re-run),Robert Cooke,1768,1734,34,sort_name
 "Ronchini, Ferdinando",GiantMIDI candidate list (2026 re-run),Ferdinando Ronchini,1895,1865,30,imslp_url
+"Wesly, Émile",GiantMIDI candidate list (2026 re-run),Émile Wesly,1887,1858,29,sort_name
 "Busby, Thomas",GiantMIDI candidate list (2026 re-run),Thomas Busby,1775,1754,21,r2_rule1
 "Lantins, Arnold de",GiantMIDI candidate list (2026 re-run),Arnold de Lantins,1380,1400,20,imslp_url
 "Vide, Jacobus",GiantMIDI candidate list (2026 re-run),Jacobus Vide,1385,1405,20,imslp_url

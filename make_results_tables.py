@@ -57,12 +57,12 @@ NCR3 = BC / "nationality_comparison_r3.md"
 FULL = BC / "imslp_nationality_full.md"
 EN_CLASS = BASE / "validation" / "en" / "manual_checked_vs_mb_review_r3.csv"
 AUTHOR_CORR = BASE / "validation" / "en" / "table7_author_corrections.csv"  # the author's corrections of reasons (2026-11-30)
-SOURCES_SHA = {NM: "ca916237",  # 2026-11-30 (c98a20e8 on 2026-11-29)
-               PERSONS: "5d208200",  # 2026-11-29 data change (894afda6, b06ba8c3 on 2026-11-27; ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
-               NC: "5465ee2b", S2: "2d4ef46a", ERA: "f9c58e86",  # 2026-11-30 (4103fbae on 2026-11-29)
+SOURCES_SHA = {NM: "d6008749",  # 2026-11-30 Wesly reversal (ca916237 before); 2026-11-30 (c98a20e8 on 2026-11-29)
+               PERSONS: "3af7e094",  # 2026-11-30 Wesly reversal (5d208200 before); 2026-11-29 data change (894afda6, b06ba8c3 on 2026-11-27; ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
+               NC: "5465ee2b", S2: "2d4ef46a", ERA: "6cb0cce1",  # 2026-11-30 Wesly reversal (f9c58e86 before); 2026-11-30 (4103fbae on 2026-11-29)
                 # ERA 81199dc0 before 2026-11-29
-               N22: "deb35b66", PD: "6d809fc4", NCR3: "3e5eea5c",  # 2026-11-30 (2455d441 on 2026-11-29)
-               EN_CLASS: "0d64463f",  # NCR3 00b345ac before 2026-11-29
+               N22: "deb35b66", PD: "6d809fc4", NCR3: "18d59edb",  # 2026-11-30 Wesly reversal (3e5eea5c before); 2026-11-30 (2455d441 on 2026-11-29)
+               EN_CLASS: "93b3a0d1",  # 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
                FULL: "fb65ef95"}
 CATMAP = BASE / "validation" / "imslp_category_map.csv"
 REGIONMAP = BASE / "validation" / "region_map.csv"
@@ -75,8 +75,9 @@ ACC_J = BASE / "validation" / "nationality_accuracy_judgments.csv"
 WD_MAIN = BASE / "out" / "bias_chapter" / "wikidata_probe" / "main.json"
 WD_RECOUNT = BASE / "bias_wikidata_recount.py"
 # 2026-11-26: PBSCR's own map and review; inputs of table 11
-SOURCES_SHA.update({MASTER: "324742b5",  # 2026-11-30 (62bf6292 on 2026-11-29)
-                     PBSCR_MAP: "9ce7c76b", PBSCR_REVIEW: "54d537cd", TALLIES: "59872c7e",
+SOURCES_SHA.update({MASTER: "1c9c6b27",  # 2026-11-30 Wesly reversal (324742b5 before); 2026-11-30 (62bf6292 on 2026-11-29)
+                     PBSCR_MAP: "9ce7c76b", PBSCR_REVIEW: "10e709cc",  # 2026-11-30 Wesly reject removed (54d537cd before)
+                     TALLIES: "59872c7e",
                     UNM_J: "c0ecf5a2", ACC_J: "e374c915", WD_MAIN: "e8f72d8c", WD_RECOUNT: "f72fcc4b"})
 ERROR_SIDE = BASE / "out" / "bias_chapter" / "giantmidi_error_side.csv"
 PBSCR_JUDG = BASE / "validation" / "pbscr_new_only_judgments.csv"
@@ -87,10 +88,12 @@ SOURCES_SHA.update({ERROR_SIDE: "7c73c2d0", PBSCR_JUDG: "6023f849", WD_REPORT: "
 SIDES = ["MusicBrainz matched the wrong person", "MusicBrainz match right, MusicBrainz nationality wrong",
          "GiantMIDI-Piano composer list label wrong", "cannot tell"]
 ERA_PERIODS = BASE / "out" / "bias_chapter" / "era_periods_persons.csv"
-SOURCES_SHA.update({ERA_PERIODS: "00ecbc60"})  # written by bias_era_periods.py; 2026-11-29 (6ca629d8 on 2026-11-27)
+SOURCES_SHA.update({ERA_PERIODS: "d0c140da"})  # 2026-11-30 Wesly reversal (00ecbc60 before); written by bias_era_periods.py; 2026-11-29 (6ca629d8 on 2026-11-27)
 # 2026-11-29: lists whose table 1, 4 and 5 rows are computed from the person-level and master tables instead of being read
 # from reports that were not rerun (new_corpora.md, new_corpora_step2.md, imslp_nationality_2022.md)
 FROM_PERSONS_2026_11_29 = {"MAESTRO", "MAPS（MUS 子集）"}
+# 2026-11-30: the IMSLP list and the GiantMIDI re-run too, after the reversal of the rejects of Wesly, Emile (table 1 only)
+FROM_PERSONS_2026_11_30 = {"IMSLP 钢琴曲表", "GiantMIDI 候选表（2026 年复现）"}
 PERIOD_GROUPS = ["Renaissance or earlier", "Baroque", "Classical", "Romantic", "Early 20th century", "Modern"]
 PERIOD_RANGES = {"Renaissance or earlier": "Ancient before 0 to 476; Medieval 476-1400; Renaissance 1400-1600", "Baroque": "1600-1760",
                  "Classical": "1730-1820", "Romantic": "1815-1910", "Early 20th century": "1900-1945", "Modern": "1945 to present"}
@@ -271,6 +274,23 @@ def main() -> None:
             t1.append([EN[name], den, p_matched, pct(p_matched, den), mb, pct(mb, den), int(merged[0]), merged[1], note])
             findings[f"t1 {name}"] = (p_matched / den * 100, mb / den * 100, int(merged[0]) / den * 100)
             continue
+        if name in FROM_PERSONS_2026_11_30:
+            # 2026-11-30 (Wesly reversal): new_corpora.md is not rerun, so these rows are counted from the person-level table;
+            # they must differ from new_corpora.md by exactly one composer (Wesly, Emile: matched and MB nationality France)
+            ps = persons_t1[name]
+            p_matched = sum(1 for r in ps if r["mb_gid"])
+            p_mb = sum(1 for r in ps if r["MB 国籍原值"])
+            p_merged = sum(1 for r in ps if r["来源"] != "无")
+            check(len(ps) == den and p_mb == mb and p_merged == int(merged[0]), f"table1 {name}: person-level table differs from nationality_merged.md")
+            nc_matched = int(re.match(r"([\d,]+)", cov["MB 配上率"][i]).group(1).replace(",", ""))
+            nc_mb = int(cell(cov["MB 国籍覆盖率"][i])[0])
+            check(int(cell(cov["分母"][i])[0]) == den and p_matched == nc_matched + 1 and p_mb == nc_mb + 1,
+                  f"table1 {name}: differs from new_corpora.md by more than Wesly, Emile")
+            print(f"table1 {name} new_corpora.md -> person-level table (2026-11-30): matched {nc_matched} -> {p_matched}; MB nationality {nc_mb} -> {p_mb}")
+            check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
+            t1.append([EN[name], den, p_matched, pct(p_matched, den), mb, pct(mb, den), int(merged[0]), merged[1], ""])
+            findings[f"t1 {name}"] = (p_matched / den * 100, mb / den * 100, int(merged[0]) / den * 100)
+            continue
         check(int(cell(cov["分母"][i])[0]) == den, f"table1 {name}: denominator differs between reports")
         mt = re.match(r"([\d,]+)(?:/([\d,]+))?（([\d.]+)%）|([\d,]+)（报告没写百分比）", cov["MB 配上率"][i])
         check(bool(mt), f"table1 {name}: cannot read matched cell {cov['MB 配上率'][i]!r}")
@@ -356,7 +376,8 @@ def main() -> None:
             check(pct(int(m), n) == p, f"table3 {name} {r[0]}: percent")
             t3.append([EN[name], groups[r[0]], n, int(m), p])
             findings[f"t3 {name} {groups[r[0]]}"] = int(m) / n * 100
-    check(t3[4][2] == 10485 and t3[4][3] == 3066 and t3[9][2] == 27386 and t3[9][3] == 8112, "table3: totals differ from table1")
+    check(t3[4][2] == 10485 and t3[4][3] == 3067 and t3[9][2] == 27386 and t3[9][3] == 8113,  # 2026-11-30: Wesly (3066, 8112 before)
+           "table3: totals differ from table1")
     write("table3_matching_by_works.csv", ["list", "rows_per_composer_in_list", "composers", "matched_to_musicbrainz", "matched_percent"], t3)
 
     # ---------------- table 4: Brazilian people ----------------
@@ -501,6 +522,9 @@ def main() -> None:
         if name in FROM_PERSONS_2026_11_29:  # 2026-11-29: new_corpora.md has the numbers before the data change
             print(f"table5 {name} composers with an MB birth year: new_corpora.md {cell(by_year_cov[i].split('（')[0])[0]} -> {with_year[EN[name]]}")
             continue
+        if name in FROM_PERSONS_2026_11_30:  # 2026-11-30: one more composer with an MB birth year (Wesly, Emile, 1887)
+            check(with_year[EN[name]] == int(cell(by_year_cov[i].split("（")[0])[0]) + 1, f"table5 {name}: differs from new_corpora.md by more than Wesly, Emile")
+            continue
         check(with_year[EN[name]] == int(cell(by_year_cov[i].split("（")[0])[0]), f"table5 {name}: birth-year denominator differs from new_corpora.md")
     sec2 = {(EN[name], grp_en.get(r[0], r[0])): cell(r[i + 1]) for i, name in enumerate(era_lists) for r in era2[:-1]}
     for r in t5:
@@ -513,7 +537,7 @@ def main() -> None:
             r.append(p)
     imslp19 = sum(r[2] for r in t5 if r[0] == EN["IMSLP 钢琴曲表"] and r[1] in ("1800-1849", "1850-1899"))
     maestro19 = sum(r[2] for r in t5 if r[0] == "MAESTRO" and r[1] in ("1800-1849", "1850-1899"))
-    check((imslp19, with_year[EN["IMSLP 钢琴曲表"]], maestro19, with_year["MAESTRO"]) == (2239, 2900, 28, 43), "table5: 19th-century check")  # 2026-11-29: MAESTRO 44 -> 43
+    check((imslp19, with_year[EN["IMSLP 钢琴曲表"]], maestro19, with_year["MAESTRO"]) == (2240, 2901, 28, 43), "table5: 19th-century check")  # 2026-11-30: Wesly (2239, 2900 before)  # 2026-11-29: MAESTRO 44 -> 43
     write("table5_birth_years.csv", ["list", "musicbrainz_birth_year", "composers", "denominator", "percent", "percent_of_composers_with_birth_year"], t5)
 
     # ---------------- table 6: PBSCR 100-composer list ----------------
@@ -760,7 +784,8 @@ def main() -> None:
 
     # ---------------- table 12: Wikidata birth years (2026-11-27) ----------------
     wd = wikidata_recount()
-    check(wd["IMSLP"]["all"][0] == 2365 and sum(wd["IMSLP"]["all"]) == 2430 and wd["repro"]["all"][0] == 5704 and sum(wd["repro"]["all"]) == 5973,
+    check(wd["IMSLP"]["all"][0] == 2365 and sum(wd["IMSLP"]["all"]) == 2431 and wd["repro"]["all"][0] == 5704 and sum(wd["repro"]["all"]) == 5974,  # 2026-11-30: Wesly (2430, 5973 before)
+          
           "table12: Wikidata recount differs from the frozen-state numbers")
     url_methods = {"imslp_url", "imslp_url_ambiguous"}
     bc = WD_REPORT.read_text(encoding="utf-8")
@@ -782,7 +807,7 @@ def main() -> None:
                         "out/bias_chapter/wikidata_birthcheck.md, sections 1, 1.1 and 1.2"])
             t12.append([lst, matches, "final", fi[0], fi[1], fi[0] - fi[1], fi[4],
                         "bias_wikidata_recount.py output; review round 4 removed matches found by this check, so this is not an independent error rate"])
-    check([r[6] for r in t12 if r[2] == "final" and r[1] == "all"] == [4, 25], "table12: final keys more than 10 years apart differ from 4 and 25")
+    check([r[6] for r in t12 if r[2] == "final" and r[1] == "all"] == [5, 26], "table12: final keys more than 10 years apart differ from 5 and 26")  # 2026-11-30: Wesly (4, 25 before)
     write("table12_wikidata_birthyear.csv", ["list", "matches", "stage", "comparable", "same_year", "different_year",
                                             "more_than_10_years_apart", "note"], t12)
 

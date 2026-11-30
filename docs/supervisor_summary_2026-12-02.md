@@ -1,15 +1,15 @@
 # Examining Dataset Selection and Bias in Classical Piano Corpora: A Decolonial Perspective
 
-Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`); documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-11-30_v7/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
+Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`), with the matches of one composer, Émile Wesly, restored by the author's decision of 2026-11-30; documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-12-01_v8/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
 
 ## 1. What was analysed
 
 | List | Composers | Matched to MusicBrainz |
 |---|---|---|
-| IMSLP solo piano list (reference) | 10,485 | 3,066 |
-| GiantMIDI candidate list (2026 re-run) | 27,386 | 8,112 |
+| IMSLP solo piano list (reference) | 10,485 | 3,067 |
+| GiantMIDI candidate list (2026 re-run) | 27,386 | 8,113 |
 | GiantMIDI-Piano composer list | 2,783 | 1,625 |
-| PBSCR full metadata | 3,726 | 1,751 |
+| PBSCR full metadata | 3,726 | 1,752 |
 | PBSCR 100-composer list | 100 | 94 |
 | MAESTRO | 43 | 43 |
 | SMD | 11 | 11 |
@@ -20,7 +20,7 @@ Summary for the supervisor, 2 December 2026: the current state of the corpus sel
 ## 2. Method
 
 - **Unit:** the composer; each counts once, whatever the number of pieces or recordings.
-- **Matching:** each list is matched on its own to MusicBrainz by exact name rules, with manual review (119 matches removed, 2 added). The composers of MAESTRO, SMD and MAPS were assigned from cited sources and checked by the author (MAESTRO 2026-11-26, SMD 2026-11-25, MAPS 2026-11-27 and 2026-11-29).
+- **Matching:** each list is matched on its own to MusicBrainz by exact name rules, with manual review (117 matches removed, 2 added). The composers of MAESTRO, SMD and MAPS were assigned from cited sources and checked by the author (MAESTRO 2026-11-26, SMD 2026-11-25, MAPS 2026-11-27 and 2026-11-29).
 - **Nationality:** MusicBrainz where it has one, otherwise IMSLP nationality categories; n labels count 1/n each.
 - **Region:** the six UN M49 regions; "outside Europe" is the other five.
 - **Era:** IMSLP period categories with IMSLP's own year ranges; m periods count 1/m each, so nationality by period weighs 1/(n×m).
@@ -48,7 +48,7 @@ Summary for the supervisor, 2 December 2026: the current state of the corpus sel
 
 - **Low MusicBrainz coverage:** 29.2% of the IMSLP list. A sample of unmatched composers suggests most are not in MusicBrainz at all, but part of it lacks archived sources (below).
 - **Nationality** is what one source records, not a checked nationality.
-- **Table 7 checked against saved sources** (`validation/en/table7_classification_sources.csv`, pages saved 2026-11-30): MusicBrainz alone does not support a place or a nationality. Places are assigned to today's countries through the MusicBrainz area hierarchy or the place's Wikipedia article. Of the 130 classification rows, 73 are supported, 50 partly supported, 5 unsourced and 2 contradicted, after the author corrected five reasons from the saved pages (`validation/en/table7_author_corrections.csv`); the 2 (Korngold, Pabst: born in Brünn and Königsberg, today in Czechia and Russia) wait for the author's decision.
+- **Table 7 checked against saved sources** (`validation/en/table7_classification_sources.csv`, pages saved 2026-11-30): MusicBrainz alone does not support a place or a nationality. Places are assigned to today's countries through the MusicBrainz area hierarchy or the place's Wikipedia article. Of the 130 classification rows, 77 are supported, 48 partly supported, 5 unsourced and none contradicted, after the author corrected ten reasons from the saved pages (`validation/en/table7_author_corrections.csv`).
 - **Counts without archived sources** (`out/checks/knowledge_labels_2026-11-30.md`): in table 11, 7 rows of the unmatched sample, 1 row of the nationality accuracy sample, and the three random-sample rows, which are tallies only. Not cited as conclusions until sourced.
 - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after the judgements; the saved pages show all the facts used for 51 and 24 of these rows, and at least the key facts for 58 and 35 (`validation/en/web_sources_archive.csv`).
 - **The 16 GiantMIDI-side nationality errors** (table 7): 6 supported and 10 partly supported by saved sources. For 8 of them the composer's English Wikipedia page archived in 2019 or 2020 has a category containing the label word, such as "Use British English" for Brahms; the GiantMIDI code takes nationalities from these categories.

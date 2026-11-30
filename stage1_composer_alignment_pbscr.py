@@ -69,7 +69,9 @@ EXPECTED = {"raw_keys": 3729, "excluded": 3, "keys": 3726, "works": 17785}
 EXPECTED_USABLE = {"before_review": 1762, "after_review": 1751}  # 1,751 with the first 11 rows (2026-11-26)
 # 2026-11-27: one reject (Adams, Arthur; validation/pbscr_new_only_judgments.csv) and one accept (Szopski, Felicjan) added
 EXPECTED_USABLE["after_review"] = 1751
-EXPECTED_REVIEW_ROWS = 13
+# 2026-11-30: the reject of Wesly, Emile reversed by the author (validation/en/review_reversals.csv): 13 -> 12 rows, 1,751 -> 1,752
+EXPECTED_USABLE["after_review"] = 1752
+EXPECTED_REVIEW_ROWS = 12
 FROZEN_REVIEW = BASE / "validation" / "stage1_r3_review.csv"
 R2_MAPS = {"imslp": STAGE1 / "composer_map_imslp_r2.csv", "giantmidi": STAGE1 / "composer_map_giantmidi_r2.csv"}
 

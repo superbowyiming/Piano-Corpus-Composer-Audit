@@ -9,7 +9,7 @@
 
 ---
 
-## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/，地名归属之后是 archive/frozen_2026-11-30_v7/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'、'Table 7 sources, second round (v6)'和'Table 7 sources, third round: places (v7)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
+## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/，地名归属之后是 archive/frozen_2026-11-30_v7/，第四轮和 Wesly 撤销之后是 archive/frozen_2026-12-01_v8/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'、'Table 7 sources, second round (v6)'、'Table 7 sources, third round: places (v7)'和'Table 7 fourth round and the Wesly reversal (v8)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
 
 **以后论文里的数字以下面这些文件为准；改其中任何一个（包括重跑写它们的脚本）都要先问用户。** 下一步是写稿。
 
@@ -17,7 +17,7 @@
 
 **给外人看的英文方法说明在 docs/METHODS.md（2026-11-26 新建，同日按用户要求改过一轮）。**
 
-来历：用户 2026-11-20 在复核修正表加 70 行 reject 后第一次冻结（archive/frozen_2026-11-20/，保留不动）。2026-11-21 用户决定再加 10 行 reject：先用存盘的 Wikidata 结果做出生年核对（out/bias_chapter/wikidata_birthcheck.md 第 3.1 节），再由聊天里的 Claude 上 IMSLP 逐个查证，确认 7 位 MB 作曲家配错（IMSLP 3 个 key、复现表 7 个 key）；重跑阶段 3、国籍对比、年代对比后重新冻结。
+来历：用户 2026-11-20 在复核修正表加 70 行 reject 后第一次冻结（archive/frozen_2026-11-20/，保留不动）。2026-11-21 用户决定再加 10 行 reject：先用存盘的 Wikidata 结果做出生年核对（out/bias_chapter/wikidata_birthcheck.md 第 3.1 节），再由聊天里的 Claude 上 IMSLP 逐个查证，确认 7 位 MB 作曲家配错（IMSLP 3 个 key、复现表 7 个 key）；重跑阶段 3、国籍对比、年代对比后重新冻结。（2026-11-30 更正：其中 Émile Wesly 是按生卒年不同判的，作者 2026-11-30 认定是同一个人，两条 reject 撤销，现在剩 6 位、8 个 key；见本节末尾'Table 7 fourth round and the Wesly reversal (v8)'。）
 
 副本在 archive/frozen_2026-11-21/（14 个文件平放，和项目里的原文件逐个 cmp 一致）。
 
@@ -57,7 +57,7 @@
 套用复核修正表后 usable：IMSLP 3,066 个 key、26,877 行；MAESTRO 43 个、1,276 行（2026-11-29 起；之前 44 个）；复现表 8,112 个、127,208 行；人工核对表 1,625 位（2026-11-20 冻结时：3,069、26,888；44、1,276；8,119、127,253；1,625）。
 
 主要数字（2026-11-21）：
-- 总表 8,288 位（8,295 去掉 7 位：Thomas Carter、Antoine Gilis、Émile Wesly、Francisco Delgado、Robert Emmerich、Oliver King、William Marshall；这 7 位没有别的 usable key，没有保留的）。上溯到国家 87（city_to_country 76、subdivision_to_country 11）、Europe 留空 5、historical_state 44，都不变。
+- 总表 8,288 位（8,295 去掉 7 位：Thomas Carter、Antoine Gilis、Émile Wesly、Francisco Delgado、Robert Emmerich、Oliver King、William Marshall；这 7 位没有别的 usable key，没有保留的；2026-11-30 Émile Wesly 撤销 reject 后回到总表，现在 8,289 位）。上溯到国家 87（city_to_country 76、subdivision_to_country 11）、Europe 留空 5、historical_state 44，都不变。
 - 有国籍的作曲家：IMSLP 2,830（2,833）、MAESTRO 43（2026-11-29 起；之前 44）、复现表 7,454（7,459）、人工核对表 1,557（不变；一致 1,329、不一致 130，分类表不变）。
 - 有 MB 出生年的作曲家：IMSLP 2,900（2,903）、MAESTRO 43（2026-11-29 起；之前 44）、复现表 7,330（7,337）、人工核对表 1,589。
 
@@ -335,8 +335,20 @@
 - **做法：** 来源表前 819 行不变（指纹 3640dfd3），追加 24 行，共 843 行；"City to country for line N"和"Recheck of line N"一样取代第 N 行的支撑，同一行有几条时以最后一条为准（build_sources_v3.py、make_results_figures.py 和核对脚本都按这个规则）。抓取 external/sources_2026-11-30_table7c/：12 个请求，Wikipedia 地名条目 en 10（成功 9，Soposhyn 404）、uk 1、pl 1；manifest.csv；scripts/（fetch.py、mb_area_query.py、facts_v3.py、build_sources_v3.py）。validation/en/web_sources_archive.csv 没有这一类 partial，没有追加。
 - **结果：** 24 条：19 条 yes，3 条仍 partial（Shaporin、Shcherbachyov、Veprik：出生地和工作地在两个国家），2 条 no：Korngold（Brünn 今属捷克，理由写 Austria）、Pabst（Königsberg 今属俄罗斯，理由写 Germany），等作者决定，判断没改。130 行：supported 73、partly 50、unsourced 5、contradicted 2（上一轮 64、61、5、0）；16 个错误不变（6、10、0、0）。table7 三个版本：全部 16/73/31/2/8；只算 supported 6/49/10/1/7（73）；supported 加 partly 16/67/30/2/8（123）。报告 out/checks/table7_sourcing_v3_2026-11-30.md。
 - **fig9 和文档：** 图注改为 73、50、5、2（places by today's country）；只重画 fig9，其他 9 张 PNG 逐字节相同，SVG 除图注外 22 个文字标签不变。README.md、results/README.md、docs/METHODS.md（4.7 新加 'Third round' 段写地名规则，6.2、5.2、局限第 9 条）、results/figures/README.md、validation/en/README.md、要点（第一段 v7 路径；第 5 节一条）。核对清单 98 个数字全部一致。备份在 out/checks/backup_2026-11-30_v7/。
-- **Wesly：** 调查中，结论见报告 out/checks/wesly_identity_2026-11-30.md（只读调查；对外文档不写，等作者决定）。
+- **Wesly：** 结论见报告 out/checks/wesly_identity_2026-11-30.md；作者 2026-11-30 决定撤销 reject，见下一小节（v8）。
 - **新冻结集：** archive/frozen_2026-11-30_v7/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v6/）。这是现行参照冻结集；以前的冻结集不变。
+
+### Table 7 fourth round and the Wesly reversal (v8) (2026-11-30 to 2026-12-01, after commit 22a651f)
+
+- **作者的决定（2026-11-30）：** (1) Korngold、Pabst 分类不变，理由写出当时和今天的地名（"born in Brünn, Moravia, Austria-Hungary (today Brno, Czech Republic)"；"born in Königsberg, East Prussia (today Kaliningrad, Russia)"）；(2) Shaporin、Shcherbachyov、Veprik 的 "now Russia" 拆成出生地和工作地，各写今天的国家；(3) IMSLP 的 Wesly 和 MB 条目 dde230c6 是同一个人，撤销三条 reject（stage1_r3_review.csv 第 115、122 行，pbscr_review.csv 第 11 行）；(4) 分类表第 38 行（Wesly）由存疑改为移民或出生地，理由用作者给的英文句子。
+- **Internal record (not for outward documents):** the 13 rows appended to validation/en/table7_classification_sources.csv in this round were filled by Claude Code on 2026-11-30 from the archived pages and the MusicBrainz area hierarchy (out/checks/mb_area_maastricht_2026-11-30.json); validation/en/table7_author_corrections.csv lines 9 to 13 and validation/en/review_reversals.csv record the author's decisions as given.
+- **A（不改数据）：** table7_author_corrections.csv 追加 5 行（共 12 行）；来源表追加 8 行。结果 130 行：supported 77、partly 48、unsourced 5、contradicted 0（这里已含 B 的第 38 行；上一轮 73、50、5、2）；16 个错误 6、10、0、0。table7 三个版本：全部 16/74/31/2/7；只算 supported 6/52/12/1/6（77）；supported 加 partly 16/70/30/2/7（125）。报告 out/checks/table7_sourcing_v4_2026-11-30.md，脚本 out/checks/table7_round4_2026-11-30.py。
+- **B（改数据）：** validation/en/review_reversals.csv（新建，3 行）；两张复核表删掉这 3 行（stage1_r3_review.csv 前 111 行逐字节不变，076255a0 -> 0873bc2d，121 -> 119 行；英文版 455ef480 -> b142a8e1；pbscr_review.csv 54d537cd -> 10e709cc，13 -> 12 行）；分类表第 38 行和英文版改类别和理由（84913f4c -> 5730c937；0d64463f -> 93b3a0d1）。改了的写死值：stage1_r3_review.py REVIEW_SHA、EXPECTED_USABLE（3,067/26,879、8,113/127,214）；stage1_composer_alignment_pbscr.py after_review 1,752、EXPECTED_REVIEW_ROWS 12；stage3_composer_master_r3.py EXPECTED_USABLE_ROWS；bias_nationality_comparison_r3.py REVIEW_R3_SHA、EXPECTED_CATEGORY_R3（74、7）、CHANGED_IN_R3_TABLE 加 Wesly、NEW_MASTER_SHA、EXPECTED_NEW_NAT_DEN（2,831、7,455）、EXPECTED_NEW_USABLE，原来和 2026-11-25 以前报告、2026-11-27 冻结报告的逐节比较停用，改为和 v7 冻结的报告比，差异行数按节写死（WESLY_DIFF_2026_11_30，每一行都读过、都来自 Wesly）；bias_era_comparison.py NEW_MASTER_SHA、EXPECTED_USABLE；bias_wikidata_gap_kept.py EXPECTED 5/26、N_REJECTED 8；bias_nationality_merged.py FROZEN_2026_11_30、EXPECTED；bias_era_periods.py、bias_era_sources.py 指纹和 EXPECTED_MB_BIRTH；make_results_tables.py 指纹、FROM_PERSONS_2026_11_30（table1、table5 的 IMSLP 钢琴曲表和复现表两行改从逐人表数，断言和 new_corpora.md 正好差 Wesly 一人）、table3、table5、table12 的写死数。bias_new_corpora.py、bias_new_corpora_step2.py 没跑。
+- **B 的结果（全部只差 Wesly 一人）：** usable IMSLP 3,066 -> 3,067、复现表 8,112 -> 8,113、PBSCR 1,751 -> 1,752；总表 8,288 -> 8,289 位；MB 国籍 2,830 -> 2,831、7,454 -> 7,455、PBSCR 1,654 -> 1,655；合并国籍三个名单 Belgium -1、France +1（大区仍是 Europe）；MB 出生年 1850-1899 +1；Wikidata 出生年核对相差 10 年以上留下的 29 -> 31（IMSLP 5、复现表 26）；table11 cannot judge 10 -> 9。变了的表：table1、2、3、5、7、8、11、12；table4、6、9、10、13、14 逐字节不变。重画 fig3、fig4、fig7、fig9（PNG 变了的才拷回）。备份在 out/checks/backup_2026-11-30_v8/。
+- **C（只读）：** out/checks/nationality_by_source_2026-12-01.md（脚本同名 .py）：各名单合并国籍的来源构成，只用 MB、只用 IMSLP 国籍分类、合并三个版本的大区比例和欧洲以外倍数；20 个数和 results/ 逐个对上；结论在三个版本里都成立。
+- **更正 2026-11-21 的记录：** 第 0 节'来历'和第 4 节 out/stage3_composer_r3/ 一条说 2026-11-21 确认 7 位 MB 作曲家配错，其中 Émile Wesly 一位是按生卒年不同判的；2026-11-30 作者认定是同一个人（作品和地区一致，MB 的生卒年没有存档来源支持；out/checks/wesly_identity_2026-11-30.md），三条 reject 撤销。现在 2026-11-21 那一轮的 reject 剩 8 行（6 位作曲家）。
+- **文档：** README.md、results/README.md、docs/METHODS.md（4.5 加撤销的句子和依据，4.7 加 'Fourth round' 段，6.2、表 12、5.2 等的数）、results/figures/README.md、validation/en/README.md（指纹、第四轮和 review_reversals.csv）、要点（数和 v8 路径）。
+- **新冻结集：** archive/frozen_2026-12-01_v8/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v7/）。这是现行参照冻结集；以前的冻结集不变。
 
 ---
 

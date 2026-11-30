@@ -1,36 +1,36 @@
 list,rank,nationality,composers_merged,composers_with_nationality_merged,merged_percent,composers_musicbrainz_only,composers_with_musicbrainz_nationality,musicbrainz_only_percent
-IMSLP solo piano list,1,United States,1325,8329,15.91,428,2830,15.12
-IMSLP solo piano list,2,France,1206.58,8329,14.49,458,2830,16.18
-IMSLP solo piano list,3,Germany,1120.25,8329,13.45,436,2830,15.41
-IMSLP solo piano list,4,Brazil,872,8329,10.47,41,2830,1.45
-IMSLP solo piano list,5,United Kingdom,646.42,8329,7.76,250,2830,8.83
-IMSLP solo piano list,6,Italy,350.50,8329,4.21,133,2830,4.70
-IMSLP solo piano list,7,Poland,293,8329,3.52,76,2830,2.69
-IMSLP solo piano list,8,Austria,269.67,8329,3.24,148,2830,5.23
-IMSLP solo piano list,9,Russia,262.25,8329,3.15,121,2830,4.28
-IMSLP solo piano list,10,Spain,232.92,8329,2.80,62,2830,2.19
-IMSLP solo piano list,11,Czechia,168.17,8329,2.02,71,2830,2.51
-IMSLP solo piano list,12,Belgium,107.83,8329,1.29,63,2830,2.23
-IMSLP solo piano list,13,Netherlands,105.50,8329,1.27,43,2830,1.52
-IMSLP solo piano list,14,Denmark,92,8329,1.10,53,2830,1.87
-IMSLP solo piano list,15,Hungary,80.33,8329,0.96,37,2830,1.31
-IMSLP solo piano list,,Other (74 labels),1196.58,8329,14.37,410,2830,14.49
-GiantMIDI candidate list (2026 re-run),1,Germany,3429,21717,15.79,1188,7454,15.94
-GiantMIDI candidate list (2026 re-run),2,United States,3173.42,21717,14.61,921,7454,12.36
-GiantMIDI candidate list (2026 re-run),3,France,3002.92,21717,13.83,1223,7454,16.41
-GiantMIDI candidate list (2026 re-run),4,Italy,2488.83,21717,11.46,964,7454,12.93
-GiantMIDI candidate list (2026 re-run),5,United Kingdom,2184.33,21717,10.06,829,7454,11.12
-GiantMIDI candidate list (2026 re-run),6,Brazil,1079.50,21717,4.97,62,7454,0.83
-GiantMIDI candidate list (2026 re-run),7,Austria,716.67,21717,3.30,318,7454,4.27
-GiantMIDI candidate list (2026 re-run),8,Spain,675.42,21717,3.11,211,7454,2.83
-GiantMIDI candidate list (2026 re-run),9,Belgium,505.17,21717,2.33,276,7454,3.70
-GiantMIDI candidate list (2026 re-run),10,Poland,496.50,21717,2.29,108,7454,1.45
-GiantMIDI candidate list (2026 re-run),11,Russia,454.50,21717,2.09,179,7454,2.40
-GiantMIDI candidate list (2026 re-run),12,Czechia,385.17,21717,1.77,144,7454,1.93
-GiantMIDI candidate list (2026 re-run),13,Netherlands,310.67,21717,1.43,106,7454,1.42
-GiantMIDI candidate list (2026 re-run),14,Denmark,289.92,21717,1.33,126,7454,1.69
-GiantMIDI candidate list (2026 re-run),15,Switzerland,189.83,21717,0.87,65,7454,0.87
-GiantMIDI candidate list (2026 re-run),,Other (87 labels),2335.17,21717,10.75,734,7454,9.85
+IMSLP solo piano list,1,United States,1325,8329,15.91,428,2831,15.12
+IMSLP solo piano list,2,France,1207.58,8329,14.50,459,2831,16.21
+IMSLP solo piano list,3,Germany,1120.25,8329,13.45,436,2831,15.40
+IMSLP solo piano list,4,Brazil,872,8329,10.47,41,2831,1.45
+IMSLP solo piano list,5,United Kingdom,646.42,8329,7.76,250,2831,8.83
+IMSLP solo piano list,6,Italy,350.50,8329,4.21,133,2831,4.70
+IMSLP solo piano list,7,Poland,293,8329,3.52,76,2831,2.68
+IMSLP solo piano list,8,Austria,269.67,8329,3.24,148,2831,5.23
+IMSLP solo piano list,9,Russia,262.25,8329,3.15,121,2831,4.27
+IMSLP solo piano list,10,Spain,232.92,8329,2.80,62,2831,2.19
+IMSLP solo piano list,11,Czechia,168.17,8329,2.02,71,2831,2.51
+IMSLP solo piano list,12,Belgium,106.83,8329,1.28,63,2831,2.23
+IMSLP solo piano list,13,Netherlands,105.50,8329,1.27,43,2831,1.52
+IMSLP solo piano list,14,Denmark,92,8329,1.10,53,2831,1.87
+IMSLP solo piano list,15,Hungary,80.33,8329,0.96,37,2831,1.31
+IMSLP solo piano list,,Other (74 labels),1196.58,8329,14.37,410,2831,14.48
+GiantMIDI candidate list (2026 re-run),1,Germany,3429,21717,15.79,1188,7455,15.94
+GiantMIDI candidate list (2026 re-run),2,United States,3173.42,21717,14.61,921,7455,12.35
+GiantMIDI candidate list (2026 re-run),3,France,3003.92,21717,13.83,1224,7455,16.42
+GiantMIDI candidate list (2026 re-run),4,Italy,2488.83,21717,11.46,964,7455,12.93
+GiantMIDI candidate list (2026 re-run),5,United Kingdom,2184.33,21717,10.06,829,7455,11.12
+GiantMIDI candidate list (2026 re-run),6,Brazil,1079.50,21717,4.97,62,7455,0.83
+GiantMIDI candidate list (2026 re-run),7,Austria,716.67,21717,3.30,318,7455,4.27
+GiantMIDI candidate list (2026 re-run),8,Spain,675.42,21717,3.11,211,7455,2.83
+GiantMIDI candidate list (2026 re-run),9,Belgium,504.17,21717,2.32,276,7455,3.70
+GiantMIDI candidate list (2026 re-run),10,Poland,496.50,21717,2.29,108,7455,1.45
+GiantMIDI candidate list (2026 re-run),11,Russia,454.50,21717,2.09,179,7455,2.40
+GiantMIDI candidate list (2026 re-run),12,Czechia,385.17,21717,1.77,144,7455,1.93
+GiantMIDI candidate list (2026 re-run),13,Netherlands,310.67,21717,1.43,106,7455,1.42
+GiantMIDI candidate list (2026 re-run),14,Denmark,289.92,21717,1.33,126,7455,1.69
+GiantMIDI candidate list (2026 re-run),15,Switzerland,189.83,21717,0.87,65,7455,0.87
+GiantMIDI candidate list (2026 re-run),,Other (87 labels),2335.17,21717,10.75,734,7455,9.85
 GiantMIDI-Piano composer list,1,Germany,424.83,2508,16.94,256,1557,16.44
 GiantMIDI-Piano composer list,2,France,406.33,2508,16.20,272,1557,17.47
 GiantMIDI-Piano composer list,3,United States,343.75,2508,13.71,176,1557,11.30
@@ -47,22 +47,22 @@ GiantMIDI-Piano composer list,13,Netherlands,35,2508,1.40,15,1557,0.96
 GiantMIDI-Piano composer list,14,Hungary,33.83,2508,1.35,22,1557,1.41
 GiantMIDI-Piano composer list,15,Brazil,33,2508,1.32,16,1557,1.03
 GiantMIDI-Piano composer list,,Other (50 labels),337,2508,13.44,190,1557,12.20
-PBSCR (full metadata),1,Germany,713.67,3138,22.74,343,1654,20.74
-PBSCR (full metadata),2,France,516.83,3138,16.47,294,1654,17.78
-PBSCR (full metadata),3,United States,454.67,3138,14.49,195,1654,11.79
-PBSCR (full metadata),4,United Kingdom,277,3138,8.83,148,1654,8.95
-PBSCR (full metadata),5,Italy,186.33,3138,5.94,108,1654,6.53
-PBSCR (full metadata),6,Austria,120.83,3138,3.85,80,1654,4.84
-PBSCR (full metadata),7,Russia,115.83,3138,3.69,69,1654,4.17
-PBSCR (full metadata),8,Poland,108,3138,3.44,52,1654,3.14
-PBSCR (full metadata),9,Spain,98.50,3138,3.14,42,1654,2.54
-PBSCR (full metadata),10,Czechia,61.83,3138,1.97,37,1654,2.24
-PBSCR (full metadata),11,Denmark,56,3138,1.78,40,1654,2.42
-PBSCR (full metadata),12,Belgium,55.33,3138,1.76,33,1654,2.00
-PBSCR (full metadata),13,Norway,54,3138,1.72,33,1654,2.00
-PBSCR (full metadata),14,Netherlands,42.50,3138,1.35,26,1654,1.57
-PBSCR (full metadata),15,Sweden,40.50,3138,1.29,29,1654,1.75
-PBSCR (full metadata),,Other (43 labels),236.17,3138,7.53,125,1654,7.56
+PBSCR (full metadata),1,Germany,713.67,3138,22.74,343,1655,20.73
+PBSCR (full metadata),2,France,517.83,3138,16.50,295,1655,17.82
+PBSCR (full metadata),3,United States,454.67,3138,14.49,195,1655,11.78
+PBSCR (full metadata),4,United Kingdom,277,3138,8.83,148,1655,8.94
+PBSCR (full metadata),5,Italy,186.33,3138,5.94,108,1655,6.53
+PBSCR (full metadata),6,Austria,120.83,3138,3.85,80,1655,4.83
+PBSCR (full metadata),7,Russia,115.83,3138,3.69,69,1655,4.17
+PBSCR (full metadata),8,Poland,108,3138,3.44,52,1655,3.14
+PBSCR (full metadata),9,Spain,98.50,3138,3.14,42,1655,2.54
+PBSCR (full metadata),10,Czechia,61.83,3138,1.97,37,1655,2.24
+PBSCR (full metadata),11,Denmark,56,3138,1.78,40,1655,2.42
+PBSCR (full metadata),12,Belgium,54.33,3138,1.73,33,1655,1.99
+PBSCR (full metadata),13,Norway,54,3138,1.72,33,1655,1.99
+PBSCR (full metadata),14,Netherlands,42.50,3138,1.35,26,1655,1.57
+PBSCR (full metadata),15,Sweden,40.50,3138,1.29,29,1655,1.75
+PBSCR (full metadata),,Other (43 labels),236.17,3138,7.53,125,1655,7.55
 MAESTRO,1,Germany,8,43,18.60,8,43,18.60
 MAESTRO,2,Russia,8,43,18.60,8,43,18.60
 MAESTRO,3,Austria,6,43,13.95,6,43,13.95

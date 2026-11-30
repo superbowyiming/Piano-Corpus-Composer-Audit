@@ -65,11 +65,27 @@ FROZEN_2026_11_29 = {
     "bias_era_comparison.py": "1b408cee",  # 2026-11-30 RDA change (cefff475 on 2026-11-29)
 }
 assert set(FROZEN_2026_11_29) <= set(full.FROZEN) and len(FROZEN_2026_11_29) == 7
-FROZEN = {**full.FROZEN, **FROZEN_2026_11_25, **FROZEN_2026_11_29}
+# 2026-11-30 data change (the author reversed the rejects of Wesly, Emile and changed classification row 38): these files
+# were rewritten; their new fingerprints replace the earlier ones here
+FROZEN_2026_11_30 = {
+    "validation/stage1_r3_review.csv": "0873bc2d",
+    "out/stage3_composer_r3/composer_master.csv": "1c9c6b27",
+    "out/stage3_composer_r3/composer_master_report.md": "5207274a",
+    "out/stage3_composer_r3/composer_not_in_master.csv": "e5e05e5f",
+    "out/bias_chapter/nationality_comparison_r3.md": "18d59edb",
+    "out/bias_chapter/era_comparison.md": "6cb0cce1",
+    "validation/manual_checked_vs_mb_review_r3.csv": "5730c937",
+    "stage1_r3_review.py": "8ee53f4b",
+    "stage3_composer_master_r3.py": "520108a3",
+    "bias_nationality_comparison_r3.py": "971a0289",
+    "bias_era_comparison.py": "bfe989fe",
+}
+assert set(FROZEN_2026_11_30) <= set(full.FROZEN)
+FROZEN = {**full.FROZEN, **FROZEN_2026_11_25, **FROZEN_2026_11_29, **FROZEN_2026_11_30}
 LISTS = ["IMSLP 钢琴曲表", "GiantMIDI 候选表（2026 年复现）", "GiantMIDI 作者作曲家表", "MAESTRO", "SMD", "MAPS（MUS 子集）", "PBSCR 元数据全集"]
-EXPECTED = {"IMSLP 钢琴曲表": (10485, 2830, 5507, 2148), "GiantMIDI 候选表（2026 年复现）": (27386, 7454, 14281, 5651),
+EXPECTED = {"IMSLP 钢琴曲表": (10485, 2831, 5506, 2148), "GiantMIDI 候选表（2026 年复现）": (27386, 7455, 14280, 5651),
             "GiantMIDI 作者作曲家表": (2783, 1557, 952, 274), "MAESTRO": (43, 43, 0, 0), "SMD": (11, 11, 0, 0),
-            "MAPS（MUS 子集）": (24, 21, 2, 1), "PBSCR 元数据全集": (3726, 1654, 1484, 588)}  # 2026-11-29: MAESTRO (44, 44, 0, 0) -> (43, 43, 0, 0) after Paganini / Liszt was credited to Liszt; MAPS (18, 18, 0, 0) -> (24, 21, 2, 1) with br and bk; 2026-11-27 after the new-only review (2026-11-26: 1654, 1485, 587; borrowed: 1623, 1508, 595)
+            "MAPS（MUS 子集）": (24, 21, 2, 1), "PBSCR 元数据全集": (3726, 1655, 1483, 588)}  # 2026-11-30: Wesly reversal, one composer moves from IMSLP-only to MB in the IMSLP list, the GiantMIDI re-run and PBSCR (before: 2830, 5507; 7454, 14281; 1654, 1484); 2026-11-29: MAESTRO (44, 44, 0, 0) -> (43, 43, 0, 0) after Paganini / Liszt was credited to Liszt; MAPS (18, 18, 0, 0) -> (24, 21, 2, 1) with br and bk; 2026-11-27 after the new-only review (2026-11-26: 1654, 1485, 587; borrowed: 1623, 1508, 595)
 NATCOMP_COL = {"IMSLP 钢琴曲表": 1, "MAESTRO": 2, "GiantMIDI 候选表（2026 年复现）": 3, "GiantMIDI 作者作曲家表": 4}
 TOP = 25
 # 图用的分组（用户 2026-11-25）：MB 保留的 9 个 Subdivision 并进今天所属的国家，其余标签不变

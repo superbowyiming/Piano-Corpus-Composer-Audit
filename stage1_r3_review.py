@@ -30,7 +30,7 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent
 STAGE1_DIR = BASE_DIR / "out" / "stage1_composer"
 REVIEW_FILE = BASE_DIR / "validation" / "stage1_r3_review.csv"
-REVIEW_SHA = "076255a0"  # 121 rows since 2026-11-21 (76042586 with 111 rows; b052d3e4 with 41 rows; 4678022d with 5 rows; 0f822980 before the four URLs were quoted)
+REVIEW_SHA = "0873bc2d"  # 119 rows since 2026-11-30, when the author reversed the two rejects of Wesly, Emile (validation/en/review_reversals.csv); 076255a0 with 121 rows since 2026-11-21 (76042586 with 111 rows; b052d3e4 with 41 rows; 4678022d with 5 rows; 0f822980 before the four URLs were quoted)
 REVIEW_COLUMNS = ["source", "key", "mb_gid", "action", "reason", "evidence"]
 R3_MAPS = {"imslp": STAGE1_DIR / "composer_map_imslp_r3.csv",
            "giantmidi": STAGE1_DIR / "composer_map_giantmidi_r3.csv",
@@ -41,7 +41,7 @@ R2_MAPS = {"imslp": STAGE1_DIR / "composer_map_imslp_r2.csv",
 MB_COLUMNS = ["mb_artist_id", "mb_gid", "mb_name", "mb_name_latin", "mb_name_latin_source", "mb_sort_name",
               "mb_birth_year", "mb_death_year", "mb_area", "mb_birth_place", "n_composer_works"]
 # user's estimate (2026-11-19): usable keys and usable rows after the review table is applied
-EXPECTED_USABLE = {"imslp": (3066, 26877), "giantmidi": (8112, 127208), "manual_checked": (1625, 1625)}  # 2026-11-21 (before: 3069, 26888; 8119, 127253; then 3088, 26927; 8170, 127445; first: 3101, 26992; 8192, 127559; 1626, 1626)
+EXPECTED_USABLE = {"imslp": (3067, 26879), "giantmidi": (8113, 127214), "manual_checked": (1625, 1625)}  # 2026-11-30: Wesly reject reversed (before: 3066, 26877; 8112, 127208); 2026-11-21 (before: 3069, 26888; 8119, 127253; then 3088, 26927; 8170, 127445; first: 3101, 26992; 8192, 127559; 1626, 1626)
 NEW_METHODS = {"r2_rule1", "r2_rule2", "r3_review_accept"}  # usable keys added by r3 (rules or review)
 GID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 

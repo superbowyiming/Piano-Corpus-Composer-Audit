@@ -4,13 +4,13 @@ IMSLP solo piano list,1600-1649,2,10485,0.02,0.07
 IMSLP solo piano list,1650-1699,11,10485,0.10,0.38
 IMSLP solo piano list,1700-1749,99,10485,0.94,3.41
 IMSLP solo piano list,1750-1799,263,10485,2.51,9.07
-IMSLP solo piano list,1800-1849,772,10485,7.36,26.62
-IMSLP solo piano list,1850-1899,1467,10485,13.99,50.59
-IMSLP solo piano list,1900-1949,180,10485,1.72,6.21
+IMSLP solo piano list,1800-1849,772,10485,7.36,26.61
+IMSLP solo piano list,1850-1899,1468,10485,14.00,50.60
+IMSLP solo piano list,1900-1949,180,10485,1.72,6.20
 IMSLP solo piano list,1950-1999,98,10485,0.93,3.38
 IMSLP solo piano list,2000 or later,4,10485,0.04,0.14
 IMSLP solo piano list,"matched, no MusicBrainz birth year",166,10485,1.58,
-IMSLP solo piano list,not matched to MusicBrainz,7419,10485,70.76,
+IMSLP solo piano list,not matched to MusicBrainz,7418,10485,70.75,
 MAESTRO,before 1600,1,43,2.33,2.33
 MAESTRO,1600-1649,0,43,0.00,0.00
 MAESTRO,1650-1699,6,43,13.95,13.95
@@ -27,14 +27,14 @@ GiantMIDI candidate list (2026 re-run),before 1600,661,27386,2.41,9.02
 GiantMIDI candidate list (2026 re-run),1600-1649,239,27386,0.87,3.26
 GiantMIDI candidate list (2026 re-run),1650-1699,379,27386,1.38,5.17
 GiantMIDI candidate list (2026 re-run),1700-1749,520,27386,1.90,7.09
-GiantMIDI candidate list (2026 re-run),1750-1799,677,27386,2.47,9.24
+GiantMIDI candidate list (2026 re-run),1750-1799,677,27386,2.47,9.23
 GiantMIDI candidate list (2026 re-run),1800-1849,1515,27386,5.53,20.67
-GiantMIDI candidate list (2026 re-run),1850-1899,2869,27386,10.48,39.14
+GiantMIDI candidate list (2026 re-run),1850-1899,2870,27386,10.48,39.15
 GiantMIDI candidate list (2026 re-run),1900-1949,367,27386,1.34,5.01
 GiantMIDI candidate list (2026 re-run),1950-1999,101,27386,0.37,1.38
 GiantMIDI candidate list (2026 re-run),2000 or later,2,27386,0.01,0.03
 GiantMIDI candidate list (2026 re-run),"matched, no MusicBrainz birth year",782,27386,2.86,
-GiantMIDI candidate list (2026 re-run),not matched to MusicBrainz,19274,27386,70.38,
+GiantMIDI candidate list (2026 re-run),not matched to MusicBrainz,19273,27386,70.38,
 GiantMIDI-Piano composer list,before 1600,72,2783,2.59,4.53
 GiantMIDI-Piano composer list,1600-1649,17,2783,0.61,1.07
 GiantMIDI-Piano composer list,1650-1699,38,2783,1.37,2.39
@@ -75,14 +75,14 @@ PBSCR (full metadata),before 1600,34,3726,0.91,2.00
 PBSCR (full metadata),1600-1649,21,3726,0.56,1.24
 PBSCR (full metadata),1650-1699,60,3726,1.61,3.54
 PBSCR (full metadata),1700-1749,76,3726,2.04,4.48
-PBSCR (full metadata),1750-1799,148,3726,3.97,8.73
-PBSCR (full metadata),1800-1849,616,3726,16.53,36.32
-PBSCR (full metadata),1850-1899,727,3726,19.51,42.87
-PBSCR (full metadata),1900-1949,14,3726,0.38,0.83
+PBSCR (full metadata),1750-1799,148,3726,3.97,8.72
+PBSCR (full metadata),1800-1849,616,3726,16.53,36.30
+PBSCR (full metadata),1850-1899,728,3726,19.54,42.90
+PBSCR (full metadata),1900-1949,14,3726,0.38,0.82
 PBSCR (full metadata),1950-1999,0,3726,0.00,0.00
 PBSCR (full metadata),2000 or later,0,3726,0.00,0.00
 PBSCR (full metadata),"matched, no MusicBrainz birth year",55,3726,1.48,
-PBSCR (full metadata),not matched to MusicBrainz,1975,3726,53.01,
+PBSCR (full metadata),not matched to MusicBrainz,1974,3726,52.98,
 PBSCR 100-composer list,before 1600,0,100,0.00,0.00
 PBSCR 100-composer list,1600-1649,1,100,1.00,1.06
 PBSCR 100-composer list,1650-1699,3,100,3.00,3.19

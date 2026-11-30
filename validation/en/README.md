@@ -10,10 +10,10 @@ Each copy has the same number of rows, the same row order and the same column or
 
 | English copy | Original | SHA-256 of the original when translated (first 8 hex digits) | SHA-256 of the English copy | Rows |
 |---|---|---|---|---|
-| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 84913f4c | 0d64463f | 130 |
+| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 5730c937 (84913f4c before 2026-11-30) | 93b3a0d1 (0d64463f before 2026-11-30) | 130 |
 | `manual_checked_vs_mb_review.csv` | `validation/manual_checked_vs_mb_review.csv` | c0074352 | 611eefed | 129 |
 | `nationality_accuracy_judgments.csv` | `validation/nationality_accuracy_judgments.csv` | e374c915 (40397286 before 2026-11-30) | 36268c32 (b3a37cb1 before 2026-11-30) | 60 |
-| `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 076255a0 | 455ef480 | 121 |
+| `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 0873bc2d (076255a0 before 2026-11-30) | b142a8e1 (455ef480 before 2026-11-30) | 119 |
 | `unmatched_audit_judgments.csv` | `validation/unmatched_audit_judgments.csv` | c0ecf5a2 | 6783cc05 | 34 |
 | `smd_composers.csv` | `out/bias_chapter/new_corpora/smd_composers.csv` | 26db15fb | de347828 | 12 |
 | `maps_prefixes.csv` | `out/bias_chapter/new_corpora/maps_prefixes.csv` | d14619e3 | 5b7e121f (3201a044 before 2026-11-30; c3dcdf2b before 2026-11-29) | 27 |
@@ -103,3 +103,9 @@ A note written in the first person ("I do not know this person") is the judgemen
 ### Third round (2026-11-30)
 
 24 rows were appended to `table7_classification_sources.csv` (842 rows in all): notes 'City to country for line N', a new support for a fact whose place was named without its country. By the author's rule, place names are kept as written and assigned to the country they belong to today, with the assignment sourced from the MusicBrainz area hierarchy (`external/sources_2026-11-30_table7c/mb_area_queries.json`) or the place's Wikipedia article (`external/sources_2026-11-30_table7c/pages/`). Like a recheck, such a row replaces the support of line N; where several rows refer to the same line, the last one counts. Summary: `out/checks/table7_sourcing_v3_2026-11-30.md`.
+
+### Fourth round (2026-11-30)
+
+Five rows were appended to `table7_author_corrections.csv` (lines 9 to 13; 12 rows in all): the reasons of Erich Wolfgang Korngold and Paul Pabst now name the place then and today, and the 'now Russia' of Yury Shaporin, Vladimir Shcherbachyov and Aleksandr Veprik is split into the birthplace and the place of work, each with its country of today. 13 rows were appended to `table7_classification_sources.csv` (855 rows in all): 8 facts of these corrections and 5 facts of the new reason of row 38, Émile Wesly, which the author moved from uncertain to emigration or birthplace (the place hierarchy of Maastricht is in `out/checks/mb_area_maastricht_2026-11-30.json`). Summary: `out/checks/table7_sourcing_v4_2026-11-30.md`.
+
+`review_reversals.csv` (new, English only; UTF-8 with BOM, CRLF; 3 rows) records rejects that the author reversed: source_table, row, key, original_decision, original_reason, original_date, new_decision, reason, source_files, decided_by (the author), date. On 2026-11-30 the author reversed the two rejects of Wesly, Émile in `validation/stage1_r3_review.csv` (lines 115 and 122, made on 2026-11-21 because the life dates differed) and the reject carried over from them in `validation/pbscr_review.csv` (line 11): the works and area of the MusicBrainz entry show the same person, and the MusicBrainz dates are not supported by archived sources (`out/checks/wesly_identity_2026-11-30.md`). The three rows were deleted from the two review tables, so the matches are used again; the first 111 rows of `validation/stage1_r3_review.csv` are unchanged. Row 38 of `manual_checked_vs_mb_review_r3.csv` and of its English copy has the new class and reason.

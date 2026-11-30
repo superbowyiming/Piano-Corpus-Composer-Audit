@@ -104,13 +104,13 @@ MAPS (MUS subset),merged,Asia,0,23,24,0.00
 MAPS (MUS subset),merged,Africa,0,23,24,0.00
 MAPS (MUS subset),merged,Oceania,0,23,24,0.00
 MAPS (MUS subset),merged,outside Europe,0,23,24,0.00
-IMSLP solo piano list,musicbrainz_only,Europe,2213,2830,10485,78.20
-IMSLP solo piano list,musicbrainz_only,Northern America,448,2830,10485,15.83
-IMSLP solo piano list,musicbrainz_only,Latin America and the Caribbean,121,2830,10485,4.28
-IMSLP solo piano list,musicbrainz_only,Asia,35,2830,10485,1.24
-IMSLP solo piano list,musicbrainz_only,Africa,0,2830,10485,0.00
-IMSLP solo piano list,musicbrainz_only,Oceania,13,2830,10485,0.46
-IMSLP solo piano list,musicbrainz_only,outside Europe,617,2830,10485,21.80
+IMSLP solo piano list,musicbrainz_only,Europe,2214,2831,10485,78.21
+IMSLP solo piano list,musicbrainz_only,Northern America,448,2831,10485,15.82
+IMSLP solo piano list,musicbrainz_only,Latin America and the Caribbean,121,2831,10485,4.27
+IMSLP solo piano list,musicbrainz_only,Asia,35,2831,10485,1.24
+IMSLP solo piano list,musicbrainz_only,Africa,0,2831,10485,0.00
+IMSLP solo piano list,musicbrainz_only,Oceania,13,2831,10485,0.46
+IMSLP solo piano list,musicbrainz_only,outside Europe,617,2831,10485,21.79
 IMSLP solo piano list,imslp_category_only,Europe,5473,8292,10485,66.00
 IMSLP solo piano list,imslp_category_only,Northern America,1368.67,8292,10485,16.51
 IMSLP solo piano list,imslp_category_only,Latin America and the Caribbean,1180.33,8292,10485,14.23
@@ -125,13 +125,13 @@ IMSLP solo piano list,merged,Asia,194.17,8329,10485,2.33
 IMSLP solo piano list,merged,Africa,5.50,8329,10485,0.07
 IMSLP solo piano list,merged,Oceania,67.83,8329,10485,0.81
 IMSLP solo piano list,merged,outside Europe,2852.50,8329,10485,34.25
-GiantMIDI candidate list (2026 re-run),musicbrainz_only,Europe,6212,7454,27386,83.34
-GiantMIDI candidate list (2026 re-run),musicbrainz_only,Northern America,961,7454,27386,12.89
-GiantMIDI candidate list (2026 re-run),musicbrainz_only,Latin America and the Caribbean,186,7454,27386,2.50
-GiantMIDI candidate list (2026 re-run),musicbrainz_only,Asia,68,7454,27386,0.91
-GiantMIDI candidate list (2026 re-run),musicbrainz_only,Africa,1,7454,27386,0.01
-GiantMIDI candidate list (2026 re-run),musicbrainz_only,Oceania,26,7454,27386,0.35
-GiantMIDI candidate list (2026 re-run),musicbrainz_only,outside Europe,1242,7454,27386,16.66
+GiantMIDI candidate list (2026 re-run),musicbrainz_only,Europe,6213,7455,27386,83.34
+GiantMIDI candidate list (2026 re-run),musicbrainz_only,Northern America,961,7455,27386,12.89
+GiantMIDI candidate list (2026 re-run),musicbrainz_only,Latin America and the Caribbean,186,7455,27386,2.49
+GiantMIDI candidate list (2026 re-run),musicbrainz_only,Asia,68,7455,27386,0.91
+GiantMIDI candidate list (2026 re-run),musicbrainz_only,Africa,1,7455,27386,0.01
+GiantMIDI candidate list (2026 re-run),musicbrainz_only,Oceania,26,7455,27386,0.35
+GiantMIDI candidate list (2026 re-run),musicbrainz_only,outside Europe,1242,7455,27386,16.66
 GiantMIDI candidate list (2026 re-run),imslp_category_only,Europe,16122.33,21535,27386,74.87
 GiantMIDI candidate list (2026 re-run),imslp_category_only,Northern America,3274.33,21535,27386,15.20
 GiantMIDI candidate list (2026 re-run),imslp_category_only,Latin America and the Caribbean,1619.17,21535,27386,7.52
@@ -146,13 +146,13 @@ GiantMIDI candidate list (2026 re-run),merged,Asia,368,21717,27386,1.69
 GiantMIDI candidate list (2026 re-run),merged,Africa,22.50,21717,27386,0.10
 GiantMIDI candidate list (2026 re-run),merged,Oceania,127.67,21717,27386,0.59
 GiantMIDI candidate list (2026 re-run),merged,outside Europe,5475.92,21717,27386,25.21
-PBSCR (full metadata),musicbrainz_only,Europe,1407,1654,3726,85.07
-PBSCR (full metadata),musicbrainz_only,Northern America,202,1654,3726,12.21
-PBSCR (full metadata),musicbrainz_only,Latin America and the Caribbean,33,1654,3726,2.00
-PBSCR (full metadata),musicbrainz_only,Asia,8,1654,3726,0.48
-PBSCR (full metadata),musicbrainz_only,Africa,0,1654,3726,0.00
-PBSCR (full metadata),musicbrainz_only,Oceania,4,1654,3726,0.24
-PBSCR (full metadata),musicbrainz_only,outside Europe,247,1654,3726,14.93
+PBSCR (full metadata),musicbrainz_only,Europe,1408,1655,3726,85.08
+PBSCR (full metadata),musicbrainz_only,Northern America,202,1655,3726,12.21
+PBSCR (full metadata),musicbrainz_only,Latin America and the Caribbean,33,1655,3726,1.99
+PBSCR (full metadata),musicbrainz_only,Asia,8,1655,3726,0.48
+PBSCR (full metadata),musicbrainz_only,Africa,0,1655,3726,0.00
+PBSCR (full metadata),musicbrainz_only,Oceania,4,1655,3726,0.24
+PBSCR (full metadata),musicbrainz_only,outside Europe,247,1655,3726,14.92
 PBSCR (full metadata),imslp_category_only,Europe,2574.25,3114,3726,82.67
 PBSCR (full metadata),imslp_category_only,Northern America,461.42,3114,3726,14.82
 PBSCR (full metadata),imslp_category_only,Latin America and the Caribbean,49.83,3114,3726,1.60

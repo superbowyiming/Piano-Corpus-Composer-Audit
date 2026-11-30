@@ -64,8 +64,8 @@ RAW_MANUAL = BASE / "raw" / "composers_manually_checked.csv"
 TABLE8 = BASE / "results" / "table8_regions.csv"
 FROZEN_DIR = BASE / "archive" / "frozen_2026-11-27"
 # 2026-11-29 data change (MAESTRO Paganini / Liszt credited to Liszt; MAPS br and bk added): b06ba8c3 and acaf0568 before
-SHA = {PERSONS: "5d208200", REGIONMAP: "ec94acdf",  # 2026-11-30 source audit: note column only (db5bf4e1 before)
-       MASTER: "324742b5",  # 2026-11-30 (62bf6292 on 2026-11-29)
+SHA = {PERSONS: "3af7e094", REGIONMAP: "ec94acdf",  # 2026-11-30 source audit: note column only (db5bf4e1 before)
+       MASTER: "1c9c6b27",  # 2026-11-30 Wesly reversal (persons 5d208200, master 324742b5 before); 2026-11-30 (62bf6292 on 2026-11-29)
        LIST100: "600c61ff",
        full.RESPONSES: "73c5f137", nprobe.RESPONSES: "a3f498a6", WD_DIR / "main.json": "e8f72d8c"}
 FIG_GROUP = {"England": "United Kingdom", "Scotland": "United Kingdom", "Wales": "United Kingdom", "Northern Ireland": "United Kingdom",
@@ -84,7 +84,7 @@ SOURCES = {"a": "MusicBrainz birth year", "b": "IMSLP period category", "c": "ea
            "d": "birth year in the list", "e": "Wikidata birth year", "f": "any of (a) to (e)"}
 HAS = {"IMSLP": "abce", "REPRO": "abde", "MANUAL": "abde", "PBSCR": "abce", "PB100": "abce", "MAESTRO": "a", "SMD": "a", "MAPS": "a"}
 # MB birth years in existing reports (all composers of the list, not only those with a nationality)
-EXPECTED_MB_BIRTH = {"IMSLP": 2900, "REPRO": 7330, "MANUAL": 1589, "MAESTRO": 43, "PBSCR": 1696}  # 2026-11-29: MAESTRO 44 -> 43
+EXPECTED_MB_BIRTH = {"IMSLP": 2901, "REPRO": 7331, "MANUAL": 1589, "MAESTRO": 43, "PBSCR": 1697}  # 2026-11-30: Wesly reversal (before: 2900, 7330, 1589, 43, 1696); 2026-11-29: MAESTRO 44 -> 43
 GROUP_EN = {"1600 年以前": "before 1600", "2000 年及以后": "2000 or later"}
 
 

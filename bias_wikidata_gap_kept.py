@@ -4,8 +4,9 @@ Same logic as bias_wikidata_recount.py (birth check C on the final usable matche
 saved response out/bias_chapter/wikidata_probe/main.json; no network, no database), but per key instead of counts.
 
 Check: these keys must be exactly the 39 keys of out/bias_chapter/wikidata_birthcheck.md section 3.1 (state before review
-round 4) minus the 10 keys rejected in round 4 (rows of validation/stage1_r3_review.csv whose reason says the case was found
-by the Wikidata birth-year check). Stops otherwise. Counts must equal the recount: IMSLP 4, GiantMIDI re-run 25.
+round 4) minus the keys rejected in round 4 that are still in the review table (10 until 2026-11-30, 8 since the two rejects
+of Wesly, Emile were reversed; rows of validation/stage1_r3_review.csv whose reason says the case was found
+by the Wikidata birth-year check). Stops otherwise. Counts must equal the recount: IMSLP 5, GiantMIDI re-run 26 (4 and 25 before 2026-11-30).
 
 Writes only out/bias_chapter/wikidata_gap_kept.csv (key, list, MB name, MB birth year, Wikidata birth year, gap, method).
 """
@@ -27,7 +28,8 @@ BASE = Path(__file__).resolve().parent
 BIRTHCHECK = BASE / "out" / "bias_chapter" / "wikidata_birthcheck.md"
 OUT = BASE / "out" / "bias_chapter" / "wikidata_gap_kept.csv"
 LISTS = {"IMSLP": ("imslp", "IMSLP solo piano list", "IMSLP"), "repro": ("giantmidi", "GiantMIDI candidate list (2026 re-run)", "复现表")}
-EXPECTED = {"IMSLP": 4, "repro": 25}
+EXPECTED = {"IMSLP": 5, "repro": 26}  # 2026-11-30: Wesly, Emile kept again after the reversal (before: 4, 25)
+N_REJECTED = 8  # round-4 rejects still in the review table (10 until 2026-11-30, when the two of Wesly were reversed)
 
 
 def stop(msg: str) -> None:
@@ -84,11 +86,11 @@ def main() -> None:
     with open(REVIEW_FILE, encoding="utf-8-sig", newline="") as fh:
         rejected = {(src_label[r["source"]], r["key"]) for r in csv.DictReader(fh)
                     if r["action"] == "reject" and r["source"] in src_label and "Wikidata" in r["reason"]}
-    if len(rejected) != 10 or not rejected <= listed:
+    if len(rejected) != N_REJECTED or not rejected <= listed:
         stop(f"round-4 rejects: {len(rejected)}, all in section 3.1: {rejected <= listed}")
     kept = {(LISTS[r["_list"]][2], r["key"]) for r in rows}
     if kept != listed - rejected:
-        stop(f"kept keys differ from 39 minus 10: {kept ^ (listed - rejected)}")
+        stop(f"kept keys differ from 39 minus {N_REJECTED}: {kept ^ (listed - rejected)}")
 
     with open(OUT, "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh)
@@ -96,7 +98,7 @@ def main() -> None:
         w.writerow(cols)
         for r in sorted(rows, key=lambda r: (r["_list"], -r["gap_years"], r["key"])):
             w.writerow([r[c] for c in cols])
-    print(f"kept keys {len(rows)} (IMSLP {EXPECTED['IMSLP']}, GiantMIDI re-run {EXPECTED['repro']}) = 39 listed - 10 rejected in round 4; wrote {OUT}")
+    print(f"kept keys {len(rows)} (IMSLP {EXPECTED['IMSLP']}, GiantMIDI re-run {EXPECTED['repro']}) = 39 listed - {N_REJECTED} rejected in round 4; wrote {OUT}")
 
 
 if __name__ == "__main__":

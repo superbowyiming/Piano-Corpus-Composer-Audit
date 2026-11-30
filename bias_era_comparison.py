@@ -37,8 +37,8 @@ RAW_REPRO = BASE_DIR / "raw" / "full_music_pieces.tsv"
 RAW_MANUAL = BASE_DIR / "raw" / "composers_manually_checked.csv"
 OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "era_comparison.md"
 
-NEW_MASTER_SHA = "324742b5"  # 2026-11-30 after the RDA change (62bf6292 on 2026-11-29); 2026-11-29 after the MAESTRO change (acaf0568 before); 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
-EXPECTED_USABLE = {"IMSLP": 3066, "MAESTRO": 43, "repro": 8112, "manual": 1625}  # 2026-11-29: MAESTRO 44 -> 43 (Paganini / Liszt row credited to Liszt); 2026-11-21 (before: 3069, 44, 8119, 1625; then 3088, 44, 8170, 1625; first: 3101, 44, 8192, 1626); same as nationality_comparison_r3.md
+NEW_MASTER_SHA = "1c9c6b27"  # 2026-11-30 after the Wesly reversal (324742b5 before); 2026-11-30 after the RDA change (62bf6292 on 2026-11-29); 2026-11-29 after the MAESTRO change (acaf0568 before); 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
+EXPECTED_USABLE = {"IMSLP": 3067, "MAESTRO": 43, "repro": 8113, "manual": 1625}  # 2026-11-30: Wesly reversal (before: 3066, 43, 8112, 1625); 2026-11-29: MAESTRO 44 -> 43 (Paganini / Liszt row credited to Liszt); 2026-11-21 (before: 3069, 44, 8119, 1625; then 3088, 44, 8170, 1625; first: 3101, 44, 8192, 1626); same as nationality_comparison_r3.md
 EXPECTED_DEN = {"IMSLP": 10485, "MAESTRO": 43, "repro": 27386, "manual": 2783}  # 2026-11-29: MAESTRO 44 -> 43
 EXPECTED_DEN_ROWS = {"IMSLP": 53825, "MAESTRO": 1276, "repro": 212614}
 LABELS = {"IMSLP": "IMSLP", "MAESTRO": "MAESTRO", "repro": "GiantMIDI 候选表（2026 年复现）", "manual": "GiantMIDI 作者人工核对的作曲家表"}

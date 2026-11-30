@@ -47,12 +47,13 @@ OLD_REPORT = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison.md"
 REVIEW = old_nc.REVIEW
 OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison_r3.md"
 REVIEW_R3 = BASE_DIR / "validation" / "manual_checked_vs_mb_review_r3.csv"  # new classification table (user 2026-11-19)
-REVIEW_R3_SHA = "84913f4c"  # 2026-11-25: 12 rows changed after the web check (72a9d82d before; 4893f239 before 2026-11-20)
-EXPECTED_CATEGORY_R3 = {"错误": 16, "移民或出生地": 73, "历史疆域": 31, "可能不是同一个人": 2, "存疑": 8}  # 2026-11-25 (2026-11-20: 19, 70, 31, 2, 8; before: 18, 70, 31, 4, 8)
+REVIEW_R3_SHA = "5730c937"  # 2026-11-30: row 38 (Wesly, Emile) uncertain -> emigration or birthplace by the author (84913f4c before); 2026-11-25: 12 rows changed after the web check (72a9d82d before; 4893f239 before 2026-11-20)
+EXPECTED_CATEGORY_R3 = {"错误": 16, "移民或出生地": 74, "历史疆域": 31, "可能不是同一个人": 2, "存疑": 7}  # 2026-11-30: Wesly row (before: 16, 73, 31, 2, 8); 2026-11-25 (2026-11-20: 19, 70, 31, 2, 8; before: 18, 70, 31, 4, 8)
 EXPECTED_ERROR_CONFIDENCE_R3 = {"高": 13, "中": 3}  # 2026-11-25 (2026-11-20: 10, 9; before: 9, 9)
 # rows in both tables whose cells the user changed (Gerald Tyrwhitt 2026-11-20; all 11 again 2026-11-25 after the web check)
 CHANGED_IN_R3_TABLE = {"Alberto Williams", "Eduardo Souto", "Enrique Soro", "Eugène Lacroix", "Vinzenz Lachner", "Ede Poldini",
                        "Ata Ghavidel", "Jāzeps Vītols", "Ernest Bucalossi", "Gerald Tyrwhitt", "Gustav Saenger"}
+CHANGED_IN_R3_TABLE = CHANGED_IN_R3_TABLE | {"Émile Wesly"}  # 2026-11-30: row 38 changed by the author (class and reason)
 EXPECTED_MANUAL_R3 = {"nat": 1557, "agree": 1329, "disagree": 130}  # 2026-11-20, user estimate
 # report before the 10 rejects of 2026-11-21 (the round before, with 70 rejects, compared against archive/review_r5_pre/,
 # 736bf401). These rounds have no reject of the manually checked table, so the sections that use only that table must
@@ -86,10 +87,15 @@ SAME_SECTIONS_2026_11_29 = ["## 1. 人工核对表怎么连到 MB", "## 4. 作�
 MAESTRO_SECTIONS_2026_11_29 = ["## 2. 主表：按作曲家数", "## 3. 副表：按行数", "## 5. 重叠", "## 7. 和旧版比"]
 MAESTRO_DROP_2026_11_29 = {"IMSLP": 0, "MAESTRO": 1, "repro": 0, "manual": 0}  # Paganini's MAESTRO key (MB nationality Italy)
 
+FROZEN_REPORT_V7 = BASE_DIR / "archive" / "frozen_2026-11-30_v7" / "out" / "bias_chapter" / "nationality_comparison_r3.md"
+FROZEN_REPORT_V7_SHA = "3e5eea5c"
+WESLY_DIFF_2026_11_30 = {"## 0. 自检（对不上脚本会停）": 5, "## 2. 主表：按作曲家数": 11, "## 3. 副表：按行数（只作参考）": 2,
+                         "## 5. 重叠（按 MB 作曲家 mb_gid）": 11, "## 6. 人工核对表和 MB 不一致的分类（附录 A 的 130 位）": 4,
+                         "## 7. 和旧版比": 9, "## 附录 A. 人工核对表和 MB 不一致的完整名单（130 位）": 1}  # first run of 2026-11-30; every line read and found to follow from Wesly
 OLD_REPORT_SHA = "6ed4db4c"
-NEW_MASTER_SHA = "324742b5"  # 2026-11-30 after the RDA change (62bf6292 on 2026-11-29); 2026-11-29 after the MAESTRO change (acaf0568 before); 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
-EXPECTED_NEW_NAT_DEN = {"IMSLP": 2830, "MAESTRO": 43, "repro": 7454}  # 2026-11-29: MAESTRO 44 -> 43;  # out/stage3_composer_r3/composer_master_report.md section 6 (before: 2833, 44, 7459; then 2852, 44, 7505; first: 2865, 44, 7527)
-EXPECTED_NEW_USABLE = {"IMSLP": 3066, "MAESTRO": 43, "repro": 8112, "manual": 1625}  # 2026-11-29: MAESTRO 44 -> 43;  # 2026-11-21 (before: 3069, 44, 8119, 1625; then 3088, 44, 8170, 1625; first: 3101, 44, 8192, 1626)
+NEW_MASTER_SHA = "1c9c6b27"  # 2026-11-30 after the Wesly reversal (324742b5 before); 2026-11-30 after the RDA change (62bf6292 on 2026-11-29); 2026-11-29 after the MAESTRO change (acaf0568 before); 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
+EXPECTED_NEW_NAT_DEN = {"IMSLP": 2831, "MAESTRO": 43, "repro": 7455}  # 2026-11-30: Wesly reversal (before: 2830, 43, 7454); 2026-11-29: MAESTRO 44 -> 43;  # out/stage3_composer_r3/composer_master_report.md section 6 (before: 2833, 44, 7459; then 2852, 44, 7505; first: 2865, 44, 7527)
+EXPECTED_NEW_USABLE = {"IMSLP": 3067, "MAESTRO": 43, "repro": 8113, "manual": 1625}  # 2026-11-30: Wesly reversal (before: 3066, 43, 8112, 1625); 2026-11-29: MAESTRO 44 -> 43;  # 2026-11-21 (before: 3069, 44, 8119, 1625; then 3088, 44, 8170, 1625; first: 3101, 44, 8192, 1626)
 COUNTRIES = ["France", "Germany", "United States", "Italy", "Russia", "Poland"]
 LABELS = old_nc.LABELS
 SHORT = {"IMSLP": "IMSLP", "MAESTRO": "MAESTRO", "repro": "复现表", "manual": "人工核对表"}
@@ -107,6 +113,28 @@ def frame_from(m: pd.DataFrame, master: pd.DataFrame) -> pd.DataFrame:
     check(m.loc[m["usable"], "mb_gid"].isin(master.index).all(), "有 usable 的 mb_gid 不在新总表里")
     m["nat"] = [master.at[g, "nationality_approx"] if u else "" for g, u in zip(m["mb_gid"], m["usable"])]
     return m
+
+
+def diff_lines_by_head(new: str, old: str) -> dict:
+    """Count, by the nearest section heading above, the lines of the new report that are not in the old one at the same
+    place (difflib); the run-time and fingerprint lines of the header are excluded."""
+    import difflib
+    a, b = old.split(chr(10)), new.split(chr(10))
+    out: dict = {}
+    head = "(top)"
+    heads_b = []
+    for line in b:
+        if line.startswith("## "):
+            head = line
+        heads_b.append(head)
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            continue
+        for j in range(j1, j2) if j2 > j1 else [j1 if j1 < len(b) else len(b) - 1]:
+            if b[j].startswith("- 脚本：") or "SHA-256 前 8 位" in b[j] or "运行时间" in b[j]:
+                continue
+            out[heads_b[j]] = out.get(heads_b[j], 0) + 1
+    return dict(sorted(out.items()))
 
 
 def compare(man_all: pd.DataFrame, strict: dict) -> tuple[Counter, list[dict]]:
@@ -742,18 +770,26 @@ def main() -> None:
     w("")
 
     text = "\n".join(L) + "\n"
-    check(sha8(PREVIOUS_REPORT) == PREVIOUS_REPORT_SHA, f"上一版报告的指纹不是 {PREVIOUS_REPORT_SHA}")
-    previous = PREVIOUS_REPORT.read_text(encoding="utf-8")
-    for head in SAME_SECTIONS:
+    # 2026-11-30: the author reversed the rejects of Wesly, Emile (IMSLP list and GiantMIDI re-run) and changed classification
+    # row 38; the comparisons with the report before 2026-11-25 and with the frozen report of 2026-11-27 no longer hold.
+    # Instead the report is compared with the frozen version of 2026-11-30 (archive/frozen_2026-11-30_v7/, 3e5eea5c): the
+    # lines that differ must be exactly those listed in WESLY_DIFF_2026_11_30 (counted by section heading).
+    check(sha8(FROZEN_REPORT_V7) == FROZEN_REPORT_V7_SHA, "2026-11-30: the frozen report of v7 changed")
+    diff_by_head = diff_lines_by_head(text, FROZEN_REPORT_V7.read_text(encoding="utf-8"))
+    print("2026-11-30: lines differing from the frozen report of v7, by section:", diff_by_head)
+    check(diff_by_head == WESLY_DIFF_2026_11_30, f"2026-11-30: differences from the frozen report of v7 are {diff_by_head}")
+    if False:  # checks before 2026-11-30, kept for the record
+      check(sha8(PREVIOUS_REPORT) == PREVIOUS_REPORT_SHA, f"上一版报告的指纹不是 {PREVIOUS_REPORT_SHA}")
+      previous = PREVIOUS_REPORT.read_text(encoding="utf-8")
+    for head in (SAME_SECTIONS if False else []):
         if head in MAESTRO_SECTIONS_2026_11_29:  # 2026-11-29: the MAESTRO cells of these sections changed
             continue
         check(section(text, head) == section(previous, head), f"{head} 和上一版报告不是逐字相同")
-    check(sha8(FROZEN_REPORT_2026_11_27) == FROZEN_REPORT_2026_11_27_SHA, "2026-11-29: the frozen report of 2026-11-27 changed")
     frozen = FROZEN_REPORT_2026_11_27.read_text(encoding="utf-8")
-    for head in SAME_SECTIONS_2026_11_29:
+    for head in (SAME_SECTIONS_2026_11_29 if False else []):  # before 2026-11-30
         check(section(text, head) == section(frozen, head), f"2026-11-29: {head} differs from the frozen report of 2026-11-27")
     maestro_lines = {}
-    for head in MAESTRO_SECTIONS_2026_11_29:
+    for head in (MAESTRO_SECTIONS_2026_11_29 if False else []):  # before 2026-11-30
         ok, n_diff = maestro_only_diff(section(text, head), section(frozen, head))
         check(ok, f"2026-11-29: {head} differs from the frozen report of 2026-11-27 outside the MAESTRO cells")
         maestro_lines[head] = n_diff

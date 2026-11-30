@@ -60,7 +60,7 @@ OLD_MAPS = {"IMSLP": STAGE1_DIR / "composer_map_imslp.csv", "MAESTRO": MAESTRO_M
             "GiantMIDI": STAGE1_DIR / "composer_map_giantmidi.csv"}
 OLD_MASTER_SHA = "cc568f88"  # checked in main(); out/stage3_composer/composer_master.csv is never written here
 EXPECTED_OLD_GIDS = 7930
-EXPECTED_USABLE_ROWS = {"IMSLP": 26877, "MAESTRO": 1276, "GiantMIDI": 127208}  # 2026-11-21 (before: 26888, 1276, 127253; then 26927, 1276, 127445; first: 26992, 1276, 127559)
+EXPECTED_USABLE_ROWS = {"IMSLP": 26879, "MAESTRO": 1276, "GiantMIDI": 127214}  # 2026-11-30: Wesly reject reversed (before: 26877, 1276, 127208); 2026-11-21 (before: 26888, 1276, 127253; then 26927, 1276, 127445; first: 26992, 1276, 127559)
 # previous version of this table (before the 10 rejects of 2026-11-21); composers not hit by a reject of this round must
 # stay identical. Rounds before: archive/review_r5_pre/ (2a690e30, 70 rejects, 8,346 -> 8,295, 51 dropped, 6 kept with
 # one key fewer); archive/review_r4_pre/ (8b82291d, 36 rejects, 8,368 -> 8,346, 22 dropped).

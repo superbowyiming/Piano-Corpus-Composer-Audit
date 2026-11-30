@@ -2,10 +2,10 @@
 
 **服务于用途 A（语料库偏差分析）。** 依据用户 2026-11-19 的决定：r3 对照表加上复核修正表验收通过，第 3、4 处改动保留；用户 2026-11-20 决定复核修正表加 36 行 reject，同一天又加 70 行 reject（聊天里的 Claude 审 out/bias_chapter/risky_matches.md 的结果）；2026-11-21 再加 10 行 reject（Wikidata 出生年核对 out/bias_chapter/wikidata_birthcheck.md 之后，聊天里的 Claude 上 IMSLP 逐个查证的结果）。重跑后的这一版是论文用的最终版本，重新冻结。这份总表用阶段 3 现有的规则（stage3_composer_master.py）重跑，来源和旧总表相同：IMSLP、MAESTRO、GiantMIDI 候选表（2026 年复现）。旧总表 out/stage3_composer/ 没有改动。
 
-- 脚本：stage3_composer_master_r3.py，SHA-256 前 8 位 **43c5d694**；运行时间 2026-11-30 02:42:53 到 02:42:59。
-- 输出：out/stage3_composer_r3/composer_master.csv（8,288 行，一个 MB 作曲家一行，列和旧总表相同）、composer_not_in_master.csv、本报告。
+- 脚本：stage3_composer_master_r3.py，SHA-256 前 8 位 **520108a3**；运行时间 2026-11-30 22:00:51 到 22:00:57。
+- 输出：out/stage3_composer_r3/composer_master.csv（8,289 行，一个 MB 作曲家一行，列和旧总表相同）、composer_not_in_master.csv、本报告。
 - 输入：IMSLP 和复现表是 r3 对照表套用复核修正表（stage1_r3_review.py 的 load_reviewed_map，不另存对照表）；MAESTRO 是现有的 composer_map_maestro.csv。
-- 复核修正表 validation/stage1_r3_review.csv，SHA-256 前 8 位 076255a0。
+- 复核修正表 validation/stage1_r3_review.csv，SHA-256 前 8 位 0873bc2d。
 - 国籍的判断照抄 stage3_composer_master.py 的 main()（那一段没法导入），所以有下面第 0 节的自检：新旧都有的作曲家，MB 的列逐个相同。
 - link_type 'part of'（area→area）按名字查到唯一的 id 356。数据库只做 SELECT 查询，用完关闭（沿用旧脚本的 fetch_mb）。
 
@@ -13,18 +13,18 @@
 
 | 检查 | 结果 |
 |---|---|
-| 复核修正表（121 行，标准 CSV，每行 6 列）：key 都在对应来源的 r3 对照表里；reject 的 119 行现在 usable、配到所写的 gid；accept 的 2 行现在 r3 不接受、r2 接受过且配到所写的 gid | 通过 |
-| 套用后 usable（key、行）和预期相同 | IMSLP 3,066、26,877；复现表 8,112、127,208；人工核对表 1,625（第 1 节） |
-| 旧对照表 usable 的 key 在新输入里仍 usable、gid 相同，复核修正表 reject 的除外 | IMSLP 2,874 个（reject 32 个）；MAESTRO 43 个（reject 0 个）；GiantMIDI 7,798 个（reject 80 个） |
+| 复核修正表（119 行，标准 CSV，每行 6 列）：key 都在对应来源的 r3 对照表里；reject 的 117 行现在 usable、配到所写的 gid；accept 的 2 行现在 r3 不接受、r2 接受过且配到所写的 gid | 通过 |
+| 套用后 usable（key、行）和预期相同 | IMSLP 3,067、26,879；复现表 8,113、127,214；人工核对表 1,625（第 1 节） |
+| 旧对照表 usable 的 key 在新输入里仍 usable、gid 相同，复核修正表 reject 的除外 | IMSLP 2,875 个（reject 31 个）；MAESTRO 43 个（reject 0 个）；GiantMIDI 7,799 个（reject 79 个） |
 | 同一个 gid 在不同来源里的名字（mb_name_latin、mb_name、mb_sort_name）相同，且和库里一致 | 相同 |
 | 对照表里的生卒年、mb_area、mb_birth_place 和库里一致 | 一致 |
-| 新旧都有的 7,853 位作曲家，MB 的 14 列（国籍、area、生卒年等） | 逐个相同 |
-| 新旧都有、没有新 key、也不是复核修正表 reject 涉及的 7,843 位作曲家，全部 34 列 | 逐个相同 |
-| 和上一版 r3 总表（2026-11-21 的 10 行 reject 之前，8,295 位，archive/review_r6_pre/）比：不涉及这一轮 reject 的 8,284 位作曲家全部列 | 逐个相同 |
-| 消失的作曲家 | 7 位，都是这一轮 reject 配到、又没有别的 usable key 的；这一版 8,288 位 = 8,295 - 7（第 4.1 节） |
+| 新旧都有的 7,854 位作曲家，MB 的 14 列（国籍、area、生卒年等） | 逐个相同 |
+| 新旧都有、没有新 key、也不是复核修正表 reject 涉及的 7,844 位作曲家，全部 34 列 | 逐个相同 |
+| 和上一版 r3 总表（2026-11-21 的 10 行 reject 之前，8,295 位，archive/review_r6_pre/）比：不涉及这一轮 reject 的 8,285 位作曲家全部列 | 逐个相同 |
+| 消失的作曲家 | 6 位，都是这一轮 reject 配到、又没有别的 usable key 的；这一版 8,289 位 = 8,295 - 6（第 4.1 节） |
 | 这一轮 reject 配到、但别的 key 仍配到的作曲家 | 0 位；MB 的 14 列和上一版相同，变了的只有和来源 key 有关的列（第 4.2 节） |
 | 新旧都有的作曲家，MAESTRO 的列（in_maestro、n_rows_maestro、method_maestro） | 逐个相同 |
-| n_rows 合计 | IMSLP 26,877、MAESTRO 1,276、GiantMIDI 127,208 |
+| n_rows 合计 | IMSLP 26,879、MAESTRO 1,276、GiantMIDI 127,214 |
 | MAESTRO 有 gid 的改编行 | 47 |
 | 2026-11-30 MAESTRO change (author's decision, RDA rule in validation/en/arrangement_rule_rda.md) | Liszt's Tristan Liebestod S.447 row credited to Wagner with Liszt as arranger, and the Schubert row of Liszt's Soirees de Vienne No. 6 credited to Liszt; Wagner n_rows_maestro 2 -> 3, Schubert 197 -> 196, Liszt 136 (unchanged) and n_rows_maestro_arranger 17 -> 18; these three are compared without their MAESTRO columns in the three checks above; MAESTRO arranger rows with a gid 46 -> 47 |
 | 2026-11-29 MAESTRO change (author's decision of 2026-11-28: the row Niccolo Paganini / Franz Liszt is credited to Liszt) | Franz Liszt and Niccolo Paganini are compared without their MAESTRO columns in the three checks above; their MAESTRO columns equal the expected values (Liszt n_rows_maestro 135 -> 136, n_rows_maestro_arranger 18 -> 17; Paganini in_maestro yes -> no, n_rows_maestro 1 -> 0) and all their other columns are unchanged; MAESTRO arranger rows with a gid 47 -> 46 |
@@ -35,7 +35,7 @@
 
 ## 1. 复核修正表和覆盖率（步骤 A）
 
-复核修正表是标准 CSV（121 行，每行 6 列），stage1_r3_review.py 用标准 CSV 读法读。2026-11-19 的 5 行（3 行 reject、2 行 accept）是 r3 验收时定的；2026-11-20 用户决定加了 36 行 reject（IMSLP 13、复现表 22、人工核对表 1），来自 out/bias_chapter/era_year_mismatch.md 的审阅，其中复现表 12 行用 IMSLP 那边的作品年份作人工复核的证据（用户同意）。同一天又加了 70 行 reject（IMSLP 19、复现表 51、人工核对表 0），来自聊天里的 Claude 对 out/bias_chapter/risky_matches.md 的审阅（含 unverified_matches_sample.md 抽样里查出的 3 个配错）；reason 里写明了把握程度（已查证、据报告判断高把握、较高把握）。2026-11-21 这一轮加了 10 行 reject（IMSLP 3、复现表 7、人工核对表 0），来自 Wikidata 出生年核对（out/bias_chapter/wikidata_birthcheck.md 第 3.1 节）之后聊天里的 Claude 上 IMSLP 逐个查证的结果。reject 可以针对阶段 1 就配上的 key，也可以针对 r3 规则新接受的 key，下表"套用前"一列写明是哪一种。
+复核修正表是标准 CSV（119 行，每行 6 列），stage1_r3_review.py 用标准 CSV 读法读。2026-11-19 的 5 行（3 行 reject、2 行 accept）是 r3 验收时定的；2026-11-20 用户决定加了 36 行 reject（IMSLP 13、复现表 22、人工核对表 1），来自 out/bias_chapter/era_year_mismatch.md 的审阅，其中复现表 12 行用 IMSLP 那边的作品年份作人工复核的证据（用户同意）。同一天又加了 70 行 reject（IMSLP 19、复现表 51、人工核对表 0），来自聊天里的 Claude 对 out/bias_chapter/risky_matches.md 的审阅（含 unverified_matches_sample.md 抽样里查出的 3 个配错）；reason 里写明了把握程度（已查证、据报告判断高把握、较高把握）。2026-11-21 这一轮加了 8 行 reject（IMSLP 2、复现表 6、人工核对表 0），来自 Wikidata 出生年核对（out/bias_chapter/wikidata_birthcheck.md 第 3.1 节）之后聊天里的 Claude 上 IMSLP 逐个查证的结果。reject 可以针对阶段 1 就配上的 key，也可以针对 r3 规则新接受的 key，下表"套用前"一列写明是哪一种。
 
 | 来源 | key | 行数 | action | gid | 套用前 | 套用后 |
 |---|---|---|---|---|---|---|
@@ -78,7 +78,6 @@
 | IMSLP | Smart, Henry | 1 | reject | a67de740 | 阶段 1 配上（sort_name，Henry Smart 1813-1879） | 没配上（method = r3_review_reject） |
 | IMSLP | Carter, Thomas | 1 | reject | 37bb0fed | 阶段 1 配上（sort_name，Thomas Carter 1769-1800） | 没配上（method = r3_review_reject） |
 | IMSLP | Gilis, Antoine | 8 | reject | 2eae8855 | 阶段 1 配上（imslp_url，Antoine Gilis 1702-1781） | 没配上（method = r3_review_reject） |
-| IMSLP | Wesly, Émile | 2 | reject | dde230c6 | 阶段 1 配上（sort_name，Émile Wesly 1887-1939） | 没配上（method = r3_review_reject） |
 | GiantMIDI | Gould, Billy | 1 | reject | d9710807 | 阶段 1 配上（sort_name，Billy Gould 1963-） | 没配上（method = r3_review_reject） |
 | GiantMIDI | Barnes, Paul | 2 | reject | abab833a | 阶段 1 配上（sort_name，Paul Barnes 1961-） | 没配上（method = r3_review_reject） |
 | GiantMIDI | Baxter, Phil | 2 | reject | 87c4a3f6 | 阶段 1 配上（sort_name，Phil Baxter 1985-） | 没配上（method = r3_review_reject） |
@@ -158,14 +157,13 @@
 | GiantMIDI | Gilis, Antoine | 16 | reject | 2eae8855 | 阶段 1 配上（imslp_url，Antoine Gilis 1702-1781） | 没配上（method = r3_review_reject） |
 | GiantMIDI | King, Oliver | 10 | reject | 7895a916 | 阶段 1 配上（sort_name，Oliver King 1748-1818） | 没配上（method = r3_review_reject） |
 | GiantMIDI | Marshall, William | 1 | reject | a5969d99 | 阶段 1 配上（sort_name，William Marshall 1748-1833） | 没配上（method = r3_review_reject） |
-| GiantMIDI | Wesly, Émile | 6 | reject | dde230c6 | 阶段 1 配上（sort_name，Émile Wesly 1887-1939） | 没配上（method = r3_review_reject） |
 
 accept 的 key 用 r2 对照表里那一行（同一个 gid）的 mb_ 列；confidence 记 manual，沿用阶段 1 人工决定的记法。
 
 | 来源 | r3 usable key | r3 usable 行 | 套用后 usable key | 套用后 usable 行 | 套用后 key 覆盖率（排除非人名） | 套用后行覆盖率（排除非人名） |
 |---|---|---|---|---|---|---|
-| IMSLP | 3,102 | 26,994 | 3,066 | 26,877 | 3,066/10,485（29.24%） | 26,877/53,825（49.93%） |
-| GiantMIDI 候选表（2026 年复现） | 8,192 | 127,559 | 8,112 | 127,208 | 8,112/27,386（29.62%） | 127,208/212,614（59.83%） |
+| IMSLP | 3,102 | 26,994 | 3,067 | 26,879 | 3,067/10,485（29.25%） | 26,879/53,825（49.94%） |
+| GiantMIDI 候选表（2026 年复现） | 8,192 | 127,559 | 8,113 | 127,214 | 8,113/27,386（29.62%） | 127,214/212,614（59.83%） |
 | GiantMIDI 作者人工核对的作曲家表 | 1,626 | （无行数） | 1,625 | （无行数） | 1,625/2,783（58.39%） |  |
 
 人工核对表不进这份总表（旧总表也没有它），它的结果用在 out/bias_chapter/nationality_comparison_r3.md。
@@ -174,17 +172,17 @@ accept 的 key 用 r2 对照表里那一行（同一个 gid）的 mb_ 列；conf
 
 |  | 旧总表 | 新总表 | 差 |
 |---|---|---|---|
-| 作曲家（mb_gid） | 7,930 | 8,288 | +358 |
-| 其中在 IMSLP | 2,903 | 3,065 | +162 |
+| 作曲家（mb_gid） | 7,930 | 8,289 | +359 |
+| 其中在 IMSLP | 2,903 | 3,066 | +163 |
 | 其中在 MAESTRO | 44 | 43 | -1 |
-| 其中在 GiantMIDI | 7,872 | 8,110 | +238 |
-| IMSLP 的 n_rows 合计 | 25,969 | 26,877 | +908 |
+| 其中在 GiantMIDI | 7,872 | 8,111 | +239 |
+| IMSLP 的 n_rows 合计 | 25,969 | 26,879 | +910 |
 | MAESTRO 的 n_rows 合计 | 1,276 | 1,276 | +0 |
-| GiantMIDI 的 n_rows 合计 | 125,674 | 127,208 | +1,534 |
-| nationality_approx 有值的作曲家 | 7,280（91.80%） | 7,594（91.63%） | +314 |
+| GiantMIDI 的 n_rows 合计 | 125,674 | 127,214 | +1,540 |
+| nationality_approx 有值的作曲家 | 7,280（91.80%） | 7,595（91.63%） | +315 |
 
-- 新总表比旧总表多 **435** 位作曲家（第 3 节），少 **77** 位（第 4 节）。
-- 旧总表已有的作曲家，这次没有一位多了 IMSLP 或复现表的 key：新 usable 的 key 配到的都是旧总表没有的作曲家（第 3.1 节）。旧总表的 7,930 位里，除了复核修正表 reject 涉及、因此不在新总表里的 77 位（第 4 节），其余 7,843 位在新总表里逐列不变（第 0 节）。
+- 新总表比旧总表多 **435** 位作曲家（第 3 节），少 **76** 位（第 4 节）。
+- 旧总表已有的作曲家，这次没有一位多了 IMSLP 或复现表的 key：新 usable 的 key 配到的都是旧总表没有的作曲家（第 3.1 节）。旧总表的 7,930 位里，除了复核修正表 reject 涉及、因此不在新总表里的 76 位（第 4 节），其余 7,844 位在新总表里逐列不变（第 0 节）。
 
 ## 3. 新加的作曲家
 
@@ -220,7 +218,7 @@ accept 的 key 用 r2 对照表里那一行（同一个 gid）的 mb_ 列；conf
 
 ## 4. 旧总表有、新总表没有的作曲家
 
-共 77 位，都是复核修正表 reject 的 key 配到的、别的 key 也不再用到的作曲家：
+共 76 位，都是复核修正表 reject 的 key 配到的、别的 key 也不再用到的作曲家：
 
 | mb_gid | 作曲家 | 原因 |
 |---|---|---|
@@ -292,7 +290,6 @@ accept 的 key 用 r2 对照表里那一行（同一个 gid）的 mb_ 列；conf
 | daa9663b | Lewis Barnes | GiantMIDI Barnes, Lewis：现在 r3_review_reject，gid （空） |
 | dd5f8909 | Richard Swift | GiantMIDI Swift, Richard：现在 r3_review_reject，gid （空） |
 | dd7932c1 | Richard Lederer | IMSLP Lederer, Richard：现在 r3_review_reject，gid （空）；GiantMIDI Lederer, Richard：现在 r3_review_reject，gid （空） |
-| dde230c6 | Émile Wesly | IMSLP Wesly, Émile：现在 r3_review_reject，gid （空）；GiantMIDI Wesly, Émile：现在 r3_review_reject，gid （空） |
 | e31d648f | Francisco Alonso | IMSLP Alonso, Francisco：现在 r3_review_reject，gid （空）；GiantMIDI Alonso, Francisco：现在 r3_review_reject，gid （空） |
 | e4175414 | Paul Bliss | IMSLP Bliss, Paul：现在 r3_review_reject，gid （空）；GiantMIDI Bliss, Paul：现在 r3_review_reject，gid （空） |
 | e6ae3494 | Sadie Harrison | GiantMIDI Harrison, Sadie：现在 r3_review_reject，gid （空） |
@@ -302,9 +299,9 @@ accept 的 key 用 r2 对照表里那一行（同一个 gid）的 mb_ 列；conf
 | f9de2cd6 | Jan Groth | GiantMIDI Groth, Jan：现在 r3_review_reject，gid （空） |
 | fd523f7a | Karl Wehle | IMSLP Wehle, Karl：现在 r3_review_reject，gid （空）；GiantMIDI Wehle, Karl：现在 r3_review_reject，gid （空） |
 
-### 4.1 和上一版 r3 总表比：去掉的作曲家（7 位，全部）
+### 4.1 和上一版 r3 总表比：去掉的作曲家（6 位，全部）
 
-上一版是 2026-11-21 的 10 行 reject 之前的 out/stage3_composer_r3/composer_master.csv（备份在 archive/review_r6_pre/，8,295 位）；这一版 8,288 位，去掉 7 位（脚本检查 8,288 = 8,295 - 7）。更早两轮：70 行 reject 那一轮 8,346 → 8,295（去掉 51 位、6 位少一个 key），36 行 reject 那一轮 8,368 → 8,346（去掉 22 位）。
+上一版是 2026-11-21 的 10 行 reject 之前的 out/stage3_composer_r3/composer_master.csv（备份在 archive/review_r6_pre/，8,295 位）；这一版 8,289 位，去掉 6 位（脚本检查 8,289 = 8,295 - 6）。更早两轮：70 行 reject 那一轮 8,346 → 8,295（去掉 51 位、6 位少一个 key），36 行 reject 那一轮 8,368 → 8,346（去掉 22 位）。
 
 | mb_gid | MB 名字 | MB 生卒年 | nationality_approx | reject 的 key | 在不在 7,930 位的旧总表里 |
 |---|---|---|---|---|---|
@@ -314,7 +311,6 @@ accept 的 key 用 r2 对照表里那一行（同一个 gid）的 mb_ 列；conf
 | 37bb0fed-da38-44a1-9fe7-3f9c1b6cd108 | Thomas Carter | 1769-1800 | Ireland | imslp：Carter, Thomas；giantmidi：Carter, Thomas | 在 |
 | 7895a916-1b23-4997-a661-125bf9f3d631 | Oliver King | 1748-1818 | （空） | giantmidi：King, Oliver | 在 |
 | a5969d99-5609-49da-b451-227a84a69eaf | William Marshall | 1748-1833 | United Kingdom | giantmidi：Marshall, William | 在 |
-| dde230c6-c0d1-4f4d-892a-44187f3d2f37 | Émile Wesly | 1887-1939 | France | imslp：Wesly, Émile；giantmidi：Wesly, Émile | 在 |
 
 ### 4.2 这一轮 reject 配到、但别的 key 仍配到的作曲家（0 位）
 
@@ -370,11 +366,11 @@ accept 的 key 用 r2 对照表里那一行（同一个 gid）的 mb_ 列；conf
 | 来源 | 总表 | usable 的 key | 有 nationality_approx 的 key | 有 nationality_approx 的行 |
 |---|---|---|---|---|
 | IMSLP | 旧 | 2,906/10,485（27.72%） | 2,700/10,485（25.75%） | 24,952/53,825（46.36%） |
-| IMSLP | 新 | 3,066/10,485（29.24%） | 2,830/10,485（26.99%） | 25,711/53,825（47.77%） |
+| IMSLP | 新 | 3,067/10,485（29.25%） | 2,831/10,485（27.00%） | 25,713/53,825（47.77%） |
 | MAESTRO | 旧 | 43/43（100.00%） | 43/43（100.00%） | 1,276/1,276（100.00%） |
 | MAESTRO | 新 | 43/43（100.00%） | 43/43（100.00%） | 1,276/1,276（100.00%） |
 | GiantMIDI | 旧 | 7,878/27,386（28.77%） | 7,234/27,386（26.41%） | 121,898/212,614（57.33%） |
-| GiantMIDI | 新 | 8,112/27,386（29.62%） | 7,454/27,386（27.22%） | 123,358/212,614（58.02%） |
+| GiantMIDI | 新 | 8,113/27,386（29.62%） | 7,455/27,386（27.22%） | 123,364/212,614（58.02%） |
 
 ## 7. 没进总表的 key 的原因（和旧版比）
 
@@ -385,7 +381,7 @@ accept 的 key 用 r2 对照表里那一行（同一个 gid）的 mb_ 列；conf
 | name_mismatch_candidate | 62 个、157 行 → 62 个、157 行 |  | 164 个、566 行 → 164 个、566 行 |
 | ambiguous_unresolved | 24 个、61 行 → 24 个、61 行 |  | 85 个、513 行 → 85 个、513 行 |
 | alias_unverified | 24 个、100 行 → 24 个、100 行 |  | 107 个、523 行 → 105 个、519 行 |
-| r3_review_reject | 0 个、0 行 → 38 个、124 行 |  | 0 个、0 行 → 80 个、351 行 |
+| r3_review_reject | 0 个、0 行 → 37 个、122 行 |  | 0 个、0 行 → 79 个、345 行 |
 | excluded_non_person | 7 个、378 行 → 7 个、378 行 |  | 41 个、942 行 → 41 个、942 行 |
 
 r3 新接受的 key 原来都在 no_artist、artist_without_works 等类别里，所以这些类别变少；r3_review_reject 是复核修正表 reject 的 3 个。
