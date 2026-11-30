@@ -9,7 +9,7 @@
 
 ---
 
-## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'和'Docs round v4'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
+## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'和'Table 7 sources (v5)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
 
 **以后论文里的数字以下面这些文件为准；改其中任何一个（包括重跑写它们的脚本）都要先问用户。** 下一步是写稿。
 
@@ -306,6 +306,16 @@
 - **make_results_figures.py：** 写死 119 的地方加了注释，指向 out/checks/knowledge_labels_2026-11-30.md 第 A.2 节第 72 行（"Class (3) or (4)" 一列）和附录 2 第 835 行；数值不变。画图脚本整个跑到草稿目录：10 张 PNG 和 results/figures/ 逐字节相同，图没有替换。
 - **要点：** 第一段的冻结集路径改为 archive/frozen_2026-11-30_v4/；核对清单 87 个数字全部一致。
 - **新冻结集：** archive/frozen_2026-11-30_v4/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v3/）。这是现行参照冻结集；以前的冻结集不变。
+
+### Table 7 sources (v5) (2026-11-30, after commit 9d8dc30)
+
+- **Internal record (not for outward documents):** the supports_judgement column of validation/en/table7_classification_sources.csv was filled by Claude Code on 2026-11-30 by comparing each stated fact with the archived source.
+- **用途 A。** 网络只用了 imslp.org 和 en.wikipedia.org。没有改任何判断值、分类、配对、国籍；validation/manual_checked_vs_mb_review_r3.csv、out/bias_chapter/giantmidi_error_side.csv 和所有判断表、judged_by 列不变；table7 不变。备份在 out/checks/backup_2026-11-30_v5/。
+- **存档：** external/sources_2026-11-30_table7/：manifest.csv（343 个请求：200 共 234、404 共 1（Alba_Rosa_Vietor）、429 共 10、因连续 5 次 429 记为没抓 98；429 都来自 Wikipedia API，之后改抓条目页）；pages/；mb_queries.json（本地 MB 只读查询：130 位的 area、begin_area、end_area、别名、URL，加 5 个按名字查的人）；scripts/（fetch.py、mb_query.py、facts.py（逐条事实和判断）、build_sources.py）。Wesly、Brahms 的 IMSLP 页引用以前的存档，没重抓。
+- **结果：** 来源表 695 行（130 行分类 589 条事实、16 个错误 106 条）。130 行：supported 68、partly supported 55、contradicted 4、unsourced 3；16 个错误：6、8、2、0。contradicted 的 4 行（各一条事实被存档页否定）：Alberto Williams（'no connection with Ireland found'，条目有分类 Argentine people of Irish descent）、André Messager（Covent Garden '1901-1907'，条目说最后一年 1906）、Sergei Bortkiewicz（'Austrian citizen from 1925'，条目说 1926）、Amy Woodforde-Finden（'British parents'，条目说 American parents）。等作者决定，分类没改。Victor Herbert 的'生于都柏林'按顺序由 MB 支撑（yes），但存档的 Wikipedia 正文说生于根西岛。unsourced 3 行：Martín Lazare、Julius Benedict、Juan Morel Campos。table7 三个版本：全部 130（16/73/31/2/8）；只算 supported 68（6/46/8/1/7）；supported 加 partly 123（14/70/29/2/8）。报告 out/checks/table7_sourcing_2026-11-30.md。
+- **fig9：** make_results_figures.py 不再写死 119，改为从来源表按同一规则算；图注改为四个计数。只重画 fig9（其他 9 张 PNG 逐字节相同，没替换）；SVG 除图注两行外 22 个文字标签不变。脚本开头说明和 results/figures/README.md 第 3 行'只读 results/ 的表'改为也读来源表（'which Claude Code wrote' 不变）。
+- **文档：** README.md、results/README.md、docs/METHODS.md（4.7 新段、6.2、5.2 的一句、4.7 'Not changed' 一句、局限第 9 条）、results/figures/README.md、validation/en/README.md、要点（第一段改为 tables 1, 7, 11 and 13 和 v5 路径；第 5 节新加一条、改两条）。核对清单 96 个数字全部一致。
+- **新冻结集：** archive/frozen_2026-11-30_v5/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v4/）。这是现行参照冻结集；以前的冻结集不变。
 
 ---
 

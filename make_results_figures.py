@@ -1,6 +1,7 @@
 """Draw the figures in results/figures/ from the tables in results/ (purpose A: conference presentation and GitHub).
 
-Reads only results/table*.csv; writes PNG (200 dpi) and SVG files to results/figures/. No network, no database.
+Reads results/table*.csv and, for the caption of figure 9, validation/en/table7_classification_sources.csv
+(2026-11-30); writes PNG (200 dpi) and SVG files to results/figures/. No network, no database.
 Needs matplotlib. On this machine run it with the miniconda base interpreter:
     C:\\Users\\Symin\\miniconda3\\python.exe make_results_figures.py
 """
@@ -58,6 +59,36 @@ def f(x: str) -> float:
 
 def display(name: str) -> str:
     return REF_LABEL if name == REF else name
+
+
+def table7_sourcing(n_rows: int) -> dict[str, int]:
+    """Rows of the classification behind table 7 by status, from validation/en/table7_classification_sources.csv (2026-11-30).
+
+    Supported: every fact yes; contradicted: any fact no; partly supported: every key fact yes or partial; unsourced: the rest.
+    The same rule as external/sources_2026-11-30_table7/scripts/build_sources.py."""
+    path = BASE / "validation" / "en" / "table7_classification_sources.csv"
+    rows: dict[str, list[dict]] = {}
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r["source_table"] == "validation/manual_checked_vs_mb_review_r3.csv":
+                rows.setdefault(r["row"], []).append(r)
+    if len(rows) != n_rows:
+        stop(f"table7 sources: {len(rows)} rows, table 7 has {n_rows}")
+    out = {"supported": 0, "partly supported": 0, "contradicted": 0, "unsourced": 0}
+    for facts in rows.values():
+        s = [r["supports_judgement"] for r in facts]
+        key = [r["supports_judgement"] for r in facts if r["notes"].startswith("Key fact.")]
+        if not key:
+            stop("table7 sources: a row without a key fact")
+        if "no" in s:
+            out["contradicted"] += 1
+        elif all(x == "yes" for x in s):
+            out["supported"] += 1
+        elif all(x in ("yes", "partial") for x in key):
+            out["partly supported"] += 1
+        else:
+            out["unsourced"] += 1
+    return out
 
 
 def order_with_gap() -> list[str | None]:
@@ -371,12 +402,12 @@ def main() -> None:
     ax.set_xlim(0, max(vals) * 1.2)
     ax.set_xlabel("Composers", color=MUTED)
     style(ax)
-    # 119: the count of classification rows without a citable source, from out/checks/knowledge_labels_2026-11-30.md
-    # (section A.2, line 72, column "Class (3) or (4)" of validation/manual_checked_vs_mb_review_r3.csv; rows listed in appendix 2, line 835).
+    st = table7_sourcing(int(cats[0]["denominator"]))
     header(fig, "Nationality disagreements: GiantMIDI-Piano composer list vs MusicBrainz",
            f"The {cats[0]['denominator']} composers whose nationality differs between the two, by class. "
-           f"Each row records its reason; 119 of the {cats[0]['denominator']} rows have no citable source yet, "
-           "so these counts are not yet checked conclusions.", "results/table7_giantmidi_errors.csv")
+           f"Facts of the reasons checked against saved sources: {st['supported']} rows supported, {st['partly supported']} partly supported, "
+           f"{st['unsourced']} unsourced, {st['contradicted']} contradicted; the counts stand once the author has decided on the contradicted rows.",
+           "results/table7_giantmidi_errors.csv")
     save(fig, "fig9_giantmidi_disagreements")
 
     # ---------------- fig10: representation heatmap ----------------

@@ -13,9 +13,9 @@ The numbers in tables 1 to 7 are copied from existing reports in `out/bias_chapt
 - **IMSLP nationality categories:** the IMSLP categories under "People by nationality" (for example "Brazilian people"), matched to a list by comparing the composer key with the IMSLP category page name exactly. For the GiantMIDI-Piano composer list, MAESTRO, SMD and MAPS, the match goes through the IMSLP link of the matched MusicBrainz composer where needed.
 - **Merged nationality:** MusicBrainz nationality where it exists; otherwise the IMSLP nationality categories mapped to MusicBrainz country names through `validation/imslp_category_map.csv`. Where both exist and disagree, MusicBrainz is used. A composer with several IMSLP categories is split equally between them (1/n), so some counts are fractional.
 
-Each row of the mapping table `validation/imslp_category_map.csv` records its rule and has a source in `validation/imslp_category_map_sources.csv` (Basque people: rule only). Each row of the classification used in table 7 records its reason, but 119 of its 130 rows have no citable source yet (`docs/METHODS.md`, section 4.7).
+Each row of the mapping table `validation/imslp_category_map.csv` records its rule and has a source in `validation/imslp_category_map_sources.csv` (Basque people: rule only). Each row of the classification used in table 7 records its reason, and the facts of the reasons were checked against saved sources (`validation/en/table7_classification_sources.csv`): 68 rows supported, 55 partly supported, 3 unsourced and 4 contradicted by a saved source on one fact (`docs/METHODS.md`, section 4.7).
 
-Judgements are described here by their basis (a source, a stated rule, or "no citable source yet"); where the author checked or confirmed a judgement, this is stated with the date (author's decision of 2026-11-30). The notes of tables 1, 11 and 13 were reworded in the same way on 2026-11-30; only those note cells changed.
+Judgements are described here by their basis (a source, a stated rule, or "no citable source yet"); where the author checked or confirmed a judgement, this is stated with the date (author's decision of 2026-11-30). The notes of tables 1, 7, 11 and 13 were reworded in the same way on 2026-11-30; only those note cells changed.
 
 ## table1_coverage.csv
 
@@ -72,7 +72,7 @@ Selection rate into the PBSCR 100-composer list by IMSLP nationality category: c
 
 The 130 composers whose nationality in the GiantMIDI-Piano composer list disagrees with their MusicBrainz nationality, classified as error, emigration or birthplace, historical territory, possibly a different person, or uncertain. Count rows give each class (and, for error, high and medium confidence) out of 130; error rows list the 16 composers classified as error, with both nationalities, the confidence and the note.
 
-- Each row records its reason; 11 rows follow from values in the project data and 119 have no citable source yet, so the counts are not yet checked conclusions (`docs/METHODS.md`, section 4.7). 12 rows were checked online on 2026-11-25 and changed by the author's decision of that day, but the pages were not saved.
+- Each row records its reason. The facts in the reasons were checked against saved sources on 2026-11-30 (`validation/en/table7_classification_sources.csv`; summary in `out/checks/table7_sourcing_2026-11-30.md`): 68 rows supported, 55 partly supported, 3 unsourced and 4 contradicted by a saved source on one fact. Counted over the supported rows only, the classes are error 6, emigration or birthplace 46, historical territory 8, possibly a different person 1, uncertain 7; over the supported and partly supported rows, 14, 70, 29, 2 and 8. The counts are final only after the author has decided on the 4 contradicted rows (`docs/METHODS.md`, section 4.7). 12 rows were checked online on 2026-11-25 and changed by the author's decision of that day, but the pages were not saved.
 - Sources: `validation/en/manual_checked_vs_mb_review_r3.csv` (English copy of `validation/manual_checked_vs_mb_review_r3.csv`); counts checked against `out/bias_chapter/nationality_comparison_r3.md`, section 6.1.
 
 ## Regions: tables 8 to 10
