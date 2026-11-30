@@ -9,7 +9,7 @@
 
 ---
 
-## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'和'Table 7 sources (v5)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
+## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'和'Table 7 sources, second round (v6)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
 
 **以后论文里的数字以下面这些文件为准；改其中任何一个（包括重跑写它们的脚本）都要先问用户。** 下一步是写稿。
 
@@ -316,6 +316,17 @@
 - **fig9：** make_results_figures.py 不再写死 119，改为从来源表按同一规则算；图注改为四个计数。只重画 fig9（其他 9 张 PNG 逐字节相同，没替换）；SVG 除图注两行外 22 个文字标签不变。脚本开头说明和 results/figures/README.md 第 3 行'只读 results/ 的表'改为也读来源表（'which Claude Code wrote' 不变）。
 - **文档：** README.md、results/README.md、docs/METHODS.md（4.7 新段、6.2、5.2 的一句、4.7 'Not changed' 一句、局限第 9 条）、results/figures/README.md、validation/en/README.md、要点（第一段改为 tables 1, 7, 11 and 13 和 v5 路径；第 5 节新加一条、改两条）。核对清单 96 个数字全部一致。
 - **新冻结集：** archive/frozen_2026-11-30_v5/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v4/）。这是现行参照冻结集；以前的冻结集不变。
+
+### Table 7 sources, second round (v6) (2026-11-30, after commit 5cd80da)
+
+- **作者的决定（2026-11-30）：** (1) 4 行 contradicted（Alberto Williams、André Messager、Sergei Bortkiewicz、Amy Woodforde-Finden）和 Victor Herbert：分类全部保留，只按存档来源改正理由，写进 validation/en/table7_author_corrections.csv（decided_by 写 the author）；(2) 涉及国籍、出生地、居住或工作地、入籍的事实，MusicBrainz 不能作唯一支撑，必须另有 IMSLP 或 Wikipedia（任何语言）的存档；MusicBrainz 只能单独支撑生卒年、身份、IMSLP 链接一类；(3) 16 个错误"错在哪一边"那条补 2020 年的证据；(4) 没有英文条目的作曲家可以用 IMSLP 页给出的其他语言 Wikipedia 条目。
+- **Internal record (not for outward documents):** the rows appended to validation/en/table7_classification_sources.csv in this round (rechecks, the author's corrections as facts, wayback_2020 rows) were filled by Claude Code on 2026-11-30 from the archived pages; validation/en/table7_author_corrections.csv records the author's decisions as given.
+- **做法：** 来源表前 696 行逐字节不变（指纹 00a0ff2d），末尾追加 123 行（共 819 行）：'Recheck of line N' 取代第 N 行的支撑；'Author correction ... replaces line N'（或 'added fact'）取代或新增事实；source_type wayback_2020 是 2020 年快照对"错在哪一边"那条的重查。判断口径：页面写了城市和国家（或用国籍称呼）记 yes，只写城市记 partial。两条标签事实（GiantMIDI 和 MB 各记了什么）是关于这两份记录的，仍用原来源。脚本 external/sources_2026-11-30_table7b/scripts/（fetch.py、facts_v2.py、build_sources_v2.py）；报告 out/checks/table7_sourcing_v2_2026-11-30.md。
+- **抓取：** external/sources_2026-11-30_table7b/manifest.csv 54 个请求：IMSLP 10（全成功）、Wikipedia 各语言 32（成功 29：en 11 个中 8、ru 7、fr 5、de 4、nl 2、pt 2、et 1；en 的 Yury_Kochurov、Leonid_Polovinkin、Ivan_Shishov 是 404，改用俄文条目）、Wayback 12（全成功）。第一版 fetch.py 对 404 也重试，已改为只重试网络错误、429 和 5xx；两个抓取进程曾短暂并行，文件编号可能有重号，文件名不重。
+- **结果：** 130 行 supported 64、partly 61、unsourced 5、contradicted 0（上一轮 68、55、3、4）；16 个错误 6、10、0、0（上一轮 6、8、0、2）。unsourced 5 行：Martín Lazare、Julius Benedict、Juan Morel Campos、George Washbourne Morgan、Alba Rosa Viëtor。table7 三个版本：全部 16/73/31/2/8；只算 supported 6/46/4/1/7（64）；supported 加 partly 16/69/30/2/8（125）。2020 年快照：8 位的分类含标签词（Williams 2019-07-07、Lenepveu 2019-04-07、Messager 2020-02-11、Poulenc 2020-05-08、Brahms 2020-03-03、Lachner 2019-07-07（只在 'The American Cyclopaedia' 里）、Rimsky-Korsakov 2020-02-28、Parry 2020-05-04）；Poldini 2020-11-29、Berners 2020-08-09 没有；Soro、Bucalossi 没有 2019 到 2021 年的快照；4 位没有英文条目。
+- **table7：** make_results_tables.py 读更正文件，把 Williams、Messager 的 note 写成更正后的文字（断言正好这两条）；table7 6656aa97 -> 944f5709，只这两格变，其余 13 张表逐字节不变；make_results_tables.py 279a9cbf -> 6135ca17。分类表和 giantmidi_error_side.csv 本身没改。
+- **fig9 和文档：** make_results_figures.py 的 table7_sourcing 按第二轮规则算；图注改为 64、61、5、0（after the author's corrections）；只重画 fig9，其他 9 张 PNG 逐字节相同，fig9 SVG 除图注两行外 22 个文字标签不变。README.md、results/README.md、docs/METHODS.md（4.7 新加 'Second round' 段，6.2、5.2、局限第 9 条）、results/figures/README.md、validation/en/README.md、要点（第一段 v6 路径；第 5 节两条）。"等作者决定"一类的话已删。核对清单 97 个数字全部一致。备份在 out/checks/backup_2026-11-30_v6/。
+- **新冻结集：** archive/frozen_2026-11-30_v6/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v5/）。这是现行参照冻结集；以前的冻结集不变。
 
 ---
 

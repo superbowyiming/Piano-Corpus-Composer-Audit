@@ -1,7 +1,7 @@
 """Draw the figures in results/figures/ from the tables in results/ (purpose A: conference presentation and GitHub).
 
 Reads results/table*.csv and, for the caption of figure 9, validation/en/table7_classification_sources.csv
-(2026-11-30); writes PNG (200 dpi) and SVG files to results/figures/. No network, no database.
+(2026-11-30, with the rows of the second round); writes PNG (200 dpi) and SVG files to results/figures/. No network, no database.
 Needs matplotlib. On this machine run it with the miniconda base interpreter:
     C:\\Users\\Symin\\miniconda3\\python.exe make_results_figures.py
 """
@@ -62,22 +62,44 @@ def display(name: str) -> str:
 
 
 def table7_sourcing(n_rows: int) -> dict[str, int]:
-    """Rows of the classification behind table 7 by status, from validation/en/table7_classification_sources.csv (2026-11-30).
+    """Rows of the classification behind table 7 by status, from validation/en/table7_classification_sources.csv.
 
-    Supported: every fact yes; contradicted: any fact no; partly supported: every key fact yes or partial; unsourced: the rest.
-    The same rule as external/sources_2026-11-30_table7/scripts/build_sources.py."""
+    The rows appended in the second round (2026-11-30) replace earlier ones: "Recheck of line N" replaces the support of
+    line N, and "Author correction ...; replaces line N" replaces the fact of line N (an "added fact" is a new fact).
+    Supported: every fact yes; contradicted: any fact no; partly supported: every key fact yes or partial; unsourced:
+    the rest. The same rule as external/sources_2026-11-30_table7b/scripts/build_sources_v2.py."""
+    import re
     path = BASE / "validation" / "en" / "table7_classification_sources.csv"
-    rows: dict[str, list[dict]] = {}
+    base: dict[int, dict] = {}
+    rech: dict[int, dict] = {}
+    repl: set[int] = set()
+    corr: list[dict] = []
     with open(path, encoding="utf-8-sig", newline="") as fh:
-        for r in csv.DictReader(fh):
-            if r["source_table"] == "validation/manual_checked_vs_mb_review_r3.csv":
-                rows.setdefault(r["row"], []).append(r)
+        for ln, r in enumerate(csv.DictReader(fh), 2):
+            if r["source_table"] != "validation/manual_checked_vs_mb_review_r3.csv":
+                continue
+            m = re.match(r"Recheck of line (\d+)", r["notes"])
+            c = re.match(r"Author correction, [^;]*; (replaces line (\d+)|added fact)", r["notes"])
+            if m:
+                rech[int(m.group(1))] = r
+            elif c:
+                if c.group(2):
+                    repl.add(int(c.group(2)))
+                corr.append(r)
+            else:
+                base[ln] = r
+    rows: dict[str, list[dict]] = {}
+    for ln, r in base.items():
+        if ln not in repl:
+            rows.setdefault(r["row"], []).append(rech.get(ln, r))
+    for r in corr:
+        rows.setdefault(r["row"], []).append(r)
     if len(rows) != n_rows:
         stop(f"table7 sources: {len(rows)} rows, table 7 has {n_rows}")
     out = {"supported": 0, "partly supported": 0, "contradicted": 0, "unsourced": 0}
     for facts in rows.values():
         s = [r["supports_judgement"] for r in facts]
-        key = [r["supports_judgement"] for r in facts if r["notes"].startswith("Key fact.")]
+        key = [r["supports_judgement"] for r in facts if "Key fact." in r["notes"]]
         if not key:
             stop("table7 sources: a row without a key fact")
         if "no" in s:
@@ -405,8 +427,8 @@ def main() -> None:
     st = table7_sourcing(int(cats[0]["denominator"]))
     header(fig, "Nationality disagreements: GiantMIDI-Piano composer list vs MusicBrainz",
            f"The {cats[0]['denominator']} composers whose nationality differs between the two, by class. "
-           f"Facts of the reasons checked against saved sources: {st['supported']} rows supported, {st['partly supported']} partly supported, "
-           f"{st['unsourced']} unsourced, {st['contradicted']} contradicted; the counts stand once the author has decided on the contradicted rows.",
+           f"Facts of the reasons checked against saved IMSLP and Wikipedia pages: {st['supported']} rows supported, "
+           f"{st['partly supported']} partly supported, {st['unsourced']} unsourced, {st['contradicted']} contradicted (after the author's corrections).",
            "results/table7_giantmidi_errors.csv")
     save(fig, "fig9_giantmidi_disagreements")
 

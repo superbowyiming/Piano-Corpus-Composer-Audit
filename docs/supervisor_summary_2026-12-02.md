@@ -1,6 +1,6 @@
 # Examining Dataset Selection and Bias in Classical Piano Corpora: A Decolonial Perspective
 
-Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`); documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-11-30_v5/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
+Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`); documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-11-30_v6/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
 
 ## 1. What was analysed
 
@@ -48,10 +48,10 @@ Summary for the supervisor, 2 December 2026: the current state of the corpus sel
 
 - **Low MusicBrainz coverage:** 29.2% of the IMSLP list. A sample of unmatched composers suggests most are not in MusicBrainz at all, but part of it lacks archived sources (below).
 - **Nationality** is what one source records, not a checked nationality.
-- **Table 7 checked against saved sources** (`validation/en/table7_classification_sources.csv`, pages saved 2026-11-30): of the 130 classification rows, 68 are supported, 55 partly supported, 3 unsourced and 4 contradicted on one fact (Alberto Williams, André Messager, Sergei Bortkiewicz, Amy Woodforde-Finden); the counts are final once the author has decided on these 4 rows.
+- **Table 7 checked against saved sources** (`validation/en/table7_classification_sources.csv`, pages saved 2026-11-30): MusicBrainz alone does not support a place or a nationality. Of the 130 classification rows, 64 are supported, 61 partly supported, 5 unsourced and none contradicted, after the author corrected five reasons from the saved pages (`validation/en/table7_author_corrections.csv`).
 - **Counts without archived sources** (`out/checks/knowledge_labels_2026-11-30.md`): in table 11, 7 rows of the unmatched sample, 1 row of the nationality accuracy sample, and the three random-sample rows, which are tallies only. Not cited as conclusions until sourced.
 - **Web sources saved afterwards:** the web addresses cited by the review table (66 rows) and the PBSCR judgements (35 rows) were saved on 2026-11-30, after the judgements; the saved pages show all the facts used for 51 and 24 of these rows, and at least the key facts for 58 and 35 (`validation/en/web_sources_archive.csv`).
-- **The 16 GiantMIDI-side nationality errors** (table 7): 6 supported and 8 partly supported by saved sources; 2 (Williams, Messager) wait for the author's decision. For 8 of them the composer's English Wikipedia page today has a category containing the label word, such as "Use British English" for Brahms; the GiantMIDI code takes nationalities from these categories.
+- **The 16 GiantMIDI-side nationality errors** (table 7): 6 supported and 10 partly supported by saved sources. For 8 of them the composer's English Wikipedia page archived in 2019 or 2020 has a category containing the label word, such as "Use British English" for Brahms; the GiantMIDI code takes nationalities from these categories.
 - **RDA** is an Anglo-American library standard; choosing it is a cultural position.
 - **Hawaii and Basque:** Jack Ailau's IMSLP category Hawaiian people is mapped to the United States (Northern America); a cultural-region reading would place him in Polynesia, which Wikipedia calls "a subregion of Oceania" that includes the Hawaiian Islands (article "Polynesia", saved 2026-11-30). Basque people is counted in Spain; IMSLP also classifies its members as Spanish or French.
 

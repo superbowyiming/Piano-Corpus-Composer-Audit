@@ -1,0 +1,39 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>00629cz  a2200157n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">n97101581</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250804230822.2</marcxml:controlfield>
+  <marcxml:controlfield tag="008">971006n| azannaabn          |a aaa      </marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">n  97101581 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">DLC</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, Sergei,</marcxml:subfield>
+    <marcxml:subfield code="d">1873-1943.</marcxml:subfield>
+    <marcxml:subfield code="t">Polka italienne</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, Sergei,</marcxml:subfield>
+    <marcxml:subfield code="d">1873-1943.</marcxml:subfield>
+    <marcxml:subfield code="t">Italian polka</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Vronsky, V. Dances for duo pianos [SR] ca. 1955?:</marcxml:subfield>
+    <marcxml:subfield code="b">label (Italian polka)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">New Grove</marcxml:subfield>
+    <marcxml:subfield code="b">(Polka italienne; pf 4 hands; ?1906)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Palmieri, R. Sergei Vasilʹevich Rachmaninoff, 1985:</marcxml:subfield>
+    <marcxml:subfield code="b">p. 13 (Polka italienne = Italian polka; duet, ca. 1906)</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

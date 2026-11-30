@@ -56,6 +56,7 @@ PD = BC / "imslp_page_dates.md"
 NCR3 = BC / "nationality_comparison_r3.md"
 FULL = BC / "imslp_nationality_full.md"
 EN_CLASS = BASE / "validation" / "en" / "manual_checked_vs_mb_review_r3.csv"
+AUTHOR_CORR = BASE / "validation" / "en" / "table7_author_corrections.csv"  # the author's corrections of reasons (2026-11-30)
 SOURCES_SHA = {NM: "ca916237",  # 2026-11-30 (c98a20e8 on 2026-11-29)
                PERSONS: "5d208200",  # 2026-11-29 data change (894afda6, b06ba8c3 on 2026-11-27; ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
                NC: "5465ee2b", S2: "2d4ef46a", ERA: "f9c58e86",  # 2026-11-30 (4103fbae on 2026-11-29)
@@ -552,10 +553,19 @@ def main() -> None:
     check(len(errs) == 16, "table7: error rows")
     # The classification table (validation/en/, not changed) says "Checked by the user" in the note of
     # Charles Collin; table 7 writes "the author" instead, the rest of the note unchanged (2026-11-30).
+    # The author's corrections of 2026-11-30 (validation/en/table7_author_corrections.csv): the reason of an error row,
+    # where corrected, is written in its corrected form; each must replace exactly one note (only the error rows are in table 7).
+    with open(AUTHOR_CORR, encoding="utf-8-sig", newline="") as f:
+        corr = [c for c in csv.DictReader(f) if c["source_table"] == "validation/manual_checked_vs_mb_review_r3.csv" and c["field"] == "note"]
+    err_names = {r["composer_name"] for r in errs}
+    corrected = {c["key"]: {c["original_text"]: c["corrected_text"]} for c in corr if c["key"] in err_names}
+    check(sorted(corrected) == ["Alberto Williams", "André Messager"], "table7: author's corrections of error notes")
+    check(all(sum(r["composer_name"] == k and r["note"] in v for r in errs) == 1 for k, v in corrected.items()), "table7: corrected note not found")
     by_user = [r for r in errs if r["note"].startswith("Checked by the user: ")]
     check(len(by_user) == 1 and by_user[0]["composer_name"] == "Charles Collin", "table7: note checked by the user")
     for r in errs:
         note = r["note"].replace("Checked by the user: ", "Checked by the author: ", 1) if r is by_user[0] else r["note"]
+        note = corrected.get(r["composer_name"], {}).get(note, note)
         t7.append(["error row", "error", r["confidence"], r["composer_name"], r["manual_nationality"], r["mb_nationality_approx"], "", "", "", note])
     findings["t7"] = (cat_n["error"], err_conf["high"])
     write("table7_giantmidi_errors.csv", ["row_type", "category", "confidence", "composer_name", "nationality_in_giantmidi_piano_composer_list",
