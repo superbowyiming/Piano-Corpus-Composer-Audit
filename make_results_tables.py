@@ -66,7 +66,7 @@ SOURCES_SHA = {NM: "ca916237",  # 2026-11-30 (c98a20e8 on 2026-11-29)
 CATMAP = BASE / "validation" / "imslp_category_map.csv"
 REGIONMAP = BASE / "validation" / "region_map.csv"
 LIST100 = BASE / "raw" / "pbscr" / "100_class_list.txt"
-SOURCES_SHA.update({CATMAP: "76201c4a", REGIONMAP: "db5bf4e1", LIST100: "600c61ff"})
+SOURCES_SHA.update({CATMAP: "76201c4a", REGIONMAP: "ec94acdf", LIST100: "600c61ff"})
 MASTER = BASE / "out" / "stage3_composer_r3" / "composer_master.csv"
 TALLIES = BASE / "validation" / "review_tallies.csv"
 UNM_J = BASE / "validation" / "unmatched_audit_judgments.csv"
@@ -76,12 +76,13 @@ WD_RECOUNT = BASE / "bias_wikidata_recount.py"
 # 2026-11-26: PBSCR's own map and review; inputs of table 11
 SOURCES_SHA.update({MASTER: "324742b5",  # 2026-11-30 (62bf6292 on 2026-11-29)
                      PBSCR_MAP: "9ce7c76b", PBSCR_REVIEW: "54d537cd", TALLIES: "59872c7e",
-                    UNM_J: "c0ecf5a2", ACC_J: "40397286", WD_MAIN: "e8f72d8c", WD_RECOUNT: "f72fcc4b"})
+                    UNM_J: "c0ecf5a2", ACC_J: "e374c915", WD_MAIN: "e8f72d8c", WD_RECOUNT: "f72fcc4b"})
 ERROR_SIDE = BASE / "out" / "bias_chapter" / "giantmidi_error_side.csv"
 PBSCR_JUDG = BASE / "validation" / "pbscr_new_only_judgments.csv"
 WD_REPORT = BASE / "out" / "bias_chapter" / "wikidata_birthcheck.md"
 # 2026-11-27: inputs of the new table 11 rows and of table 12
-SOURCES_SHA.update({ERROR_SIDE: "7c73c2d0", PBSCR_JUDG: "e14b3a8c", WD_REPORT: "1f3521da"})
+# 2026-11-30 source audit (label columns only): region map db5bf4e1, accuracy judgements 40397286, PBSCR judgements e14b3a8c before
+SOURCES_SHA.update({ERROR_SIDE: "7c73c2d0", PBSCR_JUDG: "6023f849", WD_REPORT: "1f3521da"})
 SIDES = ["MusicBrainz matched the wrong person", "MusicBrainz match right, MusicBrainz nationality wrong",
          "GiantMIDI-Piano composer list label wrong", "cannot tell"]
 ERA_PERIODS = BASE / "out" / "bias_chapter" / "era_periods_persons.csv"

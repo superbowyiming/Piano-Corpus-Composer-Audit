@@ -75,12 +75,14 @@ The aim is an auditable alignment rather than a cleaned dataset: every value can
   - sources for the judgements that affect the data (2026-11-28, `external/sources_2026-11-28/`);
   - data change of 2026-11-29: the MAESTRO row "Niccolò Paganini / Franz Liszt" is credited to Liszt (MAESTRO 43 composers), and the MAPS prefixes br (Brahms) and bk (five composers) are assigned (MAPS 24 composers); record `out/bias_chapter/data_change_2026-11-29.md`;
   - data change of 2026-11-30: the RDA rule for pieces that involve two people (`validation/en/arrangement_rule_rda.md`), which re-credits two MAESTRO pieces; record `out/bias_chapter/data_change_2026-11-30.md`;
-  - documents and figures brought up to date with the frozen data (2026-11-30).
+  - documents and figures brought up to date with the frozen data (2026-11-30);
+  - a census of judgements made from knowledge, with labels replaced by sources or rules where they exist (2026-11-30; `out/checks/knowledge_labels_2026-11-30.md`). No judgement that enters nationality, region, period or composer attribution lacks a source or a rule.
 - **Known issues and to-dos:**
   - `bias_new_corpora.py` and `bias_new_corpora_step2.py` cannot be rerun as they are (they expect one composer per MAPS prefix); their reports `new_corpora.md` and `new_corpora_step2.md` still show MAPS with 18 composers and MAESTRO with 44. The MAESTRO and MAPS rows of tables 1 and 5 are computed from the person-level and master tables instead.
   - One MAPS composer (Ferd. Keller, prefix bk) is not identified; he is counted among the 24 MAPS composers, without a nationality.
   - The 16 nationality errors of the GiantMIDI-Piano composer list (table 7) are classified from the notes of the classification table; sources for the examples are still to be added.
   - Some review results have no row-level record: the kept matches of two review lists (29 and 107), and the individual judgements behind the random-sample tallies (`docs/METHODS.md`, sections 4.6 and 5.2).
+  - Four judgement labels still say "general knowledge" or "not checked one by one" (one row of the review table, three rows of the nationality classification), because pipeline scripts compare those cells with archived versions; one of them has a source in `validation/review_extra_sources.csv`, the other three have none yet. 119 of the 130 classification rows and 7 rows of the unmatched audit have no citable source yet; they are only counted in tables 7 and 11.
   - Purpose B (work level): the composer review queue is not filled; the IMSLP work-level plan has not been carried out.
 - **Language.** Files meant for other readers are in English. The original validation tables keep their language because scripts read them; English copies are in `validation/en/`. Most reports in `out/` are working reports written in Chinese and are not translated; the numbers used in the results are in the English tables in `results/`. `CLAUDE.md`, `reorg_progress.md` and `docs/history.md` are in Chinese.
 

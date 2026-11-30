@@ -1,0 +1,61 @@
+sample_no,sample,key,mb_nationality_judgement,wikidata_citizenship_judgement,imslp_category_judgement,imslp_evidence_strength,note
+1,sample 1,"Abt, Franz",consistent,different standard,consistent,strong,Wikidata records Kingdom of Saxony: this matches only his studies in Leipzig; his birthplace Eilenburg had passed to Prussia in 1815 (checked online: passed to Prussia after the Congress of Vienna in 1815); worked mainly in Zurich and Braunschweig
+2,sample 1,"Ager, Milton",consistent,consistent,consistent,strong,
+3,sample 1,"Backofen, Johann Georg Heinrich",consistent,consistent,consistent,strong,"Wikidata records Holy Roman Empire, which covers the first half of his main creative period"
+4,sample 1,"Bendix, Hermann",consistent,consistent,consistent,strong,
+5,sample 1,"Blockx, Jan",consistent,consistent,consistent,strong,
+6,sample 1,"Brogi, Renato",consistent,consistent,consistent,strong,
+7,sample 1,"Buck, Dudley",consistent,consistent,consistent,strong,
+8,sample 1,"Bulbuloglu, Polad",consistent,consistent,consistent,strong,Main creative period in Azerbaijan during the Soviet period; all three forms are accepted
+9,sample 1,"Dupré, Marcel",consistent,consistent,consistent,strong,
+10,sample 1,"Eberl, Anton",consistent,consistent,consistent,strong,"Wikidata records Austrian Empire (founded only in 1804), counted as the same polity"
+11,sample 1,"Fine, Vivian",consistent,consistent,consistent,strong,
+12,sample 1,"Fissot, Alexis-Henri",consistent,consistent,consistent,strong,
+13,sample 1,"Fröhlich, Friedrich Theodor",consistent,consistent,consistent,strong,
+14,sample 1,"Hol, Richard",consistent,consistent,consistent,strong,
+15,sample 1,"Jones, Edward",consistent,consistent,consistent,strong,"Welsh harpist, mainly in London"
+16,sample 1,"Kalinnikov, Vasily",consistent,consistent,consistent,strong,
+17,sample 1,"Kaun, Hugo",consistent,consistent,consistent,strong,"In the United States 1887-1900, then in Berlin"
+18,sample 1,"Klemczyński, Julian",consistent,consistent,consistent,strong,"A Pole in exile in Paris: MB and IMSLP record Poland, Wikidata records France and the Russian Empire, each recording one side"
+19,sample 1,"Komzák II, Karel",consistent,consistent,consistent,strong,"MB records Czechia, the present-day country name, counted as the same national cultural area; Wikidata records Austria–Hungary"
+20,sample 1,"Lebeau, Alfred",consistent,consistent,consistent,strong,
+21,sample 1,"Maréchal, Henri",consistent,consistent,consistent,strong,
+22,sample 1,"Neefe, Christian Gottlob",consistent,different standard,consistent,strong,Wikidata records Electorate of Saxony: birthplace Chemnitz; worked mainly in Bonn (Electorate of Cologne)
+23,sample 1,"Russell, Henry",consistent,consistent,consistent,strong,
+24,sample 1,"Schauroth, Delphine von",consistent,cannot judge,consistent,strong,Wikidata records Kingdom of Prussia: birthplace Magdeburg; where he mainly lived as an adult was not checked
+25,sample 1,"Scott, Cyril",consistent,consistent,consistent,strong,
+26,sample 1,"Sepúlveda, María Luisa",consistent,consistent,consistent,strong,
+27,sample 1,"Speidel, Wilhelm",consistent,consistent,consistent,strong,
+28,sample 1,"Thomé, Francis",consistent,consistent,consistent,strong,"Born in Mauritius (then a British colony), mainly in Paris; all three sources record France, the place where he composed"
+29,sample 1,"Wiéner, Jean",consistent,consistent,consistent,strong,
+30,sample 1,"Zolotarev, Vasily",consistent,consistent,consistent,strong,
+31,sample 2,"Babcock, William R.",none,none,consistent,weak,Only US publication and the identity guessed on the IMSLP page (possibly the one from Hartford)
+32,sample 2,"Bala, Gavin Jared",none,none,cannot judge,,Contemporary composer; no evidence other than IMSLP's own label
+33,sample 2,"Becht, Heinrich Carl",none,none,consistent,strong,"Born in Germany, already publishing works in New York by 1848; has both categories"
+34,sample 2,"Buczkowski, Czesław",none,none,consistent,strong,Self-published in Warsaw in 1936
+35,sample 2,"Cordero Calderón, Manuel",none,none,consistent,weak,Published around 1903 by the Spanish authors' society in Madrid
+36,sample 2,"Daase, Rudolph",none,none,consistent,strong,Published in Munich in 1863
+37,sample 2,"Deppen, Jessie L.",none,none,consistent,strong,"American songwriter (from general knowledge, not checked)"
+38,sample 2,"Déjan, Edouard",none,none,consistent,weak,"Works published in Paris, registered in the Bibliographie de la France"
+39,sample 2,"Febvre-Longeray, Albert",none,none,consistent,strong,French Wikipedia
+40,sample 2,"Freitas, Elmira Aurora de",none,none,consistent,strong,"Works published by the Rio de Janeiro magazine O Malho, scanned by the Casa de Rui Barbosa"
+41,sample 2,"Friedland, Anatol",none,none,different standard,strong,"Born in Saint Petersburg (checked online), wrote songs mainly in the United States, works published in New York; IMSLP records only Russian people"
+42,sample 2,"Garber, Ryan",none,none,consistent,strong,Contemporary American composer with a Wikipedia article
+43,sample 2,"Goldbeck, Robert",none,none,consistent,strong,"Born in Germany, worked in the United States; has both categories"
+44,sample 2,"Kobylyansky, Aleksandr",none,none,consistent,strong,Saint Petersburg Conservatory records
+45,sample 2,"Langer, Gustav",none,none,consistent,strong,Died in Mannheim
+46,sample 2,"Lizogub, Aleksandr",none,none,consistent,strong,"Ukraine (national cultural area), politically part of the Russian Empire"
+47,sample 2,"Manzanares, Jacinto R. de",none,none,consistent,weak,Spanish students called him their teacher; works published in Paris
+48,sample 2,"Meves, Augustus",none,none,consistent,strong,"Born in London, lived in Britain (checked online)"
+49,sample 2,"Nolopp, Friedrich Ernst Arnold Werner",none,none,consistent,strong,German Wikipedia
+50,sample 2,"Pišna, Josef",none,none,consistent,strong,Czech pianist and teacher
+51,sample 2,"Posca, George",none,none,consistent,weak,Works published in Hamburg
+52,sample 2,"Praga, J.",none,none,consistent,strong,IMSLP states that he came from Bahia
+53,sample 2,"Resch, Johann",none,none,cannot judge,,Works published in Bremen and Moscow; cannot tell whether he was Austrian
+54,sample 2,"Rolland, Géo",none,none,consistent,weak,Works published in Paris
+55,sample 2,"Skeaf, Joseph",none,none,consistent,strong,Born and died in Liverpool
+56,sample 2,"Stepovy, Yakiv",none,none,consistent,strong,Ukrainian composer
+57,sample 2,"Teilman, Carl",none,none,consistent,weak,Based only on his being the brother of the Norwegian composer Christian Teilman
+58,sample 2,"Tyrrell, Stephen",none,none,consistent,strong,"Born in Southampton, England"
+59,sample 2,"Villela, Cesário A. G.",none,none,consistent,strong,The biography link is a thesis from the Federal University of Rio de Janeiro
+60,sample 2,"Vocet, Ignác",none,none,consistent,strong,"Scores held by the National Library of the Czech Republic, published in Prague"
