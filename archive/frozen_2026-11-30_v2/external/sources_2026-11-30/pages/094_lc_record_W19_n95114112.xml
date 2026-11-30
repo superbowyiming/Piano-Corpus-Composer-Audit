@@ -1,0 +1,40 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>00504cz  a2200145n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">n95114112</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250805021614.6</marcxml:controlfield>
+  <marcxml:controlfield tag="008">951128n| azannaab           |a aaa      </marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">n  95114112 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">DLC</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Verdi, Giuseppe,</marcxml:subfield>
+    <marcxml:subfield code="d">1813-1901.</marcxml:subfield>
+    <marcxml:subfield code="t">Rigoletto.</marcxml:subfield>
+    <marcxml:subfield code="p">Quartetto;</marcxml:subfield>
+    <marcxml:subfield code="o">arranged</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Verdi, Giuseppe,</marcxml:subfield>
+    <marcxml:subfield code="d">1813-1901.</marcxml:subfield>
+    <marcxml:subfield code="t">Quartet from Rigoletto</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="w">nnea</marcxml:subfield>
+    <marcxml:subfield code="a">Verdi, Giuseppe,</marcxml:subfield>
+    <marcxml:subfield code="d">1813-1901.</marcxml:subfield>
+    <marcxml:subfield code="t">Rigoletto.</marcxml:subfield>
+    <marcxml:subfield code="p">Quartetto;</marcxml:subfield>
+    <marcxml:subfield code="o">arr.</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Verdi, G. Quartet from Rigoletto, c1993.</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

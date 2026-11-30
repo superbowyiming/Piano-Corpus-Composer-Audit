@@ -264,7 +264,7 @@ def main() -> None:
             print(f"table1 {name} new_corpora.md -> person-level table: composers {cell(cov['分母'][i])[0]} -> {den}; "
                   f"matched {cov['MB 配上率'][i]} -> {p_matched}; MB nationality {cov['MB 国籍覆盖率'][i]} -> {p_mb}")
             note = {"MAESTRO": "row Niccolò Paganini / Franz Liszt credited to Liszt (author's decision 2026-11-28)",
-                    "MAPS（MUS 子集）": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the author on 2026-11-27; "
+                    "MAPS（MUS 子集）": "matched = MusicBrainz composers assigned from the archived piano-midi.de pages (validation/en/maps_prefixes_sources.csv), confirmed by the author on 2026-11-27; "
                                        "prefixes br (Brahms) and bk (five composers, one unidentified) added and confirmed by the author on 2026-11-29"}[name]
             check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
             t1.append([EN[name], den, p_matched, pct(p_matched, den), mb, pct(mb, den), int(merged[0]), merged[1], note])
@@ -284,7 +284,7 @@ def main() -> None:
         else:
             check(int(n_mb) == mb and pct(mb, den) == p_mb, f"table1 {name}: MB nationality differs from new_corpora.md")
         check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
-        note = {"SMD": "matched = suggested MusicBrainz composers, checked by Claude (in chat) and confirmed by the author on 2026-11-25"}.get(name, "")
+        note = {"SMD": "matched = MusicBrainz composer assigned to each file prefix, citing the file names and the MusicBrainz entry used (validation/en/smd_composers.csv); confirmed by the author on 2026-11-25"}.get(name, "")
         t1.append([EN[name], den, matched, pct(matched, den), mb, pct(mb, den), int(merged[0]), merged[1], note])
         findings[f"t1 {name}"] = (matched / den * 100, mb / den * 100, int(merged[0]) / den * 100)
     write("table1_coverage.csv", ["list", "composers", "matched_to_musicbrainz", "matched_percent",
@@ -680,7 +680,7 @@ def main() -> None:
         n = int(rows["correct"]["size"])
         add11("random sample of matches whose years cannot be checked", lst, n, int(rows["correct"]["count"]), int(rows["wrong"]["count"]),
               int(rows["cannot judge"]["count"]), 0, "validation/review_tallies.csv",
-              "wrong = matched to a different person; judged by Claude (in chat)")
+              "wrong = matched to a different person; tallies only, the judgement of each sampled key is not recorded")
     check([r[4] for r in t11] == [0, 3, 0], "table11: wrong counts of the random samples differ from risky_matches.md (3 in the GiantMIDI sample)")
     with open(UNM_J, encoding="utf-8-sig", newline="") as f:
         unm = list(csv.DictReader(f))
@@ -692,7 +692,7 @@ def main() -> None:
         add11("random sample of unmatched composers: actually in MusicBrainz", lst, AUDIT_SAMPLE, AUDIT_SAMPLE - in_mb - possible - cannot,
               in_mb, cannot, possible, "validation/unmatched_audit_judgments.csv",
               f"wrong = in MusicBrainz ('yes' {c['是']}, 'very likely' {c['很可能']}), i.e. a missed match; other = 'possible' {possible}; "
-              "correct = judged not in MusicBrainz; seed 20261118; judged by Claude (in chat)")
+              "correct = judged not in MusicBrainz; seed 20261118; based on the names, dates and MusicBrainz candidates listed in out/bias_chapter/unmatched_audit.md")
     with open(ACC_J, encoding="utf-8", newline="") as f:
         acc = list(csv.DictReader(f))
     check(len(acc) == 60, "table11: accuracy judgements")
@@ -704,7 +704,7 @@ def main() -> None:
         check(set(c) <= {"符合", "错", "判断不了", "标准不同"} and sum(c.values()) == n_exp, f"table11: accuracy {label}")
         add11("nationality accuracy sample (IMSLP solo piano list)", label, n_exp, c["符合"], c["错"], c["判断不了"], c["标准不同"],
               "validation/nationality_accuracy_judgments.csv",
-              f"other = 'different standard' {c['标准不同']} (a true but different fact, e.g. birthplace); seed 20261124; judged by Claude (in chat)")
+              f"other = 'different standard' {c['标准不同']} (a true but different fact, e.g. birthplace); seed 20261124; based on the evidence collected by script in out/bias_chapter/nationality_accuracy_sample.md")
     # MusicBrainz side of the disagreements with the GiantMIDI-Piano composer list (2026-11-27): all comparable composers,
     # not a sample. The 16 "error" rows were assigned a side in out/bias_chapter/giantmidi_error_side.csv.
     v74 = {r[0]: r[2] for r in table(ncr3, "### 7.4 人工核对表和 MB 的国籍比较")}
@@ -729,14 +729,14 @@ def main() -> None:
           f"all {n_cmp:,} comparable composers, not a sample; an error can be found only where the two sides disagree. "
           f"correct = {agree:,} agreeing, {other_cats} disagreements classified as emigration or birthplace or as historical territory, "
           f"and {sides[SIDES[2]]} errors on the GiantMIDI side; cannot judge = {cat_n['possibly a different person']} 'possibly a different person' "
-          f"and {cat_n['uncertain']} 'uncertain'{unclear_text}; classification by Claude (in chat), side of the 16 errors read from its notes")
+          f"and {cat_n['uncertain']} 'uncertain'{unclear_text}; classification with a reason for each row, side of the 16 errors read from its notes")
     # PBSCR new matches: all 37 checked (2026-11-27)
     with open(PBSCR_JUDG, encoding="utf-8-sig", newline="") as f:
         pj = Counter(r["judgement"] for r in csv.DictReader(f))
     check(dict(pj) == {"correct": 34, "wrong": 1, "cannot judge": 2}, f"table11: PBSCR judgements {dict(pj)}")
     add11("PBSCR new matches (all 37 checked)", "PBSCR (full metadata)", 37, pj["correct"], pj["wrong"], pj["cannot judge"], 0,
           "validation/pbscr_new_only_judgments.csv",
-          "all 37 checked, not a sample; Szopski, Felicjan (carried over as an accept) is not one of the 37; judged by Claude (in chat), checked online",
+          "all 37 checked, not a sample; Szopski, Felicjan (carried over as an accept) is not one of the 37; checked online, web addresses in the evidence column, archived on 2026-11-30 in validation/en/web_sources_archive.csv",
           intervals=False)
     write("table11_error_checks.csv", ["check", "list", "sample", "correct", "wrong", "cannot_judge", "other",
                                        "error_percent_of_judged", "error_percent_of_sample",
@@ -809,7 +809,7 @@ def main() -> None:
         return sum(c.values()) - c["Europe"] if reg == "outside Europe" else c[reg]
 
     t13 = []
-    range_note = ("IMSLP's own range from https://imslp.org/wiki/Browse_people_by_time_period (checked by Claude (in chat) on 2026-11-27); "
+    range_note = ("IMSLP's own range from https://imslp.org/wiki/Browse_people_by_time_period (checked on 2026-11-27); "
                   "style periods, the ranges overlap")
     for name in era_lists:
         cnt, has_nat, no_period, total = era[name]

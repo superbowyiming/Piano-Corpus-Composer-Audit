@@ -1,0 +1,108 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>01765cz  a2200277n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">no00092285</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250805025134.1</marcxml:controlfield>
+  <marcxml:controlfield tag="008">001109n| azannaabn          |a aaa     c</marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">no 00092285 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">OOC</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">OOC</marcxml:subfield>
+    <marcxml:subfield code="d">InU-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Schwanengesang (Song cycle).</marcxml:subfield>
+    <marcxml:subfield code="p">Ständchen;</marcxml:subfield>
+    <marcxml:subfield code="o">arranged</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="381" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">arranged</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Ständchen</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Sérénade</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="w">nnea</marcxml:subfield>
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Schwanengesang (Song cycle).</marcxml:subfield>
+    <marcxml:subfield code="p">Ständchen;</marcxml:subfield>
+    <marcxml:subfield code="o">arr.</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Serenades,</marcxml:subfield>
+    <marcxml:subfield code="m">guitars (2),</marcxml:subfield>
+    <marcxml:subfield code="n">D. 957, no. 4,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Serenades,</marcxml:subfield>
+    <marcxml:subfield code="m">horn, piano,</marcxml:subfield>
+    <marcxml:subfield code="n">D. 957, no. 4</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Serenades,</marcxml:subfield>
+    <marcxml:subfield code="m">tuba, piano,</marcxml:subfield>
+    <marcxml:subfield code="n">D. 957, no. 4</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Serenades,</marcxml:subfield>
+    <marcxml:subfield code="m">violin, piano,</marcxml:subfield>
+    <marcxml:subfield code="n">D. 957, no. 4</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Serenades,</marcxml:subfield>
+    <marcxml:subfield code="m">organ,</marcxml:subfield>
+    <marcxml:subfield code="n">D. 957, no. 4,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Perahia, M. Songs without words [SR] p1999:</marcxml:subfield>
+    <marcxml:subfield code="b">container (Ständchen / Franz Schubert ; Franz Liszt)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">New Grove:</marcxml:subfield>
+    <marcxml:subfield code="b">v. 11, p. 69 (S. 559 = P. 245. Schubert: Schwanengesang. 7, Ständchen (Leise flehen); transcription for piano)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Them. Verz. der Werke ... von F. Liszt, 1965:</marcxml:subfield>
+    <marcxml:subfield code="b">p. 75-6 (Schwanengesang von Franz Schubert. 7, Ständchen)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Schubert, F. Chants du cygne. 7, La sérénade, between 1838 and 1841?:</marcxml:subfield>
+    <marcxml:subfield code="b">title page (de François Schubert ; pour piano seul par F. Liszt)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Grove music online, March 21, 2019</marcxml:subfield>
+    <marcxml:subfield code="b">(Liszt, Franz; LW A49 = S. 560 = R. 245/1-14; Schwanengesang (Chant du Cygne) [Schubert]; 7 Ständchen 'Leise flehen meine Lieder')</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

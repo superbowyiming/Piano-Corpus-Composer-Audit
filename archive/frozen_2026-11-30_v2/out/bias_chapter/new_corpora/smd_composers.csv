@@ -1,0 +1,13 @@
+﻿作曲家写法,文件数,建议的 MB 作曲家,mb_gid,MB 生卒年,配对依据,状态
+Bach,8,Johann Sebastian Bach,24f1766e-9635-4d58-a4d4-9413f9f98a4c,1685-1750,同姓；文件名里有 BWV（J. S. Bach 的目录号）；MAESTRO 对照表有这一位,待核对
+Bartok,3,Béla Bartók,fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988,1881-1945,同姓（文件名没有重音）；文件名里有 SZ（Sz.，Bartók 的目录号）；composer_master.csv 里有这一位,待核对
+Beethoven,7,Ludwig van Beethoven,1f9df192-a621-4f54-8850-2c5373b7eac9,1770-1827,同姓；文件名里有 Op.、WoO；MAESTRO 对照表有这一位,待核对
+Brahms,3,Johannes Brahms,c70d12a2-24fe-4f83-a6e6-57d84f8efb51,1833-1897,同姓；MAESTRO 对照表有这一位,待核对
+Chopin,13,Frédéric Chopin,09ff1fe8-d61c-4b98-bb82-18487c74d7b7,1810-1849,同姓；MAESTRO 对照表有这一位,待核对
+Haydn,4,Joseph Haydn,c130b0fb-5dce-449d-9f40-1437f889f7fe,1732-1809,同姓；文件名里有 Hob（Joseph Haydn 的目录号）；MAESTRO 对照表有这一位,待核对
+Liszt,3,Franz Liszt,2cd475bb-1abd-40c4-9904-6d4b691c752c,1811-1886,同姓；MAESTRO 对照表有这一位,待核对
+Mozart,2,Wolfgang Amadeus Mozart,b972f589-fb0e-474e-b64a-803b0364fa75,1756-1791,同姓；文件名里有 KV（W. A. Mozart 的目录号）；MAESTRO 对照表有这一位,待核对
+Rachmaninoff,3,Sergei Rachmaninoff,44b16e44-da77-4580-b851-0d765904573e,1873-1943,同姓；MAESTRO 对照表有这一位,待核对
+Rachmaninov,1,Sergei Rachmaninoff,44b16e44-da77-4580-b851-0d765904573e,1873-1943,拼法不同（Rachmaninov / Rachmaninoff）；Op.39 是 Rachmaninoff 的《音画练习曲》作品号；MAESTRO 对照表有这一位,待核对
+Ravel,2,Maurice Ravel,6fdd3b3e-1ea6-4da9-8d6f-8f8de01c133a,1875-1937,同姓；曲名 Jeux d'eau、Valses nobles et sentimentales 是 Ravel 的；composer_master.csv 里有这一位,待核对
+Skryabin,1,Alexander Scriabin,a4eba7b5-aceb-4acf-b297-3c0a3cd42757,1872-1915,拼法不同（Skryabin / Scriabin）；MAESTRO 对照表有这一位,待核对

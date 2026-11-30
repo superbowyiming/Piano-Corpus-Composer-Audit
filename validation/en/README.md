@@ -85,3 +85,7 @@ Column names. The English copies use these column names, in the column order of 
 The other tables already have English column names.
 
 A note written in the first person ("I do not know this person") is the judgement of Claude (in chat), translated as written.
+
+## Web sources saved on 2026-11-30
+
+`web_sources_archive.csv` (new, English only; UTF-8 with BOM, CRLF) lists every web address cited in the evidence column of `validation/stage1_r3_review.csv` (66 rows) and of `validation/pbscr_new_only_judgments.csv` (35 rows), one row per reference (109). Columns: table, key, row (line of the file, header is line 1), url (as cited), saved_file, sha256, fetched_at (UTC), http_status, supports_judgement (yes, no or unclear: whether the saved page shows the facts the judgement states) and notes. The pages were fetched on 2026-11-30, after the judgements were made, and may have changed since; addresses on cn.imslp.org and www.imslp.org were fetched at imslp.org; three addresses on other hosts were not fetched. The saved pages and the fetch script are in `external/sources_2026-11-30_docs/`. The two judgement tables themselves are unchanged.
