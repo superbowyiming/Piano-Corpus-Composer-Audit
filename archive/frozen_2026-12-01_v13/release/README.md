@@ -1,0 +1,74 @@
+# Piano corpus composers aligned to MusicBrainz: files for readers
+
+This folder holds the files of this project that are meant for readers outside it. It is written by `make_release.py` in the repository root and is never edited by hand; each file is a copy of a file elsewhere in the repository (`MANIFEST.csv` gives the source path and SHA-256 of each).
+
+## What the project is
+
+Part of a PhD project on selection bias in classical piano corpora. The composers of several piano lists (the IMSLP solo piano list as the reference, the GiantMIDI-Piano composer list, the PBSCR 100-composer list, MAESTRO, SMD and MAPS, and two intermediate lists) are matched to a local copy of MusicBrainz, and their nationalities, world regions, birth years and IMSLP periods are counted. Nationality comes from two databases, MusicBrainz and IMSLP's nationality categories, and the main results give them side by side; a merged nationality is a supplement.
+
+## Read first
+
+1. `summary/supervisor_summary_2026-12-02.md`: a one-page summary of the findings, the method and the limitations.
+2. `results/README.md`: what each results table contains, its denominators and sources.
+3. `methods/METHODS.md`: the full method, with every rule, threshold and source.
+
+## Files
+
+| File | Content |
+|---|---|
+| `README.md` | this file |
+| `MANIFEST.csv` | release path, source path and SHA-256 of every file in this folder |
+| `summary/supervisor_summary_2026-12-02.md` | summary of the findings, method and limitations |
+| `methods/METHODS.md` | methods |
+| `results/README.md` | description of the results tables |
+| `results/table1_coverage.csv` | composers per list, matched to MusicBrainz, with a MusicBrainz nationality and with a merged nationality |
+| `results/table2_nationality.csv` | the 15 largest nationalities of five lists (merged and MusicBrainz-only shares) |
+| `results/table3_matching_by_works.csv` | share matched to MusicBrainz by the number of works a composer has in the list |
+| `results/table4_brazilian_composers.csv` | Brazilian people: shares, selection rates and IMSLP page creation dates |
+| `results/table5_birth_years.csv` | MusicBrainz birth years in 50-year groups |
+| `results/table6_pbscr_selection.csv` | selection rate of the PBSCR 100-composer list by IMSLP nationality category |
+| `results/table7_giantmidi_errors.csv` | classification of the 130 nationality disagreements between the GiantMIDI-Piano composer list and MusicBrainz, and the 16 errors |
+| `results/table8_regions.csv` | composers by world region under three nationality sources |
+| `results/table9_pbscr100.csv` | the PBSCR 100-composer list: coverage and nationalities |
+| `results/table10_representation.csv` | regional shares of the five corpora against the IMSLP solo piano list (merged nationality; supplement) |
+| `results/table11_error_checks.csv` | checks of the matching, with Wilson 95% intervals |
+| `results/table12_wikidata_birthyear.csv` | MusicBrainz birth years compared with Wikidata |
+| `results/table13_era_region.csv` | IMSLP period by world region (merged nationality; supplement) |
+| `results/table14_era_adjusted.csv` | outside-Europe ratios, overall and era-adjusted (merged nationality; supplement) |
+| `results/table15_europe_share_by_source.csv` | regional shares for each nationality source separately (main result) |
+| `results/table16_outside_europe_by_source.csv` | outside-Europe ratios, overall and era-adjusted, for each nationality source separately (main result) |
+| `results/table17_romantic_by_source.csv` | share from outside Europe among Romantic composers, for each nationality source separately (main result) |
+| `results/table18_period_share.csv` | IMSLP period shares of all composers with a period category, whatever their nationality |
+| `validation/README.md` | what each file of this folder is, which internal table it translates, and its fingerprints |
+| `validation/arrangement_rule_rda.md` | the RDA rule for pieces involving two people (arrangement or adaptation), decided by the author |
+| `validation/manual_checked_vs_mb_review.csv` | earlier version of the classification of nationality disagreements (129 rows), kept for comparison |
+| `validation/manual_checked_vs_mb_review_r3.csv` | classification of the 130 nationality disagreements behind table 7, with the reason of each row |
+| `validation/maps_prefixes.csv` | MAPS piece prefix to MusicBrainz composer, with the author's check |
+| `validation/maps_prefixes_sources.csv` | the archived piano-midi.de pages behind each MAPS prefix |
+| `validation/nationality_accuracy_judgments.csv` | judgements on a 60-composer sample of the accuracy of three nationality sources |
+| `validation/review_reversals.csv` | rejects of matches that the author reversed, with the basis |
+| `validation/smd_composers.csv` | SMD composer spelling to MusicBrainz composer, with the author's check |
+| `validation/stage1_r3_review.csv` | review table: manual rejects and accepts applied to the matches, each with its reason and evidence |
+| `validation/table7_author_corrections.csv` | the author's corrections of reasons in the classification behind table 7 |
+| `validation/table7_classification_sources.csv` | each fact stated in the classification reasons, checked against an archived source |
+| `validation/two_person_pieces_rda.csv` | every MAESTRO, SMD and MAPS piece involving two people, classified by the RDA rule |
+| `validation/unmatched_audit_judgments.csv` | judgements on a random sample of composers not matched to MusicBrainz |
+| `validation/web_sources_archive.csv` | web addresses cited by the review judgements, archived afterwards, and whether each page supports the judgement |
+| `sources/sources_index.csv` | every web page archived for this project: address, path of the archived file in the repository, SHA-256, time of retrieval and HTTP status |
+
+## Where the numbers come from
+
+Every number in the summary and in the methods is taken from the tables in `results/` or from a named report in the repository. The tables are written by `make_results_tables.py`, which reads the per-composer tables and reports in `out/bias_chapter/` and stops if any copied or computed number differs from its source. The numbers of the summary are checked one by one against their sources in `out/checks/supervisor_summary_numbers_2026-12-02.md`.
+
+## Frozen data
+
+The data (matches, nationalities and tables 1 to 14) were first frozen at commit 8688f7e and last changed at commit 0aaca5d (the author's reversal of the Émile Wesly rejects). Since 8688f7e: the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as a supplement; the period shares of table 18; this folder; and judgements described by their basis. Tables 15 to 18, this folder and the wording by basis were added after 0aaca5d without changing any data. The current frozen set is `archive/frozen_2026-12-01_v13/`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.
+
+## Not in this folder
+
+- **Figures.** The figures in `results/figures/` are being redesigned and are not part of this release.
+- **Internal working reports** (`out/`): the reports written during the analysis, mostly in Chinese; the numbers used here are copied from them into the English tables and checked.
+- **Frozen sets and backups** (`archive/`): copies of the repository's own files at each freeze, for checking that nothing changed.
+- **Archived web pages** (`external/`): third-party pages saved as evidence. They belong to their publishers and are not copied here; `sources/sources_index.csv` lists each one with its address and SHA-256, so the saved copy can be found and checked in the repository.
+- **Source data** (`raw/`): third-party datasets; see each dataset for its licence.
+- **Process record** (`validation/en/maps_br_bk_identification_log.md`, kept in the repository): how the composers of the MAPS prefixes br and bk were identified. It is a record of the search, not evidence; the evidence for each MAPS assignment is in `validation/maps_prefixes_sources.csv`.

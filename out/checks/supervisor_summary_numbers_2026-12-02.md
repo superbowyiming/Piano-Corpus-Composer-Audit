@@ -134,7 +134,7 @@ Checked numbers: 122; agree: 122; disagree: 0. Number tokens of the summary not 
 | Text | Why |
 |---|---|
 | 2 December 2026 | date of the summary |
-| frozen_2026-11-30, frozen_2026-12-01_v12 | folder names |
+| frozen_2026-11-30, frozen_2026-12-01_v13 | folder names |
 | added on 2026-12-01 (first paragraph) | date of the later round of updates (document date) |
 | author's decision of 2026-11-30 (first paragraph) | date of the author's decision on Émile Wesly |
 | knowledge_labels_2026-11-30 | file name |

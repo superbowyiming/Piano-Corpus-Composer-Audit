@@ -1,0 +1,59 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>00686cz  a2200193n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">n88615511</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250804225302.3</marcxml:controlfield>
+  <marcxml:controlfield tag="008">880301n| azannaabn          |a aaa      </marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">n  88615511 </marcxml:subfield>
+    <marcxml:subfield code="z">no 98001396 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">DLC</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">IEN-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">OOC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Forelle (Song)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="380" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Songs</marcxml:subfield>
+    <marcxml:subfield code="a">Art music</marcxml:subfield>
+    <marcxml:subfield code="2">lcgft</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="383" ind1=" " ind2=" ">
+    <marcxml:subfield code="c">D. 550</marcxml:subfield>
+    <marcxml:subfield code="d">Deutsch</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Trout (Song)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Truite (Song)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Trota (Song)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Rae-Gerrard, C. Romanza [SR] p1983:</marcxml:subfield>
+    <marcxml:subfield code="b">label (Die Forelle)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Deutsch</marcxml:subfield>
+    <marcxml:subfield code="b">(550. Die Forelle)</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

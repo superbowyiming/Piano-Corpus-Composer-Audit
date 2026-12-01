@@ -68,7 +68,7 @@ The aim is an auditable alignment rather than a cleaned dataset: every value can
 
 ## Current status
 
-- **Frozen data.** The data behind `results/` were first frozen at commit 8688f7e (2026-11-30, `archive/frozen_2026-11-30/`) and last changed at commit 0aaca5d (2026-11-30: the author reversed the three rejects of Émile Wesly). The current frozen set is `archive/frozen_2026-12-01_v12/`: copies of the files that the results and the documents depend on (data, judgement and override tables, pipeline scripts, results tables, documents and `release/`) at their original paths, with a `MANIFEST.csv` of their SHA-256 fingerprints. Earlier frozen sets (`archive/frozen_2026-11-20/` to `archive/frozen_2026-12-01_v11/`) are kept unchanged.
+- **Frozen data.** The data behind `results/` were first frozen at commit 8688f7e (2026-11-30, `archive/frozen_2026-11-30/`) and last changed at commit 0aaca5d (2026-11-30: the author reversed the three rejects of Émile Wesly). The current frozen set is `archive/frozen_2026-12-01_v13/`: copies of the files that the results and the documents depend on (data, judgement and override tables, pipeline scripts, results tables, documents and `release/`) at their original paths, with a `MANIFEST.csv` of their SHA-256 fingerprints. Earlier frozen sets (`archive/frozen_2026-11-20/` to `archive/frozen_2026-12-01_v12/`) are kept unchanged.
 - **Changes since commit 8688f7e:** the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as a supplement; the period shares of table 18; the folder `release/` for outside readers; and judgements described by their basis in the files for outside readers.
 - **Completed:**
   - matching of every list to MusicBrainz, the manual review (117 rejects, 2 accepts; PBSCR its own review file; three rejects of Émile Wesly reversed by the author on 2026-11-30, `validation/en/review_reversals.csv`) and the checks of the matching (tables 11 and 12);
@@ -88,7 +88,7 @@ The aim is an auditable alignment rather than a cleaned dataset: every value can
   - Purpose B (work level): the composer review queue is not filled; the IMSLP work-level plan has not been carried out.
 - **Language.** Files meant for other readers are in English. The original validation tables keep their language because scripts read them; English copies are in `validation/en/`. Most reports in `out/` are working reports written in Chinese and are not translated; the numbers used in the results are in the English tables in `results/`. `CLAUDE.md`, `reorg_progress.md` and `docs/history.md` are in Chinese.
 
-Coverage of the four main lists (`results/table1_coverage.csv`; MB birth year from `results/table5_birth_years.csv`; IMSLP nationality categories from `out/bias_chapter/imslp_nationality_full.md` and, for MAESTRO, from `out/bias_chapter/nationality_merged_persons.csv`; the denominator is composer keys, non-person names removed):
+Coverage of the four main lists (`results/table1_coverage.csv`; MB birth year from `results/table5_birth_years.csv`; composers with at least one IMSLP nationality category from `out/bias_chapter/imslp_nationality_full.md` and, for MAESTRO, from `out/bias_chapter/nationality_merged_persons.csv`, the same counts as the denominators of `results/table4_brazilian_composers.csv`; the denominator is composer keys, non-person names removed):
 
 | | IMSLP solo piano list | GiantMIDI candidate list (2026 re-run) | GiantMIDI-Piano composer list | MAESTRO |
 |---|---|---|---|---|
@@ -96,10 +96,12 @@ Coverage of the four main lists (`results/table1_coverage.csv`; MB birth year fr
 | Matched to MB (usable) | 3,067 (29.25%) | 8,113 (29.62%) | 1,625 (58.39%) | 43 (100.00%) |
 | MusicBrainz nationality | 2,831 (27.00%) | 7,455 (27.22%) | 1,557 (55.95%) | 43 (100.00%) |
 | MB birth year | 2,901 | 7,331 | 1,589 | 43 |
-| IMSLP nationality categories | 8,300 (79.16%) | 21,554 (78.70%) | 2,489 (89.44%) | 43 (100.00%) |
+| At least one IMSLP nationality category | 8,300 (79.16%) | 21,554 (78.70%) | 2,489 (89.44%) | 43 (100.00%) |
 | Merged nationality | 8,329 (79.44%) | 21,717 (79.30%) | 2,508 (90.12%) | 43 (100.00%) |
 
 The merged nationality uses MusicBrainz nationality where it exists, otherwise the IMSLP nationality categories mapped to MusicBrainz country names; where both exist and disagree, MusicBrainz is used (`out/bias_chapter/nationality_merged.md`). Since 2026-12-01 it is a supplement; the main results give the two sources separately (tables 15 to 17).
+
+The row "At least one IMSLP nationality category" counts every composer with an IMSLP nationality category, including the two categories Unaffiliated people and Other nationality people. Table 15 (version imslp) counts only composers with at least one category that maps to a country, and so has fewer: 8,292 in the IMSLP solo piano list (8 fewer: 5 whose only IMSLP nationality category is Unaffiliated people and 3 whose only one is Other nationality people), 21,535 in the GiantMIDI candidate list (2026 re-run) (19 fewer: 13 and 6), 2,488 in the GiantMIDI-Piano composer list (1 fewer: Unaffiliated people) and 43 in MAESTRO (none fewer). These two categories map to no country (rule 4 of `validation/imslp_category_map.csv`).
 
 ## Folders
 
@@ -166,7 +168,7 @@ The full order that produced the frozen results is in [`docs/METHODS.md`](docs/M
 
 Scripts not to re-run:
 
-- **The pipeline scripts.** The data were last changed at commit 0aaca5d and are frozen in `archive/frozen_2026-12-01_v12/`; ask the author before re-running or changing any of them.
+- **The pipeline scripts.** The data were last changed at commit 0aaca5d and are frozen in `archive/frozen_2026-12-01_v13/`; ask the author before re-running or changing any of them.
 - **`bias_new_corpora.py` and `bias_new_corpora_step2.py`.** They expect one composer per MAPS prefix and cannot be rerun as they are since the MAPS prefix bk was given five composers on 2026-11-29.
 - **`bias_era_year_mismatch.py` and `bias_risky_matches.py`.** Their expected counts (and, for the second, the master-table fingerprint) date from before the review rounds of 2026-11-20, so a re-run would stop.
 - **`bias_unverified_sample.py`.** Its expectations are imported from the review script and follow the current maps, so a re-run would not stop and would overwrite the report that has already been reviewed.
@@ -225,7 +227,7 @@ Older names that remain in file names, column names and earlier reports:
 ## Fingerprints
 
 - **What is recorded.** CLAUDE.md, the index and the reports record the first 8 hex digits of each file's SHA-256, computed on the working copy on this machine.
-- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies and the `MANIFEST.csv` in the current frozen set, `archive/frozen_2026-12-01_v12/`.
+- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies and the `MANIFEST.csv` in the current frozen set, `archive/frozen_2026-12-01_v13/`.
 
 ## More detail
 

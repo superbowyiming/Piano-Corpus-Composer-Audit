@@ -30,7 +30,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-01_v12/"
+FROZEN_SET = "archive/frozen_2026-12-01_v13/"
 DATA_COMMIT = "0aaca5d"
 
 TABLES = {

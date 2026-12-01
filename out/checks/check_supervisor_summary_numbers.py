@@ -236,7 +236,7 @@ add("8", "**The 16 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md
 yrs = sorted({ln.split("|")[4].strip()[:4] for ln in REP7 if ln.startswith("| ") and ln.split("|")[1].strip().isdigit() and ln.split("|")[5].strip() not in ("", "none")})
 add("2019", "**The 16 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, years of the snapshots with the label word", "2019" if "2019" in yrs else ";".join(yrs))
 add("2020", "**The 16 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, years of the snapshots with the label word", "2020" if "2020" in yrs and set(yrs) <= {"2019", "2020"} else ";".join(yrs))
-add("8688f7e", "Data first frozen at commit", f"docs/METHODS.md line {doc_line('docs/METHODS.md', 'were frozen at commit 8688f7e')} (section 9.5)", "8688f7e")
+add("8688f7e", "Data first frozen at commit", f"docs/METHODS.md line {doc_line('docs/METHODS.md', 'were first frozen at commit 8688f7e (2026-11-30): copies')} (section 9.5)", "8688f7e")
 # author checks (dates from CLAUDE.md, section 0)
 ln = doc_line("CLAUDE.md", "The author checked all 44 MAESTRO composer assignments of the time (stated by the author in chat, 2026-11-26)")
 add("2026-11-26", "**Matching:**", f"CLAUDE.md line {ln}: 'The author checked all 44 MAESTRO composer assignments of the time (stated by the author in chat, 2026-11-26)'", "2026-11-26")
@@ -285,7 +285,7 @@ checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*The PBSCR 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
     "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-01_v12": "folder names",
+    "frozen_2026-11-30, frozen_2026-12-01_v13": "folder names",
     "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
     "knowledge_labels_2026-11-30": "file name",

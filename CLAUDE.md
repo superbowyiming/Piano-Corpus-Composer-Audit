@@ -9,7 +9,7 @@
 
 ---
 
-## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/，地名归属之后是 archive/frozen_2026-11-30_v7/，第四轮和 Wesly 撤销之后是 archive/frozen_2026-12-01_v8/，分来源呈现和 release/ 之后是 archive/frozen_2026-12-01_v9/，汇报前收尾之后是 archive/frozen_2026-12-01_v10/，英文副本依据写法之后是 archive/frozen_2026-12-01_v11/，README 说明更新之后是 archive/frozen_2026-12-01_v12/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'、'Table 7 sources, second round (v6)'、'Table 7 sources, third round: places (v7)'、'Table 7 fourth round and the Wesly reversal (v8)'、'Nationality by source and release/ (v9)'、'Final wording before the presentation (v10)'、'Basis labels in the English copies (v11)'和'README texts brought up to date (v12)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
+## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/，地名归属之后是 archive/frozen_2026-11-30_v7/，第四轮和 Wesly 撤销之后是 archive/frozen_2026-12-01_v8/，分来源呈现和 release/ 之后是 archive/frozen_2026-12-01_v9/，汇报前收尾之后是 archive/frozen_2026-12-01_v10/，英文副本依据写法之后是 archive/frozen_2026-12-01_v11/，README 说明更新之后是 archive/frozen_2026-12-01_v12/，现行状态说法和 IMSLP 分类口径之后是 archive/frozen_2026-12-01_v13/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'、'Table 7 sources, second round (v6)'、'Table 7 sources, third round: places (v7)'、'Table 7 fourth round and the Wesly reversal (v8)'、'Nationality by source and release/ (v9)'、'Final wording before the presentation (v10)'、'Basis labels in the English copies (v11)'、'README texts brought up to date (v12)'和'Current frozen state and the IMSLP category count (v13)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
 
 **以后论文里的数字以下面这些文件为准；改其中任何一个（包括重跑写它们的脚本）都要先问用户。** 下一步是写稿。
 
@@ -390,7 +390,15 @@
 - **release/README.md（由 make_release.py add80fe4 生成）：** Frozen data 一节改为最早冻结 8688f7e、最后改动 0aaca5d、8688f7e 之后的改动清单、现行冻结集 v12。
 - **要点（a4eec380）：** 第一段改为"最早冻结于 8688f7e、最后改动于 0aaca5d"并加 2026-12-01 的改动，路径 v12；第 5 节 29.2% 改为 29.3%。核对脚本（2435e89c）：29.3 改为直接对 table1 的原始分数（以前对的是 README 文字，所以没发现过时），0aaca5d 用 git log 核对，提交号后面跟逗号也能识别。122 个数字全部一致，没有漏查。
 - **release/：** 39 个文件，中文 0、"general knowledge" 和 "from knowledge" 0，写判断人的只剩 METHODS 第 293 行和要点第 65 行的 'Claude Code'。
-- **新冻结集：** archive/frozen_2026-12-01_v12/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v11/）。这是现行参照冻结集；以前的冻结集不变。
+- **新冻结集：** archive/frozen_2026-12-01_v12/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v11/）。当时的现行参照冻结集；之后是 v13（见下一小节）。
+
+### Current frozen state and the IMSLP category count (v13) (2026-12-01, after commit 581c9f1)
+
+- **用途 A。** 只改说明文字；没有改数据、判断表、results/ 表或管道脚本（make_release.py 只改冻结集路径常量）。备份在 out/checks/backup_2026-12-01_v13/（9 个文件）。
+- **现行状态的说法：** docs/METHODS.md 开头 Status 一句和第 9.5 节改为"最早冻结于 8688f7e、数据最后改动于 0aaca5d（撤销 Wesly 的 reject）、现行冻结集 archive/frozen_2026-12-01_v13/"，9.5 保留 archive/frozen_2026-11-30/（186 个文件）作为历史并列出更早的冻结集。要点、README.md、release/README.md 已是"first frozen … last changed"的说法，只换路径。其他提到 frozen 的地方（METHODS 9.2 "For the frozen data"、9.3 的 14 个冻结文件、validation/en/README.md 的 frozen_2026-11-27 等）讲的是历史或当时状态，没改。
+- **IMSLP 分类人数的口径：** README 覆盖表那一行（8,300、21,554、2,489、43）是"至少有一个 IMSLP 国籍分类"的人数（imslp_nationality_full.md，和 table4 的分母相同）；table15 的 imslp 版本（8,292、21,535、2,488、43）只算至少有一个能对应到国家的分类。差的人只有规则 4 的两个分类（validation/imslp_category_map.csv：Unaffiliated people、Other nationality people，merged_label 为空）：IMSLP 钢琴曲表 8 人（只有 Unaffiliated people 5 人，只有 Other nationality people 3 人：Bulloso, Alexander B.；Chou, Evans；Innominate；Kolland-Goldberg, Richard；Kolloff, Carl；Müller, Chr. O.；Saral, Ali Riza；Soccavo, Orlando，都没有 MB 国籍），复现表 19 人（13、6），GiantMIDI 作者作曲家表 1 人（Ali Riza Saral，Unaffiliated people），MAESTRO、SMD、MAPS、PBSCR 0。用逐人表 nationality_merged_persons.csv 算，和 table15、table4 对上。README 那一行改名 'At least one IMSLP nationality category'，表头说明写明和 table4 分母相同，表下加一段说明相差的人数和原因；results/README.md 的 table15 一节加同样的说明。
+- **核对：** 核对脚本里 8688f7e 的出处改为 METHODS 9.5 的新句子；122 个数字全部一致。release/：39 个文件，中文 0，"general knowledge"、"from knowledge" 0，写判断人的只剩两处 'Claude Code'；release/ 里的 8688f7e 都写成"first frozen"，没有写成现行状态的。
+- **新冻结集：** archive/frozen_2026-12-01_v13/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v12/）。这是现行参照冻结集；以前的冻结集不变。
 
 ---
 
