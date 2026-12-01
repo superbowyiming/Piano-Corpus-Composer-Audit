@@ -38,11 +38,11 @@ Part of a PhD project on selection bias in classical piano corpora. The composer
 | `results/table15_europe_share_by_source.csv` | regional shares for each nationality source separately (main result) |
 | `results/table16_outside_europe_by_source.csv` | outside-Europe ratios, overall and era-adjusted, for each nationality source separately (main result) |
 | `results/table17_romantic_by_source.csv` | share from outside Europe among Romantic composers, for each nationality source separately (main result) |
+| `results/table18_period_share.csv` | IMSLP period shares of all composers with a period category, whatever their nationality |
 | `validation/README.md` | what each file of this folder is, which internal table it translates, and its fingerprints |
 | `validation/arrangement_rule_rda.md` | the RDA rule for pieces involving two people (arrangement or adaptation), decided by the author |
 | `validation/manual_checked_vs_mb_review.csv` | earlier version of the classification of nationality disagreements (129 rows), kept for comparison |
 | `validation/manual_checked_vs_mb_review_r3.csv` | classification of the 130 nationality disagreements behind table 7, with the reason of each row |
-| `validation/maps_br_bk_identification_log.md` | how the composers of the MAPS prefixes br and bk were identified |
 | `validation/maps_prefixes.csv` | MAPS piece prefix to MusicBrainz composer, with the author's check |
 | `validation/maps_prefixes_sources.csv` | the archived piano-midi.de pages behind each MAPS prefix |
 | `validation/nationality_accuracy_judgments.csv` | judgements on a 60-composer sample of the accuracy of three nationality sources |
@@ -62,7 +62,7 @@ Every number in the summary and in the methods is taken from the tables in `resu
 
 ## Frozen data
 
-The data (matches, nationalities and tables 1 to 14) were last changed in commit 0aaca5d. Tables 15 to 17 and this folder were added in the commit that created the frozen set `archive/frozen_2026-12-01_v9/`; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.
+The data (matches, nationalities and tables 1 to 14) were last changed in commit 0aaca5d. Tables 15 to 18 and this folder were added after it, without changing any data. The current frozen set is `archive/frozen_2026-12-01_v10/`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.
 
 ## Not in this folder
 
@@ -71,3 +71,4 @@ The data (matches, nationalities and tables 1 to 14) were last changed in commit
 - **Frozen sets and backups** (`archive/`): copies of the repository's own files at each freeze, for checking that nothing changed.
 - **Archived web pages** (`external/`): third-party pages saved as evidence. They belong to their publishers and are not copied here; `sources/sources_index.csv` lists each one with its address and SHA-256, so the saved copy can be found and checked in the repository.
 - **Source data** (`raw/`): third-party datasets; see each dataset for its licence.
+- **Process record** (`validation/en/maps_br_bk_identification_log.md`, kept in the repository): how the composers of the MAPS prefixes br and bk were identified. It is a record of the search, not evidence; the evidence for each MAPS assignment is in `validation/maps_prefixes_sources.csv`.

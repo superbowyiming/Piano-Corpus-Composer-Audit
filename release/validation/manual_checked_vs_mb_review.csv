@@ -27,7 +27,7 @@ Loyset Compère,French,Flanders,historical territory,medium,"French court, born 
 Lupus Hellinck,French,Flanders,historical territory,medium,"County of Flanders (Habsburg Netherlands), in Bruges",Belgium,MB,"Franco-Flemish school, worked in Bruges"
 Johannes Martini,French,Flanders,historical territory,medium,"Duchy of Ferrara, born in the Flanders area",Italy,neither,"Franco-Flemish school, worked in Ferrara"
 Michele Carafa,Italian,France,emigration or birthplace,high,,,,"Born in Naples, later became a French citizen"
-Charles Collin,British,France,error,high,,,,Checked by the user: there are two people named Charles Collin. GiantMIDI includes the French organist of 1827-1911; the GiantMIDI-Piano composer list uses the dates and nationality of the one of 1874-1923 (who wrote only vocal music and no piano pieces). This error appears only in the GiantMIDI-Piano composer list
+Charles Collin,British,France,error,high,,,,Checked by the author: there are two people named Charles Collin. GiantMIDI includes the French organist of 1827-1911; the GiantMIDI-Piano composer list uses the dates and nationality of the one of 1874-1923 (who wrote only vocal music and no piano pieces). This error appears only in the GiantMIDI-Piano composer list
 César Franck,Belgian,France,emigration or birthplace,high,,,,"Born in Liège, later became a French citizen"
 Louis XIII King of France,British,France,error,high,,,,King of France
 Eugène Lacroix,British,France,error,medium,,,,French organist; both sides give the same dates
@@ -35,9 +35,9 @@ Charles-Ferdinand Lenepveu,British,France,error,high,,,,"French composer, Prix d
 André Messager,British,France,error,high,,,,"French composer; held a post at Covent Garden, London, 1901-1907, but remained French"
 Ignaz Pleyel,Austrian,France,emigration or birthplace,high,,,,"Born in Austria, ran a piano factory in France"
 Francis Poulenc,British,France,error,high,,,,French composer
-Louis Sauter,American,France,uncertain,low,,,,I do not know this person
-Théophile Stern,Russian,France,uncertain,low,,,,I do not know this person
-Émile Wesly,Dutch,France,uncertain,low,,,,I do not know this person; the two sides give different death years
+Louis Sauter,American,France,uncertain,low,,,,Not identified from general knowledge; no source recorded
+Théophile Stern,Russian,France,uncertain,low,,,,Not identified from general knowledge; no source recorded
+Émile Wesly,Dutch,France,uncertain,low,,,,Not identified from general knowledge; no source recorded; the two sides give different death years
 Eugen d' Albert,British,Germany,emigration or birthplace,high,,,,"Born in Glasgow, later had his career in Germany and became a citizen there"
 Julius Benedict,British,Germany,emigration or birthplace,high,,,,"Born in Germany, became a British citizen, knighted"
 Johannes Brahms,British,Germany,error,high,,,,German composer
@@ -47,7 +47,7 @@ Walter Gieseking,French,Germany,emigration or birthplace,high,,,,"German parents
 Eugen Haile,American,Germany,emigration or birthplace,medium,,,,"Born in Germany, emigrated to the United States"
 Johann Adolph Hasse,Italian,Germany,emigration or birthplace,high,,,,"German, long wrote Italian operas in Italy and Dresden"
 Victor Hollaender,Polish,Germany,historical territory,high,German Empire (mainly in Berlin),birthplace now in Poland,MB,Polish in the GiantMIDI-Piano composer list follows present-day borders
-Vinzenz Lachner,American,Germany,error,medium,,,,German composer; I do not know of any connection with the United States
+Vinzenz Lachner,American,Germany,error,medium,,,,German composer; no connection with the United States known from general knowledge
 Paul Pabst,Russian,Germany,emigration or birthplace,high,,,,"Born in Germany, taught at the Moscow Conservatory"
 Ferdinand Praeger,British,Germany,emigration or birthplace,high,,,,"Born in Germany, lived in London for a long time"
 Constantin von Sternberg,Russian,Germany,emigration or birthplace,medium,,,,"Born in Saint Petersburg, studied in Germany, later emigrated to the United States"
@@ -62,7 +62,7 @@ Victor Herbert,American,Ireland,emigration or birthplace,high,,,,"Born in Dublin
 Joel Engel,Russian,Israel,emigration or birthplace,high,,,,"Born in the Russian Empire, in Tel Aviv in later life"
 Tommaso Giordani,Irish,Italy,emigration or birthplace,high,,,,"Italian, lived in Dublin for a long time"
 Jāzeps Vītols,German,Latvia,error,medium,,,,"Latvian composer, taught in Saint Petersburg"
-August Heinrich von Weyrauch,German,Latvia,historical territory,low,"Livonia (Russian Empire), Baltic German",Latvia,the GiantMIDI-Piano composer list,Latvia in MB follows present-day borders; I do not know his biography well
+August Heinrich von Weyrauch,German,Latvia,historical territory,low,"Livonia (Russian Empire), Baltic German",Latvia,the GiantMIDI-Piano composer list,Latvia in MB follows present-day borders; his biography is not known in detail from general knowledge
 Josef Gabriel Rheinberger,German,Liechtenstein,emigration or birthplace,high,,,,"Born in Vaduz, worked in Munich"
 Jan Brandts Buys,Austrian,Netherlands,emigration or birthplace,medium,,,,"Dutch, lived in Austria for a long time"
 Gerard Bunk,German,Netherlands,emigration or birthplace,medium,,,,"Born in the Netherlands, worked in Dortmund"
@@ -104,7 +104,7 @@ Charles Hallé,German,United Kingdom,emigration or birthplace,high,,,,"Born in G
 Mark Hambourg,Russian,United Kingdom,emigration or birthplace,high,,,,"Born in Russia, became a British citizen"
 Arthur Hervey,French,United Kingdom,possibly a different person,medium,,,,"The GiantMIDI-Piano composer list gives 1825-1892, MB 1855-1922; Hervey was born in Paris and was a British composer and critic"
 James Hewitt,American,United Kingdom,emigration or birthplace,high,,,,"Born in Britain, emigrated to the United States"
-Charles Ingle,French,United Kingdom,uncertain,low,,,,I do not know this person
+Charles Ingle,French,United Kingdom,uncertain,low,,,,Not identified from general knowledge; no source recorded
 Emanuel Moór,Hungarian,United Kingdom,emigration or birthplace,low,,,,"Born in Hungary, lived in Britain and Switzerland; the country in MB may be wrong"
 Charles Hubert Hastings Parry,Spanish,United Kingdom,error,high,,,,British composer
 Gerald Tyrwhitt,Indian,United Kingdom,possibly a different person,medium,,,,The GiantMIDI-Piano composer list gives 1767-1848; the MB entry is Lord Berners (1883-1950)
@@ -113,7 +113,7 @@ Alfredo Barili,Italian,United States,emigration or birthplace,high,,,,"Born in I
 Irving Berlin,Russian,United States,emigration or birthplace,high,,,,"Born in the Russian Empire, emigrated to the United States"
 Robert Nathaniel Dett,Canadian,United States,emigration or birthplace,high,,,,"Born in Ontario, Canada, career in the United States"
 Lyonel Feininger,German,United States,emigration or birthplace,high,,,,"Born in New York, lived in Germany for a long time"
-Horacio Fernández,Mexican,United States,uncertain,low,,,,I do not know this person
+Horacio Fernández,Mexican,United States,uncertain,low,,,,Not identified from general knowledge; no source recorded
 Isadore Freed,Belarusian,United States,emigration or birthplace,high,,,,"Born in Brest, emigrated to the United States"
 Rudolf Friml,Czech,United States,emigration or birthplace,high,,,,"Born in Prague, emigrated to the United States"
 Percy Grainger,Australian,United States,emigration or birthplace,high,,,,"Born in Australia, became a US citizen"
@@ -126,5 +126,5 @@ Moriz Rosenthal,Polish,United States,emigration or birthplace,high,,,,"Born in L
 Gustav Saenger,Spanish,United States,error,medium,,,,American violinist and editor
 Lazare Saminsky,Russian,United States,emigration or birthplace,high,,,,"Born in Russia, emigrated to the United States"
 Joseph Schillinger,Ukrainian,United States,emigration or birthplace,high,,,,"Born in Kharkiv, emigrated to the United States"
-Alba Rosa Viëtor,Italian,United States,emigration or birthplace,low,,,,I recall he was born in Italy and emigrated to the United States; not certain
+Alba Rosa Viëtor,Italian,United States,emigration or birthplace,low,,,,Born in Italy and emigrated to the United States (from general knowledge); not certain
 Pietro Yon,Italian,United States,emigration or birthplace,high,,,,"Born in Italy, organist of St. Patrick's Cathedral, New York"

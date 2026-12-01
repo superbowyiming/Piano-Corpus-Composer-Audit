@@ -2,7 +2,7 @@
 
 These tables summarise the composer-level results of this project: which composers each piano corpus contains, how many of them could be matched to MusicBrainz, their nationality and birth-year distributions, and how the lists were selected. They are written for readers outside the project.
 
-The numbers in tables 1 to 7 are copied from existing reports in `out/bias_chapter/` and from the validation tables; no new analysis was done for them, except that the PBSCR rows (tables 1, 2, 5) come from PBSCR's own MusicBrainz matching (2026-11-26, see below), and that the MAESTRO and MAPS rows of table 1, the MAESTRO row of table 4 and the MAPS rows of table 5 are counted from the per-composer table and the composer master table since the data change of 2026-11-29 (`out/bias_chapter/data_change_2026-11-29.md`), because the reports they used to be copied from were not rerun. Tables 8 to 10 are computed from the per-composer table and the mapping tables (see "Regions: tables 8 to 10" below), table 11 from the judgement tables, table 12 from the saved Wikidata response, tables 13 and 14 from the per-composer table and the IMSLP period categories, and tables 15 to 17 (world regions and era for each nationality source separately) from the same files (see their sections below). The script `make_results_tables.py` (in the repository root) writes all seventeen tables and checks every copied number against its source report; it stops if any number differs. Figures drawn from these tables are in [`figures/`](figures/). Percentages are rounded directly from the raw fractions to two decimals, and each table gives the counts and the denominator next to each percentage.
+The numbers in tables 1 to 7 are copied from existing reports in `out/bias_chapter/` and from the validation tables; no new analysis was done for them, except that the PBSCR rows (tables 1, 2, 5) come from PBSCR's own MusicBrainz matching (2026-11-26, see below), and that the MAESTRO and MAPS rows of table 1, the MAESTRO row of table 4 and the MAPS rows of table 5 are counted from the per-composer table and the composer master table since the data change of 2026-11-29 (`out/bias_chapter/data_change_2026-11-29.md`), because the reports they used to be copied from were not rerun. Tables 8 to 10 are computed from the per-composer table and the mapping tables (see "Regions: tables 8 to 10" below), table 11 from the judgement tables, table 12 from the saved Wikidata response, tables 13 and 14 from the per-composer table and the IMSLP period categories, and tables 15 to 17 (world regions and era for each nationality source separately) from the same files, and table 18 (period shares of all composers with an IMSLP period category, whatever their nationality) from the IMSLP period categories (see their sections below). The script `make_results_tables.py` (in the repository root) writes all eighteen tables and checks every copied number against its source report; it stops if any number differs. Figures are being redesigned and are not included here. Percentages are rounded directly from the raw fractions to two decimals, and each table gives the counts and the denominator next to each percentage.
 
 ## Common terms
 
@@ -30,10 +30,10 @@ Coverage for each of the seven lists: the number of composers (denominator), how
 
 Nationality distribution for the IMSLP solo piano list, the GiantMIDI candidate list (2026 re-run), the GiantMIDI-Piano composer list, PBSCR (full metadata) and MAESTRO. For each list: the 15 largest nationalities and one Other row.
 
-- Labels are those of the figure grouping: the nine kept MusicBrainz regions are merged into their present-day countries (England, Scotland, Wales and Northern Ireland into United Kingdom; Flanders and Wallonie into Belgium; Québec into Canada; País Vasco and Galicia into Spain). Other labels are unchanged (for example Soviet Union and Czechoslovakia stay separate). This grouping is for figures and talks only; the source reports list the nine regions separately.
+- Labels are those of the country grouping: the nine kept MusicBrainz regions are merged into their present-day countries (England, Scotland, Wales and Northern Ireland into United Kingdom; Flanders and Wallonie into Belgium; Québec into Canada; País Vasco and Galicia into Spain). Other labels are unchanged (for example Soviet Union and Czechoslovakia stay separate). This grouping is for figures and talks only; the source reports list the nine regions separately.
 - Two shares per row: the merged nationality as a share of composers with a merged nationality, and MusicBrainz nationality alone as a share of composers with a MusicBrainz nationality. MAESTRO composers all have a MusicBrainz nationality, so its two columns are the same.
 - Counts in the merged columns are weighted (1/n).
-- Source: `out/bias_chapter/nationality_merged.md`, the section on the grouping for figures (its heading is in Chinese), and the per-list tables in the same report. The Other row is rebuilt from `out/bias_chapter/nationality_merged_persons.csv`; the 15 rebuilt shares per list were checked against the report.
+- Source: `out/bias_chapter/nationality_merged.md`, the section on the country grouping (its heading is in Chinese), and the per-list tables in the same report. The Other row is rebuilt from `out/bias_chapter/nationality_merged_persons.csv`; the 15 rebuilt shares per list were checked against the report.
 
 ## table3_matching_by_works.csv
 
@@ -57,7 +57,7 @@ Composers by MusicBrainz birth year in 50-year groups, for all seven lists, with
 
 - IMSLP solo piano list, GiantMIDI candidate list (2026 re-run), GiantMIDI-Piano composer list, MAESTRO: `out/bias_chapter/era_comparison.md`, section 1.
 - SMD: `out/bias_chapter/new_corpora.md`, section F.1. MAPS (MUS subset): the MusicBrainz birth years in the composer master table of the 24 composers in `out/bias_chapter/nationality_merged_persons.csv` (21 with a birth year; Leonard, Robert is matched but MusicBrainz has no birth year, and Heller, Max Paul and Ferd. Keller are not matched). PBSCR (full metadata): MusicBrainz birth years of PBSCR's own matching (`out/stage1_composer/composer_map_pbscr.csv` with `validation/pbscr_review.csv`).
-- PBSCR 100-composer list: the same matching, for the 100 keys of `100_class_list.txt`. These rows were added on 2026-11-25 for figure 7.
+- PBSCR 100-composer list: the same matching, for the 100 keys of `100_class_list.txt`. These rows were added on 2026-11-25.
 - Groups that the SMD report does not list are left empty; for MAPS and PBSCR every group is counted (0 where there is nobody).
 
 ## table6_pbscr_selection.csv
@@ -90,13 +90,13 @@ For each list and each of three nationality sources, the number of composers in 
 
 ## table9_pbscr100.csv
 
-The PBSCR 100-composer list: coverage (matched to MusicBrainz, with a MusicBrainz nationality, with a merged nationality; denominator 100) and the 15 largest nationalities under the merged source with the figure grouping of table 2, plus Other; the last three columns give MusicBrainz nationality alone.
+The PBSCR 100-composer list: coverage (matched to MusicBrainz, with a MusicBrainz nationality, with a merged nationality; denominator 100) and the 15 largest nationalities under the merged source with the country grouping of table 2, plus Other; the last three columns give MusicBrainz nationality alone.
 
 - Check: the matched count equals the PBSCR map. Under MusicBrainz nationality, Germany is 33 of 100 and 6 of 100 are not matched to MusicBrainz; these are the same as with the earlier matching (`out/bias_chapter/new_corpora_step2.md`, section E.2a).
 
 ## table10_representation.csv
 
-For each of the five corpora and each region (and outside Europe), the share of the region in the corpus, the share in the IMSLP solo piano list, and the ratio of the two (merged source). A ratio above 1 means the region has a larger share in the corpus than in the IMSLP solo piano list. The ratio is empty when the IMSLP share is 0. The column expected_if_like_imslp (2026-11-26) is the number of composers the corpus would have in the region if it had the IMSLP share: composers with a nationality times the unrounded IMSLP share, one decimal. The ratio equals composers divided by this expected count. Figure 10 leaves cells with an expected count below 5 uncoloured.
+For each of the five corpora and each region (and outside Europe), the share of the region in the corpus, the share in the IMSLP solo piano list, and the ratio of the two (merged source). A ratio above 1 means the region has a larger share in the corpus than in the IMSLP solo piano list. The ratio is empty when the IMSLP share is 0. The column expected_if_like_imslp (2026-11-26) is the number of composers the corpus would have in the region if it had the IMSLP share: composers with a nationality times the unrounded IMSLP share, one decimal. The ratio equals composers divided by this expected count.
 
 - The ratio compares each corpus only with the IMSLP solo piano list. The IMSLP solo piano list is not a balanced baseline either: it reflects what IMSLP holds and how its composers are categorised.
 - SMD (11 composers with a nationality) and MAPS (23) are very small, so their ratios are unstable; one composer more or less changes them a lot.
@@ -166,3 +166,6 @@ For the five corpora and each version: composers with a nationality and an IMSLP
 
 For the eight lists and each version: composers in IMSLP's Romantic period category (weighted 1/(n x m) as in table 13), those from outside Europe, and their share. The merged rows equal the Romantic rows of table 13.
 
+## table18_period_share.csv
+
+For each of the eight lists and each IMSLP period group: the composers with that period (a composer with m period groups counts 1/m in each), their share of all composers of the list with an IMSLP period category, and the denominators (composers with a period, composers in the list, composers without a period). Nationality is not used, because the period distribution does not depend on it (author's decision of 2026-12-01). Table 13 gives the same count among composers with a merged nationality only; `make_results_tables.py` checks that, restricted to those composers, the counts and shares of this table equal table 13, so the two tables differ only in the denominator.

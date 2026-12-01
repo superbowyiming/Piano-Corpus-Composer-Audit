@@ -1,6 +1,6 @@
 # Examining Dataset Selection and Bias in Classical Piano Corpora: A Decolonial Perspective
 
-Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`), with the matches of one composer, Émile Wesly, restored by the author's decision of 2026-11-30; documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-12-01_v9/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
+Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`), with the matches of one composer, Émile Wesly, restored by the author's decision of 2026-11-30; documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-12-01_v10/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
 
 ## 1. What was analysed
 
@@ -33,7 +33,7 @@ Summary for the supervisor, 2 December 2026: the current state of the corpus sel
 
 1. **Europe** (table 15): with MusicBrainz nationality, 78.21% of composers with a nationality in the IMSLP list, but 83.56% in the GiantMIDI-Piano composer list, 95.35% in MAESTRO, 97.85% in the PBSCR 100-composer list and 100.00% in SMD and MAPS; with IMSLP categories, 66.00% in the IMSLP list against 79.12%, 94.19%, 96.25%, 95.45% and 100.00%.
 2. **Outside Europe, ratio of actual to expected, overall and era-adjusted** (table 16), from MusicBrainz to IMSLP categories: GiantMIDI-Piano composer list 0.61 to 0.76 overall and 0.69 to 0.87 era-adjusted, PBSCR 100-composer list 0.10 to 0.11 and 0.16 to 0.17, MAESTRO 0.11 to 0.14 and 0.18 to 0.24. Era explains little. Table 16 leaves out Horowitz (no IMSLP period).
-3. **Romantic is the largest period in every list** (table 13): 52.78% of the IMSLP list, 84.50% of the PBSCR 100-composer list. Among Romantic composers, 14.76% (MusicBrainz) to 23.64% (IMSLP categories) of the IMSLP list are from outside Europe, against 12.60% to 15.26% of the GiantMIDI-Piano composer list and 0.00% to 2.00% of the 25 in MAESTRO (table 17).
+3. **Romantic is the largest period in every list** (table 18, all composers with an IMSLP period category, whatever their nationality): 54.22% of the IMSLP list, 84.50% of the PBSCR 100-composer list. Among Romantic composers, 14.76% (MusicBrainz) to 23.64% (IMSLP categories) of the IMSLP list are from outside Europe, against 12.60% to 15.26% of the GiantMIDI-Piano composer list and 0.00% to 2.00% of the 25 in MAESTRO (table 17).
 4. **Three selection mechanisms:**
    - *GiantMIDI-Piano was built from an earlier IMSLP snapshot.* Brazilian people are 1.3% of composers with an IMSLP category in the authors' 2022 candidate list but 5.0% in our 2026 re-run, where 82.8% of them are not in the 2022 list. In a sample, those added have IMSLP pages created from 2020-04-11, against 2020-01-26 or earlier for the others (table 4); the dates cannot show when the authors collected their data.
    - *MAPS comes from a single website,* B. Krueger's piano-midi.de (MAPS documentation); all composers with a nationality are European with either source (21 with MusicBrainz, 23 with IMSLP categories; table 15).

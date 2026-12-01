@@ -1,0 +1,9 @@
+list,matches,stage,comparable,same_year,different_year,more_than_10_years_apart,note
+IMSLP solo piano list,all,before review round 4,2433,2365,68,7,"out/bias_chapter/wikidata_birthcheck.md, sections 1, 1.1 and 1.2"
+IMSLP solo piano list,all,final,2431,2365,66,5,"bias_wikidata_recount.py output; review round 4 removed matches found by this check, so this is not an independent error rate"
+IMSLP solo piano list,not through an IMSLP link,before review round 4,266,252,14,4,"out/bias_chapter/wikidata_birthcheck.md, sections 1, 1.1 and 1.2"
+IMSLP solo piano list,not through an IMSLP link,final,265,252,13,3,"bias_wikidata_recount.py output; review round 4 removed matches found by this check, so this is not an independent error rate"
+GiantMIDI candidate list (2026 re-run),all,before review round 4,5980,5704,276,32,"out/bias_chapter/wikidata_birthcheck.md, sections 1, 1.1 and 1.2"
+GiantMIDI candidate list (2026 re-run),all,final,5974,5704,270,26,"bias_wikidata_recount.py output; review round 4 removed matches found by this check, so this is not an independent error rate"
+GiantMIDI candidate list (2026 re-run),not through an IMSLP link,before review round 4,653,611,42,12,"out/bias_chapter/wikidata_birthcheck.md, sections 1, 1.1 and 1.2"
+GiantMIDI candidate list (2026 re-run),not through an IMSLP link,final,648,611,37,7,"bias_wikidata_recount.py output; review round 4 removed matches found by this check, so this is not an independent error rate"

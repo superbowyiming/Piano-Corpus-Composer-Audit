@@ -30,7 +30,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-01_v9/"
+FROZEN_SET = "archive/frozen_2026-12-01_v10/"
 DATA_COMMIT = "0aaca5d"
 
 TABLES = {
@@ -51,13 +51,13 @@ TABLES = {
     "table15_europe_share_by_source.csv": "regional shares for each nationality source separately (main result)",
     "table16_outside_europe_by_source.csv": "outside-Europe ratios, overall and era-adjusted, for each nationality source separately (main result)",
     "table17_romantic_by_source.csv": "share from outside Europe among Romantic composers, for each nationality source separately (main result)",
+    "table18_period_share.csv": "IMSLP period shares of all composers with a period category, whatever their nationality",
 }
 VALIDATION = {
     "README.md": "what each file of this folder is, which internal table it translates, and its fingerprints",
     "arrangement_rule_rda.md": "the RDA rule for pieces involving two people (arrangement or adaptation), decided by the author",
     "manual_checked_vs_mb_review.csv": "earlier version of the classification of nationality disagreements (129 rows), kept for comparison",
     "manual_checked_vs_mb_review_r3.csv": "classification of the 130 nationality disagreements behind table 7, with the reason of each row",
-    "maps_br_bk_identification_log.md": "how the composers of the MAPS prefixes br and bk were identified",
     "maps_prefixes.csv": "MAPS piece prefix to MusicBrainz composer, with the author's check",
     "maps_prefixes_sources.csv": "the archived piano-midi.de pages behind each MAPS prefix",
     "nationality_accuracy_judgments.csv": "judgements on a 60-composer sample of the accuracy of three nationality sources",
@@ -70,6 +70,8 @@ VALIDATION = {
     "unmatched_audit_judgments.csv": "judgements on a random sample of composers not matched to MusicBrainz",
     "web_sources_archive.csv": "web addresses cited by the review judgements, archived afterwards, and whether each page supports the judgement",
 }
+# files of validation/en/ kept in the repository but not copied (author's decision of 2026-12-01)
+VALIDATION_NOT_COPIED = {"maps_br_bk_identification_log.md": "process record of how the composers of the MAPS prefixes br and bk were identified"}
 SOURCES_COLUMNS = ["url", "archived_file", "sha256", "fetched_at", "http_status", "manifest"]
 
 
@@ -132,9 +134,9 @@ def readme() -> str:
         "",
         "## Frozen data",
         "",
-        f"The data (matches, nationalities and tables 1 to 14) were last changed in commit {DATA_COMMIT}. Tables 15 to 17 and "
-        f"this folder were added in the commit that created the frozen set `{FROZEN_SET}`; its `MANIFEST.csv` lists every frozen "
-        "file of the repository with its SHA-256.",
+        f"The data (matches, nationalities and tables 1 to 14) were last changed in commit {DATA_COMMIT}. Tables 15 to 18 and "
+        f"this folder were added after it, without changing any data. The current frozen set is `{FROZEN_SET}`, created in the "
+        "commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.",
         "",
         "## Not in this folder",
         "",
@@ -147,6 +149,9 @@ def readme() -> str:
         "copied here; `sources/sources_index.csv` lists each one with its address and SHA-256, so the saved copy can be found "
         "and checked in the repository.",
         "- **Source data** (`raw/`): third-party datasets; see each dataset for its licence.",
+        "- **Process record** (`validation/en/maps_br_bk_identification_log.md`, kept in the repository): how the composers of "
+        "the MAPS prefixes br and bk were identified. It is a record of the search, not evidence; the evidence for each MAPS "
+        "assignment is in `validation/maps_prefixes_sources.csv`.",
         "",
     ])
 
@@ -178,8 +183,8 @@ def main() -> None:
     if set(res) != set(TABLES):
         stop(f"results/ tables differ from the list in this script: {set(res) ^ set(TABLES)}")
     val = sorted(p.name for p in (BASE / "validation" / "en").iterdir() if p.is_file())
-    if set(val) != set(VALIDATION) or any(p.is_dir() for p in (BASE / "validation" / "en").iterdir()):
-        stop(f"validation/en/ differs from the list in this script: {set(val) ^ set(VALIDATION)}")
+    if set(val) != set(VALIDATION) | set(VALIDATION_NOT_COPIED) or any(p.is_dir() for p in (BASE / "validation" / "en").iterdir()):
+        stop(f"validation/en/ differs from the lists in this script: {set(val) ^ (set(VALIDATION) | set(VALIDATION_NOT_COPIED))}")
     if REL.exists():
         shutil.rmtree(REL)
     REL.mkdir()

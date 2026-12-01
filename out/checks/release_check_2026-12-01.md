@@ -6,7 +6,6 @@ Purpose A. Written by `make_release.py`. Lists only; no file was changed. Paths 
 
 | File | Characters | Lines |
 |---|---|---|
-| methods/METHODS.md | 40 | 435 |
 
 ## 2. Columns that name who judged or decided (columns ending in _by, and author_check): values and counts
 
@@ -24,11 +23,6 @@ Purpose A. Written by `make_release.py`. Lists only; no file was changed. Paths 
 |---|---|---|---|
 | methods/METHODS.md | Claude Code | 1 | lines 293 |
 | summary/supervisor_summary_2026-12-02.md | Claude Code | 1 | lines 65 |
-| validation/manual_checked_vs_mb_review_r3.csv | Claude (in chat) | 3 | note (3) |
-| validation/maps_br_bk_identification_log.md | Claude Code | 6 | lines 7, 9, 10, 35, 109 |
-| validation/maps_br_bk_identification_log.md | other Claude | 1 | lines 8 |
-| validation/README.md | Claude (in chat) | 5 | lines 29, 31, 69, 87 |
-| validation/stage1_r3_review.csv | Claude (in chat) | 20 | evidence (19); reason (1) |
 
 ## 4. Archived files named in the manifests of external/
 

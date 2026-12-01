@@ -32,17 +32,11 @@ Tables 14 and 16 count only composers with both a nationality and an IMSLP perio
 
 **Merged nationality (supplement).** From 2026-11-24 the results used a merged nationality: MusicBrainz where it has one, otherwise IMSLP categories (tables 1, 2, 8 to 10, 13 and 14). By the author's decision of 2026-12-01 it is kept only as a supplement, because the reference and the corpora draw on the two sources in different proportions: of the 8,329 composers of the IMSLP solo piano list with a merged nationality, 2,831 have a MusicBrainz nationality and 5,498 only IMSLP categories, while all 43 MAESTRO composers have a MusicBrainz nationality (table 1). A merged comparison therefore measures a corpus with one ruler and the reference largely with another, and MAESTRO's merged outside-Europe ratios (0.07 overall, 0.12 era-adjusted) are lower than with either source alone (0.11 and 0.18 with MusicBrainz, 0.14 and 0.24 with IMSLP categories; table 16). With the merged nationality, MAESTRO has 2 of 43 composers from outside Europe (table 10); if Horowitz were counted in Early 20th century, its merged outside-Europe ratio would be 0.14 overall (2 against 14.7 expected) and 0.22 era-adjusted (2 against 9.1 expected); counted in Modern, the era-adjusted ratio would also be 0.22 ([`docs/METHODS.md`](docs/METHODS.md), section 8.4; computed from the same files and formulas, not in a table).
 
-The figures below use the merged nationality and are being redesigned; they are not part of [`release/`](release/).
-
-![Nationality coverage by corpus](results/figures/fig1_coverage.png)
-
-![World regions of composers by corpus](results/figures/fig2_regions_by_corpus.png)
-
-![Regional representation relative to the IMSLP solo piano list](results/figures/fig10_representation.png)
+Figures are being redesigned and are not included here.
 
 ## Results
 
-The tables behind these findings are in [`results/`](results/), with a description of each table, its lists, nationality sources, denominators and source reports in [`results/README.md`](results/README.md). They are written by `make_results_tables.py`, which copies the numbers from the reports in `out/bias_chapter/` and checks each one against its source; tables 8 to 10 (world regions) are computed from the per-composer table, table 11 (error checks) from the judgement tables, table 12 (Wikidata birth years) from the saved Wikidata response, tables 13 and 14 (era by region) from the per-composer table and the IMSLP period categories, and tables 15 to 17 (world regions and era for each nationality source separately) from the same files. The figures are in [`results/figures/`](results/figures/), drawn by `make_results_figures.py` from these tables.
+The tables behind these findings are in [`results/`](results/), with a description of each table, its lists, nationality sources, denominators and source reports in [`results/README.md`](results/README.md). They are written by `make_results_tables.py`, which copies the numbers from the reports in `out/bias_chapter/` and checks each one against its source; tables 8 to 10 (world regions) are computed from the per-composer table, table 11 (error checks) from the judgement tables, table 12 (Wikidata birth years) from the saved Wikidata response, tables 13 and 14 (era by region) from the per-composer table and the IMSLP period categories, tables 15 to 17 (world regions and era for each nationality source separately) from the same files, and table 18 (period shares of all composers with an IMSLP period category) from the IMSLP period categories.
 
 ## Data sources and licences
 

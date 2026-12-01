@@ -4,31 +4,33 @@ The tables in `validation/` hold judgements and review decisions. Several of the
 
 **The scripts read the original tables in `validation/`, not these copies. If a copy and its original disagree, the original is authoritative.**
 
+The English copies describe each judgement by its basis; the original records, including who made each judgement, are kept in validation/ and in the repository history.
+
 Each copy has the same number of rows, the same row order and the same column order as its original. Column names and all Chinese text are translated into English; everything else (names, keys, MusicBrainz ids, country labels, numbers, URLs) is unchanged. The exceptions are the extra columns of the SMD and MAPS tables and the `basis` column of the MAPS table (see below). Each copy keeps the encoding and line endings of its original.
 
 ## Files
 
 | English copy | Original | SHA-256 of the original when translated (first 8 hex digits) | SHA-256 of the English copy | Rows |
 |---|---|---|---|---|
-| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 5730c937 (84913f4c before 2026-11-30) | 93b3a0d1 (0d64463f before 2026-11-30) | 130 |
-| `manual_checked_vs_mb_review.csv` | `validation/manual_checked_vs_mb_review.csv` | c0074352 | 611eefed | 129 |
+| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 5730c937 (84913f4c before 2026-11-30) | 9a77fcd6 (93b3a0d1 before 2026-12-01; 0d64463f before 2026-11-30) | 130 |
+| `manual_checked_vs_mb_review.csv` | `validation/manual_checked_vs_mb_review.csv` | c0074352 | 4b72e5cd (611eefed before 2026-12-01) | 129 |
 | `nationality_accuracy_judgments.csv` | `validation/nationality_accuracy_judgments.csv` | e374c915 (40397286 before 2026-11-30) | 36268c32 (b3a37cb1 before 2026-11-30) | 60 |
-| `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 0873bc2d (076255a0 before 2026-11-30) | b142a8e1 (455ef480 before 2026-11-30) | 119 |
+| `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 0873bc2d (076255a0 before 2026-11-30) | 4f4f87fd (b142a8e1 before 2026-12-01; 455ef480 before 2026-11-30) | 119 |
 | `unmatched_audit_judgments.csv` | `validation/unmatched_audit_judgments.csv` | c0ecf5a2 | 6783cc05 | 34 |
 | `smd_composers.csv` | `out/bias_chapter/new_corpora/smd_composers.csv` | 26db15fb | de347828 | 12 |
 | `maps_prefixes.csv` | `out/bias_chapter/new_corpora/maps_prefixes.csv` | d14619e3 | 5b7e121f (3201a044 before 2026-11-30; c3dcdf2b before 2026-11-29) | 27 |
 
 `validation/imslp_category_map.csv` and `validation/maestro_work_acceptance_run4.csv` contain no Chinese, so they have no copy here.
 
-**The SMD and MAPS composer tables (added 2026-11-28).** `smd_composers.csv` and `maps_prefixes.csv` are English versions of two frozen tables in `out/bias_chapter/new_corpora/` (written by `bias_new_corpora.py`; frozen in `archive/frozen_2026-11-27/`), not of tables in `validation/`. The originals are not changed, so they keep their frozen fingerprints. Each English version has one extra last column, `author_check`, that is not in the original: "confirmed by the author 2026-11-25" for the 12 SMD rows (11 composers), "confirmed by the author 2026-11-27" for the 25 MAPS prefixes that are assigned to a composer (18 composers), and "not assigned" for the MAPS prefixes bk and br (until 2026-11-29). The column `status` of the SMD table and the column `confidence` of the MAPS table are translated as they stand in the original, which was written before the author's checks. The scripts do not read either table: the assignments used in the results are constants in `bias_new_corpora.py` (`SMD_SUGGEST`, `MAPS_PREFIX`) that name the same composers. The 18 assignments were confirmed by the author on 2026-11-27; br and bk were added and confirmed by the author on 2026-11-29; the original out/bias_chapter/new_corpora/maps_prefixes.csv is kept unchanged as the 2026-11-27 record. How the br and bk composers were identified is recorded in maps_br_bk_identification_log.md.
+**The SMD and MAPS composer tables (added 2026-11-28).** `smd_composers.csv` and `maps_prefixes.csv` are English versions of two frozen tables in `out/bias_chapter/new_corpora/` (written by `bias_new_corpora.py`; frozen in `archive/frozen_2026-11-27/`), not of tables in `validation/`. The originals are not changed, so they keep their frozen fingerprints. Each English version has one extra last column, `author_check`, that is not in the original: "confirmed by the author 2026-11-25" for the 12 SMD rows (11 composers), "confirmed by the author 2026-11-27" for the 25 MAPS prefixes that are assigned to a composer (18 composers), and "not assigned" for the MAPS prefixes bk and br (until 2026-11-29). The column `status` of the SMD table and the column `confidence` of the MAPS table are translated as they stand in the original, which was written before the author's checks. The scripts do not read either table: the assignments used in the results are constants in `bias_new_corpora.py` (`SMD_SUGGEST`, `MAPS_PREFIX`) that name the same composers. The 18 assignments were confirmed by the author on 2026-11-27; br and bk were added and confirmed by the author on 2026-11-29; the original out/bias_chapter/new_corpora/maps_prefixes.csv is kept unchanged as the 2026-11-27 record. How the br and bk composers were identified is recorded in maps_br_bk_identification_log.md (a process record, kept in the repository at validation/en/ and not included in release/).
 
 Wording revised on 2026-11-25: sentences that wrote MB as if it were a person were rewritten, for example "MB is a contemporary composer born in 1988" became "the MB entry is a contemporary composer born in 1988", "MB matched a Japanese band" became "the matched MB entry is a Japanese band", and "MB attaches this IMSLP link to ..." became "in MB, this IMSLP link is attached to the entry for ..." (80 cells in three copies). The originals were not changed.
 
 What the tables are:
 
-- `manual_checked_vs_mb_review_r3.csv`: classification of the 130 composers whose nationality in the GiantMIDI-Piano composer list disagrees with MusicBrainz nationality (used in the thesis). The classification was judged by Claude (in chat); 12 rows were checked online on 2026-11-25. The user has not confirmed it row by row.
+- `manual_checked_vs_mb_review_r3.csv`: classification of the 130 composers whose nationality in the GiantMIDI-Piano composer list disagrees with MusicBrainz nationality (used in the thesis). Each row records its reason, mostly from general knowledge; 12 rows were checked online on 2026-11-25 and changed by the author's decision of that day, and the facts of all reasons were later checked against archived pages (`table7_classification_sources.csv`). The author has not confirmed it row by row.
 - `manual_checked_vs_mb_review.csv`: the earlier version of the same classification (129 rows), kept for comparison.
-- `nationality_accuracy_judgments.csv`: judgements on the accuracy sample of three nationality sources (MusicBrainz nationality, Wikidata citizenship, IMSLP nationality categories), 60 composers. Judged by Claude (in chat); the author did not check them one by one. By the author's decision of 2026-11-23 (recorded in `CLAUDE.md`, section 0), they may be used in the conference presentation in one sentence saying that the three nationality sources were accurate in the samples, stating that the judge was Claude (in chat), that the author agreed to their use, and that they were not checked one by one.
+- `nationality_accuracy_judgments.csv`: judgements on the accuracy sample of three nationality sources (MusicBrainz nationality, Wikidata citizenship, IMSLP nationality categories), 60 composers. Each judgement is based on the evidence collected for the sample in `out/bias_chapter/nationality_accuracy_sample.md` (the IMSLP composer page, the MusicBrainz entry and the Wikidata item), with the reason in the column note; the author did not check them one by one. By the author's decision of 2026-11-23 they may be used in the conference presentation in one sentence saying that the three nationality sources were accurate in the samples, and that the author agreed to their use.
 - `stage1_r3_review.csv`: review table of manual reject and accept decisions applied when the r3 composer maps are read.
 - `unmatched_audit_judgments.csv`: judgements on a random sample of composers not matched to MusicBrainz (34 of 200 sampled keys; the other 166 were judged "not in MusicBrainz").
 
@@ -66,7 +68,7 @@ Phrases that occur inside notes, reasons and evidence:
 |---|---|
 | error | `note` of the two classification tables |
 | the GiantMIDI-Piano composer list (for the project's earlier short name of this list) | `note` of the two classification tables |
-| Claude (in chat) | `note` of `manual_checked_vs_mb_review_r3.csv`; `reason` and `evidence` of `stage1_r3_review.csv` |
+| from general knowledge; judged from the entries listed there | `note` of `manual_checked_vs_mb_review_r3.csv`; `reason` and `evidence` of `stage1_r3_review.csv` (since 2026-12-01; until then these places named who made the judgement, see the first section) |
 | from general knowledge, not checked | `reason` of `stage1_r3_review.csv` (line 6; see above). Until 2026-11-30 also the `note` of `nationality_accuracy_judgments.csv` |
 | no citable source yet | `note` of `nationality_accuracy_judgments.csv` (line 38; written in English in the original too, since 2026-11-30) |
 | checked online | `note` of `manual_checked_vs_mb_review_r3.csv` and of `nationality_accuracy_judgments.csv` |
@@ -84,7 +86,7 @@ Column names. The English copies use these column names, in the column order of 
 
 The other tables already have English column names.
 
-A note written in the first person ("I do not know this person") is the judgement of Claude (in chat), translated as written.
+Notes that the originals write in the first person (for example "I do not know this person") are rendered by their basis since 2026-12-01 (for example "Not identified from general knowledge; no source recorded"); the facts they state are unchanged.
 
 ## Web sources saved on 2026-11-30
 

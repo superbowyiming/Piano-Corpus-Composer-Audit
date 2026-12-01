@@ -1,9 +1,10 @@
 """Write the English results tables in results/ (purpose A: conference presentation and thesis corpus chapter).
 
 Read-only: copies numbers from existing reports and tables, and checks every copied number against its source;
-stops on any mismatch. No network, no database. Writes only the CSV tables in results/ (tables 1 to 17; tables 8 to 17 are computed, see results/README.md;
+stops on any mismatch. No network, no database. Writes only the CSV tables in results/ (tables 1 to 18; tables 8 to 18 are computed, see results/README.md;
 tables 15 to 17, added 2026-12-01, give the regional measures for each nationality source and are checked against
-out/checks/nationality_by_source_2026-12-01.md).
+out/checks/nationality_by_source_2026-12-01.md; table 18, added 2026-12-01, gives the period shares of all composers with an
+IMSLP period category and is checked against table 13).
 
 Sources (all in this repository):
   out/bias_chapter/nationality_merged.md          summary table; per-list section 2/3 tables; section "图用的分组"
@@ -64,7 +65,7 @@ SOURCES_SHA = {NM: "d6008749",  # 2026-11-30 Wesly reversal (ca916237 before); 2
                NC: "5465ee2b", S2: "2d4ef46a", ERA: "6cb0cce1",  # 2026-11-30 Wesly reversal (f9c58e86 before); 2026-11-30 (4103fbae on 2026-11-29)
                 # ERA 81199dc0 before 2026-11-29
                N22: "deb35b66", PD: "6d809fc4", NCR3: "18d59edb",  # 2026-11-30 Wesly reversal (3e5eea5c before); 2026-11-30 (2455d441 on 2026-11-29)
-               EN_CLASS: "93b3a0d1",  # 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
+               EN_CLASS: "9a77fcd6",  # 2026-12-01 judge-naming phrases reworded by basis (93b3a0d1 before); 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
                FULL: "fb65ef95"}
 CATMAP = BASE / "validation" / "imslp_category_map.csv"
 REGIONMAP = BASE / "validation" / "region_map.csv"
@@ -578,8 +579,8 @@ def main() -> None:
     order = {"high": 0, "medium": 1}
     errs = sorted((r for r in cls if r["category"] == "error"), key=lambda r: (order[r["confidence"]], r["composer_name"]))
     check(len(errs) == 16, "table7: error rows")
-    # The classification table (validation/en/, not changed) says "Checked by the user" in the note of
-    # Charles Collin; table 7 writes "the author" instead, the rest of the note unchanged (2026-11-30).
+    # The English copy of the classification table says "Checked by the author" in the note of Charles Collin since 2026-12-01
+    # (it said "Checked by the user" before, and table 7 replaced the words; the table 7 note is the same either way).
     # The author's corrections of 2026-11-30 (validation/en/table7_author_corrections.csv): the reason of an error row,
     # where corrected, is written in its corrected form; each must replace exactly one note (only the error rows are in table 7).
     with open(AUTHOR_CORR, encoding="utf-8-sig", newline="") as f:
@@ -588,10 +589,10 @@ def main() -> None:
     corrected = {c["key"]: {c["original_text"]: c["corrected_text"]} for c in corr if c["key"] in err_names}
     check(sorted(corrected) == ["Alberto Williams", "André Messager"], "table7: author's corrections of error notes")
     check(all(sum(r["composer_name"] == k and r["note"] in v for r in errs) == 1 for k, v in corrected.items()), "table7: corrected note not found")
-    by_user = [r for r in errs if r["note"].startswith("Checked by the user: ")]
-    check(len(by_user) == 1 and by_user[0]["composer_name"] == "Charles Collin", "table7: note checked by the user")
+    by_author = [r for r in errs if r["note"].startswith("Checked by the author: ")]
+    check(len(by_author) == 1 and by_author[0]["composer_name"] == "Charles Collin", "table7: note checked by the author")
     for r in errs:
-        note = r["note"].replace("Checked by the user: ", "Checked by the author: ", 1) if r is by_user[0] else r["note"]
+        note = r["note"]
         note = corrected.get(r["composer_name"], {}).get(note, note)
         t7.append(["error row", "error", r["confidence"], r["composer_name"], r["manual_nationality"], r["mb_nationality_approx"], "", "", "", note])
     findings["t7"] = (cat_n["error"], err_conf["high"])
@@ -1019,6 +1020,42 @@ def main() -> None:
                 check(t13_rom[EN[name]][3] == num(n) and t13_rom[EN[name]][-2] == pct(out_eu, n), f"table17 {name}: merged version differs from table13")
     write("table17_romantic_by_source.csv", ["list", "version", "romantic_composers", "romantic_outside_europe_composers",
                                             "romantic_outside_europe_share", "note"], t17)
+
+    # ---------------- table 18: period shares of all composers with an IMSLP period category (2026-12-01) ----------------
+    # Author's decision of 2026-12-01: the period distribution does not depend on nationality, so it is counted over every
+    # composer of the list with an IMSLP period category, whatever their nationality (m period groups count 1/m each).
+    # Check: the same count restricted to the composers with a merged nationality gives the counts and share_of_list of table 13,
+    # so the two tables differ only in the denominator.
+    t13_by = {(r[0], r[1]): r for r in t13}
+    t18 = []
+    for name in era_lists:
+        psrc = "PBSCR 元数据全集" if name == PB100 else name
+        all_c, nat_c = Counter(), Counter()
+        no_period = 0
+        for r in people[name]:
+            groups = per_rows[(psrc, r["key"])]
+            if not groups:
+                no_period += 1
+                continue
+            for pg in groups:
+                check(pg in PERIOD_GROUPS, f"table18 {name}: unknown period group {pg!r}")
+                all_c[pg] += Fraction(1, len(groups))
+                if weights(r, "merged"):
+                    nat_c[pg] += Fraction(1, len(groups))
+        total, nat_total = sum(all_c.values()), sum(nat_c.values())
+        check(total == len(people[name]) - no_period, f"table18 {name}: weights do not add up")
+        check(nat_total == era[name][3], f"table18 {name}: composers with a merged nationality and a period differ from table13")
+        for pg in PERIOD_GROUPS:
+            r13 = t13_by[(EN[name], pg)]
+            check(r13[3] == num(nat_c[pg]) and r13[4] == pct(nat_c[pg], nat_total),
+                  f"table18 {name} {pg}: restricted to a merged nationality, differs from table13 ({r13[3]}, {r13[4]})")
+            t18.append([EN[name], pg, PERIOD_RANGES.get(pg, ""), num(all_c[pg]), pct(all_c[pg], total), num(total),
+                        len(people[name]), no_period,
+                        "all composers of the list with an IMSLP period category, whatever their nationality; m period groups count "
+                        "1/m each; table 13 gives the same count among composers with a merged nationality"])
+    write("table18_period_share.csv", ["list", "period", "imslp_range", "composers", "share_of_composers_with_period",
+                                       "composers_with_period", "composers_in_list", "composers_without_period", "note"], t18)
+    print("table18: restricted to the composers with a merged nationality, every count and share equals table13")
 
     for p, v in SOURCES_SHA.items():
         check(sha8(p) == v, f"source {p.relative_to(BASE)} changed during the run")
