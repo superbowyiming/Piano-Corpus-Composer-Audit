@@ -1,0 +1,53 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>00797cz  a2200181n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">no96051797</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250804234414.1</marcxml:controlfield>
+  <marcxml:controlfield tag="008">961008n| azannaabn          |a aaa     c</marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">no 96051797 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">OOC</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">OOC</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Kreisler, Fritz,</marcxml:subfield>
+    <marcxml:subfield code="d">1875-1962.</marcxml:subfield>
+    <marcxml:subfield code="t">Alt-Wiener Tanzweisen.</marcxml:subfield>
+    <marcxml:subfield code="p">Liebesfreud</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Kreisler, Fritz,</marcxml:subfield>
+    <marcxml:subfield code="d">1875-1962.</marcxml:subfield>
+    <marcxml:subfield code="t">Liebesfreud</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Kreisler, Fritz,</marcxml:subfield>
+    <marcxml:subfield code="d">1875-1962.</marcxml:subfield>
+    <marcxml:subfield code="t">Love's joy</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Kreisler, Fritz,</marcxml:subfield>
+    <marcxml:subfield code="d">1875-1962.</marcxml:subfield>
+    <marcxml:subfield code="t">Love's delight</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Kreisler, F. The Kreisler collection [SR] p1989:</marcxml:subfield>
+    <marcxml:subfield code="b">insert (Liebesfreud)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">LC database, Oct. 2, 1996</marcxml:subfield>
+    <marcxml:subfield code="b">(hdg.: Kreisler, Fritz, 1875-1962. Liebesfreud)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Lochner, L.P. Fritz Kreisler, 1950:</marcxml:subfield>
+    <marcxml:subfield code="b">p. 409 (Liebesfreud : Alt-Wiener Tanzweisen No. 1; violin and piano)</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

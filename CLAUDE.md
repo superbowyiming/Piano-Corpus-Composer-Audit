@@ -9,7 +9,7 @@
 
 ---
 
-## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/，地名归属之后是 archive/frozen_2026-11-30_v7/，第四轮和 Wesly 撤销之后是 archive/frozen_2026-12-01_v8/，分来源呈现和 release/ 之后是 archive/frozen_2026-12-01_v9/，汇报前收尾之后是 archive/frozen_2026-12-01_v10/，英文副本依据写法之后是 archive/frozen_2026-12-01_v11/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'、'Table 7 sources, second round (v6)'、'Table 7 sources, third round: places (v7)'、'Table 7 fourth round and the Wesly reversal (v8)'、'Nationality by source and release/ (v9)'、'Final wording before the presentation (v10)'和'Basis labels in the English copies (v11)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
+## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/，地名归属之后是 archive/frozen_2026-11-30_v7/，第四轮和 Wesly 撤销之后是 archive/frozen_2026-12-01_v8/，分来源呈现和 release/ 之后是 archive/frozen_2026-12-01_v9/，汇报前收尾之后是 archive/frozen_2026-12-01_v10/，英文副本依据写法之后是 archive/frozen_2026-12-01_v11/，README 说明更新之后是 archive/frozen_2026-12-01_v12/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'、'Table 7 sources, second round (v6)'、'Table 7 sources, third round: places (v7)'、'Table 7 fourth round and the Wesly reversal (v8)'、'Nationality by source and release/ (v9)'、'Final wording before the presentation (v10)'、'Basis labels in the English copies (v11)'和'README texts brought up to date (v12)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
 
 **以后论文里的数字以下面这些文件为准；改其中任何一个（包括重跑写它们的脚本）都要先问用户。** 下一步是写稿。
 
@@ -379,7 +379,18 @@
 - **其他文字：** validation/en/README.md d98ff928（第 31 行、'Sources and labels' 第一句去掉 "(for example "general knowledge")"、Deppen 一条、'Not changed' 一条后面加英文副本现在的指向、译法表两行、第一人称一句、三个副本的指纹）；validation/en/arrangement_rule_rda.md 5a44ab29（'General knowledge is not used.' 改为 'Nothing else is used.'）；README.md 8ee1725b（Current status 两处和运行顺序：图正在重新设计、不在对外文件里）；docs/METHODS.md 0ae7ca2c（8.5 的 Figure 10 一句改为指向 table 10、14、16；4.7 里 4 处 "general knowledge"、"from knowledge" 改为 drafting label 的说法，因为 METHODS 进 release，要求为 0）。
 - **指纹：** make_results_tables.py 第 68 行 EN_CLASS 9a77fcd6 -> dd343660（脚本 12982b0d）；副本 stage1_r3_review.csv 4f4f87fd -> 0d53586e，manual_checked_vs_mb_review_r3.csv 9a77fcd6 -> dd343660，manual_checked_vs_mb_review.csv 4b72e5cd -> f0701d2f。
 - **核对和 release：** check_supervisor_summary_numbers.py（3e137dc1）121 个数字全部一致；make_release.py（90e3130c）的检查报告加了 'general knowledge' 一节；release/ 39 个文件，中文 0、"general knowledge" 0，写判断人的只剩 METHODS 第 293 行和要点第 65 行的 'Claude Code'。
-- **新冻结集：** archive/frozen_2026-12-01_v11/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v10/）。这是现行参照冻结集；以前的冻结集不变。
+- **新冻结集：** archive/frozen_2026-12-01_v11/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v10/）。当时的现行参照冻结集；之后是 v12（见下一小节）。
+
+### README texts brought up to date (v12) (2026-12-01, after commit 4d1206b)
+
+- **用途 A。** 只改说明文字；没有改数据、判断表、results/ 表或管道脚本（make_release.py 只改了它写进 release/README.md 的文字和冻结集路径）。备份在 out/checks/backup_2026-12-01_v12/（9 个文件）。
+- **README.md（232272f0）：** Key findings 第 1 条 29.2% 改为 29.3%（table1 3,067/10,485 = 29.25%，从原始分数舍入；Wesly 撤销后没改到）；Current status 的 Frozen data 改为"最早冻结于 8688f7e、数据最后改动于 0aaca5d、现行冻结集 v12"，新加"Changes since commit 8688f7e"一条；Completed 里国籍一条改为分来源并列、合并作补充、18 张表，文档一条改为 2026-12-01 和 release/，"a census of judgements made from knowledge" 改为 "a census of judgements and their sources"；Known issues 里"四个标签仍写 general knowledge"改为"原表四行保留起草标签，英文副本给出来源"；覆盖表下的合并国籍说明、Names 一节加"2026-12-01 起只作补充"；Folders 表加 results/、release/、external/、out/checks/ 四行，validation/en/ 一行加 English-only 文件和按依据描述；演示用文件表加 results/ 和 release/ 一行，IMSLP 分类和 nationality_merged.md 两行加补充说明；Scripts 第 6 步加 make_release.py，'not to re-run' 和 Fingerprints 改为 0aaca5d 和 v12。
+- **results/README.md（d91729af）：** 开头一段补上 table1 的 IMSLP 钢琴曲表和复现表的配上数 2026-11-30 起从逐人表数，修了重复的 and；table1 Sources 同样补上；table2 的分组说明不再说"for figures"；table7 的来源报告改为四轮（现状看 v4）；table10、13、14 注明合并国籍是补充并指向 table16、17、18。
+- **validation/en/README.md（4029d0fc）：** 开头说明本目录还有 English-only 文件；例外里加上 2026-12-01 起按依据写的格子；新加 "Other files" 一段（maps_prefixes_sources、maps_br_bk 记录、RDA 两个文件等）；译法表 "not checked one by one" 注明只到 2026-12-01。
+- **release/README.md（由 make_release.py add80fe4 生成）：** Frozen data 一节改为最早冻结 8688f7e、最后改动 0aaca5d、8688f7e 之后的改动清单、现行冻结集 v12。
+- **要点（a4eec380）：** 第一段改为"最早冻结于 8688f7e、最后改动于 0aaca5d"并加 2026-12-01 的改动，路径 v12；第 5 节 29.2% 改为 29.3%。核对脚本（2435e89c）：29.3 改为直接对 table1 的原始分数（以前对的是 README 文字，所以没发现过时），0aaca5d 用 git log 核对，提交号后面跟逗号也能识别。122 个数字全部一致，没有漏查。
+- **release/：** 39 个文件，中文 0、"general knowledge" 和 "from knowledge" 0，写判断人的只剩 METHODS 第 293 行和要点第 65 行的 'Claude Code'。
+- **新冻结集：** archive/frozen_2026-12-01_v12/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v11/）。这是现行参照冻结集；以前的冻结集不变。
 
 ---
 

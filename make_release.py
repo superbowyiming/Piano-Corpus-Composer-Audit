@@ -30,7 +30,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-01_v11/"
+FROZEN_SET = "archive/frozen_2026-12-01_v12/"
 DATA_COMMIT = "0aaca5d"
 
 TABLES = {
@@ -73,6 +73,9 @@ VALIDATION = {
 # files of validation/en/ kept in the repository but not copied (author's decision of 2026-12-01)
 VALIDATION_NOT_COPIED = {"maps_br_bk_identification_log.md": "process record of how the composers of the MAPS prefixes br and bk were identified"}
 SOURCES_COLUMNS = ["url", "archived_file", "sha256", "fetched_at", "http_status", "manifest"]
+SINCE = ("the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the "
+         "Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as "
+         "a supplement; the period shares of table 18; this folder; and judgements described by their basis")
 
 
 def stop(msg: str) -> None:
@@ -134,9 +137,11 @@ def readme() -> str:
         "",
         "## Frozen data",
         "",
-        f"The data (matches, nationalities and tables 1 to 14) were last changed in commit {DATA_COMMIT}. Tables 15 to 18 and "
-        f"this folder were added after it, without changing any data. The current frozen set is `{FROZEN_SET}`, created in the "
-        "commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.",
+        f"The data (matches, nationalities and tables 1 to 14) were first frozen at commit 8688f7e and last changed at commit "
+        f"{DATA_COMMIT} (the author's reversal of the Émile Wesly rejects). Since 8688f7e: " + SINCE + ". Tables 15 to 18, this "
+        f"folder and the wording by basis were added after {DATA_COMMIT} without changing any data. The current frozen set is "
+        f"`{FROZEN_SET}`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file "
+        "of the repository with its SHA-256.",
         "",
         "## Not in this folder",
         "",

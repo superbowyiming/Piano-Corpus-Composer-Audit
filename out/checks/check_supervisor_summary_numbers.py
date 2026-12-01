@@ -165,8 +165,11 @@ ln = doc_line("README.md", "if Horowitz were counted in Early 20th century")
 add("0.14", MG, f"README.md line {ln}: 'its merged outside-Europe ratio would be 0.14 overall (2 against 14.7 expected)'", "0.14")
 add("0.22", MG, f"README.md line {ln}: 'and 0.22 era-adjusted (2 against 9.1 expected)'", "0.22")
 
-ln = doc_line("README.md", "Only 29.2% of the 10,485 composers")
-add("29.2", "**Low MusicBrainz coverage:**", f"README.md line {ln} (table 1: 29.24)", "29.2")
+r1 = [r for r in table("table1_coverage") if r["list"] == "IMSLP solo piano list"][0]
+add("29.3", "**Low MusicBrainz coverage:**", f"results/table1_coverage.csv, IMSLP solo piano list: matched_to_musicbrainz / composers = {r1['matched_to_musicbrainz']} / {r1['composers']} ({r1['matched_percent']}%), rounded from the raw fraction to one decimal; README.md line {doc_line('README.md', 'Only 29.3% of the 10,485 composers')}",
+    f"{100 * int(r1['matched_to_musicbrainz']) / int(r1['composers']):.1f}")
+msg = subprocess.run(["git", "log", "-1", "--format=%s", "0aaca5d"], capture_output=True, text=True, encoding="utf-8").stdout.strip()
+add("0aaca5d", "Data first frozen at commit", f"git log -1 0aaca5d: '{msg}'", "0aaca5d" if "Wesly reversal" in msg else "not the Wesly reversal")
 AUD = "out/checks/knowledge_labels_2026-11-30.md"
 ln = doc_line(AUD, "| validation/manual_checked_vs_mb_review_r3.csv | Claude (in chat); 12 rows")
 row = Path(AUD).read_text(encoding="utf-8").split("\n")[ln - 1].split("|")
@@ -233,7 +236,7 @@ add("8", "**The 16 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md
 yrs = sorted({ln.split("|")[4].strip()[:4] for ln in REP7 if ln.startswith("| ") and ln.split("|")[1].strip().isdigit() and ln.split("|")[5].strip() not in ("", "none")})
 add("2019", "**The 16 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, years of the snapshots with the label word", "2019" if "2019" in yrs else ";".join(yrs))
 add("2020", "**The 16 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, years of the snapshots with the label word", "2020" if "2020" in yrs and set(yrs) <= {"2019", "2020"} else ";".join(yrs))
-add("8688f7e", "Data frozen at commit", f"docs/METHODS.md line {doc_line('docs/METHODS.md', 'were frozen at commit 8688f7e')} (section 9.5)", "8688f7e")
+add("8688f7e", "Data first frozen at commit", f"docs/METHODS.md line {doc_line('docs/METHODS.md', 'were frozen at commit 8688f7e')} (section 9.5)", "8688f7e")
 # author checks (dates from CLAUDE.md, section 0)
 ln = doc_line("CLAUDE.md", "The author checked all 44 MAESTRO composer assignments of the time (stated by the author in chat, 2026-11-26)")
 add("2026-11-26", "**Matching:**", f"CLAUDE.md line {ln}: 'The author checked all 44 MAESTRO composer assignments of the time (stated by the author in chat, 2026-11-26)'", "2026-11-26")
@@ -282,7 +285,8 @@ checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*The PBSCR 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
     "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-01_v11": "folder names",
+    "frozen_2026-11-30, frozen_2026-12-01_v12": "folder names",
+    "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
     "knowledge_labels_2026-11-30": "file name",
     "updated on 2026-11-30 (first paragraph)": "date of this round of updates (document date)",
@@ -302,9 +306,9 @@ for i, l in enumerate(lines, 1):
     s = re.sub(r"\b[Tt]ables? \d+(?:(?:, | and )\d+)*", " ", s)     # table references
     s = re.sub(r"METHODS \d+\.\d+|section [45]\b", " ", s)
     s = re.sub(r"1/\(n×m\)|1/[nm]", " ", s)
-    s = re.sub(r"knowledge_labels_2026-11-30|updated on 2026-11-30|author's decision of 2026-11-30", " ", s)
+    s = re.sub(r"knowledge_labels_2026-11-30|updated on 2026-11-30|author's decision of 2026-11-30|added on 2026-12-01", " ", s)
     s = re.sub(r"100-composer|2026 re-run|2022 candidate list|Early 20th century|M49|2 December 2026", " ", s)
-    s = re.sub(r"\b[0-9a-f]{7}\b(?=[ );.])", lambda m: " " if m.group(0) in ("8688f7e",) and tokens.append((m.group(0), i)) is None else m.group(0), s)
+    s = re.sub(r"\b[0-9a-f]{7}\b(?=[ );.,])", lambda m: " " if m.group(0) in ("8688f7e", "0aaca5d") and tokens.append((m.group(0), i)) is None else m.group(0), s)
     s = re.sub(r"7\(1\)", " 7 1 ", s)
     for m in re.finditer(r"\d[\d,]*(?:\.\d+)?(?:-\d\d-\d\d)?", s):
         tokens.append((m.group(0).rstrip(","), i))

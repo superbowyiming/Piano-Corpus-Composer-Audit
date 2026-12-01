@@ -1,6 +1,6 @@
 # Examining Dataset Selection and Bias in Classical Piano Corpora: A Decolonial Perspective
 
-Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`), with the matches of one composer, Émile Wesly, restored by the author's decision of 2026-11-30; documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-12-01_v11/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
+Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data first frozen at commit 8688f7e (`archive/frozen_2026-11-30/`) and last changed at commit 0aaca5d, when the matches of one composer, Émile Wesly, were restored by the author's decision of 2026-11-30; documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30, and the presentation by nationality source, table 18 and the files for outside readers added on 2026-12-01 (`archive/frozen_2026-12-01_v12/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
 
 ## 1. What was analysed
 
@@ -47,7 +47,7 @@ Summary for the supervisor, 2 December 2026: the current state of the corpus sel
 
 ## 5. Limitations and open items
 
-- **Low MusicBrainz coverage:** 29.2% of the IMSLP list. A sample of unmatched composers suggests most are not in MusicBrainz at all, but part of it lacks archived sources (below).
+- **Low MusicBrainz coverage:** 29.3% of the IMSLP list. A sample of unmatched composers suggests most are not in MusicBrainz at all, but part of it lacks archived sources (below).
 - **Nationality** is what one source records, not a checked nationality.
 - **Table 7 checked against saved sources** (`validation/en/table7_classification_sources.csv`, pages saved 2026-11-30): MusicBrainz alone does not support a place or a nationality. Places are assigned to today's countries through the MusicBrainz area hierarchy or the place's Wikipedia article. Of the 130 classification rows, 77 are supported, 48 partly supported, 5 unsourced and none contradicted, after the author corrected ten reasons from the saved pages (`validation/en/table7_author_corrections.csv`).
 - **Counts without archived sources** (`out/checks/knowledge_labels_2026-11-30.md`): in table 11, 7 rows of the unmatched sample, 1 row of the nationality accuracy sample, and the three random-sample rows, which are tallies only. Not cited as conclusions until sourced.

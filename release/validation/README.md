@@ -1,12 +1,12 @@
 # English copies of the validation tables
 
-The tables in `validation/` hold judgements and review decisions. Several of them are written partly in Chinese. This folder holds an English copy of each table in `validation/` that contains Chinese text. The copies were made on 2026-11-25.
+The tables in `validation/` hold judgements and review decisions. Several of them are written partly in Chinese. This folder holds an English copy of each table in `validation/` that contains Chinese text. The copies were made on 2026-11-25. It also holds English-only files that record sources and decisions (see "Other files" below).
 
 **The scripts read the original tables in `validation/`, not these copies. If a copy and its original disagree, the original is authoritative.**
 
 The English copies describe each judgement by its basis; the original records, including who made each judgement, are kept in validation/ and in the repository history.
 
-Each copy has the same number of rows, the same row order and the same column order as its original. Column names and all Chinese text are translated into English; everything else (names, keys, MusicBrainz ids, country labels, numbers, URLs) is unchanged. The exceptions are the extra columns of the SMD and MAPS tables and the `basis` column of the MAPS table (see below). Each copy keeps the encoding and line endings of its original.
+Each copy has the same number of rows, the same row order and the same column order as its original. Column names and all Chinese text are translated into English; everything else (names, keys, MusicBrainz ids, country labels, numbers, URLs) is unchanged. The exceptions are the extra columns of the SMD and MAPS tables, the `basis` column of the MAPS table (see below) and, since 2026-12-01, the cells that named who made a judgement or gave a drafting label, which now give the basis instead (see "Sources and labels" and "Fixed translations"). Each copy keeps the encoding and line endings of its original.
 
 ## Files
 
@@ -33,6 +33,8 @@ What the tables are:
 - `nationality_accuracy_judgments.csv`: judgements on the accuracy sample of three nationality sources (MusicBrainz nationality, Wikidata citizenship, IMSLP nationality categories), 60 composers. Each judgement is based on the evidence collected for the sample in `out/bias_chapter/nationality_accuracy_sample.md` (the IMSLP composer page, the MusicBrainz entry and the Wikidata item), with the reason in the column note; the author did not check them one by one. By the author's decision of 2026-11-23 they may be used in the conference presentation in one sentence saying that the three nationality sources were accurate in the samples, and that the author agreed to their use.
 - `stage1_r3_review.csv`: review table of manual reject and accept decisions applied when the r3 composer maps are read.
 - `unmatched_audit_judgments.csv`: judgements on a random sample of composers not matched to MusicBrainz (34 of 200 sampled keys; the other 166 were judged "not in MusicBrainz").
+
+Other files (English only): `web_sources_archive.csv`, `table7_classification_sources.csv`, `table7_author_corrections.csv` and `review_reversals.csv` (described in the sections below); `maps_prefixes_sources.csv` (the archived piano-midi.de pages behind each MAPS prefix); `maps_br_bk_identification_log.md` (how the composers of the MAPS prefixes br and bk were identified; a process record, not evidence, kept in the repository and not included in `release/`); `arrangement_rule_rda.md` and `two_person_pieces_rda.csv` (the RDA rule for pieces involving two people, decided by the author, and the classification of every MAESTRO, SMD and MAPS piece by it).
 
 ## Sources and labels (2026-11-30)
 
@@ -75,7 +77,7 @@ Phrases that occur inside notes, reasons and evidence:
 | checked online | `note` of `manual_checked_vs_mb_review_r3.csv` and of `nationality_accuracy_judgments.csv` |
 | checked | `reason` of `stage1_r3_review.csv` |
 | inferred; cannot be inferred | `note` of `manual_checked_vs_mb_review_r3.csv`; `evidence` of the original `maps_prefixes.csv` (in the English copy this column is `basis` since 2026-11-30, see above) |
-| not checked one by one | `note` of `manual_checked_vs_mb_review_r3.csv` |
+| not checked one by one | `note` of `manual_checked_vs_mb_review_r3.csv` until 2026-12-01 (lines 128, 130 and 131 now point to their sources) |
 | judged from the report, high confidence; fairly high confidence | `reason` of `stage1_r3_review.csv` |
 | GiantMIDI candidate list (our 2026 re-run) (for the project's short name "re-run list") | `note` of `unmatched_audit_judgments.csv` |
 
