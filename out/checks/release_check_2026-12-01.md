@@ -24,6 +24,11 @@ Purpose A. Written by `make_release.py`. Lists only; no file was changed. Paths 
 | methods/METHODS.md | Claude Code | 1 | lines 293 |
 | summary/supervisor_summary_2026-12-02.md | Claude Code | 1 | lines 65 |
 
-## 4. Archived files named in the manifests of external/
+## 4. Occurrences of "general knowledge" (any case)
+
+| File | Occurrences | Lines |
+|---|---|---|
+
+## 5. Archived files named in the manifests of external/
 
 Every archived file named in a manifest exists and has the SHA-256 given there.

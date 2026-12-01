@@ -33,8 +33,8 @@ Charles-Ferdinand Lenepveu,British,France,error,high,,,,"French composer, Prix d
 André Messager,British,France,error,high,,,,"French composer; held a post at Covent Garden, London, 1901-1907, but remained French"
 Ignaz Pleyel,Austrian,France,emigration or birthplace,high,,,,"Born in Austria, ran a piano factory in France"
 Francis Poulenc,British,France,error,high,,,,French composer
-Louis Sauter,American,France,uncertain,low,,,,Not identified from general knowledge; no source recorded
-Théophile Stern,Russian,France,uncertain,low,,,,Not identified from general knowledge; no source recorded
+Louis Sauter,American,France,uncertain,low,,,,not identified; no source found; labels checked against the sources listed in validation/en/table7_classification_sources.csv lines 172 to 173
+Théophile Stern,Russian,France,uncertain,low,,,,not identified; no source found; labels checked against the sources listed in validation/en/table7_classification_sources.csv lines 174 to 175
 Émile Wesly,Dutch,France,emigration or birthplace,low,,,,Born in Maastricht (Netherlands); lived in Brussels and Paris; naturalised French in 1925 (German Wikipedia); IMSLP category Belgian people; the MusicBrainz life dates 1887 to 1939 are not supported by the archived sources
 Eugen d' Albert,British,Germany,emigration or birthplace,high,,,,"Born in Glasgow, later had his career in Germany and became a citizen there"
 Julius Benedict,British,Germany,emigration or birthplace,high,,,,"Born in Germany, became a British citizen, knighted"
@@ -60,7 +60,7 @@ Victor Herbert,American,Ireland,emigration or birthplace,high,,,,"Born in Dublin
 Joel Engel,Russian,Israel,emigration or birthplace,high,,,,"Born in the Russian Empire, in Tel Aviv in later life"
 Tommaso Giordani,Irish,Italy,emigration or birthplace,high,,,,"Italian, lived in Dublin for a long time"
 Jāzeps Vītols,German,Latvia,emigration or birthplace,medium,,,,"Latvian composer, born in Valmiera (Russian Empire), taught at the Saint Petersburg Conservatory 1886-1918, then in Riga, went to Germany in 1944, died in Lübeck in 1948 (checked online); German may reflect his last years in Germany (inferred)"
-August Heinrich von Weyrauch,German,Latvia,historical territory,low,"Livonia (Russian Empire), Baltic German",Latvia,the GiantMIDI-Piano composer list,Latvia in MB follows present-day borders; his biography is not known in detail from general knowledge
+August Heinrich von Weyrauch,German,Latvia,historical territory,low,"Livonia (Russian Empire), Baltic German",Latvia,the GiantMIDI-Piano composer list,"Latvia in MB follows present-day borders; facts checked against the sources listed in validation/en/table7_classification_sources.csv lines 295 to 298, 735 and 830"
 Josef Gabriel Rheinberger,German,Liechtenstein,emigration or birthplace,high,,,,"Born in Vaduz, worked in Munich"
 Jan Brandts Buys,Austrian,Netherlands,emigration or birthplace,medium,,,,"Dutch, lived in Austria for a long time"
 Gerard Bunk,German,Netherlands,emigration or birthplace,medium,,,,"Born in the Netherlands, worked in Dortmund"
@@ -102,7 +102,7 @@ Charles Hallé,German,United Kingdom,emigration or birthplace,high,,,,"Born in G
 Mark Hambourg,Russian,United Kingdom,emigration or birthplace,high,,,,"Born in Russia, became a British citizen"
 Arthur Hervey,French,United Kingdom,possibly a different person,medium,,,,"The GiantMIDI-Piano composer list gives 1825-1892, MB 1855-1922; Hervey was born in Paris and was a British composer and critic"
 James Hewitt,American,United Kingdom,emigration or birthplace,high,,,,"Born in Britain, emigrated to the United States"
-Charles Ingle,French,United Kingdom,uncertain,low,,,,Not identified from general knowledge; no source recorded
+Charles Ingle,French,United Kingdom,uncertain,low,,,,not identified; no source found; labels checked against the sources listed in validation/en/table7_classification_sources.csv lines 480 to 481
 Emanuel Moór,Hungarian,United Kingdom,emigration or birthplace,low,,,,"Born in Hungary, lived in Britain and Switzerland; the country in MB may be wrong"
 Charles Hubert Hastings Parry,Spanish,United Kingdom,error,high,,,,British composer
 Gerald Tyrwhitt,Indian,United Kingdom,error,high,,,,"Tyrwhitt, Gerald on IMSLP is the British composer Lord Berners (1883-1950); the piano piece Le poisson d'or was written in 1915 (checked online); both 1767-1848 and Indian in the GiantMIDI-Piano composer list are wrong"
@@ -111,7 +111,7 @@ Alfredo Barili,Italian,United States,emigration or birthplace,high,,,,"Born in I
 Irving Berlin,Russian,United States,emigration or birthplace,high,,,,"Born in the Russian Empire, emigrated to the United States"
 Robert Nathaniel Dett,Canadian,United States,emigration or birthplace,high,,,,"Born in Ontario, Canada, career in the United States"
 Lyonel Feininger,German,United States,emigration or birthplace,high,,,,"Born in New York, lived in Germany for a long time"
-Horacio Fernández,Mexican,United States,uncertain,low,,,,Not identified from general knowledge; no source recorded
+Horacio Fernández,Mexican,United States,uncertain,low,,,,not identified; no source found; labels checked against the sources listed in validation/en/table7_classification_sources.csv lines 515 to 516
 Isadore Freed,Belarusian,United States,emigration or birthplace,high,,,,"Born in Brest, emigrated to the United States"
 Rudolf Friml,Czech,United States,emigration or birthplace,high,,,,"Born in Prague, emigrated to the United States"
 Percy Grainger,Australian,United States,emigration or birthplace,high,,,,"Born in Australia, became a US citizen"
@@ -123,9 +123,9 @@ Moriz Rosenthal,Polish,United States,emigration or birthplace,high,,,,"Born in L
 Gustav Saenger,Spanish,United States,error,high,,,,"American violinist and editor, born in New York in 1865, died in New York in 1935, long an editor at Carl Fischer (checked online); no connection with Spain found"
 Lazare Saminsky,Russian,United States,emigration or birthplace,high,,,,"Born in Russia, emigrated to the United States"
 Joseph Schillinger,Ukrainian,United States,emigration or birthplace,high,,,,"Born in Kharkiv, emigrated to the United States"
-Alba Rosa Viëtor,Italian,United States,emigration or birthplace,low,,,,Born in Italy and emigrated to the United States (from general knowledge); not certain
+Alba Rosa Viëtor,Italian,United States,emigration or birthplace,low,,,,Born in Italy and emigrated to the United States; not certain; facts checked against the sources listed in validation/en/table7_classification_sources.csv lines 562 to 565 and 765 to 766 (the birth in Italy is partly supported; the emigration has no citable source yet)
 Pietro Yon,Italian,United States,emigration or birthplace,high,,,,"Born in Italy, organist of St. Patrick's Cathedral, New York"
-Mehmet K. Okonsar,Turkish,Belgium,emigration or birthplace,medium,,,,"Turkish-born pianist and composer who later lived in Belgium; MB records the name David Ezra Okonşar, and Mehmet Okonsar is another name of this person in MB (from general knowledge; not checked one by one)"
+Mehmet K. Okonsar,Turkish,Belgium,emigration or birthplace,medium,,,,"Turkish-born pianist and composer who later lived in Belgium; MB records the name David Ezra Okonşar, and Mehmet Okonsar is another name of this person in MB (facts checked against the sources listed in validation/en/table7_classification_sources.csv lines 570 to 574)"
 Nodar Gabunia,Dutch,Georgia,emigration or birthplace,medium,,,,"Georgian composer and pianist, born in Tbilisi in 1933, worked mainly in Tbilisi, died in Amsterdam in 2000; some sources say he was a guest teacher at the Royal Conservatory in The Hague (checked online); Dutch may reflect his last years in the Netherlands (inferred)"
-Edgar Leslie Bainton,Australian,United Kingdom,emigration or birthplace,high,,,,"British composer, worked in Australia from 1934, died in Sydney (from general knowledge; not checked one by one)"
-Ferdinand Quentin Dulcken,British,United States,emigration or birthplace,medium,,,,"Born in London, later worked in the United States (from general knowledge; not checked one by one)"
+Edgar Leslie Bainton,Australian,United Kingdom,emigration or birthplace,high,,,,"British composer, worked in Australia from 1934, died in Sydney (facts checked against the sources listed in validation/en/table7_classification_sources.csv lines 582 to 586)"
+Ferdinand Quentin Dulcken,British,United States,emigration or birthplace,medium,,,,"Born in London, later worked in the United States (facts checked against the sources listed in validation/en/table7_classification_sources.csv lines 587 to 590)"

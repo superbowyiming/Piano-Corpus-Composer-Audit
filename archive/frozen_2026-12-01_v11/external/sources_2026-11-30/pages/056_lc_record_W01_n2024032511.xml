@@ -1,0 +1,29 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>00391nz  a2200133n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">n2024032511</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250804212319.6</marcxml:controlfield>
+  <marcxml:controlfield tag="008">240612n| azannaabn          |n aaa      </marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">n 2024032511</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">DLC</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">DLC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Mendelssohn-Bartholdy, Felix,</marcxml:subfield>
+    <marcxml:subfield code="d">1809-1847.</marcxml:subfield>
+    <marcxml:subfield code="t">Sommernachtstraum.</marcxml:subfield>
+    <marcxml:subfield code="p">Scherzo;</marcxml:subfield>
+    <marcxml:subfield code="o">arranged</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="381" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">arranged</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Valerie Tryon plays Rachmaninov, 1969.</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

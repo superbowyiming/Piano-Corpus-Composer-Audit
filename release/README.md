@@ -62,7 +62,7 @@ Every number in the summary and in the methods is taken from the tables in `resu
 
 ## Frozen data
 
-The data (matches, nationalities and tables 1 to 14) were last changed in commit 0aaca5d. Tables 15 to 18 and this folder were added after it, without changing any data. The current frozen set is `archive/frozen_2026-12-01_v10/`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.
+The data (matches, nationalities and tables 1 to 14) were last changed in commit 0aaca5d. Tables 15 to 18 and this folder were added after it, without changing any data. The current frozen set is `archive/frozen_2026-12-01_v11/`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.
 
 ## Not in this folder
 

@@ -1,0 +1,20 @@
+section,rank,item,count,denominator,percent,musicbrainz_only_count,musicbrainz_only_denominator,musicbrainz_only_percent
+coverage,,matched to MusicBrainz,94,100,94.00,,,
+coverage,,with MusicBrainz nationality,93,100,93.00,,,
+coverage,,with nationality (MusicBrainz or IMSLP category),100,100,100.00,,,
+nationality (figure grouping),1,Germany,33,100,33.00,33,93,35.48
+nationality (figure grouping),2,France,15,100,15.00,13,93,13.98
+nationality (figure grouping),3,Russia,9.50,100,9.50,9,93,9.68
+nationality (figure grouping),4,Austria,8,100,8.00,7,93,7.53
+nationality (figure grouping),5,Poland,6,100,6.00,5,93,5.38
+nationality (figure grouping),6,United Kingdom,6,100,6.00,5,93,5.38
+nationality (figure grouping),7,Hungary,3,100,3.00,3,93,3.23
+nationality (figure grouping),8,Italy,3,100,3.00,3,93,3.23
+nationality (figure grouping),9,Norway,3,100,3.00,3,93,3.23
+nationality (figure grouping),10,United States,2.50,100,2.50,2,93,2.15
+nationality (figure grouping),11,Czechia,2,100,2.00,2,93,2.15
+nationality (figure grouping),12,Denmark,2,100,2.00,2,93,2.15
+nationality (figure grouping),13,Spain,1.50,100,1.50,1,93,1.08
+nationality (figure grouping),14,Ireland,1,100,1.00,1,93,1.08
+nationality (figure grouping),15,Liechtenstein,1,100,1.00,1,93,1.08
+nationality (figure grouping),,Other (4 labels),3.50,100,3.50,3,93,3.23

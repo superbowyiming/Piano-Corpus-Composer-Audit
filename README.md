@@ -71,11 +71,11 @@ The aim is an auditable alignment rather than a cleaned dataset: every value can
 - **Frozen data.** The data behind `results/` are frozen at commit 8688f7e (2026-11-30). Copies of the 186 files the results depend on (data, judgement and override tables, pipeline scripts and results tables) are in `archive/frozen_2026-11-30/` at their original paths, with a `MANIFEST.csv` of their SHA-256 fingerprints. Earlier frozen sets (`archive/frozen_2026-11-20/` to `archive/frozen_2026-11-29/`) are kept unchanged.
 - **Completed:**
   - matching of every list to MusicBrainz, the manual review (117 rejects, 2 accepts; PBSCR its own review file; three rejects of Émile Wesly reversed by the author on 2026-11-30, `validation/en/review_reversals.csv`) and the checks of the matching (tables 11 and 12);
-  - the merged nationality (MusicBrainz first, IMSLP nationality categories where MusicBrainz has none), world regions (M49) and era by IMSLP period category (tables 1 to 14, figures 1 to 10);
+  - the merged nationality (MusicBrainz first, IMSLP nationality categories where MusicBrainz has none), world regions (M49) and era by IMSLP period category (tables 1 to 14; the figures are being redesigned and are not included in the files for outside readers);
   - sources for the judgements that affect the data (2026-11-28, `external/sources_2026-11-28/`);
   - data change of 2026-11-29: the MAESTRO row "Niccolò Paganini / Franz Liszt" is credited to Liszt (MAESTRO 43 composers), and the MAPS prefixes br (Brahms) and bk (five composers) are assigned (MAPS 24 composers); record `out/bias_chapter/data_change_2026-11-29.md`;
   - data change of 2026-11-30: the RDA rule for pieces that involve two people (`validation/en/arrangement_rule_rda.md`), which re-credits two MAESTRO pieces; record `out/bias_chapter/data_change_2026-11-30.md`;
-  - documents and figures brought up to date with the frozen data (2026-11-30);
+  - documents brought up to date with the frozen data (2026-11-30); the figures are being redesigned and are not included in the files for outside readers;
   - a census of judgements made from knowledge, with labels replaced by sources or rules where they exist (2026-11-30; `out/checks/knowledge_labels_2026-11-30.md`). No judgement that enters nationality, region, period or composer attribution lacks a source or a rule.
   - the web addresses cited in the review table and in the PBSCR judgements, the PBSCR paper and the Wikipedia article "Polynesia" were saved on 2026-11-30, after the judgements (`external/sources_2026-11-30_docs/`, `validation/en/web_sources_archive.csv`);
 - **Known issues and to-dos:**
@@ -156,7 +156,7 @@ The full order that produced the frozen results is in [`docs/METHODS.md`](docs/M
 3. `stage1_r3_review.py`: applies the review table `validation/stage1_r3_review.csv` whenever the r3 maps are read.
 4. `stage2_work_alignment.py` (MAESTRO work level, read by stage 3 for arranger rows), then `stage3_composer_master_r3.py`: the composer master table.
 5. `bias_nationality_comparison_r3.py` and `bias_era_comparison.py`: the nationality and era comparisons.
-6. `bias_nationality_merged.py` (merged nationality), `bias_era_periods.py` (IMSLP period groups), then `make_results_tables.py` and `make_results_figures.py`.
+6. `bias_nationality_merged.py` (merged nationality), `bias_era_periods.py` (IMSLP period groups), then `make_results_tables.py`. (`make_results_figures.py` draws the figures; the figures are being redesigned and are not included in the files for outside readers.)
 
 Scripts not to re-run:
 

@@ -30,7 +30,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-01_v10/"
+FROZEN_SET = "archive/frozen_2026-12-01_v11/"
 DATA_COMMIT = "0aaca5d"
 
 TABLES = {
@@ -279,7 +279,13 @@ def check_report(problems: list[str]) -> None:
                         per2.setdefault(k, []).append((i, n))
             for k, lst in per2.items():
                 out.append(f"| {name} | {k} | {sum(n for _, n in lst)} | lines {', '.join(str(i) for i, _ in lst)} |")
-    out += ["", "## 4. Archived files named in the manifests of external/", ""]
+    out += ["", "## 4. Occurrences of \"general knowledge\" (any case)", "", "| File | Occurrences | Lines |", "|---|---|---|"]
+    for p in files:
+        lines = p.read_text(encoding="utf-8-sig").split(chr(10))
+        hits = [i for i, l in enumerate(lines, 1) if "general knowledge" in l.lower()]
+        if hits:
+            out.append(f"| {p.relative_to(REL).as_posix()} | {sum(l.lower().count('general knowledge') for l in lines)} | {', '.join(map(str, hits))} |")
+    out += ["", "## 5. Archived files named in the manifests of external/", ""]
     out += [f"- {p}" for p in problems] or ["Every archived file named in a manifest exists and has the SHA-256 given there."]
     CHECK_OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"wrote {rel(CHECK_OUT)}")

@@ -12,10 +12,10 @@ Each copy has the same number of rows, the same row order and the same column or
 
 | English copy | Original | SHA-256 of the original when translated (first 8 hex digits) | SHA-256 of the English copy | Rows |
 |---|---|---|---|---|
-| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 5730c937 (84913f4c before 2026-11-30) | 9a77fcd6 (93b3a0d1 before 2026-12-01; 0d64463f before 2026-11-30) | 130 |
-| `manual_checked_vs_mb_review.csv` | `validation/manual_checked_vs_mb_review.csv` | c0074352 | 4b72e5cd (611eefed before 2026-12-01) | 129 |
+| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 5730c937 (84913f4c before 2026-11-30) | dd343660 (9a77fcd6 and 93b3a0d1 earlier on 2026-12-01; 0d64463f before 2026-11-30) | 130 |
+| `manual_checked_vs_mb_review.csv` | `validation/manual_checked_vs_mb_review.csv` | c0074352 | f0701d2f (4b72e5cd earlier on 2026-12-01; 611eefed before 2026-12-01) | 129 |
 | `nationality_accuracy_judgments.csv` | `validation/nationality_accuracy_judgments.csv` | e374c915 (40397286 before 2026-11-30) | 36268c32 (b3a37cb1 before 2026-11-30) | 60 |
-| `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 0873bc2d (076255a0 before 2026-11-30) | 4f4f87fd (b142a8e1 before 2026-12-01; 455ef480 before 2026-11-30) | 119 |
+| `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 0873bc2d (076255a0 before 2026-11-30) | 0d53586e (4f4f87fd earlier on 2026-12-01; b142a8e1 before 2026-12-01; 455ef480 before 2026-11-30) | 119 |
 | `unmatched_audit_judgments.csv` | `validation/unmatched_audit_judgments.csv` | c0ecf5a2 | 6783cc05 | 34 |
 | `smd_composers.csv` | `out/bias_chapter/new_corpora/smd_composers.csv` | 26db15fb | de347828 | 12 |
 | `maps_prefixes.csv` | `out/bias_chapter/new_corpora/maps_prefixes.csv` | d14619e3 | 5b7e121f (3201a044 before 2026-11-30; c3dcdf2b before 2026-11-29) | 27 |
@@ -28,7 +28,7 @@ Wording revised on 2026-11-25: sentences that wrote MB as if it were a person we
 
 What the tables are:
 
-- `manual_checked_vs_mb_review_r3.csv`: classification of the 130 composers whose nationality in the GiantMIDI-Piano composer list disagrees with MusicBrainz nationality (used in the thesis). Each row records its reason, mostly from general knowledge; 12 rows were checked online on 2026-11-25 and changed by the author's decision of that day, and the facts of all reasons were later checked against archived pages (`table7_classification_sources.csv`). The author has not confirmed it row by row.
+- `manual_checked_vs_mb_review_r3.csv`: classification of the 130 composers whose nationality in the GiantMIDI-Piano composer list disagrees with MusicBrainz nationality (used in the thesis). Each row records its reason; 12 rows were checked online on 2026-11-25 and changed by the author's decision of that day, and the facts of all reasons were later checked against the sources listed in `table7_classification_sources.csv`. The author has not confirmed it row by row.
 - `manual_checked_vs_mb_review.csv`: the earlier version of the same classification (129 rows), kept for comparison.
 - `nationality_accuracy_judgments.csv`: judgements on the accuracy sample of three nationality sources (MusicBrainz nationality, Wikidata citizenship, IMSLP nationality categories), 60 composers. Each judgement is based on the evidence collected for the sample in `out/bias_chapter/nationality_accuracy_sample.md` (the IMSLP composer page, the MusicBrainz entry and the Wikidata item), with the reason in the column note; the author did not check them one by one. By the author's decision of 2026-11-23 they may be used in the conference presentation in one sentence saying that the three nationality sources were accurate in the samples, and that the author agreed to their use.
 - `stage1_r3_review.csv`: review table of manual reject and accept decisions applied when the r3 composer maps are read.
@@ -36,13 +36,13 @@ What the tables are:
 
 ## Sources and labels (2026-11-30)
 
-Earlier versions of these tables recorded the basis at first drafting (for example "general knowledge"). The source audit of 2026-11-28 to 2026-11-30 replaced those labels with the sources or rules given here; labels marked "no citable source yet" have none so far. Earlier versions are kept under archive/.
+Earlier versions of these tables recorded the basis at first drafting. The source audit of 2026-11-28 to 2026-11-30 replaced those labels with the sources or rules given here; labels marked "no citable source yet" have none so far. Earlier versions are kept under archive/.
 
 Changes in this folder (the audit report is `out/checks/knowledge_labels_2026-11-30.md`; the versions before the change are in `archive/knowledge_labels_pre_2026-11-30/`):
 
 - `maps_prefixes.csv`: the column `evidence`, which recorded only the basis at drafting ("inferred: ..."), is renamed `basis`. Each value now points to the row of `maps_prefixes_sources.csv` for the prefix (and, for bk and br, to the rows of the composer claims) and to the archived piano-midi.de pages under `external/sources_2026-11-28/maps_wayback/`. This column is no longer a translation of the original's evidence column, which keeps the drafting basis. No other cell changed.
-- `nationality_accuracy_judgments.csv`, line 38 (Deppen, Jessie L.): the note "American songwriter (from general knowledge, not checked)" is now "American songwriter (no citable source yet)"; the original was changed in the same way, so the copy is still a translation of it. The judgements are unchanged.
-- Not changed although they carry such a label: `stage1_r3_review.csv` line 6 (Droste-Hülshoff, Annette von; its source is `validation/review_extra_sources.csv` line 2), because `stage3_composer_master_r3.py` requires the first 111 rows of the original to equal an archived earlier version cell by cell; and `manual_checked_vs_mb_review_r3.csv` lines 128, 130 and 131 ("not checked one by one"), because `bias_nationality_comparison_r3.py` requires section 6 of its report, which prints these notes, to equal the frozen report of 2026-11-27. Changing them needs a change to those checks.
+- `nationality_accuracy_judgments.csv`, line 38 (Deppen, Jessie L.): the drafting label of the note "American songwriter" is now "(no citable source yet)"; the original was changed in the same way, so the copy is still a translation of it. The judgements are unchanged.
+- Not changed although they carry such a label: `stage1_r3_review.csv` line 6 (Droste-Hülshoff, Annette von; its source is `validation/review_extra_sources.csv` line 2), because `stage3_composer_master_r3.py` requires the first 111 rows of the original to equal an archived earlier version cell by cell; and `manual_checked_vs_mb_review_r3.csv` lines 128, 130 and 131 ("not checked one by one"), because `bias_nationality_comparison_r3.py` requires section 6 of its report, which prints these notes, to equal the frozen report of 2026-11-27. Changing them needs a change to those checks. Since 2026-12-01 the English copies of these rows give the source instead: line 6 points to `validation/review_extra_sources.csv` line 2, and lines 128, 130 and 131 to the lines of `table7_classification_sources.csv` that check their facts.
 
 ## Fixed translations
 
@@ -68,8 +68,9 @@ Phrases that occur inside notes, reasons and evidence:
 |---|---|
 | error | `note` of the two classification tables |
 | the GiantMIDI-Piano composer list (for the project's earlier short name of this list) | `note` of the two classification tables |
-| from general knowledge; judged from the entries listed there | `note` of `manual_checked_vs_mb_review_r3.csv`; `reason` and `evidence` of `stage1_r3_review.csv` (since 2026-12-01; until then these places named who made the judgement, see the first section) |
-| from general knowledge, not checked | `reason` of `stage1_r3_review.csv` (line 6; see above). Until 2026-11-30 also the `note` of `nationality_accuracy_judgments.csv` |
+| judged from the entries listed there | `evidence` of `stage1_r3_review.csv` (since 2026-12-01; until then these places named who made the judgement, see the first section) |
+| facts checked against the sources listed in `table7_classification_sources.csv` lines N to M; not identified; no source found; labels checked against the sources listed in ... | `note` of the two classification tables (since 2026-12-01; the lines named are lines of `table7_classification_sources.csv` for the same composer, and for the earlier table they are those of the same row of the current table) |
+| source: validation/review_extra_sources.csv line 2 | `reason` of `stage1_r3_review.csv` (line 6, since 2026-12-01; the original keeps its drafting label, see above) |
 | no citable source yet | `note` of `nationality_accuracy_judgments.csv` (line 38; written in English in the original too, since 2026-11-30) |
 | checked online | `note` of `manual_checked_vs_mb_review_r3.csv` and of `nationality_accuracy_judgments.csv` |
 | checked | `reason` of `stage1_r3_review.csv` |
@@ -86,7 +87,7 @@ Column names. The English copies use these column names, in the column order of 
 
 The other tables already have English column names.
 
-Notes that the originals write in the first person (for example "I do not know this person") are rendered by their basis since 2026-12-01 (for example "Not identified from general knowledge; no source recorded"); the facts they state are unchanged.
+Notes that the originals write in the first person (for example "I do not know this person") are given by their basis since 2026-12-01: "not identified; no source found" where the person was not identified, and otherwise the lines of `table7_classification_sources.csv` that check their facts; the class and the facts they state are unchanged.
 
 ## Web sources saved on 2026-11-30
 

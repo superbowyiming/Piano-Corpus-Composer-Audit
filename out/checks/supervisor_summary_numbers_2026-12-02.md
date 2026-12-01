@@ -133,7 +133,7 @@ Checked numbers: 121; agree: 121; disagree: 0. Number tokens of the summary not 
 | Text | Why |
 |---|---|
 | 2 December 2026 | date of the summary |
-| frozen_2026-11-30, frozen_2026-12-01_v10 | folder names |
+| frozen_2026-11-30, frozen_2026-12-01_v11 | folder names |
 | author's decision of 2026-11-30 (first paragraph) | date of the author's decision on Émile Wesly |
 | knowledge_labels_2026-11-30 | file name |
 | updated on 2026-11-30 (first paragraph) | date of this round of updates (document date) |

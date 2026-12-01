@@ -3,7 +3,7 @@ imslp,"Müller, Carl Friedrich",e95853aa-2cdf-4a99-967f-17faab36f827,reject,The 
 imslp,"Stith, David Joseph",6bf3cbbf-be85-4ad3-8bc5-c4e96276828b,reject,This person on IMSLP was born in 1969; DM Stith in MB is a different person (David Michael Stith),"https://imslp.org/wiki/Category:Stith,_David_Joseph"
 imslp,"Teixeira, Antonio Borges",587f2c1e-7a8b-4cf1-86cb-c8c20d757961,reject,On IMSLP this is a Polka published in Rio de Janeiro in 1913; António Teixeira in MB was born in 1707,"https://imslp.org/wiki/Amadores_da_Pelota_(Teixeira,_Antonio_Borges)"
 imslp,"Szopski, Felicjan",ceadbf8f-3017-4291-b095-a3dfc9a4d386,accept,Same person (1865-1939); 1944 is a posthumous publication,"https://imslp.org/wiki/Category:Szopski,_Felicjan"
-imslp,"Droste-Hülshoff, Annette von",7dcbc492-6723-49a0-a3f0-8142c427e476,accept,"Same person; the name is unique; judged from general knowledge, not checked",
+imslp,"Droste-Hülshoff, Annette von",7dcbc492-6723-49a0-a3f0-8142c427e476,accept,"Same person; the name is unique; source: validation/review_extra_sources.csv line 2",
 imslp,"Wood, Will",1e1b8366-680d-4072-9c85-7f3a277af0d6,reject,Work year 1907; the one in MB was born in 1992,era_year_mismatch.md section 2; judged from the entries listed there
 imslp,"Baker, Fred T.",d4d273d6-d5be-48ca-a0aa-e8b7ae619084,reject,Work years from 1882; the one in MB was born in 1960,era_year_mismatch.md section 2; judged from the entries listed there
 imslp,"Bernard, Jean",4f0cda56-6c66-4fba-9cae-6057de651a75,reject,Work years from 1873; the one in MB was born in 1923,era_year_mismatch.md section 2; judged from the entries listed there

@@ -22,7 +22,7 @@ The classification of every piece is in validation/en/two_person_pieces_rda.csv.
 
 ## 2. How a piece is classified
 
-Only the following are used: the MAESTRO title or the MAPS or SMD file title, the matched MusicBrainz work (name, comment, parent work; local mirror), override notes, and IMSLP pages archived under external/. General knowledge is not used.
+Only the following are used: the MAESTRO title or the MAPS or SMD file title, the matched MusicBrainz work (name, comment, parent work; local mirror), override notes, and IMSLP pages archived under external/. Nothing else is used.
 
 1. **A markers:** Paraphrase (also "Parap."), Réminiscences (also "Rem. of"), Fantasy, Fantasia, Fantasie, Fantasien, Variations, Variationen, "Var.", "theme by", "theme from", "on a theme", super, über, "based on", d'après, nach, after, freely. They count in the title or the matched MB work name, and as "based on" or "theme by" in an override note or on an archived IMSLP page. "after" was added by the author on 2026-11-30 (same meaning as d'après and nach). A marker that belongs to the original work's own title is not counted: that is, when the matched MB work is the original itself (its composer is the original composer and its comment does not describe a piano version). The only case is Franck's "Prélude, Fugue et Variation", matched to the organ work.
 2. **Medium evidence (R):** the original's medium is visibly different from solo piano. Signs are opera, song, Lieder, mélodies, cantata, ballet, organ or overture in a title or the MB work, or the instrumentation of an archived IMSLP page. A sign found in any title of the same MB work counts for all its titles.
