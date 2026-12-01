@@ -1,7 +1,9 @@
 """Write the English results tables in results/ (purpose A: conference presentation and thesis corpus chapter).
 
 Read-only: copies numbers from existing reports and tables, and checks every copied number against its source;
-stops on any mismatch. No network, no database. Writes only the CSV tables in results/ (tables 1 to 12; tables 8 to 12 are computed, see results/README.md).
+stops on any mismatch. No network, no database. Writes only the CSV tables in results/ (tables 1 to 17; tables 8 to 17 are computed, see results/README.md;
+tables 15 to 17, added 2026-12-01, give the regional measures for each nationality source and are checked against
+out/checks/nationality_by_source_2026-12-01.md).
 
 Sources (all in this repository):
   out/bias_chapter/nationality_merged.md          summary table; per-list section 2/3 tables; section "图用的分组"
@@ -88,7 +90,8 @@ SOURCES_SHA.update({ERROR_SIDE: "7c73c2d0", PBSCR_JUDG: "6023f849", WD_REPORT: "
 SIDES = ["MusicBrainz matched the wrong person", "MusicBrainz match right, MusicBrainz nationality wrong",
          "GiantMIDI-Piano composer list label wrong", "cannot tell"]
 ERA_PERIODS = BASE / "out" / "bias_chapter" / "era_periods_persons.csv"
-SOURCES_SHA.update({ERA_PERIODS: "d0c140da"})  # 2026-11-30 Wesly reversal (00ecbc60 before); written by bias_era_periods.py; 2026-11-29 (6ca629d8 on 2026-11-27)
+NBS = BASE / "out" / "checks" / "nationality_by_source_2026-12-01.md"  # 2026-12-01: tables 15 to 17 are checked against it
+SOURCES_SHA.update({ERA_PERIODS: "d0c140da", NBS: "66696d73"})  # 2026-11-30 Wesly reversal (00ecbc60 before); written by bias_era_periods.py; 2026-11-29 (6ca629d8 on 2026-11-27)
 # 2026-11-29: lists whose table 1, 4 and 5 rows are computed from the person-level and master tables instead of being read
 # from reports that were not rerun (new_corpora.md, new_corpora_step2.md, imslp_nationality_2022.md)
 FROM_PERSONS_2026_11_29 = {"MAESTRO", "MAPS（MUS 子集）"}
@@ -901,6 +904,121 @@ def main() -> None:
     print("C4: expected_overall (table14) against expected_if_like_imslp (table10):")
     for a, b, x, y in c4:
         print(f"   {a} | {b} | {x} | {y} | diff {float(x) - float(y):+.1f}")
+
+    # ---------------- tables 15 to 17: nationality by source (2026-12-01, author's decision of 2026-12-01) ----------------
+    # MusicBrainz nationality and IMSLP nationality categories are two databases. These tables give the regional measures of
+    # tables 8, 13 and 14 for each source on its own (versions mb and imslp) and for the merged nationality (version merged),
+    # each against the IMSLP solo piano list restricted to its composers with a nationality in that version. Every value is
+    # checked against out/checks/nationality_by_source_2026-12-01.md, and each version against table 8 (and the merged version
+    # against tables 13 and 14).
+    VERS = [("mb", "musicbrainz_only", "MB"), ("imslp", "imslp_category_only", "IMSLP"), ("merged", "merged", "merged")]
+    nbs = NBS.read_text(encoding="utf-8")
+    by_v: dict[str, dict] = {}
+    for short, src, _ in VERS:
+        d = {}
+        for name in era_lists:
+            psrc = "PBSCR 元数据全集" if name == PB100 else name
+            rc, has = Counter(), 0
+            cnt = {pg: Counter() for pg in PERIOD_GROUPS}
+            for r in people[name]:
+                w_ = weights(r, src)
+                if not w_:
+                    continue
+                has += 1
+                groups = per_rows[(psrc, r["key"])]
+                for lab, v in w_.items():
+                    check(rmap[FIG_GROUP.get(lab, lab)] == rmap[lab], f"table15: region of {lab!r} changes with the grouping")
+                    reg = rmap[lab]
+                    rc[reg] += v
+                    for pg in groups:
+                        cnt[pg][reg] += v / len(groups)
+            check((rc, has) == region_counts[(name, src)][:2], f"table15 {name} {short}: differs from table8")
+            if short == "merged":
+                check(cnt == era[name][0], f"table15 {name}: era counts differ from table13")
+            d[name] = (rc, has, len(people[name]), cnt)
+        by_v[short] = d
+
+    note15 = {"mb": "MusicBrainz nationality (nationality_approx) only; one label per composer",
+              "imslp": ("IMSLP nationality categories only, mapped with validation/imslp_category_map.csv; a composer with n categories "
+                        "counts 1/n in each, so regional counts can be fractional; composers_with_nationality counts persons"),
+              "merged": ("MusicBrainz nationality where present, otherwise IMSLP categories (1/n), as in tables 8, 10, 13 and 14; "
+                         "the share of composers whose label comes from each source differs between lists")}
+    rep2 = {r[0]: r for r in table(nbs, "## 2. Composers with a nationality and the share in Europe")}
+    t15 = []
+    for name in era_lists:
+        for i, (short, _, _) in enumerate(VERS):
+            rc, has, tot, _ = by_v[short][name]
+            out_eu = has - rc["Europe"]
+            row = [EN[name], short, tot, has, pct(rc["Europe"], has), num(out_eu), pct(out_eu, has)]
+            for reg in REGIONS:
+                row += [num(rc[reg]), pct(rc[reg], has)]
+            row.append(note15[short])
+            t15.append(row)
+            rr = rep2[EN[name]]
+            check(rr[1 + 2 * i] == f"{has:,}" and rr[2 + 2 * i] == f"{pct(rc['Europe'], has)}%",
+                  f"table15 {name} {short}: differs from nationality_by_source_2026-12-01.md section 2 ({rr})")
+    hdr15 = ["list", "version", "composers_total", "composers_with_nationality", "europe_share", "outside_europe_composers", "outside_europe_share"]
+    for reg in REGIONS:
+        slug = reg.lower().replace(" ", "_")
+        hdr15 += [f"{slug}_composers", f"{slug}_share"]
+    write("table15_europe_share_by_source.csv", hdr15 + ["note"], t15)
+
+    rep3 = {(r[0], r[1]): r for r in table(nbs, "## 3. Outside Europe: ratio of actual to expected (table 14 method)")}
+    t14_out = {r[0]: r for r in t14 if r[1] == "outside Europe"}
+    t16 = []
+    for name in CORPORA:
+        for short, _, rep_v in VERS:
+            cnt = by_v[short][name][3]
+            ref_cnt_v = by_v[short][REFERENCE][3]
+            total = sum(sum(c.values()) for c in cnt.values())
+            ref_total_v = sum(sum(c.values()) for c in ref_cnt_v.values())
+            actual = sum(reg_val(cnt[pg], "outside Europe") for pg in PERIOD_GROUPS)
+            exp_all = total * sum(reg_val(ref_cnt_v[pg], "outside Europe") for pg in PERIOD_GROUPS) / ref_total_v
+            exp_adj = Fraction(0)
+            for pg in PERIOD_GROUPS:
+                n_pg, ref_pg = sum(cnt[pg].values()), sum(ref_cnt_v[pg].values())
+                if n_pg:
+                    check(ref_pg > 0, f"table16 {name} {short}: period {pg} has composers but the reference has none")
+                    exp_adj += n_pg * reg_val(ref_cnt_v[pg], "outside Europe") / ref_pg
+            r_all = f"{float(actual / exp_all):.2f}" if exp_all >= 5 else ""
+            r_adj = f"{float(actual / exp_adj):.2f}" if exp_adj >= 5 else ""
+            notes = []
+            if exp_all < 5:
+                notes.append("too few (overall expected count below 5)")
+            if exp_adj < 5:
+                notes.append("too few (era-adjusted expected count below 5)")
+            t16.append([EN[name], short, num(total), num(ref_total_v), num(actual), f"{float(exp_all):.1f}", r_all,
+                        f"{float(exp_adj):.1f}", r_adj, "; ".join(notes)])
+            rr = rep3[(EN[name], rep_v)]
+            want = [f"{float(total):g}", f"{float(actual):.2f}", f"{float(exp_all):.1f}",
+                    r_all or f"too few (expected {float(exp_all):.1f})", f"{float(exp_adj):.1f}", r_adj or f"too few (expected {float(exp_adj):.1f})"]
+            check(rr[2:8] == want, f"table16 {name} {short}: differs from nationality_by_source_2026-12-01.md section 3 ({rr[2:8]} vs {want})")
+            if short == "merged":
+                r14 = t14_out[EN[name]]
+                check([r14[2], r14[3], r14[4], r14[5], r14[6], r14[7]] == [num(total), num(actual), f"{float(exp_all):.1f}",
+                      f"{float(exp_adj):.1f}", r_all, r_adj], f"table16 {name}: merged version differs from table14")
+    write("table16_outside_europe_by_source.csv", ["corpus", "version", "composers_with_nationality_and_period",
+                                                   "reference_composers_with_nationality_and_period", "actual_outside_europe",
+                                                   "expected_overall", "ratio_overall", "expected_era_adjusted",
+                                                   "ratio_era_adjusted", "note"], t16)
+
+    rep4 = {r[0]: r for r in table(nbs, "## 4. Romantic period: share outside Europe (table 13 method)")}
+    t13_rom = {r[0]: r for r in t13 if r[1] == "Romantic"}
+    t17 = []
+    for name in era_lists:
+        for i, (short, _, _) in enumerate(VERS):
+            c = by_v[short][name][3]["Romantic"]
+            n = sum(c.values())
+            out_eu = n - c["Europe"]
+            t17.append([EN[name], short, num(n), num(out_eu), pct(out_eu, n) if n else "",
+                        "IMSLP period category Romantic; a composer with n nationality labels and m period groups counts 1/(n x m); "
+                        "composers without an IMSLP period category are not counted"])
+            check(rep4[EN[name]][1 + i] == (f"{pct(out_eu, n)}% of {float(n):.2f}" if n else ""),
+                  f"table17 {name} {short}: differs from nationality_by_source_2026-12-01.md section 4")
+            if short == "merged":
+                check(t13_rom[EN[name]][3] == num(n) and t13_rom[EN[name]][-2] == pct(out_eu, n), f"table17 {name}: merged version differs from table13")
+    write("table17_romantic_by_source.csv", ["list", "version", "romantic_composers", "romantic_outside_europe_composers",
+                                            "romantic_outside_europe_share", "note"], t17)
 
     for p, v in SOURCES_SHA.items():
         check(sha8(p) == v, f"source {p.relative_to(BASE)} changed during the run")

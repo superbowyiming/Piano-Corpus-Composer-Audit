@@ -1,6 +1,6 @@
 # Examining Dataset Selection and Bias in Classical Piano Corpora: A Decolonial Perspective
 
-Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`), with the matches of one composer, Émile Wesly, restored by the author's decision of 2026-11-30; documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-12-01_v8/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
+Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data frozen at commit 8688f7e (`archive/frozen_2026-11-30/`), with the matches of one composer, Émile Wesly, restored by the author's decision of 2026-11-30; documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30 (`archive/frozen_2026-12-01_v9/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
 
 ## 1. What was analysed
 
@@ -21,28 +21,29 @@ Summary for the supervisor, 2 December 2026: the current state of the corpus sel
 
 - **Unit:** the composer; each counts once, whatever the number of pieces or recordings.
 - **Matching:** each list is matched on its own to MusicBrainz by exact name rules, with manual review (117 matches removed, 2 added). The composers of MAESTRO, SMD and MAPS were assigned from cited sources and checked by the author (MAESTRO 2026-11-26, SMD 2026-11-25, MAPS 2026-11-27 and 2026-11-29).
-- **Nationality:** MusicBrainz where it has one, otherwise IMSLP nationality categories; n labels count 1/n each.
+- **Nationality:** two sources, reported side by side: the MusicBrainz nationality and the IMSLP nationality categories (n categories count 1/n each). A merged version (MusicBrainz where it has one, otherwise IMSLP) is a supplement only (section 4).
 - **Region:** the six UN M49 regions; "outside Europe" is the other five.
 - **Era:** IMSLP period categories with IMSLP's own year ranges; m periods count 1/m each, so nationality by period weighs 1/(n×m).
 - **Baseline:** the IMSLP solo piano list, that is, the composers that can be found on IMSLP, not all composers.
-- **Expected and ratio:** expected = corpus composers with a nationality × the IMSLP share of the region; ratio = actual / expected. Era-adjusted: the same, period by period, added up. No ratio when the expected count is below 5.
+- **Expected and ratio:** expected = corpus composers with a nationality × the IMSLP share of the region, both from the same nationality source; ratio = actual / expected. Era-adjusted: the same, period by period, added up. No ratio when the expected count is below 5.
 - **Pieces by two people:** RDA's distinction: an arrangement is credited to the original composer, an adaptation (a new work, such as variations) to the author of the piano piece.
 - **Sources:** every judgement that affects the data records its source (a saved page, a web address, or a report or table in the repository) or a stated rule; judgements without one are listed in `out/checks/knowledge_labels_2026-11-30.md` and are not used for conclusions.
 
 ## 3. Main findings
 
-1. **Europe:** 65.8% of composers with a nationality in the IMSLP list, but 78.9% in the GiantMIDI-Piano composer list, 95.3% in MAESTRO, 97.0% in the PBSCR 100-composer list and 100.0% in SMD and MAPS (table 10).
-2. **Outside Europe, ratio of actual to expected, overall and era-adjusted** (table 14): GiantMIDI-Piano composer list 0.61 and 0.69, PBSCR 100-composer list 0.09 and 0.14, MAESTRO 0.07 and 0.12. Era explains little. Table 14 leaves out Horowitz (no IMSLP period); counted in Early 20th century, MAESTRO would have 0.14 and 0.22.
-3. **Romantic is the largest period in every list** (table 13): 52.78% of the IMSLP list, 84.50% of the PBSCR 100-composer list. Among Romantic composers, 23.93% of the IMSLP list are from outside Europe, against 15.58% of the GiantMIDI-Piano composer list and none of the 25 in MAESTRO.
+1. **Europe** (table 15): with MusicBrainz nationality, 78.21% of composers with a nationality in the IMSLP list, but 83.56% in the GiantMIDI-Piano composer list, 95.35% in MAESTRO, 97.85% in the PBSCR 100-composer list and 100.00% in SMD and MAPS; with IMSLP categories, 66.00% in the IMSLP list against 79.12%, 94.19%, 96.25%, 95.45% and 100.00%.
+2. **Outside Europe, ratio of actual to expected, overall and era-adjusted** (table 16), from MusicBrainz to IMSLP categories: GiantMIDI-Piano composer list 0.61 to 0.76 overall and 0.69 to 0.87 era-adjusted, PBSCR 100-composer list 0.10 to 0.11 and 0.16 to 0.17, MAESTRO 0.11 to 0.14 and 0.18 to 0.24. Era explains little. Table 16 leaves out Horowitz (no IMSLP period).
+3. **Romantic is the largest period in every list** (table 13): 52.78% of the IMSLP list, 84.50% of the PBSCR 100-composer list. Among Romantic composers, 14.76% (MusicBrainz) to 23.64% (IMSLP categories) of the IMSLP list are from outside Europe, against 12.60% to 15.26% of the GiantMIDI-Piano composer list and 0.00% to 2.00% of the 25 in MAESTRO (table 17).
 4. **Three selection mechanisms:**
    - *GiantMIDI-Piano was built from an earlier IMSLP snapshot.* Brazilian people are 1.3% of composers with an IMSLP category in the authors' 2022 candidate list but 5.0% in our 2026 re-run, where 82.8% of them are not in the 2022 list. In a sample, those added have IMSLP pages created from 2020-04-11, against 2020-01-26 or earlier for the others (table 4); the dates cannot show when the authors collected their data.
-   - *MAPS comes from a single website,* B. Krueger's piano-midi.de (MAPS documentation); all 23 composers with a nationality are European.
+   - *MAPS comes from a single website,* B. Krueger's piano-midi.de (MAPS documentation); all composers with a nationality are European with either source (21 with MusicBrainz, 23 with IMSLP categories; table 15).
    - *The PBSCR 100-composer list is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have available on IMSLP" and then reviewed the list by hand and kept the top 100 (Jain, Bunn, Pham and Tsai 2024, TISMIR 7(1), section 4.1). It selects unevenly (table 6): 2.68% of all PBSCR composers, 8.84% of Russian people, 0.93% of American people, none of the 14 Brazilian people.
 
 ## 4. Robustness
 
 - Under two simpler rules for pieces by two people, MAESTRO has 43 to 46 composers and 1 to 2 from outside Europe; SMD and MAPS have none from outside Europe. The conclusions do not change (METHODS 3.10).
-- MAESTRO: 2 of 43 composers from outside Europe (table 10).
+- MAESTRO: 2 of 43 composers from outside Europe with MusicBrainz nationality, 2.50 of 43 with IMSLP categories (table 15).
+- **Merged nationality (supplement).** From 2026-11-24 the results used a merged nationality (MusicBrainz where it has one, otherwise IMSLP categories). By the author's decision of 2026-12-01 it is kept only as a supplement: of the 8,329 composers of the IMSLP list with a merged nationality, 5,498 have it only from IMSLP categories, while all 43 of MAESTRO have it from MusicBrainz (table 1), so a merged comparison measures a corpus and the reference with different rulers. MAESTRO's merged ratios, 0.07 overall and 0.12 era-adjusted, are lower than with either source alone (table 16); counting Horowitz in Early 20th century, they would be 0.14 and 0.22.
 
 ## 5. Limitations and open items
 

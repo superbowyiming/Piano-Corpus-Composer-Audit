@@ -13,7 +13,7 @@ Terms used throughout:
 
 ## 1. Overview
 
-The project asks which composers appear in widely used classical piano datasets, and how their nationalities and birth years compare with a broad reference list of solo piano music. For each composer in seven lists we try to find the same person in MusicBrainz, take a nationality and a birth year from there (with a second nationality source from IMSLP where MusicBrainz has none), and then count composers by nationality, world region and birth period.
+The project asks which composers appear in widely used classical piano datasets, and how their nationalities and birth years compare with a broad reference list of solo piano music. For each composer in seven lists we try to find the same person in MusicBrainz, take a nationality and a birth year from there (with a second nationality source, IMSLP's own nationality categories), and then count composers by nationality, world region and birth period.
 
 The workflow, in order:
 
@@ -21,8 +21,8 @@ The workflow, in order:
 2. **Matching to MusicBrainz.** Each list is matched to MB composers separately, with the same exact-name rules. No fuzzy matching or machine learning decides a match. Section 3.
 3. **Manual review.** Suspicious matches (birth years that disagree, matches whose years cannot be checked, matches with risky features) were reviewed against the evidence recorded for each case (IMSLP pages or the report section that listed it); 117 matches were removed and 2 were added (two further rejects were reversed on 2026-11-30, section 4.5). Section 4.
 4. **Checks.** Birth years from Wikidata and random samples measure how often matches are right, with 95% Wilson intervals. Section 5.
-5. **Nationality and birth year.** Nationality comes from the MB area of the matched person, mapped to a country; where MB has none, IMSLP's own nationality categories are used. Birth year comes from MB. Sections 6 and 7.
-6. **Statistics.** Descriptive counts and percentages by country, world region, 50-year birth period and IMSLP period category, ratios against the IMSLP solo piano list (also adjusted for era), and selection rates. Section 8; the result tables are `results/table1_coverage.csv` to `results/table14_era_adjusted.csv`.
+5. **Nationality and birth year.** Nationality comes from two sources, reported side by side: the MB area of the matched person, mapped to a country, and IMSLP's own nationality categories. A merged version (MB where it has one, otherwise IMSLP) is reported only as a supplement (section 6.4). Birth year comes from MB. Sections 6 and 7.
+6. **Statistics.** Descriptive counts and percentages by country, world region, 50-year birth period and IMSLP period category, ratios against the IMSLP solo piano list (also adjusted for era), and selection rates. Section 8; the result tables are `results/table1_coverage.csv` to `results/table17_romantic_by_source.csv`.
 
 ---
 
@@ -430,7 +430,9 @@ Sources: `bias_imslp_nationality_probe.py` (fetching), `bias_imslp_nationality_f
   - rule 5 (6): no matching MB name, kept as their own label: Friulian, Gascon, Hong Konger, Korean, Roman, Slovincian people.
 - **Accuracy sample** (8.7): in samples from the IMSLP list, IMSLP categories were judged consistent with the composer's main creative country in 30 of 30 and 27 of 30 cases; none was judged wrong.
 
-### 6.4 The merged nationality
+### 6.4 The merged nationality (supplement)
+
+**History and use since 2026-12-01.** The merged nationality was introduced in the round of 2026-11-24 (commit 949715c: `bias_nationality_merged.py`, `out/bias_chapter/nationality_merged.md`, `validation/imslp_category_map.csv`). The internal project log, CLAUDE.md, section 0 (subsection on the merged nationality distribution, 2026-11-24), records the rule as: "有 MB 国籍（nationality_approx）的用 MB；MB 没有的用对照后的 IMSLP 国籍分类；两边都有而不一致的一律用 MB，不逐个判断。" (translation: where MB has a nationality (nationality_approx), use MB; where MB has none, use the mapped IMSLP nationality categories; where both exist and disagree, always use MB, without case-by-case judgement). It replaced the rule of 2026-11-23 that IMSLP nationality categories are not merged with MB nationality. On 2026-12-01 the author decided to present the results again by that earlier principle: MusicBrainz nationality and IMSLP nationality categories are two databases, and the main results give them side by side (tables 15 to 17, section 8.3), with the merged version as a supplement. The reason is that the reference and the corpora draw on the two sources in different proportions: of the 8,329 composers of the IMSLP solo piano list with a merged nationality, 2,831 have a MusicBrainz nationality and 5,498 only IMSLP categories, while all 43 MAESTRO composers have a MusicBrainz nationality (table 1). A merged comparison therefore measures a corpus with one ruler and the reference largely with another, and MAESTRO's merged outside-Europe ratios (0.07 overall, 0.12 era-adjusted) are lower than with either source alone (0.11 and 0.18 with MusicBrainz, 0.14 and 0.24 with IMSLP categories; table 16).
 
 Source: `bias_nationality_merged.py`, function `main` (section "merge"); report `out/bias_chapter/nationality_merged.md`. Rules (docstring of the script):
 
@@ -443,7 +445,7 @@ else if the person has IMSLP categories that map to a label:
 else:                                 no nationality
 ```
 
-When both exist and disagree, MB is used without case-by-case judgement. Disagreements were only counted. With the 9 kept regions merged into their present-day countries (England into United Kingdom and so on), 95 of the 2,793 composers with both disagree in the IMSLP list (3.40%), 246 of 7,272 in the GiantMIDI re-run (3.38%), 34 of 1,537 in the GiantMIDI-Piano composer list (2.21%) and 38 of 1,630 in PBSCR (2.33%) (`nationality_merged.md`, figure grouping section). Counted on the original labels the numbers are larger (287, 888, 154 and 163), because labels such as England and United Kingdom are recorded separately; most of those are MB United Kingdom against IMSLP English people. The tables and figures in `results/` use the merged country labels. For every person the output file `nationality_merged_persons.csv` keeps the MB value, the original IMSLP categories, the merged labels, the source and the weights.
+When both exist and disagree, MB is used without case-by-case judgement. Disagreements were only counted. With the 9 kept regions merged into their present-day countries (England into United Kingdom and so on), 95 of the 2,793 composers with both disagree in the IMSLP list (3.40%), 246 of 7,272 in the GiantMIDI re-run (3.38%), 34 of 1,537 in the GiantMIDI-Piano composer list (2.21%) and 38 of 1,630 in PBSCR (2.33%) (`nationality_merged.md`, figure grouping section). Counted on the original labels the numbers are larger (287, 888, 154 and 163), because labels such as England and United Kingdom are recorded separately; most of those are MB United Kingdom against IMSLP English people. Tables 2, 8 (merged rows), 9, 10, 13 and 14 and the figures in `results/` use the merged country labels; tables 15 to 17 give each source separately. For every person the output file `nationality_merged_persons.csv` keeps the MB value, the original IMSLP categories, the merged labels, the source and the weights.
 
 The weights make a person with two labels count half for each, so the counts in the tables can have fractions (for example 872.33).
 
@@ -500,6 +502,10 @@ Labels that M49 does not list (the 9 kept regions, Kingdom of the Netherlands, C
 
 `results/table8_regions.csv` gives each list under three nationality sources: MB only, IMSLP categories only, and merged.
 
+**By source (tables 15 to 17, 2026-12-01).** The main regional results are given for each nationality source separately (section 6.4), in three versions: mb (MB nationality only), imslp (IMSLP categories only, 1/n) and merged (supplement). In each version the reference is the IMSLP solo piano list restricted to its composers with a nationality in that version, so a corpus is always compared with the reference through the same source. `results/table15_europe_share_by_source.csv` gives the regional shares of the eight lists; `results/table16_outside_europe_by_source.csv` the outside-Europe ratios of the five corpora, overall and era-adjusted, with the formulas of table 14 (8.4); `results/table17_romantic_by_source.csv` the share from outside Europe among Romantic composers. The values equal `out/checks/nationality_by_source_2026-12-01.md`, and the merged rows equal tables 8, 13 and 14 (`make_results_tables.py` stops otherwise).
+
+With MB nationality the IMSLP list has 78.21% of its 2,831 composers with a nationality in Europe; with IMSLP categories, 66.00% of 8,292 (table 15). The two references differ because MB nationalities cover mainly the composers matched to MB, whereas IMSLP categories also cover many composers that MB lacks, among them many from Latin America (table 4).
+
 ### 8.4 Era
 
 Sources: `bias_era_periods.py` (writes `out/bias_chapter/era_periods_persons.csv`, one row per composer and list), `make_results_tables.py` (section "tables 13 and 14"); coverage report `out/bias_chapter/era_sources_coverage.md` (`bias_era_sources.py`).
@@ -545,10 +551,16 @@ ratio_era_adjusted     = actual / expected_era_adjusted
 
 The era-adjusted expected count is what the corpus would have if, period by period, it had the IMSLP list's regional shares; the script stops if a corpus has composers in a period in which the IMSLP list has none. Ratios use unrounded values; expected counts are given to one decimal. When an expected count is below 5, the ratio is left empty and the note says "too few". expected_overall differs slightly from expected_if_like_imslp of table 10 (8.5), because composers without a period are left out on both sides; the largest difference is 854.5 against 858.9 (GiantMIDI-Piano composer list, outside Europe).
 
-**Results.**
+**Results by source** (tables 16 and 17; the range runs over the two single sources, MB and IMSLP categories).
+
+- Among Romantic composers, the share from outside Europe is 14.76% to 23.64% in the IMSLP list, 12.60% to 15.26% in the GiantMIDI-Piano composer list, 2.58% to 4.14% in the PBSCR 100-composer list and 0.00% to 2.00% in MAESTRO (table 17).
+- Outside-Europe ratio (table 16): GiantMIDI-Piano composer list 0.61 to 0.76 overall and 0.69 to 0.87 era-adjusted; PBSCR 100-composer list 0.10 to 0.11 and 0.16 to 0.17; MAESTRO 0.11 to 0.14 and 0.18 to 0.24. SMD has too few expected composers with either source; MAPS has 0 composers from outside Europe against 7.8 expected overall with IMSLP categories (ratio 0.00) and too few otherwise.
+- With either source, every ratio that can be computed is below 1, and the era adjustment raises it only a little.
+
+**Results with the merged nationality (supplement; tables 13 and 14).**
 
 - Among Romantic composers, the share from outside Europe is 23.93% in the IMSLP list, 15.58% in the GiantMIDI-Piano composer list and 3.55% in the PBSCR 100-composer list; none of the 25 Romantic composers of MAESTRO is from outside Europe (table 13).
-- Outside-Europe ratio, overall and era-adjusted (table 14): GiantMIDI-Piano composer list 0.61 and 0.69, PBSCR 100-composer list 0.09 and 0.14, MAESTRO 0.07 and 0.12 (1 composer from outside Europe against 14.4 and 8.6 expected). Table 14 leaves out Vladimir Horowitz (United States), who has no IMSLP period category, so it has 42 MAESTRO composers and 1 from outside Europe, while table 10 has 43 and 2. If Horowitz were counted in Early 20th century, MAESTRO would have 2 composers from outside Europe against 9.11 expected after adjustment, a ratio of 0.2196; in Modern, 9.08 expected and 0.2203. The overall ratio would be 0.1358 in both cases (2 against 14.73 expected), close to the 0.14 of table 10. (Computed for this document from the same files and formulas; not in a table.)
+- Outside-Europe ratio, overall and era-adjusted (table 14): GiantMIDI-Piano composer list 0.61 and 0.69, PBSCR 100-composer list 0.09 and 0.14, MAESTRO 0.07 and 0.12 (1 composer from outside Europe against 14.4 and 8.6 expected). For MAESTRO these are lower than with either source alone, because the merged reference draws mostly on IMSLP categories while MAESTRO's composers all have an MB nationality (6.4). Table 14 leaves out Vladimir Horowitz (United States), who has no IMSLP period category, so it has 42 MAESTRO composers and 1 from outside Europe, while table 10 has 43 and 2. If Horowitz were counted in Early 20th century, MAESTRO would have 2 composers from outside Europe against 9.11 expected after adjustment, a ratio of 0.2196; in Modern, 9.08 expected and 0.2203. The overall ratio would be 0.1358 in both cases (2 against 14.73 expected), close to the 0.14 of table 10. (Computed for this document from the same files and formulas; not in a table.)
 - For the GiantMIDI-Piano composer list the era-adjusted ratios are 0.95 for Northern America, 0.95 for Asia and 0.29 for Latin America and the Caribbean (90.5 composers against 312.4 expected).
 - The era adjustment explains only a small part of the differences: outside-Europe ratios rise only from 0.61 to 0.69, from 0.09 to 0.14 and from 0.07 to 0.12, and Latin America and the Caribbean stays at 0.29 in the GiantMIDI-Piano composer list.
 
@@ -558,7 +570,7 @@ The era-adjusted expected count is what the corpus would have if, period by peri
 
 ```
 corpus share   = composers of the corpus in the region / corpus composers with a nationality
-IMSLP share    = the same for the IMSLP solo piano list (merged nationality)
+IMSLP share    = the same for the IMSLP solo piano list (merged nationality; supplement, see 6.4)
 ratio          = corpus share / IMSLP share
 expected       = corpus composers with a nationality x IMSLP share   (column expected_if_like_imslp)
 ```
