@@ -21,6 +21,8 @@ def table(name):
 
 
 def cell(name, col, **where):
+    # 2026-12-02: the tables name MAESTRO "MAESTRO v3.0.0"; the summary says MAESTRO
+    where = {k: ("MAESTRO v3.0.0" if v == "MAESTRO" and k in ("list", "corpus") else v) for k, v in where.items()}
     rows = [r for r in table(name) if all(r[k] == v for k, v in where.items())]
     assert len(rows) == 1, (name, where, len(rows))
     return rows[0][col]
@@ -51,21 +53,21 @@ def add(num, ctx, source, value, expect=None):
 
 
 T1 = "results/table1_coverage.csv"
-for lst, nc, nm in [("IMSLP solo piano list", "10,485", "3,067"), ("GiantMIDI candidate list (2026 re-run)", "27,386", "8,113"),
-                    ("GiantMIDI-Piano composer list", "2,783", "1,625"), ("PBSCR (full metadata)", "3,726", "1,752"),
-                    ("MAESTRO", "43", "43"), ("SMD", "11", "11"), ("MAPS (MUS subset)", "24", "22")]:
-    short = {"IMSLP solo piano list": "| IMSLP solo piano list (reference)", "PBSCR (full metadata)": "| PBSCR full metadata",
-             "MAESTRO": "| MAESTRO |", "SMD": "| SMD |", "MAPS (MUS subset)": "| MAPS (MUS subset) |"}.get(lst, "| " + lst)
+for lst, nc, nm in [("IMSLP piano list (For piano category)", "10,485", "3,067"), ("GiantMIDI-Piano candidate list (re-created 2026)", "27,386", "8,113"),
+                    ("GiantMIDI-Piano composer table", "2,783", "1,625"), ("PBSCR IMSLP piano metadata", "3,726", "1,752"),
+                    ("MAESTRO", "43", "43"), ("SMD", "11", "11"), ("MAPS MUS part", "24", "22")]:
+    short = {"IMSLP piano list (For piano category)": "| IMSLP piano list (For piano category) (reference)", "PBSCR IMSLP piano metadata": "| PBSCR IMSLP piano metadata",
+             "MAESTRO": "| MAESTRO |", "SMD": "| SMD |", "MAPS MUS part": "| MAPS MUS part |"}.get(lst, "| " + lst)
     add(nc, short, f"{T1}, list = {lst}, column composers", fmt_int(cell("table1_coverage", "composers", list=lst)), nc)
     add(nm, short, f"{T1}, list = {lst}, column matched_to_musicbrainz",
         fmt_int(cell("table1_coverage", "matched_to_musicbrainz", list=lst)), nm)
-add("100", "| PBSCR 100-composer list |", "results/table9_pbscr100.csv, item = matched to MusicBrainz, column denominator",
+add("100", "| PBSCR 100-composer labelled set |", "results/table9_pbscr100.csv, item = matched to MusicBrainz, column denominator",
     cell("table9_pbscr100", "denominator", item="matched to MusicBrainz"))
-add("94", "| PBSCR 100-composer list |", "results/table9_pbscr100.csv, item = matched to MusicBrainz, column count",
+add("94", "| PBSCR 100-composer labelled set |", "results/table9_pbscr100.csv, item = matched to MusicBrainz, column count",
     cell("table9_pbscr100", "count", item="matched to MusicBrainz"))
 
 ln = doc_line("results/README.md", "**Corpora** (in this order)")
-add("five", "The five corpora compared", f"results/README.md line {ln}: '**Corpora** (in this order): GiantMIDI-Piano composer list, PBSCR 100-composer list (...), MAESTRO, SMD, MAPS (MUS subset)'", "five")
+add("five", "The five corpora compared", f"results/README.md line {ln}: '**Corpora** (in this order): GiantMIDI-Piano composer table, PBSCR 100-composer labelled set (...), MAESTRO, SMD, MAPS MUS part'", "five")
 ln = doc_line("README.md", "manual review (117 rejects, 2 accepts")
 add("117", "**Matching:**", f"README.md line {ln}: 'the manual review (117 rejects, 2 accepts; ...)'", "117")
 add("2", "**Matching:**", f"README.md line {ln}: 'the manual review (117 rejects, 2 accepts; ...)'", "2")
@@ -85,23 +87,23 @@ def c16(lst, v, col):
     return cell("table16_outside_europe_by_source", col, corpus=lst, version=v)
 def c17(lst, v, col):
     return cell("table17_romantic_by_source", col, list=lst, version=v)
-for v, vals in (("mb", [("IMSLP solo piano list", "78.21"), ("GiantMIDI-Piano composer list", "83.56"), ("MAESTRO", "95.35"),
-                        ("PBSCR 100-composer list", "97.85"), ("SMD", "100.00"), ("MAPS (MUS subset)", "100.00")]),
-                ("imslp", [("IMSLP solo piano list", "66.00"), ("GiantMIDI-Piano composer list", "79.12"), ("MAESTRO", "94.19"),
-                           ("PBSCR 100-composer list", "96.25"), ("SMD", "95.45"), ("MAPS (MUS subset)", "100.00")])):
+for v, vals in (("mb", [("IMSLP piano list (For piano category)", "78.21"), ("GiantMIDI-Piano composer table", "83.56"), ("MAESTRO", "95.35"),
+                        ("PBSCR 100-composer labelled set", "97.85"), ("SMD", "100.00"), ("MAPS MUS part", "100.00")]),
+                ("imslp", [("IMSLP piano list (For piano category)", "66.00"), ("GiantMIDI-Piano composer table", "79.12"), ("MAESTRO", "94.19"),
+                           ("PBSCR 100-composer labelled set", "96.25"), ("SMD", "95.45"), ("MAPS MUS part", "100.00")])):
     for lst, n in vals:
         add(n, "1. **Europe**", f"{T15}, list = {lst}, version = {v}, column europe_share", c15(lst, v, "europe_share"))
-for lst, mo, me, io, ie in [("GiantMIDI-Piano composer list", "0.76", "0.87", "0.61", "0.69"), ("PBSCR 100-composer list", "0.10", "0.16", "0.11", "0.17"),
+for lst, mo, me, io, ie in [("GiantMIDI-Piano composer table", "0.76", "0.87", "0.61", "0.69"), ("PBSCR 100-composer labelled set", "0.10", "0.16", "0.11", "0.17"),
                             ("MAESTRO", "0.11", "0.18", "0.14", "0.24")]:
     for n, v, col in ((mo, "mb", "ratio_overall"), (me, "mb", "ratio_era_adjusted"), (io, "imslp", "ratio_overall"), (ie, "imslp", "ratio_era_adjusted")):
         add(n, "2. **Outside Europe", f"{T16}, corpus = {lst}, version = {v}, column {col}", c16(lst, v, col))
 
 T18 = "results/table18_period_share.csv"
-add("54.22", "3. **Romantic", f"{T18}, list = IMSLP solo piano list, period = Romantic, column share_of_composers_with_period",
-    cell("table18_period_share", "share_of_composers_with_period", list="IMSLP solo piano list", period="Romantic"))
-add("84.50", "3. **Romantic", f"{T18}, list = PBSCR 100-composer list, period = Romantic, column share_of_composers_with_period",
-    cell("table18_period_share", "share_of_composers_with_period", list="PBSCR 100-composer list", period="Romantic"))
-for lst, m_, i_ in [("IMSLP solo piano list", "14.76", "23.64"), ("GiantMIDI-Piano composer list", "12.60", "15.26"), ("MAESTRO", "0.00", "2.00")]:
+add("54.22", "3. **Romantic", f"{T18}, list = IMSLP piano list (For piano category), period = Romantic, column share_of_composers_with_period",
+    cell("table18_period_share", "share_of_composers_with_period", list="IMSLP piano list (For piano category)", period="Romantic"))
+add("84.50", "3. **Romantic", f"{T18}, list = PBSCR 100-composer labelled set, period = Romantic, column share_of_composers_with_period",
+    cell("table18_period_share", "share_of_composers_with_period", list="PBSCR 100-composer labelled set", period="Romantic"))
+for lst, m_, i_ in [("IMSLP piano list (For piano category)", "14.76", "23.64"), ("GiantMIDI-Piano composer table", "12.60", "15.26"), ("MAESTRO", "0.00", "2.00")]:
     add(m_, "3. **Romantic", f"{T17}, list = {lst}, version = mb, column romantic_outside_europe_share", c17(lst, "mb", "romantic_outside_europe_share"))
     add(i_, "3. **Romantic", f"{T17}, list = {lst}, version = imslp, column romantic_outside_europe_share", c17(lst, "imslp", "romantic_outside_europe_share"))
 add("25", "3. **Romantic", f"{T17}, list = MAESTRO, versions mb and imslp, column romantic_composers",
@@ -124,19 +126,19 @@ add("2020-04-11", "In a sample, those added", f"{T4}, IMSLP composer page creati
     [r for r in table("table4_brazilian_composers") if r["list_or_group"].startswith("added")][0]["earliest"])
 add("2020-01-26", "In a sample, those added", f"{T4}, IMSLP composer page creation date, control group, column latest",
     [r for r in table("table4_brazilian_composers") if r["list_or_group"].startswith("control")][0]["latest"])
-add("2022", "*GiantMIDI-Piano was built", f"{T4}, list_or_group 'GiantMIDI authors' candidate list (2022)' (name of the list)", "2022")
-add("2026", "*GiantMIDI-Piano was built", f"{T4}, list_or_group 'GiantMIDI candidate list (2026 re-run)' (name of the list)", "2026")
+add("2022", "*GiantMIDI-Piano was built", f"{T4}, list_or_group 'GiantMIDI-Piano candidate list (authors' 2022 release)' (name of the list)", "2022")
+add("2026", "*GiantMIDI-Piano was built", f"{T4}, list_or_group 'GiantMIDI-Piano candidate list (re-created 2026)' (name of the list)", "2026")
 for n, v in (("21", "mb"), ("23", "imslp")):
-    add(n, "*MAPS comes from", f"{T15}, list = MAPS (MUS subset), version = {v}, column composers_with_nationality (europe_share {c15('MAPS (MUS subset)', v, 'europe_share')})",
-        c15("MAPS (MUS subset)", v, "composers_with_nationality") if c15("MAPS (MUS subset)", v, "europe_share") == "100.00" else "not all in Europe")
+    add(n, "*MAPS comes from", f"{T15}, list = MAPS MUS part, version = {v}, column composers_with_nationality (europe_share {c15('MAPS MUS part', v, 'europe_share')})",
+        c15("MAPS MUS part", v, "composers_with_nationality") if c15("MAPS MUS part", v, "europe_share") == "100.00" else "not all in Europe")
 T6 = "results/table6_pbscr_selection.csv"
-add("2.68", "*The PBSCR 100-composer list", f"{T6}, all composers, column selection_percent",
+add("2.68", "*The PBSCR 100-composer labelled set", f"{T6}, all composers, column selection_percent",
     cell("table6_pbscr_selection", "selection_percent", imslp_nationality_category="all composers"))
-add("8.84", "*The PBSCR 100-composer list", f"{T6}, Russian people, column selection_percent",
+add("8.84", "*The PBSCR 100-composer labelled set", f"{T6}, Russian people, column selection_percent",
     cell("table6_pbscr_selection", "selection_percent", imslp_nationality_category="Russian people"))
-add("0.93", "*The PBSCR 100-composer list", f"{T6}, American people, column selection_percent",
+add("0.93", "*The PBSCR 100-composer labelled set", f"{T6}, American people, column selection_percent",
     cell("table6_pbscr_selection", "selection_percent", imslp_nationality_category="American people"))
-add("14", "*The PBSCR 100-composer list", f"{T6}, Brazilian people, column composers_in_full_metadata (in the 100-composer list: "
+add("14", "*The PBSCR 100-composer labelled set", f"{T6}, Brazilian people, column composers_in_full_metadata (in the 100-composer list: "
     f"{cell('table6_pbscr_selection', 'composers_in_100_composer_list', imslp_nationality_category='Brazilian people')})",
     cell("table6_pbscr_selection", "composers_in_full_metadata", imslp_nationality_category="Brazilian people"))
 
@@ -153,10 +155,10 @@ add("2026-11-24", MG, f"docs/METHODS.md line {ln} (section 6.4): 'introduced in 
 ln = doc_line("docs/METHODS.md", "On 2026-12-01 the author decided to present the results again by that earlier principle")
 add("2026-12-01", MG, f"docs/METHODS.md line {ln} (section 6.4): 'On 2026-12-01 the author decided'", "2026-12-01")
 T1 = "results/table1_coverage.csv"
-add("8,329", MG, f"{T1}, list = IMSLP solo piano list, column with_nationality_musicbrainz_or_imslp_category",
-    fmt_int(cell("table1_coverage", "with_nationality_musicbrainz_or_imslp_category", list="IMSLP solo piano list")))
-add("5,498", MG, f"{T1}, list = IMSLP solo piano list, with_nationality_musicbrainz_or_imslp_category minus with_musicbrainz_nationality",
-    fmt_int(int(cell("table1_coverage", "with_nationality_musicbrainz_or_imslp_category", list="IMSLP solo piano list")) - int(cell("table1_coverage", "with_musicbrainz_nationality", list="IMSLP solo piano list"))))
+add("8,329", MG, f"{T1}, list = IMSLP piano list (For piano category), column with_nationality_musicbrainz_or_imslp_category",
+    fmt_int(cell("table1_coverage", "with_nationality_musicbrainz_or_imslp_category", list="IMSLP piano list (For piano category)")))
+add("5,498", MG, f"{T1}, list = IMSLP piano list (For piano category), with_nationality_musicbrainz_or_imslp_category minus with_musicbrainz_nationality",
+    fmt_int(int(cell("table1_coverage", "with_nationality_musicbrainz_or_imslp_category", list="IMSLP piano list (For piano category)")) - int(cell("table1_coverage", "with_musicbrainz_nationality", list="IMSLP piano list (For piano category)"))))
 add("43", MG, f"{T1}, list = MAESTRO, columns with_musicbrainz_nationality and with_nationality_musicbrainz_or_imslp_category",
     cell("table1_coverage", "with_musicbrainz_nationality", list="MAESTRO") if cell("table1_coverage", "with_nationality_musicbrainz_or_imslp_category", list="MAESTRO") == "43" else "differ")
 add("0.07", MG, f"{T16}, corpus = MAESTRO, version = merged, column ratio_overall", c16("MAESTRO", "merged", "ratio_overall"))
@@ -165,8 +167,8 @@ ln = doc_line("README.md", "if Horowitz were counted in Early 20th century")
 add("0.14", MG, f"README.md line {ln}: 'its merged outside-Europe ratio would be 0.14 overall (2 against 14.7 expected)'", "0.14")
 add("0.22", MG, f"README.md line {ln}: 'and 0.22 era-adjusted (2 against 9.1 expected)'", "0.22")
 
-r1 = [r for r in table("table1_coverage") if r["list"] == "IMSLP solo piano list"][0]
-add("29.3", "**Low MusicBrainz coverage:**", f"results/table1_coverage.csv, IMSLP solo piano list: matched_to_musicbrainz / composers = {r1['matched_to_musicbrainz']} / {r1['composers']} ({r1['matched_percent']}%), rounded from the raw fraction to one decimal; README.md line {doc_line('README.md', 'Only 29.3% of the 10,485 composers')}",
+r1 = [r for r in table("table1_coverage") if r["list"] == "IMSLP piano list (For piano category)"][0]
+add("29.3", "**Low MusicBrainz coverage:**", f"results/table1_coverage.csv, IMSLP piano list (For piano category): matched_to_musicbrainz / composers = {r1['matched_to_musicbrainz']} / {r1['composers']} ({r1['matched_percent']}%), rounded from the raw fraction to one decimal; README.md line {doc_line('README.md', 'Only 29.3% of the 10,485 composers')}",
     f"{100 * int(r1['matched_to_musicbrainz']) / int(r1['composers']):.1f}")
 msg = subprocess.run(["git", "log", "-1", "--format=%s", "0aaca5d"], capture_output=True, text=True, encoding="utf-8").stdout.strip()
 add("0aaca5d", "Data first frozen at commit", f"git log -1 0aaca5d: '{msg}'", "0aaca5d" if "Wesly reversal" in msg else "not the Wesly reversal")
@@ -242,9 +244,9 @@ ln = doc_line("CLAUDE.md", "The author checked all 44 MAESTRO composer assignmen
 add("2026-11-26", "**Matching:**", f"CLAUDE.md line {ln}: 'The author checked all 44 MAESTRO composer assignments of the time (stated by the author in chat, 2026-11-26)'", "2026-11-26")
 ln = doc_line("CLAUDE.md", "composer assignments (18 composers) were confirmed by the author on 2026-11-27; the SMD assignments (11 composers) on 2026-11-25")
 add("2026-11-25", "**Matching:**", f"CLAUDE.md line {ln}: '... confirmed by the author on 2026-11-27; the SMD assignments (11 composers) on 2026-11-25'", "2026-11-25")
-add("2026-11-27", "**Matching:**", f"CLAUDE.md line {ln}: 'The MAPS (MUS subset) composer assignments (18 composers) were confirmed by the author on 2026-11-27'", "2026-11-27")
+add("2026-11-27", "**Matching:**", f"CLAUDE.md line {ln}: 'The MAPS MUS part composer assignments (18 composers) were confirmed by the author on 2026-11-27'", "2026-11-27")
 ln = doc_line("docs/METHODS.md", "**MAPS prefixes br and bk** (assigned and confirmed by the author on 2026-11-29;")
-t1n = cell("table1_coverage", "note", list="MAPS (MUS subset)")
+t1n = cell("table1_coverage", "note", list="MAPS MUS part")
 add("2026-11-29", "**Matching:**", f"results/table1_coverage.csv, MAPS note: '...added and confirmed by the author on 2026-11-29'; docs/METHODS.md line {ln}",
     "2026-11-29" if "added and confirmed by the author on 2026-11-29" in t1n else "no")
 # web sources saved afterwards
@@ -273,24 +275,24 @@ PF = "external/sources_2026-11-30_docs/pages/001_PBSCR_paper_doi.html"
 paper = Path(PF).read_text(encoding="utf-8")
 ptext = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<script.*?</script>|<style.*?</style>", " ", paper))))
 q = "first ranked all composers by the total amount of bootleg score data they have available on IMSLP"
-add("2024", "*The PBSCR 100-composer list is chosen", f"{PF}: 'Year: 2024'", "2024" if "Year: 2024" in ptext else "no")
-add("7", "*The PBSCR 100-composer list is chosen", f"{PF}: meta citation_volume", re.search(r'name="citation_volume" content="(\d+)"', paper).group(1))
-add("1", "*The PBSCR 100-composer list is chosen", f"{PF}: meta citation_issue", re.search(r'name="citation_issue" content="(\d+)"', paper).group(1))
-add("4.1", "*The PBSCR 100-composer list is chosen", f"{PF}: section heading '4.1 100-Class labeled data', which contains the quoted sentence",
+add("2024", "*The PBSCR 100-composer labelled set is chosen", f"{PF}: 'Year: 2024'", "2024" if "Year: 2024" in ptext else "no")
+add("7", "*The PBSCR 100-composer labelled set is chosen", f"{PF}: meta citation_volume", re.search(r'name="citation_volume" content="(\d+)"', paper).group(1))
+add("1", "*The PBSCR 100-composer labelled set is chosen", f"{PF}: meta citation_issue", re.search(r'name="citation_issue" content="(\d+)"', paper).group(1))
+add("4.1", "*The PBSCR 100-composer labelled set is chosen", f"{PF}: section heading '4.1 100-Class labeled data', which contains the quoted sentence",
     "4.1" if ptext.find("4.1 100-Class labeled data") < ptext.find(q) < ptext.find("4.2 9-Class labeled data") else "no")
-add("100", "*The PBSCR 100-composer list is chosen", f"{PF}, section 4.1: 'selected the top 100'", "100" if "selected the top 100" in ptext else "no")
-checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*The PBSCR 100-composer list is chosen" in l][0],
+add("100", "*The PBSCR 100-composer labelled set is chosen", f"{PF}, section 4.1: 'selected the top 100'", "100" if "selected the top 100" in ptext else "no")
+checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*The PBSCR 100-composer labelled set is chosen" in l][0],
                "\"" + q + "\"", f"{PF}, section 4.1", "found" if q in ptext else "not found", q in ptext and q in text))
 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
     "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-01_v13": "folder names",
+    "frozen_2026-11-30, frozen_2026-12-02_v14": "folder names",
     "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
     "knowledge_labels_2026-11-30": "file name",
     "updated on 2026-11-30 (first paragraph)": "date of this round of updates (document date)",
-    "2026 re-run": "name of a list", "2022 candidate list": "name of a list", "100-composer": "name of a list",
+    "2026 re-run": "name of a list", "re-created 2026": "name of a list", "2022 candidate list": "name of a list", "100-composer": "name of a list",
     "M49": "name of a standard", "Early 20th century": "name of an IMSLP period",
     "table N / Tables N and N": "reference to a results table", "METHODS 3.10, section 4, section 5": "reference to a section",
     "Three selection mechanisms": "heading of the findings list (the three items that follow)",
@@ -303,11 +305,11 @@ for i, l in enumerate(lines, 1):
     s = re.sub(r"`[^`]*`", " ", s)                          # paths in code spans
     s = re.sub(r"^#+ \d+\.", " ", s)                         # heading numbers
     s = re.sub(r"^\s*\d+\. ", " ", s)                        # list numbers
-    s = re.sub(r"\b[Tt]ables? \d+(?:(?:, | and )\d+)*", " ", s)     # table references
+    s = re.sub(r"\b[Tt]ables? \d+(?!\.\d)(?:(?:, | and )\d+)*", " ", s)     # table references
     s = re.sub(r"METHODS \d+\.\d+|section [45]\b", " ", s)
     s = re.sub(r"1/\(n×m\)|1/[nm]", " ", s)
     s = re.sub(r"knowledge_labels_2026-11-30|updated on 2026-11-30|author's decision of 2026-11-30|added on 2026-12-01", " ", s)
-    s = re.sub(r"100-composer|2026 re-run|2022 candidate list|Early 20th century|M49|2 December 2026", " ", s)
+    s = re.sub(r"100-composer|2026 re-run|re-created 2026|authors' 2022 release|2022 candidate list|Early 20th century|M49|2 December 2026", " ", s)
     s = re.sub(r"\b[0-9a-f]{7}\b(?=[ );.,])", lambda m: " " if m.group(0) in ("8688f7e", "0aaca5d") and tokens.append((m.group(0), i)) is None else m.group(0), s)
     s = re.sub(r"7\(1\)", " 7 1 ", s)
     for m in re.finditer(r"\d[\d,]*(?:\.\d+)?(?:-\d\d-\d\d)?", s):

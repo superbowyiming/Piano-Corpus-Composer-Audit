@@ -1,11 +1,11 @@
 list,rows_per_composer_in_list,composers,matched_to_musicbrainz,matched_percent
-IMSLP solo piano list,1,5347,1030,19.26
-IMSLP solo piano list,2-9,3992,1383,34.64
-IMSLP solo piano list,10-99,1109,629,56.72
-IMSLP solo piano list,100 or more,37,25,67.57
-IMSLP solo piano list,all,10485,3067,29.25
-GiantMIDI candidate list (2026 re-run),1,11986,1757,14.66
-GiantMIDI candidate list (2026 re-run),2-9,10931,3579,32.74
-GiantMIDI candidate list (2026 re-run),10-99,4176,2557,61.23
-GiantMIDI candidate list (2026 re-run),100 or more,293,220,75.09
-GiantMIDI candidate list (2026 re-run),all,27386,8113,29.62
+IMSLP piano list (For piano category),1,5347,1030,19.26
+IMSLP piano list (For piano category),2-9,3992,1383,34.64
+IMSLP piano list (For piano category),10-99,1109,629,56.72
+IMSLP piano list (For piano category),100 or more,37,25,67.57
+IMSLP piano list (For piano category),all,10485,3067,29.25
+GiantMIDI-Piano candidate list (re-created 2026),1,11986,1757,14.66
+GiantMIDI-Piano candidate list (re-created 2026),2-9,10931,3579,32.74
+GiantMIDI-Piano candidate list (re-created 2026),10-99,4176,2557,61.23
+GiantMIDI-Piano candidate list (re-created 2026),100 or more,293,220,75.09
+GiantMIDI-Piano candidate list (re-created 2026),all,27386,8113,29.62

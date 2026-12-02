@@ -30,7 +30,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-01_v13/"
+FROZEN_SET = "archive/frozen_2026-12-02_v14/"
 DATA_COMMIT = "0aaca5d"
 
 TABLES = {
@@ -39,11 +39,11 @@ TABLES = {
     "table3_matching_by_works.csv": "share matched to MusicBrainz by the number of works a composer has in the list",
     "table4_brazilian_composers.csv": "Brazilian people: shares, selection rates and IMSLP page creation dates",
     "table5_birth_years.csv": "MusicBrainz birth years in 50-year groups",
-    "table6_pbscr_selection.csv": "selection rate of the PBSCR 100-composer list by IMSLP nationality category",
-    "table7_giantmidi_errors.csv": "classification of the 130 nationality disagreements between the GiantMIDI-Piano composer list and MusicBrainz, and the 16 errors",
+    "table6_pbscr_selection.csv": "selection rate of the PBSCR 100-composer labelled set by IMSLP nationality category",
+    "table7_giantmidi_errors.csv": "classification of the 130 nationality disagreements between the GiantMIDI-Piano composer table and MusicBrainz, and the 16 errors",
     "table8_regions.csv": "composers by world region under three nationality sources",
-    "table9_pbscr100.csv": "the PBSCR 100-composer list: coverage and nationalities",
-    "table10_representation.csv": "regional shares of the five corpora against the IMSLP solo piano list (merged nationality; supplement)",
+    "table9_pbscr100.csv": "the PBSCR 100-composer labelled set: coverage and nationalities",
+    "table10_representation.csv": "regional shares of the five corpora against the IMSLP piano list (For piano category) (merged nationality; supplement)",
     "table11_error_checks.csv": "checks of the matching, with Wilson 95% intervals",
     "table12_wikidata_birthyear.csv": "MusicBrainz birth years compared with Wikidata",
     "table13_era_region.csv": "IMSLP period by world region (merged nationality; supplement)",
@@ -91,8 +91,81 @@ def rel(p: Path) -> str:
     return p.relative_to(BASE).as_posix()
 
 
+# The lists (2026-12-02): short name, one-sentence description, original file, where the composer count is read, source.
+# Counts are read from results/ when the release is built; the descriptions rest on the sources named in the last column.
+LISTS = [
+    ("IMSLP piano list (For piano category)",
+     "The reference: the works in IMSLP's category For piano, crawled by the author through the IMSLP API (finished 2026-10-14), "
+     "leaving out pages whose Instrumentation field contains arr, 4 hands, 2 pianos, duet, orchestra or strings; one row per work.",
+     "`raw/imslp_piano_solo.csv` (an older file name; the file holds this crawl)", ("table1", "IMSLP piano list (For piano category)"),
+     "The author's crawler `imslp_crawler.py` (functions `get_category_titles` and `parse_wikitext`); IMSLP, https://imslp.org"),
+    ("GiantMIDI-Piano candidate list (re-created 2026)",
+     "The first list of the GiantMIDI-Piano pipeline: piece and composer names parsed from IMSLP composer pages, of all "
+     "instrumentations, before the YouTube search and the classification of recordings; re-created by running the authors' "
+     "`dataset.py` in 2026, with at most 200 rows per composer.",
+     "`raw/full_music_pieces.tsv`", ("table1", "GiantMIDI-Piano candidate list (re-created 2026)"),
+     "Kong, Li, Chen and Wang, GiantMIDI-Piano paper (v0.4 in the authors' repository, folder `paper/`), section 3.1; "
+     "the authors' `dataset.py`"),
+    ("GiantMIDI-Piano candidate list (authors' 2022 release)",
+     "The same first list as published in the authors' repository; used only for table 4.",
+     "not in `raw/` (`resources/full_music_pieces.csv` of the authors' repository, commit 3d22a5d3, 2022-01-21)", None,
+     "The authors' repository; 18,032 composer keys after removing non-person names (`methods/METHODS.md`, section 2.1)"),
+    ("GiantMIDI-Piano composer table",
+     "The 2,786 composers of the GiantMIDI-Piano dataset with nationality, birth and death, published in the authors' "
+     "repository; the authors' code describes these values as manually checked.",
+     "`raw/composers_manually_checked.csv`", ("table1", "GiantMIDI-Piano composer table"),
+     "The authors' repository, `manual_labels/composers_manually_checked.csv` (commit f00c0723, 2021-11-02); "
+     "`calculate_statistics.py`, function `plot_nationalities`"),
+    ("PBSCR IMSLP piano metadata",
+     "The IMSLP metadata released with PBSCR for the works of its unlabelled part (the IMSLP piano bootleg scores, v1.1), "
+     "one entry per IMSLP composer key.",
+     "`raw/PBSCR_all_metadata.json`", ("table1", "PBSCR IMSLP piano metadata"),
+     "Jain, Bunn, Pham and Tsai 2024, TISMIR 7(1), sections 3.1 and 3.3; repository HMC-MIR/PBSCR"),
+    ("PBSCR 100-composer labelled set",
+     "The 100 composers of PBSCR's 100-class labelled set, chosen by the amount of bootleg score data on IMSLP.",
+     "`raw/pbscr/100_class_list.txt`", ("table9", "matched to MusicBrainz"),
+     "Jain, Bunn, Pham and Tsai 2024, section 4.1; `100_class_list.txt` of HMC-MIR/PBSCR, commit 16fbe00f"),
+    ("MAESTRO v3.0.0",
+     "The metadata file of MAESTRO version 3.0.0: one row per recorded performance, with its composer, title, audio and MIDI "
+     "file names.",
+     "`raw/maestro-v3.0.0.csv`", ("table1", "MAESTRO v3.0.0"),
+     "The release's README (http://g.co/magenta/maestro-dataset); licence CC BY-NC-SA 4.0 (the release's LICENSE file)"),
+    ("SMD",
+     "The file list of the SMD dataset folder (SMD-piano_v2), compiled by the author; the composer is taken from each file name.",
+     "`raw/SMD_files.csv`", ("table1", "SMD"),
+     "No documentation of SMD is kept with the files or in this repository; the folder is named SMD-piano_v2"),
+    ("MAPS MUS part",
+     "The MUS part of MAPS (pieces of music); the other three parts are isolated notes and monophonic excerpts (ISOL), random "
+     "chords (RAND) and usual chords (UCHO). File list compiled by the author.",
+     "`raw/maps_mus_pieces.csv`", ("table1", "MAPS MUS part"),
+     "MAPS documentation (`MAPS_doc.pdf`, distributed with MAPS), sections 3.1 to 3.4: the MUS pieces are MIDI files from "
+     "B. Krueger's piano-midi.de, 30 drawn at random for each recording condition; Emiya, Badeau and David"),
+]
+
+
+def list_counts() -> dict:
+    """Composer counts of the lists: table 1 column composers; the PBSCR set from table 9 (denominator)."""
+    out = {}
+    with open(BASE / "results" / "table1_coverage.csv", encoding="utf-8", newline="") as f:
+        t1 = {r["list"]: r["composers"] for r in csv.DictReader(f)}
+    with open(BASE / "results" / "table9_pbscr100.csv", encoding="utf-8", newline="") as f:
+        t9 = {r["item"]: r["denominator"] for r in csv.DictReader(f) if r["item"] == "matched to MusicBrainz"}
+    for name, _, _, where, _ in LISTS:
+        if where is None:
+            out[name] = "not in table 1"
+            continue
+        tab, key = where
+        val = (t1 if tab == "table1" else t9).get(key)
+        if val is None:
+            stop(f"{name}: no row {key!r} in {tab}")
+        out[name] = f"{int(val):,} (table {tab[5:]})"
+    return out
+
+
 def readme() -> str:
     t = [f"| `results/{n}` | {d} |" for n, d in TABLES.items()]
+    counts = list_counts()
+    lists = [f"| {n} | {d} | {f} | {counts[n]} | {s} |" for n, d, f, _, s in LISTS]
     v = [f"| `validation/{n}` | {d} |" for n, d in VALIDATION.items()]
     return "\n".join([
         "# Piano corpus composers aligned to MusicBrainz: files for readers",
@@ -101,10 +174,19 @@ def readme() -> str:
         "in the repository root and is never edited by hand; each file is a copy of a file elsewhere in the repository "
         "(`MANIFEST.csv` gives the source path and SHA-256 of each).",
         "",
+        "## The lists",
+        "",
+        "The composer lists compared in this project. The names are those used in the tables and documents; the counts are "
+        "composer keys after removing non-person names such as Anonymous or Folk Songs.",
+        "",
+        "| List | What it is | Original file | Composers | Source |",
+        "|---|---|---|---|---|",
+        *lists,
+        "",
         "## What the project is",
         "",
         "Part of a PhD project on selection bias in classical piano corpora. The composers of several piano lists (the IMSLP "
-        "solo piano list as the reference, the GiantMIDI-Piano composer list, the PBSCR 100-composer list, MAESTRO, SMD and MAPS, "
+        "piano list (For piano category) as the reference, the GiantMIDI-Piano composer table, the PBSCR 100-composer labelled set, MAESTRO, SMD and MAPS, "
         "and two intermediate lists) are matched to a local copy of MusicBrainz, and their nationalities, world regions, birth "
         "years and IMSLP periods are counted. Nationality comes from two databases, MusicBrainz and IMSLP's nationality "
         "categories, and the main results give them side by side; a merged nationality is a supplement.",
@@ -290,7 +372,15 @@ def check_report(problems: list[str]) -> None:
         hits = [i for i, l in enumerate(lines, 1) if "general knowledge" in l.lower()]
         if hits:
             out.append(f"| {p.relative_to(REL).as_posix()} | {sum(l.lower().count('general knowledge') for l in lines)} | {', '.join(map(str, hits))} |")
-    out += ["", "## 5. Archived files named in the manifests of external/", ""]
+    out += ["", "## 5. Occurrences of \"solo\" (any case; the file name imslp_piano_solo.csv and its variants are not counted)", "",
+            "| File | Line | Text around it |", "|---|---|---|"]
+    for p in files:
+        for i, l in enumerate(p.read_text(encoding="utf-8-sig").split(chr(10)), 1):
+            low = l.lower().replace("imslp_piano_solo", "")
+            for m in re.finditer("solo", low):
+                ctx = l[max(0, m.start() - 60):m.start() + 40].replace("|", "/")
+                out.append(f"| {p.relative_to(REL).as_posix()} | {i} | {ctx} |")
+    out += ["", "## 6. Archived files named in the manifests of external/", ""]
     out += [f"- {p}" for p in problems] or ["Every archived file named in a manifest exists and has the SHA-256 given there."]
     CHECK_OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"wrote {rel(CHECK_OUT)}")

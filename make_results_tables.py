@@ -221,14 +221,34 @@ def cell(s: str) -> tuple[str, str]:
     return m.group(1).replace(",", ""), m.group(2) or ""
 
 
+# 2026-12-02 (author's decision): names of the lists as printed in results/. The script keeps its internal English names
+# (EN above), which other reports also use; only the list column of each table (list, corpus or list_or_group) is renamed
+# when the table is written. Other values of those columns (samples, groups) are not list names and are left as they are.
+LIST_RENAME = {
+    "IMSLP solo piano list": "IMSLP piano list (For piano category)",
+    "GiantMIDI candidate list (2026 re-run)": "GiantMIDI-Piano candidate list (re-created 2026)",
+    "GiantMIDI authors' candidate list (2022)": "GiantMIDI-Piano candidate list (authors' 2022 release)",
+    "GiantMIDI-Piano composer list": "GiantMIDI-Piano composer table",
+    "PBSCR (full metadata)": "PBSCR IMSLP piano metadata",
+    "PBSCR 100-composer list": "PBSCR 100-composer labelled set",
+    "MAESTRO": "MAESTRO v3.0.0",
+    "SMD": "SMD",
+    "MAPS (MUS subset)": "MAPS MUS part",
+}
+LIST_COLUMNS = ("list", "corpus", "list_or_group")
+
+
 def write(name: str, header: list[str], rows: list[list]) -> None:
     for r in rows:
         check(len(r) == len(header), f"{name}: row length")
         check(not any("—" in str(c) for c in r), f"{name}: em dash")
+    cols = [i for i, h in enumerate(header) if h in LIST_COLUMNS]
+    check(len(cols) <= 1, f"{name}: more than one list column")
+    out = [[LIST_RENAME.get(c, c) if i in cols else c for i, c in enumerate(r)] for r in rows]  # copies; rows stay unchanged
     with open(OUT_DIR / name, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(header)
-        w.writerows(rows)
+        w.writerows(out)
     print(f"wrote results/{name} ({len(rows)} rows, sha {sha8(OUT_DIR / name)})")
 
 

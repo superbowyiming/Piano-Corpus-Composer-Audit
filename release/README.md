@@ -2,9 +2,25 @@
 
 This folder holds the files of this project that are meant for readers outside it. It is written by `make_release.py` in the repository root and is never edited by hand; each file is a copy of a file elsewhere in the repository (`MANIFEST.csv` gives the source path and SHA-256 of each).
 
+## The lists
+
+The composer lists compared in this project. The names are those used in the tables and documents; the counts are composer keys after removing non-person names such as Anonymous or Folk Songs.
+
+| List | What it is | Original file | Composers | Source |
+|---|---|---|---|---|
+| IMSLP piano list (For piano category) | The reference: the works in IMSLP's category For piano, crawled by the author through the IMSLP API (finished 2026-10-14), leaving out pages whose Instrumentation field contains arr, 4 hands, 2 pianos, duet, orchestra or strings; one row per work. | `raw/imslp_piano_solo.csv` (an older file name; the file holds this crawl) | 10,485 (table 1) | The author's crawler `imslp_crawler.py` (functions `get_category_titles` and `parse_wikitext`); IMSLP, https://imslp.org |
+| GiantMIDI-Piano candidate list (re-created 2026) | The first list of the GiantMIDI-Piano pipeline: piece and composer names parsed from IMSLP composer pages, of all instrumentations, before the YouTube search and the classification of recordings; re-created by running the authors' `dataset.py` in 2026, with at most 200 rows per composer. | `raw/full_music_pieces.tsv` | 27,386 (table 1) | Kong, Li, Chen and Wang, GiantMIDI-Piano paper (v0.4 in the authors' repository, folder `paper/`), section 3.1; the authors' `dataset.py` |
+| GiantMIDI-Piano candidate list (authors' 2022 release) | The same first list as published in the authors' repository; used only for table 4. | not in `raw/` (`resources/full_music_pieces.csv` of the authors' repository, commit 3d22a5d3, 2022-01-21) | not in table 1 | The authors' repository; 18,032 composer keys after removing non-person names (`methods/METHODS.md`, section 2.1) |
+| GiantMIDI-Piano composer table | The 2,786 composers of the GiantMIDI-Piano dataset with nationality, birth and death, published in the authors' repository; the authors' code describes these values as manually checked. | `raw/composers_manually_checked.csv` | 2,783 (table 1) | The authors' repository, `manual_labels/composers_manually_checked.csv` (commit f00c0723, 2021-11-02); `calculate_statistics.py`, function `plot_nationalities` |
+| PBSCR IMSLP piano metadata | The IMSLP metadata released with PBSCR for the works of its unlabelled part (the IMSLP piano bootleg scores, v1.1), one entry per IMSLP composer key. | `raw/PBSCR_all_metadata.json` | 3,726 (table 1) | Jain, Bunn, Pham and Tsai 2024, TISMIR 7(1), sections 3.1 and 3.3; repository HMC-MIR/PBSCR |
+| PBSCR 100-composer labelled set | The 100 composers of PBSCR's 100-class labelled set, chosen by the amount of bootleg score data on IMSLP. | `raw/pbscr/100_class_list.txt` | 100 (table 9) | Jain, Bunn, Pham and Tsai 2024, section 4.1; `100_class_list.txt` of HMC-MIR/PBSCR, commit 16fbe00f |
+| MAESTRO v3.0.0 | The metadata file of MAESTRO version 3.0.0: one row per recorded performance, with its composer, title, audio and MIDI file names. | `raw/maestro-v3.0.0.csv` | 43 (table 1) | The release's README (http://g.co/magenta/maestro-dataset); licence CC BY-NC-SA 4.0 (the release's LICENSE file) |
+| SMD | The file list of the SMD dataset folder (SMD-piano_v2), compiled by the author; the composer is taken from each file name. | `raw/SMD_files.csv` | 11 (table 1) | No documentation of SMD is kept with the files or in this repository; the folder is named SMD-piano_v2 |
+| MAPS MUS part | The MUS part of MAPS (pieces of music); the other three parts are isolated notes and monophonic excerpts (ISOL), random chords (RAND) and usual chords (UCHO). File list compiled by the author. | `raw/maps_mus_pieces.csv` | 24 (table 1) | MAPS documentation (`MAPS_doc.pdf`, distributed with MAPS), sections 3.1 to 3.4: the MUS pieces are MIDI files from B. Krueger's piano-midi.de, 30 drawn at random for each recording condition; Emiya, Badeau and David |
+
 ## What the project is
 
-Part of a PhD project on selection bias in classical piano corpora. The composers of several piano lists (the IMSLP solo piano list as the reference, the GiantMIDI-Piano composer list, the PBSCR 100-composer list, MAESTRO, SMD and MAPS, and two intermediate lists) are matched to a local copy of MusicBrainz, and their nationalities, world regions, birth years and IMSLP periods are counted. Nationality comes from two databases, MusicBrainz and IMSLP's nationality categories, and the main results give them side by side; a merged nationality is a supplement.
+Part of a PhD project on selection bias in classical piano corpora. The composers of several piano lists (the IMSLP piano list (For piano category) as the reference, the GiantMIDI-Piano composer table, the PBSCR 100-composer labelled set, MAESTRO, SMD and MAPS, and two intermediate lists) are matched to a local copy of MusicBrainz, and their nationalities, world regions, birth years and IMSLP periods are counted. Nationality comes from two databases, MusicBrainz and IMSLP's nationality categories, and the main results give them side by side; a merged nationality is a supplement.
 
 ## Read first
 
@@ -26,11 +42,11 @@ Part of a PhD project on selection bias in classical piano corpora. The composer
 | `results/table3_matching_by_works.csv` | share matched to MusicBrainz by the number of works a composer has in the list |
 | `results/table4_brazilian_composers.csv` | Brazilian people: shares, selection rates and IMSLP page creation dates |
 | `results/table5_birth_years.csv` | MusicBrainz birth years in 50-year groups |
-| `results/table6_pbscr_selection.csv` | selection rate of the PBSCR 100-composer list by IMSLP nationality category |
-| `results/table7_giantmidi_errors.csv` | classification of the 130 nationality disagreements between the GiantMIDI-Piano composer list and MusicBrainz, and the 16 errors |
+| `results/table6_pbscr_selection.csv` | selection rate of the PBSCR 100-composer labelled set by IMSLP nationality category |
+| `results/table7_giantmidi_errors.csv` | classification of the 130 nationality disagreements between the GiantMIDI-Piano composer table and MusicBrainz, and the 16 errors |
 | `results/table8_regions.csv` | composers by world region under three nationality sources |
-| `results/table9_pbscr100.csv` | the PBSCR 100-composer list: coverage and nationalities |
-| `results/table10_representation.csv` | regional shares of the five corpora against the IMSLP solo piano list (merged nationality; supplement) |
+| `results/table9_pbscr100.csv` | the PBSCR 100-composer labelled set: coverage and nationalities |
+| `results/table10_representation.csv` | regional shares of the five corpora against the IMSLP piano list (For piano category) (merged nationality; supplement) |
 | `results/table11_error_checks.csv` | checks of the matching, with Wilson 95% intervals |
 | `results/table12_wikidata_birthyear.csv` | MusicBrainz birth years compared with Wikidata |
 | `results/table13_era_region.csv` | IMSLP period by world region (merged nationality; supplement) |
@@ -62,7 +78,7 @@ Every number in the summary and in the methods is taken from the tables in `resu
 
 ## Frozen data
 
-The data (matches, nationalities and tables 1 to 14) were first frozen at commit 8688f7e and last changed at commit 0aaca5d (the author's reversal of the Émile Wesly rejects). Since 8688f7e: the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as a supplement; the period shares of table 18; this folder; and judgements described by their basis. Tables 15 to 18, this folder and the wording by basis were added after 0aaca5d without changing any data. The current frozen set is `archive/frozen_2026-12-01_v13/`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.
+The data (matches, nationalities and tables 1 to 14) were first frozen at commit 8688f7e and last changed at commit 0aaca5d (the author's reversal of the Émile Wesly rejects). Since 8688f7e: the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as a supplement; the period shares of table 18; this folder; and judgements described by their basis. Tables 15 to 18, this folder and the wording by basis were added after 0aaca5d without changing any data. The current frozen set is `archive/frozen_2026-12-02_v14/`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.
 
 ## Not in this folder
 

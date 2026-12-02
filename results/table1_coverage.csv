@@ -1,8 +1,8 @@
 list,composers,matched_to_musicbrainz,matched_percent,with_musicbrainz_nationality,with_musicbrainz_nationality_percent,with_nationality_musicbrainz_or_imslp_category,with_nationality_musicbrainz_or_imslp_category_percent,note
-IMSLP solo piano list,10485,3067,29.25,2831,27.00,8329,79.44,
-GiantMIDI candidate list (2026 re-run),27386,8113,29.62,7455,27.22,21717,79.30,
-GiantMIDI-Piano composer list,2783,1625,58.39,1557,55.95,2508,90.12,
-MAESTRO,43,43,100.00,43,100.00,43,100.00,row Niccolò Paganini / Franz Liszt credited to Liszt (author's decision 2026-11-28)
+IMSLP piano list (For piano category),10485,3067,29.25,2831,27.00,8329,79.44,
+GiantMIDI-Piano candidate list (re-created 2026),27386,8113,29.62,7455,27.22,21717,79.30,
+GiantMIDI-Piano composer table,2783,1625,58.39,1557,55.95,2508,90.12,
+MAESTRO v3.0.0,43,43,100.00,43,100.00,43,100.00,row Niccolò Paganini / Franz Liszt credited to Liszt (author's decision 2026-11-28)
 SMD,11,11,100.00,11,100.00,11,100.00,"matched = MusicBrainz composer assigned to each file prefix, citing the file names and the MusicBrainz entry used (validation/en/smd_composers.csv); confirmed by the author on 2026-11-25"
-MAPS (MUS subset),24,22,91.67,21,87.50,23,95.83,"matched = MusicBrainz composers assigned from the archived piano-midi.de pages (validation/en/maps_prefixes_sources.csv), confirmed by the author on 2026-11-27; prefixes br (Brahms) and bk (five composers, one unidentified) added and confirmed by the author on 2026-11-29"
-PBSCR (full metadata),3726,1752,47.02,1655,44.42,3138,84.22,
+MAPS MUS part,24,22,91.67,21,87.50,23,95.83,"matched = MusicBrainz composers assigned from the archived piano-midi.de pages (validation/en/maps_prefixes_sources.csv), confirmed by the author on 2026-11-27; prefixes br (Brahms) and bk (five composers, one unidentified) added and confirmed by the author on 2026-11-29"
+PBSCR IMSLP piano metadata,3726,1752,47.02,1655,44.42,3138,84.22,

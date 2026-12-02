@@ -1,52 +1,52 @@
 list,musicbrainz_birth_year,composers,denominator,percent,percent_of_composers_with_birth_year
-IMSLP solo piano list,before 1600,4,10485,0.04,0.14
-IMSLP solo piano list,1600-1649,2,10485,0.02,0.07
-IMSLP solo piano list,1650-1699,11,10485,0.10,0.38
-IMSLP solo piano list,1700-1749,99,10485,0.94,3.41
-IMSLP solo piano list,1750-1799,263,10485,2.51,9.07
-IMSLP solo piano list,1800-1849,772,10485,7.36,26.61
-IMSLP solo piano list,1850-1899,1468,10485,14.00,50.60
-IMSLP solo piano list,1900-1949,180,10485,1.72,6.20
-IMSLP solo piano list,1950-1999,98,10485,0.93,3.38
-IMSLP solo piano list,2000 or later,4,10485,0.04,0.14
-IMSLP solo piano list,"matched, no MusicBrainz birth year",166,10485,1.58,
-IMSLP solo piano list,not matched to MusicBrainz,7418,10485,70.75,
-MAESTRO,before 1600,1,43,2.33,2.33
-MAESTRO,1600-1649,0,43,0.00,0.00
-MAESTRO,1650-1699,6,43,13.95,13.95
-MAESTRO,1700-1749,2,43,4.65,4.65
-MAESTRO,1750-1799,5,43,11.63,11.63
-MAESTRO,1800-1849,16,43,37.21,37.21
-MAESTRO,1850-1899,12,43,27.91,27.91
-MAESTRO,1900-1949,1,43,2.33,2.33
-MAESTRO,1950-1999,0,43,0.00,0.00
-MAESTRO,2000 or later,0,43,0.00,0.00
-MAESTRO,"matched, no MusicBrainz birth year",0,43,0.00,
-MAESTRO,not matched to MusicBrainz,0,43,0.00,
-GiantMIDI candidate list (2026 re-run),before 1600,661,27386,2.41,9.02
-GiantMIDI candidate list (2026 re-run),1600-1649,239,27386,0.87,3.26
-GiantMIDI candidate list (2026 re-run),1650-1699,379,27386,1.38,5.17
-GiantMIDI candidate list (2026 re-run),1700-1749,520,27386,1.90,7.09
-GiantMIDI candidate list (2026 re-run),1750-1799,677,27386,2.47,9.23
-GiantMIDI candidate list (2026 re-run),1800-1849,1515,27386,5.53,20.67
-GiantMIDI candidate list (2026 re-run),1850-1899,2870,27386,10.48,39.15
-GiantMIDI candidate list (2026 re-run),1900-1949,367,27386,1.34,5.01
-GiantMIDI candidate list (2026 re-run),1950-1999,101,27386,0.37,1.38
-GiantMIDI candidate list (2026 re-run),2000 or later,2,27386,0.01,0.03
-GiantMIDI candidate list (2026 re-run),"matched, no MusicBrainz birth year",782,27386,2.86,
-GiantMIDI candidate list (2026 re-run),not matched to MusicBrainz,19273,27386,70.38,
-GiantMIDI-Piano composer list,before 1600,72,2783,2.59,4.53
-GiantMIDI-Piano composer list,1600-1649,17,2783,0.61,1.07
-GiantMIDI-Piano composer list,1650-1699,38,2783,1.37,2.39
-GiantMIDI-Piano composer list,1700-1749,54,2783,1.94,3.40
-GiantMIDI-Piano composer list,1750-1799,136,2783,4.89,8.56
-GiantMIDI-Piano composer list,1800-1849,424,2783,15.24,26.68
-GiantMIDI-Piano composer list,1850-1899,759,2783,27.27,47.77
-GiantMIDI-Piano composer list,1900-1949,45,2783,1.62,2.83
-GiantMIDI-Piano composer list,1950-1999,43,2783,1.55,2.71
-GiantMIDI-Piano composer list,2000 or later,1,2783,0.04,0.06
-GiantMIDI-Piano composer list,"matched, no MusicBrainz birth year",36,2783,1.29,
-GiantMIDI-Piano composer list,not matched to MusicBrainz,1158,2783,41.61,
+IMSLP piano list (For piano category),before 1600,4,10485,0.04,0.14
+IMSLP piano list (For piano category),1600-1649,2,10485,0.02,0.07
+IMSLP piano list (For piano category),1650-1699,11,10485,0.10,0.38
+IMSLP piano list (For piano category),1700-1749,99,10485,0.94,3.41
+IMSLP piano list (For piano category),1750-1799,263,10485,2.51,9.07
+IMSLP piano list (For piano category),1800-1849,772,10485,7.36,26.61
+IMSLP piano list (For piano category),1850-1899,1468,10485,14.00,50.60
+IMSLP piano list (For piano category),1900-1949,180,10485,1.72,6.20
+IMSLP piano list (For piano category),1950-1999,98,10485,0.93,3.38
+IMSLP piano list (For piano category),2000 or later,4,10485,0.04,0.14
+IMSLP piano list (For piano category),"matched, no MusicBrainz birth year",166,10485,1.58,
+IMSLP piano list (For piano category),not matched to MusicBrainz,7418,10485,70.75,
+MAESTRO v3.0.0,before 1600,1,43,2.33,2.33
+MAESTRO v3.0.0,1600-1649,0,43,0.00,0.00
+MAESTRO v3.0.0,1650-1699,6,43,13.95,13.95
+MAESTRO v3.0.0,1700-1749,2,43,4.65,4.65
+MAESTRO v3.0.0,1750-1799,5,43,11.63,11.63
+MAESTRO v3.0.0,1800-1849,16,43,37.21,37.21
+MAESTRO v3.0.0,1850-1899,12,43,27.91,27.91
+MAESTRO v3.0.0,1900-1949,1,43,2.33,2.33
+MAESTRO v3.0.0,1950-1999,0,43,0.00,0.00
+MAESTRO v3.0.0,2000 or later,0,43,0.00,0.00
+MAESTRO v3.0.0,"matched, no MusicBrainz birth year",0,43,0.00,
+MAESTRO v3.0.0,not matched to MusicBrainz,0,43,0.00,
+GiantMIDI-Piano candidate list (re-created 2026),before 1600,661,27386,2.41,9.02
+GiantMIDI-Piano candidate list (re-created 2026),1600-1649,239,27386,0.87,3.26
+GiantMIDI-Piano candidate list (re-created 2026),1650-1699,379,27386,1.38,5.17
+GiantMIDI-Piano candidate list (re-created 2026),1700-1749,520,27386,1.90,7.09
+GiantMIDI-Piano candidate list (re-created 2026),1750-1799,677,27386,2.47,9.23
+GiantMIDI-Piano candidate list (re-created 2026),1800-1849,1515,27386,5.53,20.67
+GiantMIDI-Piano candidate list (re-created 2026),1850-1899,2870,27386,10.48,39.15
+GiantMIDI-Piano candidate list (re-created 2026),1900-1949,367,27386,1.34,5.01
+GiantMIDI-Piano candidate list (re-created 2026),1950-1999,101,27386,0.37,1.38
+GiantMIDI-Piano candidate list (re-created 2026),2000 or later,2,27386,0.01,0.03
+GiantMIDI-Piano candidate list (re-created 2026),"matched, no MusicBrainz birth year",782,27386,2.86,
+GiantMIDI-Piano candidate list (re-created 2026),not matched to MusicBrainz,19273,27386,70.38,
+GiantMIDI-Piano composer table,before 1600,72,2783,2.59,4.53
+GiantMIDI-Piano composer table,1600-1649,17,2783,0.61,1.07
+GiantMIDI-Piano composer table,1650-1699,38,2783,1.37,2.39
+GiantMIDI-Piano composer table,1700-1749,54,2783,1.94,3.40
+GiantMIDI-Piano composer table,1750-1799,136,2783,4.89,8.56
+GiantMIDI-Piano composer table,1800-1849,424,2783,15.24,26.68
+GiantMIDI-Piano composer table,1850-1899,759,2783,27.27,47.77
+GiantMIDI-Piano composer table,1900-1949,45,2783,1.62,2.83
+GiantMIDI-Piano composer table,1950-1999,43,2783,1.55,2.71
+GiantMIDI-Piano composer table,2000 or later,1,2783,0.04,0.06
+GiantMIDI-Piano composer table,"matched, no MusicBrainz birth year",36,2783,1.29,
+GiantMIDI-Piano composer table,not matched to MusicBrainz,1158,2783,41.61,
 SMD,before 1600,,11,,
 SMD,1600-1649,,11,,
 SMD,1650-1699,1,11,9.09,9.09
@@ -59,39 +59,39 @@ SMD,1950-1999,,11,,
 SMD,2000 or later,,11,,
 SMD,"matched, no MusicBrainz birth year",,11,,
 SMD,not matched to MusicBrainz,,11,,
-MAPS (MUS subset),before 1600,0,24,0.00,0.00
-MAPS (MUS subset),1600-1649,0,24,0.00,0.00
-MAPS (MUS subset),1650-1699,1,24,4.17,4.76
-MAPS (MUS subset),1700-1749,1,24,4.17,4.76
-MAPS (MUS subset),1750-1799,3,24,12.50,14.29
-MAPS (MUS subset),1800-1849,12,24,50.00,57.14
-MAPS (MUS subset),1850-1899,4,24,16.67,19.05
-MAPS (MUS subset),1900-1949,0,24,0.00,0.00
-MAPS (MUS subset),1950-1999,0,24,0.00,0.00
-MAPS (MUS subset),2000 or later,0,24,0.00,0.00
-MAPS (MUS subset),"matched, no MusicBrainz birth year",1,24,4.17,
-MAPS (MUS subset),not matched to MusicBrainz,2,24,8.33,
-PBSCR (full metadata),before 1600,34,3726,0.91,2.00
-PBSCR (full metadata),1600-1649,21,3726,0.56,1.24
-PBSCR (full metadata),1650-1699,60,3726,1.61,3.54
-PBSCR (full metadata),1700-1749,76,3726,2.04,4.48
-PBSCR (full metadata),1750-1799,148,3726,3.97,8.72
-PBSCR (full metadata),1800-1849,616,3726,16.53,36.30
-PBSCR (full metadata),1850-1899,728,3726,19.54,42.90
-PBSCR (full metadata),1900-1949,14,3726,0.38,0.82
-PBSCR (full metadata),1950-1999,0,3726,0.00,0.00
-PBSCR (full metadata),2000 or later,0,3726,0.00,0.00
-PBSCR (full metadata),"matched, no MusicBrainz birth year",55,3726,1.48,
-PBSCR (full metadata),not matched to MusicBrainz,1974,3726,52.98,
-PBSCR 100-composer list,before 1600,0,100,0.00,0.00
-PBSCR 100-composer list,1600-1649,1,100,1.00,1.06
-PBSCR 100-composer list,1650-1699,3,100,3.00,3.19
-PBSCR 100-composer list,1700-1749,1,100,1.00,1.06
-PBSCR 100-composer list,1750-1799,17,100,17.00,18.09
-PBSCR 100-composer list,1800-1849,49,100,49.00,52.13
-PBSCR 100-composer list,1850-1899,23,100,23.00,24.47
-PBSCR 100-composer list,1900-1949,0,100,0.00,0.00
-PBSCR 100-composer list,1950-1999,0,100,0.00,0.00
-PBSCR 100-composer list,2000 or later,0,100,0.00,0.00
-PBSCR 100-composer list,"matched, no MusicBrainz birth year",0,100,0.00,
-PBSCR 100-composer list,not matched to MusicBrainz,6,100,6.00,
+MAPS MUS part,before 1600,0,24,0.00,0.00
+MAPS MUS part,1600-1649,0,24,0.00,0.00
+MAPS MUS part,1650-1699,1,24,4.17,4.76
+MAPS MUS part,1700-1749,1,24,4.17,4.76
+MAPS MUS part,1750-1799,3,24,12.50,14.29
+MAPS MUS part,1800-1849,12,24,50.00,57.14
+MAPS MUS part,1850-1899,4,24,16.67,19.05
+MAPS MUS part,1900-1949,0,24,0.00,0.00
+MAPS MUS part,1950-1999,0,24,0.00,0.00
+MAPS MUS part,2000 or later,0,24,0.00,0.00
+MAPS MUS part,"matched, no MusicBrainz birth year",1,24,4.17,
+MAPS MUS part,not matched to MusicBrainz,2,24,8.33,
+PBSCR IMSLP piano metadata,before 1600,34,3726,0.91,2.00
+PBSCR IMSLP piano metadata,1600-1649,21,3726,0.56,1.24
+PBSCR IMSLP piano metadata,1650-1699,60,3726,1.61,3.54
+PBSCR IMSLP piano metadata,1700-1749,76,3726,2.04,4.48
+PBSCR IMSLP piano metadata,1750-1799,148,3726,3.97,8.72
+PBSCR IMSLP piano metadata,1800-1849,616,3726,16.53,36.30
+PBSCR IMSLP piano metadata,1850-1899,728,3726,19.54,42.90
+PBSCR IMSLP piano metadata,1900-1949,14,3726,0.38,0.82
+PBSCR IMSLP piano metadata,1950-1999,0,3726,0.00,0.00
+PBSCR IMSLP piano metadata,2000 or later,0,3726,0.00,0.00
+PBSCR IMSLP piano metadata,"matched, no MusicBrainz birth year",55,3726,1.48,
+PBSCR IMSLP piano metadata,not matched to MusicBrainz,1974,3726,52.98,
+PBSCR 100-composer labelled set,before 1600,0,100,0.00,0.00
+PBSCR 100-composer labelled set,1600-1649,1,100,1.00,1.06
+PBSCR 100-composer labelled set,1650-1699,3,100,3.00,3.19
+PBSCR 100-composer labelled set,1700-1749,1,100,1.00,1.06
+PBSCR 100-composer labelled set,1750-1799,17,100,17.00,18.09
+PBSCR 100-composer labelled set,1800-1849,49,100,49.00,52.13
+PBSCR 100-composer labelled set,1850-1899,23,100,23.00,24.47
+PBSCR 100-composer labelled set,1900-1949,0,100,0.00,0.00
+PBSCR 100-composer labelled set,1950-1999,0,100,0.00,0.00
+PBSCR 100-composer labelled set,2000 or later,0,100,0.00,0.00
+PBSCR 100-composer labelled set,"matched, no MusicBrainz birth year",0,100,0.00,
+PBSCR 100-composer labelled set,not matched to MusicBrainz,6,100,6.00,

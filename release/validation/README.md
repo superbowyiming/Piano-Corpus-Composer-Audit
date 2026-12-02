@@ -28,7 +28,7 @@ Wording revised on 2026-11-25: sentences that wrote MB as if it were a person we
 
 What the tables are:
 
-- `manual_checked_vs_mb_review_r3.csv`: classification of the 130 composers whose nationality in the GiantMIDI-Piano composer list disagrees with MusicBrainz nationality (used in the thesis). Each row records its reason; 12 rows were checked online on 2026-11-25 and changed by the author's decision of that day, and the facts of all reasons were later checked against the sources listed in `table7_classification_sources.csv`. The author has not confirmed it row by row.
+- `manual_checked_vs_mb_review_r3.csv`: classification of the 130 composers whose nationality in the GiantMIDI-Piano composer table disagrees with MusicBrainz nationality (used in the thesis). Each row records its reason; 12 rows were checked online on 2026-11-25 and changed by the author's decision of that day, and the facts of all reasons were later checked against the sources listed in `table7_classification_sources.csv`. The author has not confirmed it row by row.
 - `manual_checked_vs_mb_review.csv`: the earlier version of the same classification (129 rows), kept for comparison.
 - `nationality_accuracy_judgments.csv`: judgements on the accuracy sample of three nationality sources (MusicBrainz nationality, Wikidata citizenship, IMSLP nationality categories), 60 composers. Each judgement is based on the evidence collected for the sample in `out/bias_chapter/nationality_accuracy_sample.md` (the IMSLP composer page, the MusicBrainz entry and the Wikidata item), with the reason in the column note; the author did not check them one by one. By the author's decision of 2026-11-23 they may be used in the conference presentation in one sentence saying that the three nationality sources were accurate in the samples, and that the author agreed to their use.
 - `stage1_r3_review.csv`: review table of manual reject and accept decisions applied when the r3 composer maps are read.
@@ -63,6 +63,8 @@ Values that fill a whole cell:
 | yes / very likely / possibly / cannot judge | `judgment` of `unmatched_audit_judgments.csv` |
 | to be checked | `status` of `smd_composers.csv` (the author's confirmation is in the extra column `author_check`) |
 | not assigned | `confidence` of `maps_prefixes.csv`, for the prefixes bk and br (assigned later, on 2026-11-29; see `author_check`) |
+
+The copies keep the list names in use when they were made, for example "the GiantMIDI-Piano composer list" and "GiantMIDI candidate list (our 2026 re-run)"; since 2026-12-02 the documents call these lists the GiantMIDI-Piano composer table and the GiantMIDI-Piano candidate list (re-created 2026) (see `results/README.md`).
 
 Phrases that occur inside notes, reasons and evidence:
 
