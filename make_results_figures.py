@@ -4,9 +4,16 @@ Reads results/table*.csv and, for the caption of figure 9, validation/en/table7_
 (2026-11-30, with the rows of the second and third rounds); writes PNG (200 dpi) and SVG files to results/figures/. No network, no database.
 Needs matplotlib. On this machine run it with the miniconda base interpreter:
     C:\\Users\\Symin\\miniconda3\\python.exe make_results_figures.py
+
+2026-12-02 (v16): list names follow the tables of v15. The names in the tables come from LIST_RENAME in make_results_tables.py,
+read with ast (that script is not imported, because it needs the database driver); the figures show the short names of the
+documents. Options: --out-dir (default results/figures/), --data-dir (write the values of each figure as CSV, with the table,
+line and column each comes from, before the figure is saved), --text-svg-dir (a second copy of each SVG, for searching its text).
 """
 from __future__ import annotations
 
+import argparse
+import ast
 import csv
 import math
 import sys
@@ -27,9 +34,36 @@ COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
 REGIONS = ["Europe", "Northern America", "Latin America and the Caribbean", "Asia", "Africa", "Oceania"]
 REGION_COLOR = dict(zip(REGIONS, COLORS))
 TEXT, MUTED, GRID = "#191919", "#666666", "#e3e3e3"
-CORPORA = ["GiantMIDI-Piano composer list", "PBSCR 100-composer list", "MAESTRO", "SMD", "MAPS (MUS subset)"]
-REF = "IMSLP solo piano list"
-REF_LABEL = "IMSLP solo piano list (reference)"
+
+
+def renames() -> dict[str, str]:
+    """LIST_RENAME (internal name -> name in the results tables) and TEXT_RENAME of make_results_tables.py, read with ast."""
+    out = {}
+    for node in ast.parse((BASE / "make_results_tables.py").read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and node.targets[0].id in ("LIST_RENAME", "TEXT_RENAME"):
+            out[node.targets[0].id] = ast.literal_eval(node.value)
+    return out
+
+
+_R = renames()
+LIST_RENAME, TEXT_RENAME = _R["LIST_RENAME"], _R["TEXT_RENAME"]
+
+
+def text_rename(v: str) -> str:  # the same function as in make_results_tables.py
+    for a, b in TEXT_RENAME:
+        v = v.replace(a, b)
+    return v
+
+
+TABLE, PB100, MAE, SMD, MAPS, REF, RERUN, AUTHORS22 = (LIST_RENAME[n] for n in (
+    "GiantMIDI-Piano composer list", "PBSCR 100-composer list", "MAESTRO", "SMD", "MAPS (MUS subset)", "IMSLP solo piano list",
+    "GiantMIDI candidate list (2026 re-run)", "GiantMIDI authors' candidate list (2022)"))
+CORPORA = [TABLE, PB100, MAE, SMD, MAPS]
+# names shown in the figures: the short names of README.md, docs/METHODS.md and release/README.md (v15)
+SHORT = {TABLE: text_rename("GiantMIDI-Piano composer list"), REF: text_rename("IMSLP solo piano list"), PB100: "PBSCR 100",
+         MAE: "MAESTRO", SMD: "SMD", MAPS: "MAPS MUS", RERUN: "GiantMIDI-Piano candidate list (2026)",
+         AUTHORS22: "Authors' 2022 candidate list"}
+REF_LABEL = SHORT[REF] + ", the reference"
 NEITHER_GREY = "#c2c2c2"
 MIN_EXPECTED = 5  # fig10: cells whose expected count is below this are not coloured (2026-11-26)
 FIG4_TOP = 10
@@ -50,7 +84,28 @@ def stop(msg: str) -> None:
 
 def read(name: str) -> list[dict]:
     with open(RES / name, encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+        return [{**r, "_table": f"results/{name}", "_line": i} for i, r in enumerate(csv.DictReader(f), 2)]
+
+
+# ---------------- values used by each figure (2026-12-02, v16) ----------------
+REC: dict[str, list[dict]] = {}
+REC_FIELDS = ["figure", "element", "label", "source_table", "source_line", "source_column", "source_value", "value"]
+OPT = argparse.Namespace(out_dir=FIG, data_dir=None, text_svg_dir=None)
+
+
+def use(stem: str, element: str, label: str, r: dict, column: str) -> str:
+    """Record one table cell that a figure uses and return it. element: bar, text or input (of a computed bar)."""
+    REC.setdefault(stem, []).append({"figure": stem, "element": element, "label": label, "source_table": r["_table"],
+                                     "source_line": r["_line"], "source_column": column, "source_value": r[column],
+                                     "value": repr(f(r[column]))})
+    return r[column]
+
+
+def computed(stem: str, element: str, label: str, formula: str, value: float) -> float:
+    """Record a value that a figure computes from recorded cells."""
+    REC.setdefault(stem, []).append({"figure": stem, "element": element, "label": label, "source_table": "computed",
+                                     "source_line": "", "source_column": formula, "source_value": "", "value": repr(value)})
+    return value
 
 
 def f(x: str) -> float:
@@ -58,7 +113,7 @@ def f(x: str) -> float:
 
 
 def display(name: str) -> str:
-    return REF_LABEL if name == REF else name
+    return REF_LABEL if name == REF else SHORT[name]
 
 
 def table7_sourcing(n_rows: int) -> dict[str, int]:
@@ -132,11 +187,27 @@ def style(ax, grid_axis: str = "x") -> None:
 
 
 def save(fig, stem: str) -> None:
+    drawn = []
+    for ax in fig.axes:
+        for c in ax.containers:
+            drawn += [(b.get_width() if c.orientation == "horizontal" else b.get_height()) for b in c.patches]
+    recorded = [float(r["value"]) for r in REC.get(stem, []) if r["element"] == "bar"]
+    if len(drawn) != len(recorded) or any(abs(a - b) > 1e-9 for a, b in zip(sorted(drawn), sorted(recorded))):
+        stop(f"{stem}: the {len(drawn)} bars drawn are not the {len(recorded)} values recorded")
+    if OPT.data_dir:
+        OPT.data_dir.mkdir(parents=True, exist_ok=True)
+        with open(OPT.data_dir / f"{stem}.csv", "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, REC_FIELDS, lineterminator="\n")
+            w.writeheader()
+            w.writerows(REC[stem])
     for ext in ("png", "svg"):
         kw = {"dpi": 200} if ext == "png" else {}
-        fig.savefig(FIG / f"{stem}.{ext}", **kw)
+        fig.savefig(OPT.out_dir / f"{stem}.{ext}", **kw)
+    if OPT.text_svg_dir:
+        OPT.text_svg_dir.mkdir(parents=True, exist_ok=True)
+        fig.savefig(OPT.text_svg_dir / f"{stem}.svg")
     plt.close(fig)
-    print(f"wrote results/figures/{stem}.png and .svg")
+    print(f"wrote {stem}.png and .svg to {OPT.out_dir}; {len(drawn)} bars, {len(REC.get(stem, []))} recorded values")
 
 
 def pct_text(v: float) -> str:
@@ -146,7 +217,11 @@ def pct_text(v: float) -> str:
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    FIG.mkdir(exist_ok=True)
+    ap = argparse.ArgumentParser()
+    for o in ("--out-dir", "--data-dir", "--text-svg-dir"):
+        ap.add_argument(o, type=Path, default=FIG if o == "--out-dir" else None)
+    ap.parse_args(namespace=OPT)
+    OPT.out_dir.mkdir(parents=True, exist_ok=True)
     t2, t3, t4, t5, t6, t7 = (read(f"table{i}_{n}.csv") for i, n in
                               ((2, "nationality"), (3, "matching_by_works"), (4, "brazilian_composers"), (5, "birth_years"),
                                (6, "pbscr_selection"), (7, "giantmidi_errors")))
@@ -171,9 +246,14 @@ def main() -> None:
     for name, y in ypos.items():
         mb, total = counts(name, "musicbrainz_only")
         merged, _ = counts(name, "merged")
+        for src in ("musicbrainz_only", "merged"):
+            for c in ("composers_with_nationality", "composers_total"):
+                use("fig1_coverage", "input", f"{SHORT[name]} | {src}", reg[(name, src, "Europe")], c)
         vals = [mb / total * 100, (merged - mb) / total * 100, (total - merged) / total * 100]
         left = 0.0
         for k, v in enumerate(vals):
+            computed("fig1_coverage", "bar", f"{SHORT[name]} | {parts[k]}",
+                     ["100*mb/total", "100*(merged-mb)/total", "100*(total-merged)/total"][k], v)
             ax.barh(y, v, left=left, color=PART_COLORS[k], height=0.7, label=parts[k] if name == CORPORA[0] else None)
             left += v
         if vals[0] >= 9:
@@ -196,10 +276,12 @@ def main() -> None:
     for name, y in ypos.items():
         left = 0.0
         for k, rg in enumerate(REGIONS):
-            v = f(reg[(name, "merged", rg)]["percent"])
+            v = f(use("fig2_regions_by_corpus", "bar", f"{SHORT[name]} | {rg}", reg[(name, "merged", rg)], "percent"))
             ax.barh(y, v, left=left, color=REGION_COLOR[rg], height=0.7, label=rg if name == CORPORA[0] else None)
             left += v
-        out = f(reg[(name, "merged", "outside Europe")]["percent"])
+        out = f(use("fig2_regions_by_corpus", "text", f"{SHORT[name]} | outside Europe", reg[(name, "merged", "outside Europe")], "percent"))
+        for c in ("composers_with_nationality", "composers_total"):
+            use("fig2_regions_by_corpus", "text", f"{SHORT[name]} | {c}", reg[(name, "merged", "Europe")], c)
         ax.text(101.5, y, f"outside Europe {pct_text(out)}", ha="left", va="center", fontsize=8.5, color=TEXT)
     ax.set_yticks(list(ypos.values()), [f"{display(n)}  {counts(n, 'merged')[0]:,} / {counts(n, 'merged')[1]:,}" for n in ypos])
     ax.set_xlim(0, 100)
@@ -225,9 +307,11 @@ def main() -> None:
                 fontsize=9.5, fontweight="bold", color=TEXT)
         for s in srcs:
             has, total = counts(slot, s)
+            for c in ("composers_with_nationality", "composers_total"):
+                use("fig3_regions_by_source", "text", f"{SHORT[slot]} | {s} | {c}", reg[(slot, s, "Europe")], c)
             left = 0.0
             for rg in REGIONS:
-                v = f(reg[(slot, s, rg)]["percent"])
+                v = f(use("fig3_regions_by_source", "bar", f"{SHORT[slot]} | {s} | {rg}", reg[(slot, s, rg)], "percent"))
                 ax.barh(step, v, left=left, color=REGION_COLOR[rg], height=0.28,
                         label=rg if (slot == CORPORA[0] and s == "merged") else None)
                 left += v
@@ -247,13 +331,13 @@ def main() -> None:
     save(fig, "fig3_regions_by_source")
 
     # ---------------- fig4: top countries ----------------
-    panels = ["GiantMIDI-Piano composer list", "PBSCR 100-composer list", "MAESTRO", REF]  # no blank panel (2026-11-27)
+    panels = [TABLE, PB100, MAE, REF]  # no blank panel (2026-11-27)
     fig = plt.figure(figsize=(17, 6.2))
     gs = GridSpec(1, 4, figure=fig, width_ratios=[1, 1, 1, 1], left=0.07, right=0.97, top=0.70, bottom=0.12, wspace=0.75)
     xmax = 0.0
     data = {}
     for name in [p for p in panels if p]:
-        if name == "PBSCR 100-composer list":
+        if name == PB100:
             rows = [r for r in t9 if r["section"] == "nationality (figure grouping)" and r["rank"]]
             items = [(r["item"], f(r["percent"]), f(r["musicbrainz_only_percent"]), r["denominator"], r["musicbrainz_only_denominator"]) for r in rows]
             counts_ = [f(r["count"]) for r in rows]
@@ -267,15 +351,24 @@ def main() -> None:
         keep = FIG4_TOP
         while keep < len(items) and abs(counts_[keep] - counts_[FIG4_TOP - 1]) < 1e-9:
             keep += 1
-        other = [r for r in (t9 if name == "PBSCR 100-composer list" else t2)
-                 if (name == "PBSCR 100-composer list" and r["section"] == "nationality (figure grouping)" and not r["rank"])
-                 or (name != "PBSCR 100-composer list" and r.get("list") == name and not r["rank"])]
+        other = [r for r in (t9 if name == PB100 else t2)
+                 if (name == PB100 and r["section"] == "nationality (figure grouping)" and not r["rank"])
+                 or (name != PB100 and r.get("list") == name and not r["rank"])]
         truncated = len(other) == 1 and not (other[0].get("item") or other[0].get("nationality", "")).startswith("Other (0 labels)")
         if keep == len(items) and keep > FIG4_TOP and truncated:
             stop(f"fig4: the tie with rank {FIG4_TOP} for {name} reaches the last listed row, so it may continue beyond the table")
         if keep > FIG4_TOP:
             print(f"fig4 {name}: {keep - FIG4_TOP} more countries tied with rank {FIG4_TOP}: {[c for c, *_ in items[FIG4_TOP - 1:keep]]}")
         data[name] = items[:keep]
+        cols4 = (("percent", "musicbrainz_only_percent", "denominator", "musicbrainz_only_denominator", "count") if name == PB100 else
+                 ("merged_percent", "musicbrainz_only_percent", "composers_with_nationality_merged",
+                  "composers_with_musicbrainz_nationality", "composers_merged"))
+        for r, it in zip(rows[:keep], items[:keep]):
+            use("fig4_countries_by_corpus", "bar", f"{SHORT[name]} | {it[0]} | merged", r, cols4[0])
+            use("fig4_countries_by_corpus", "bar", f"{SHORT[name]} | {it[0]} | MusicBrainz only", r, cols4[1])
+            use("fig4_countries_by_corpus", "input", f"{SHORT[name]} | {it[0]} | count (rank and ties)", r, cols4[4])
+        for c in cols4[2:4]:
+            use("fig4_countries_by_corpus", "text", f"{SHORT[name]} | {c}", rows[0], c)
         xmax = max(xmax, max(max(a, b) for _, a, b, _, _ in items[:keep]))
     for col, name in enumerate(panels):
         if name is None:
@@ -304,18 +397,20 @@ def main() -> None:
     save(fig, "fig4_countries_by_corpus")
 
     # ---------------- fig5: Brazilian people ----------------
-    order5 = ["GiantMIDI authors' candidate list (2022)", "GiantMIDI-Piano composer list", "GiantMIDI candidate list (2026 re-run)",
-              REF, "MAESTRO"]
+    order5 = [AUTHORS22, TABLE, RERUN, REF, MAE]
     share = {r["list_or_group"]: r for r in t4 if r["measure"] == "share of Brazilian people"}
     if set(order5) != set(share):
         stop("fig5: lists in table4 differ")
     fig, ax = plt.subplots(figsize=(11, 4.6))
     fig.subplots_adjust(left=0.40, right=0.94, top=0.76, bottom=0.17)
-    vals = [f(share[n]["percent"]) for n in order5]
+    vals = [f(use("fig5_brazil", "bar", SHORT[n], share[n], "percent")) for n in order5]
+    for n in order5:
+        for c in ("composers_count", "denominator"):
+            use("fig5_brazil", "text", f"{SHORT[n]} | {c}", share[n], c)
     ax.barh(range(5), vals, color=COLORS[0], height=0.62)
     for y, (n, v) in enumerate(zip(order5, vals)):
         ax.text(v + 0.15, y, f"{v:.2f}%  ({int(share[n]['composers_count']):,} composers)", va="center", fontsize=8.5, color=TEXT)
-    ax.set_yticks(range(5), [f"{n}  (n = {int(share[n]['denominator']):,})" for n in order5])
+    ax.set_yticks(range(5), [f"{SHORT[n]}, n = {int(share[n]['denominator']):,}" for n in order5])
     ax.invert_yaxis()
     ax.set_xlim(0, max(vals) * 1.35)
     ax.set_xlabel("% of composers with at least one IMSLP nationality category", color=MUTED)
@@ -327,25 +422,27 @@ def main() -> None:
 
     # ---------------- fig6: long tail ----------------
     groups = ["1", "2-9", "10-99", "100 or more"]
-    lists6 = [REF, "GiantMIDI candidate list (2026 re-run)"]
+    lists6 = [REF, RERUN]
     by = {(r["list"], r["rows_per_composer_in_list"]): r for r in t3}
     fig, ax = plt.subplots(figsize=(9.5, 5))
     fig.subplots_adjust(left=0.09, right=0.98, top=0.74, bottom=0.18)
     w = 0.38
     for k, name in enumerate(lists6):
         xs = [i + (k - 0.5) * w for i in range(4)]
-        vs = [f(by[(name, g)]["matched_percent"]) for g in groups]
-        ax.bar(xs, vs, width=w, color=COLORS[k], label=f"{name}  (n = {int(by[(name, 'all')]['composers']):,})")
+        vs = [f(use("fig6_long_tail", "bar", f"{SHORT[name]} | {g}", by[(name, g)], "matched_percent")) for g in groups]
+        for g in groups + ["all"]:
+            use("fig6_long_tail", "text", f"{SHORT[name]} | {g} | composers", by[(name, g)], "composers")
+        ax.bar(xs, vs, width=w, color=COLORS[k], label=f"{SHORT[name]}, n = {int(by[(name, 'all')]['composers']):,}")
         for i in (0, 3):
             ax.text(xs[i], vs[i] + 1.2, pct_text(vs[i]), ha="center", fontsize=8.5, color=TEXT)
     ax.set_xticks(range(4), [f"{g}\n" + " / ".join(f"{int(by[(n, g)]['composers']):,}" for n in lists6) for g in groups])
-    ax.set_xlabel("Rows per composer in the list (composers in each group: IMSLP / GiantMIDI)", color=MUTED)
+    ax.set_xlabel(f"Rows per composer in the list. Composers in each group: {SHORT[REF]} / {SHORT[RERUN]}", color=MUTED)
     ax.set_ylabel("% matched to MusicBrainz", color=MUTED)
     ax.set_ylim(0, 85)
     style(ax, "y")
     ax.legend(loc="upper left", frameon=False, fontsize=9)
     header(fig, "Share matched to MusicBrainz by rows per composer",
-           "IMSLP solo piano list: one row per work. GiantMIDI candidate list (2026 re-run): one row per candidate entry, "
+           f"{SHORT[REF]}: one row per work. {SHORT[RERUN]}: one row per candidate entry, "
            "at most 200 per composer.", "results/table3_matching_by_works.csv")
     save(fig, "fig6_long_tail")
 
@@ -366,8 +463,11 @@ def main() -> None:
             continue
         ax = fig.add_subplot(gs[0, col], sharey=first)
         first = first or ax
-        vs = [f(by5[(name, g)]["percent_of_composers_with_birth_year"]) for g in yr]
+        vs = [f(use("fig7_birth_years", "bar", f"{SHORT[name]} | {g}", by5[(name, g)], "percent_of_composers_with_birth_year")) for g in yr]
+        for g in yr:
+            use("fig7_birth_years", "input", f"{SHORT[name]} | {g} | composers", by5[(name, g)], "composers")
         n_year = sum(int(by5[(name, g)]["composers"]) for g in yr if by5[(name, g)]["composers"] != "")
+        computed("fig7_birth_years", "text", f"{SHORT[name]} | n with a birth year", "sum of composers", float(n_year))
         ax.bar(range(10), vs, color=COLORS[0], width=0.78)
         ax.set_xticks(range(10), short, rotation=90, fontsize=8)
         ax.set_title(f"{display(name)}\nn = {n_year:,} with a birth year", fontsize=8.8, loc="left", color=TEXT)
@@ -389,11 +489,14 @@ def main() -> None:
     allr = [r for r in t6 if r["imslp_nationality_category"] == "all composers"]
     if len(allr) != 1:
         stop("fig8: no total row")
-    ref8 = f(allr[0]["selection_percent"])
+    ref8 = f(use("fig8_pbscr_selection", "text", "all composers", allr[0], "selection_percent"))
     rows8.sort(key=lambda r: (-f(r["selection_percent"]), r["imslp_nationality_category"]))
     fig, ax = plt.subplots(figsize=(9.5, 9))
     fig.subplots_adjust(left=0.36, right=0.96, top=0.86, bottom=0.08)
-    vals = [f(r["selection_percent"]) for r in rows8]
+    vals = [f(use("fig8_pbscr_selection", "bar", r["imslp_nationality_category"], r, "selection_percent")) for r in rows8]
+    for r in rows8:
+        for c in ("composers_in_100_composer_list", "composers_in_full_metadata"):
+            use("fig8_pbscr_selection", "text", f"{r['imslp_nationality_category']} | {c}", r, c)
     ax.barh(range(len(rows8)), vals, color=COLORS[0], height=0.66)
     ax.set_yticks(range(len(rows8)), [f"{r['imslp_nationality_category']}  ({r['composers_in_100_composer_list']} / {r['composers_in_full_metadata']})"
                                       for r in rows8], fontsize=8.5)
@@ -402,20 +505,23 @@ def main() -> None:
     ax.text(ref8 + 0.15, len(rows8) - 0.6, f"all composers {ref8:.2f}%", color=MUTED, fontsize=8.5, va="bottom")
     for y, v in enumerate(vals[:3]):
         ax.text(v + 0.15, y, pct_text(v), va="center", fontsize=8.5, color=TEXT)
-    ax.set_xlabel("% of composers in the category that are in the 100-composer list", color=MUTED)
+    ax.set_xlabel("% of composers in the category that are in PBSCR 100", color=MUTED)
     style(ax)
-    header(fig, "Selection into the PBSCR 100-composer list",
+    header(fig, "Selection into PBSCR 100",
            "By IMSLP nationality category (categories with at least 10 composers in the PBSCR metadata). "
-           "Labels: in the 100-composer list / in the full metadata.", "results/table6_pbscr_selection.csv")
+           "Labels: in PBSCR 100 / in the PBSCR metadata.", "results/table6_pbscr_selection.csv")
     save(fig, "fig8_pbscr_selection")
 
-    # ---------------- fig9: GiantMIDI-Piano composer list disagreements ----------------
+    # ---------------- fig9: GiantMIDI-Piano composer table disagreements ----------------
     cats = [r for r in t7 if r["row_type"] == "count" and r["confidence"] == ""]
     if len(cats) != 5:
         stop("fig9: expected five classes")
     fig, ax = plt.subplots(figsize=(9.5, 4.3))
     fig.subplots_adjust(left=0.27, right=0.95, top=0.74, bottom=0.17)
-    vals = [int(r["composers"]) for r in cats]
+    vals = [int(use("fig9_giantmidi_disagreements", "bar", r["category"], r, "composers")) for r in cats]
+    for r in cats:
+        use("fig9_giantmidi_disagreements", "text", f"{r['category']} | percent", r, "percent")
+    use("fig9_giantmidi_disagreements", "text", "denominator", cats[0], "denominator")
     ax.barh(range(5), vals, color=COLORS[0], height=0.62)
     for y, r in enumerate(cats):
         ax.text(int(r["composers"]) + 1, y, f"{r['composers']} ({f(r['percent']):.1f}%)", va="center", fontsize=8.5, color=TEXT)
@@ -425,7 +531,9 @@ def main() -> None:
     ax.set_xlabel("Composers", color=MUTED)
     style(ax)
     st = table7_sourcing(int(cats[0]["denominator"]))
-    header(fig, "Nationality disagreements: GiantMIDI-Piano composer list vs MusicBrainz",
+    for k, v in st.items():
+        computed("fig9_giantmidi_disagreements", "text", f"rows {k}", "table7_sourcing: validation/en/table7_classification_sources.csv", float(v))
+    header(fig, f"Nationality disagreements: {SHORT[TABLE]} vs MusicBrainz",
            f"The {cats[0]['denominator']} composers whose nationality differs between the two, by class. "
            f"Facts of the reasons checked against saved IMSLP and Wikipedia pages (places by today's country): {st['supported']} rows "
            f"supported, {st['partly supported']} partly supported, {st['unsourced']} unsourced, {st['contradicted']} contradicted.",
@@ -445,6 +553,8 @@ def main() -> None:
         for j, c in enumerate(cols):
             x = xpos[j]
             r = rep[(name, c)]
+            for col10 in ("ratio", "composers", "expected_if_like_imslp"):
+                use("fig10_representation", "text", f"{SHORT[name]} | {c} | {col10}", r, col10)
             expected = f(r["expected_if_like_imslp"])
             actual = f(r["composers"])
             actual_text = f"{actual:.0f}" if abs(actual - round(actual)) < 1e-9 else f"{actual:.1f}"
@@ -464,12 +574,12 @@ def main() -> None:
     wrap = {"Northern America": "Northern\nAmerica", "Latin America and the Caribbean": "Latin America and\nthe Caribbean",
             "outside Europe": "outside\nEurope"}
     ax.set_xticks(xpos, [wrap.get(c, c) for c in cols], fontsize=8.8)
-    ax.set_yticks(range(len(CORPORA)), [f"{n}  (n = {int(rep[(n, 'Europe')]['composers_with_nationality']):,})" for n in CORPORA])
+    ax.set_yticks(range(len(CORPORA)), [f"{SHORT[n]}  (n = {int(use('fig10_representation', 'text', SHORT[n] + ' | n', rep[(n, 'Europe')], 'composers_with_nationality')):,})" for n in CORPORA])
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)
-    header(fig, "Regional representation relative to the IMSLP solo piano list",
-           "Region's share in the corpus divided by its share in the IMSLP solo piano list (merged nationality); small text: actual / expected "
+    header(fig, f"Regional representation relative to the {SHORT[REF]}",
+           f"Region's share in the corpus divided by its share in the {SHORT[REF]} (merged nationality); small text: actual / expected "
            "composers if the corpus had the IMSLP shares. Blue: above 1; red: below 1; 'too few': expected count below 5. "
            "n = composers with a nationality. "
            "Counts can be fractional: a composer with n IMSLP nationality categories counts 1/n in each.",

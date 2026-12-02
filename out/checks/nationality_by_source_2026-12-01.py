@@ -13,7 +13,12 @@ validation/imslp_category_map.csv, validation/region_map.csv, raw/pbscr/100_clas
 version, results/table10_representation.csv and results/table14_era_adjusted.csv. It writes only
 out/checks/nationality_by_source_2026-12-01.md.
 
+2026-12-02 (v16): the rows of the results tables are looked up by the list names of v14 and v15, taken from LIST_RENAME in
+make_results_tables.py (read with ast, nothing is imported). The report keeps the internal names, because make_results_tables.py
+reads the report by those names and checks its fingerprint.
+
 Usage (from the project root): python out/checks/nationality_by_source_2026-12-01.py"""
+import ast
 import csv
 from collections import Counter
 from fractions import Fraction
@@ -38,6 +43,8 @@ EN = {REF: "IMSLP solo piano list", "GiantMIDI 候选表（2026 年复现）": "
       "GiantMIDI 作者作曲家表": "GiantMIDI-Piano composer list", "PBSCR 元数据全集": "PBSCR (full metadata)", PB100: PB100,
       "MAESTRO": "MAESTRO", "SMD": "SMD", "MAPS（MUS 子集）": "MAPS (MUS subset)"}
 VERSIONS = ["MB", "IMSLP", "merged"]
+LIST_RENAME = next(ast.literal_eval(n.value) for n in ast.parse(Path("make_results_tables.py").read_text(encoding="utf-8")).body
+                   if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "LIST_RENAME")
 
 
 def normalize_p839(v):
@@ -134,11 +141,11 @@ def main():
     checks = []
     m = M["merged"]
     for name in CORPORA:
-        r10 = t10[(EN[name], "Europe")]
+        r10 = t10[(LIST_RENAME[EN[name]], "Europe")]
         mine = pct(m[name]["rc"]["Europe"], m[name]["has"]).rstrip("%")
         checks.append((EN[name], "table10 Europe share", r10["corpus_percent"], mine))
         a, e_all, e_adj, total = ratios(m, name)
-        r14 = t14[(EN[name], "outside Europe")]
+        r14 = t14[(LIST_RENAME[EN[name]], "outside Europe")]
         checks.append((EN[name], "table14 ratio_overall", r14["ratio_overall"], f"{float(a / e_all):.2f}" if e_all >= 5 else ""))
         checks.append((EN[name], "table14 ratio_era_adjusted", r14["ratio_era_adjusted"], f"{float(a / e_adj):.2f}" if e_adj and e_adj >= 5 else ""))
         checks.append((EN[name], "table14 actual", r14["actual"], f"{float(a):g}" if a.denominator == 1 else f"{float(a):.2f}"))

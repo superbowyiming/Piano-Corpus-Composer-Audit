@@ -1,0 +1,111 @@
+figure,element,label,source_table,source_line,source_column,source_value,value
+fig10_representation,text,GiantMIDI-Piano composer table | Europe | ratio,results/table10_representation.csv,2,ratio,1.20,1.2
+fig10_representation,text,GiantMIDI-Piano composer table | Europe | composers,results/table10_representation.csv,2,composers,1979.58,1979.58
+fig10_representation,text,GiantMIDI-Piano composer table | Europe | expected_if_like_imslp,results/table10_representation.csv,2,expected_if_like_imslp,1649.1,1649.1
+fig10_representation,text,GiantMIDI-Piano composer table | Northern America | ratio,results/table10_representation.csv,3,ratio,0.85,0.85
+fig10_representation,text,GiantMIDI-Piano composer table | Northern America | composers,results/table10_representation.csv,3,composers,360.25,360.25
+fig10_representation,text,GiantMIDI-Piano composer table | Northern America | expected_if_like_imslp,results/table10_representation.csv,3,expected_if_like_imslp,422.8,422.8
+fig10_representation,text,GiantMIDI-Piano composer table | Latin America and the Caribbean | ratio,results/table10_representation.csv,4,ratio,0.26,0.26
+fig10_representation,text,GiantMIDI-Piano composer table | Latin America and the Caribbean | composers,results/table10_representation.csv,4,composers,91.50,91.5
+fig10_representation,text,GiantMIDI-Piano composer table | Latin America and the Caribbean | expected_if_like_imslp,results/table10_representation.csv,4,expected_if_like_imslp,355.6,355.6
+fig10_representation,text,GiantMIDI-Piano composer table | Asia | ratio,results/table10_representation.csv,5,ratio,0.84,0.84
+fig10_representation,text,GiantMIDI-Piano composer table | Asia | composers,results/table10_representation.csv,5,composers,49.33,49.33
+fig10_representation,text,GiantMIDI-Piano composer table | Asia | expected_if_like_imslp,results/table10_representation.csv,5,expected_if_like_imslp,58.5,58.5
+fig10_representation,text,GiantMIDI-Piano composer table | Africa | ratio,results/table10_representation.csv,6,ratio,0.91,0.91
+fig10_representation,text,GiantMIDI-Piano composer table | Africa | composers,results/table10_representation.csv,6,composers,1.50,1.5
+fig10_representation,text,GiantMIDI-Piano composer table | Africa | expected_if_like_imslp,results/table10_representation.csv,6,expected_if_like_imslp,1.7,1.7
+fig10_representation,text,GiantMIDI-Piano composer table | Oceania | ratio,results/table10_representation.csv,7,ratio,1.26,1.26
+fig10_representation,text,GiantMIDI-Piano composer table | Oceania | composers,results/table10_representation.csv,7,composers,25.83,25.83
+fig10_representation,text,GiantMIDI-Piano composer table | Oceania | expected_if_like_imslp,results/table10_representation.csv,7,expected_if_like_imslp,20.4,20.4
+fig10_representation,text,GiantMIDI-Piano composer table | outside Europe | ratio,results/table10_representation.csv,8,ratio,0.62,0.62
+fig10_representation,text,GiantMIDI-Piano composer table | outside Europe | composers,results/table10_representation.csv,8,composers,528.42,528.42
+fig10_representation,text,GiantMIDI-Piano composer table | outside Europe | expected_if_like_imslp,results/table10_representation.csv,8,expected_if_like_imslp,858.9,858.9
+fig10_representation,text,PBSCR 100 | Europe | ratio,results/table10_representation.csv,9,ratio,1.48,1.48
+fig10_representation,text,PBSCR 100 | Europe | composers,results/table10_representation.csv,9,composers,97,97.0
+fig10_representation,text,PBSCR 100 | Europe | expected_if_like_imslp,results/table10_representation.csv,9,expected_if_like_imslp,65.8,65.8
+fig10_representation,text,PBSCR 100 | Northern America | ratio,results/table10_representation.csv,10,ratio,0.15,0.15
+fig10_representation,text,PBSCR 100 | Northern America | composers,results/table10_representation.csv,10,composers,2.50,2.5
+fig10_representation,text,PBSCR 100 | Northern America | expected_if_like_imslp,results/table10_representation.csv,10,expected_if_like_imslp,16.9,16.9
+fig10_representation,text,PBSCR 100 | Latin America and the Caribbean | ratio,results/table10_representation.csv,11,ratio,0.04,0.04
+fig10_representation,text,PBSCR 100 | Latin America and the Caribbean | composers,results/table10_representation.csv,11,composers,0.50,0.5
+fig10_representation,text,PBSCR 100 | Latin America and the Caribbean | expected_if_like_imslp,results/table10_representation.csv,11,expected_if_like_imslp,14.2,14.2
+fig10_representation,text,PBSCR 100 | Asia | ratio,results/table10_representation.csv,12,ratio,0.00,0.0
+fig10_representation,text,PBSCR 100 | Asia | composers,results/table10_representation.csv,12,composers,0,0.0
+fig10_representation,text,PBSCR 100 | Asia | expected_if_like_imslp,results/table10_representation.csv,12,expected_if_like_imslp,2.3,2.3
+fig10_representation,text,PBSCR 100 | Africa | ratio,results/table10_representation.csv,13,ratio,0.00,0.0
+fig10_representation,text,PBSCR 100 | Africa | composers,results/table10_representation.csv,13,composers,0,0.0
+fig10_representation,text,PBSCR 100 | Africa | expected_if_like_imslp,results/table10_representation.csv,13,expected_if_like_imslp,0.1,0.1
+fig10_representation,text,PBSCR 100 | Oceania | ratio,results/table10_representation.csv,14,ratio,0.00,0.0
+fig10_representation,text,PBSCR 100 | Oceania | composers,results/table10_representation.csv,14,composers,0,0.0
+fig10_representation,text,PBSCR 100 | Oceania | expected_if_like_imslp,results/table10_representation.csv,14,expected_if_like_imslp,0.8,0.8
+fig10_representation,text,PBSCR 100 | outside Europe | ratio,results/table10_representation.csv,15,ratio,0.09,0.09
+fig10_representation,text,PBSCR 100 | outside Europe | composers,results/table10_representation.csv,15,composers,3,3.0
+fig10_representation,text,PBSCR 100 | outside Europe | expected_if_like_imslp,results/table10_representation.csv,15,expected_if_like_imslp,34.2,34.2
+fig10_representation,text,MAESTRO | Europe | ratio,results/table10_representation.csv,16,ratio,1.45,1.45
+fig10_representation,text,MAESTRO | Europe | composers,results/table10_representation.csv,16,composers,41,41.0
+fig10_representation,text,MAESTRO | Europe | expected_if_like_imslp,results/table10_representation.csv,16,expected_if_like_imslp,28.3,28.3
+fig10_representation,text,MAESTRO | Northern America | ratio,results/table10_representation.csv,17,ratio,0.28,0.28
+fig10_representation,text,MAESTRO | Northern America | composers,results/table10_representation.csv,17,composers,2,2.0
+fig10_representation,text,MAESTRO | Northern America | expected_if_like_imslp,results/table10_representation.csv,17,expected_if_like_imslp,7.2,7.2
+fig10_representation,text,MAESTRO | Latin America and the Caribbean | ratio,results/table10_representation.csv,18,ratio,0.00,0.0
+fig10_representation,text,MAESTRO | Latin America and the Caribbean | composers,results/table10_representation.csv,18,composers,0,0.0
+fig10_representation,text,MAESTRO | Latin America and the Caribbean | expected_if_like_imslp,results/table10_representation.csv,18,expected_if_like_imslp,6.1,6.1
+fig10_representation,text,MAESTRO | Asia | ratio,results/table10_representation.csv,19,ratio,0.00,0.0
+fig10_representation,text,MAESTRO | Asia | composers,results/table10_representation.csv,19,composers,0,0.0
+fig10_representation,text,MAESTRO | Asia | expected_if_like_imslp,results/table10_representation.csv,19,expected_if_like_imslp,1.0,1.0
+fig10_representation,text,MAESTRO | Africa | ratio,results/table10_representation.csv,20,ratio,0.00,0.0
+fig10_representation,text,MAESTRO | Africa | composers,results/table10_representation.csv,20,composers,0,0.0
+fig10_representation,text,MAESTRO | Africa | expected_if_like_imslp,results/table10_representation.csv,20,expected_if_like_imslp,0.0,0.0
+fig10_representation,text,MAESTRO | Oceania | ratio,results/table10_representation.csv,21,ratio,0.00,0.0
+fig10_representation,text,MAESTRO | Oceania | composers,results/table10_representation.csv,21,composers,0,0.0
+fig10_representation,text,MAESTRO | Oceania | expected_if_like_imslp,results/table10_representation.csv,21,expected_if_like_imslp,0.4,0.4
+fig10_representation,text,MAESTRO | outside Europe | ratio,results/table10_representation.csv,22,ratio,0.14,0.14
+fig10_representation,text,MAESTRO | outside Europe | composers,results/table10_representation.csv,22,composers,2,2.0
+fig10_representation,text,MAESTRO | outside Europe | expected_if_like_imslp,results/table10_representation.csv,22,expected_if_like_imslp,14.7,14.7
+fig10_representation,text,SMD | Europe | ratio,results/table10_representation.csv,23,ratio,1.52,1.52
+fig10_representation,text,SMD | Europe | composers,results/table10_representation.csv,23,composers,11,11.0
+fig10_representation,text,SMD | Europe | expected_if_like_imslp,results/table10_representation.csv,23,expected_if_like_imslp,7.2,7.2
+fig10_representation,text,SMD | Northern America | ratio,results/table10_representation.csv,24,ratio,0.00,0.0
+fig10_representation,text,SMD | Northern America | composers,results/table10_representation.csv,24,composers,0,0.0
+fig10_representation,text,SMD | Northern America | expected_if_like_imslp,results/table10_representation.csv,24,expected_if_like_imslp,1.9,1.9
+fig10_representation,text,SMD | Latin America and the Caribbean | ratio,results/table10_representation.csv,25,ratio,0.00,0.0
+fig10_representation,text,SMD | Latin America and the Caribbean | composers,results/table10_representation.csv,25,composers,0,0.0
+fig10_representation,text,SMD | Latin America and the Caribbean | expected_if_like_imslp,results/table10_representation.csv,25,expected_if_like_imslp,1.6,1.6
+fig10_representation,text,SMD | Asia | ratio,results/table10_representation.csv,26,ratio,0.00,0.0
+fig10_representation,text,SMD | Asia | composers,results/table10_representation.csv,26,composers,0,0.0
+fig10_representation,text,SMD | Asia | expected_if_like_imslp,results/table10_representation.csv,26,expected_if_like_imslp,0.3,0.3
+fig10_representation,text,SMD | Africa | ratio,results/table10_representation.csv,27,ratio,0.00,0.0
+fig10_representation,text,SMD | Africa | composers,results/table10_representation.csv,27,composers,0,0.0
+fig10_representation,text,SMD | Africa | expected_if_like_imslp,results/table10_representation.csv,27,expected_if_like_imslp,0.0,0.0
+fig10_representation,text,SMD | Oceania | ratio,results/table10_representation.csv,28,ratio,0.00,0.0
+fig10_representation,text,SMD | Oceania | composers,results/table10_representation.csv,28,composers,0,0.0
+fig10_representation,text,SMD | Oceania | expected_if_like_imslp,results/table10_representation.csv,28,expected_if_like_imslp,0.1,0.1
+fig10_representation,text,SMD | outside Europe | ratio,results/table10_representation.csv,29,ratio,0.00,0.0
+fig10_representation,text,SMD | outside Europe | composers,results/table10_representation.csv,29,composers,0,0.0
+fig10_representation,text,SMD | outside Europe | expected_if_like_imslp,results/table10_representation.csv,29,expected_if_like_imslp,3.8,3.8
+fig10_representation,text,MAPS MUS | Europe | ratio,results/table10_representation.csv,30,ratio,1.52,1.52
+fig10_representation,text,MAPS MUS | Europe | composers,results/table10_representation.csv,30,composers,23,23.0
+fig10_representation,text,MAPS MUS | Europe | expected_if_like_imslp,results/table10_representation.csv,30,expected_if_like_imslp,15.1,15.1
+fig10_representation,text,MAPS MUS | Northern America | ratio,results/table10_representation.csv,31,ratio,0.00,0.0
+fig10_representation,text,MAPS MUS | Northern America | composers,results/table10_representation.csv,31,composers,0,0.0
+fig10_representation,text,MAPS MUS | Northern America | expected_if_like_imslp,results/table10_representation.csv,31,expected_if_like_imslp,3.9,3.9
+fig10_representation,text,MAPS MUS | Latin America and the Caribbean | ratio,results/table10_representation.csv,32,ratio,0.00,0.0
+fig10_representation,text,MAPS MUS | Latin America and the Caribbean | composers,results/table10_representation.csv,32,composers,0,0.0
+fig10_representation,text,MAPS MUS | Latin America and the Caribbean | expected_if_like_imslp,results/table10_representation.csv,32,expected_if_like_imslp,3.3,3.3
+fig10_representation,text,MAPS MUS | Asia | ratio,results/table10_representation.csv,33,ratio,0.00,0.0
+fig10_representation,text,MAPS MUS | Asia | composers,results/table10_representation.csv,33,composers,0,0.0
+fig10_representation,text,MAPS MUS | Asia | expected_if_like_imslp,results/table10_representation.csv,33,expected_if_like_imslp,0.5,0.5
+fig10_representation,text,MAPS MUS | Africa | ratio,results/table10_representation.csv,34,ratio,0.00,0.0
+fig10_representation,text,MAPS MUS | Africa | composers,results/table10_representation.csv,34,composers,0,0.0
+fig10_representation,text,MAPS MUS | Africa | expected_if_like_imslp,results/table10_representation.csv,34,expected_if_like_imslp,0.0,0.0
+fig10_representation,text,MAPS MUS | Oceania | ratio,results/table10_representation.csv,35,ratio,0.00,0.0
+fig10_representation,text,MAPS MUS | Oceania | composers,results/table10_representation.csv,35,composers,0,0.0
+fig10_representation,text,MAPS MUS | Oceania | expected_if_like_imslp,results/table10_representation.csv,35,expected_if_like_imslp,0.2,0.2
+fig10_representation,text,MAPS MUS | outside Europe | ratio,results/table10_representation.csv,36,ratio,0.00,0.0
+fig10_representation,text,MAPS MUS | outside Europe | composers,results/table10_representation.csv,36,composers,0,0.0
+fig10_representation,text,MAPS MUS | outside Europe | expected_if_like_imslp,results/table10_representation.csv,36,expected_if_like_imslp,7.9,7.9
+fig10_representation,text,GiantMIDI-Piano composer table | n,results/table10_representation.csv,2,composers_with_nationality,2508,2508.0
+fig10_representation,text,PBSCR 100 | n,results/table10_representation.csv,9,composers_with_nationality,100,100.0
+fig10_representation,text,MAESTRO | n,results/table10_representation.csv,16,composers_with_nationality,43,43.0
+fig10_representation,text,SMD | n,results/table10_representation.csv,23,composers_with_nationality,11,11.0
+fig10_representation,text,MAPS MUS | n,results/table10_representation.csv,30,composers_with_nationality,23,23.0
