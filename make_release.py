@@ -9,7 +9,8 @@ edited by hand; the internal working files stay where they are. Each run empties
   release/results/                  every CSV table of results/ (tables 1 to 17) and results/README.md; no figures
                                     (the figures of make_results_figures.py are being redesigned)
   release/validation/               every file of validation/en/
-  release/sources/sources_index.csv the manifests of external/ merged into one table (no archived page is copied)
+  release/sources/sources_index.csv the manifests of external/ merged into one table, without those of
+                                    SOURCES_NOT_INCLUDED (no archived page is copied)
   release/MANIFEST.csv              release path, source path and SHA-256 of every file
 
 Read only outside release/, except that it writes the check report out/checks/release_check_<date>.md (Chinese characters
@@ -30,7 +31,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-02_v15/"
+FROZEN_SET = "archive/frozen_2026-12-03_v17/"
 DATA_COMMIT = "0aaca5d"
 
 TABLES = {
@@ -72,6 +73,8 @@ VALIDATION = {
 }
 # files of validation/en/ kept in the repository but not copied (author's decision of 2026-12-01)
 VALIDATION_NOT_COPIED = {"maps_br_bk_identification_log.md": "process record of how the composers of the MAPS prefixes br and bk were identified"}
+# external/sources_2026-12-02_talk/ is left out of sources_index.csv: it holds references for the talk, not sources of data or judgements (author's decision of 2026-12-03).
+SOURCES_NOT_INCLUDED = {"external/sources_2026-12-02_talk"}
 SOURCES_COLUMNS = ["url", "archived_file", "sha256", "fetched_at", "http_status", "manifest"]
 SINCE = ("the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the "
          "Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as "
@@ -116,8 +119,8 @@ LISTS = [
      "repository; the authors' paper says that these values were checked by hand.",
      "`raw/composers_manually_checked.csv`", ("table1", "GiantMIDI-Piano composer table"),
      "Kong, Li, Chen and Wang, GiantMIDI-Piano, TISMIR 5(1), published 2022-05-12 (doi 10.5334/tismir.80), section 3.1: 'As the automatically parsed meta-information of composers from the Internet is incomplete, we manually check the nationalities, births, and deaths for 2,786 composers.' Section 4.3: 'The nationalities of 2,786 composers are initially obtained from Wikipedia and are later manually checked.' "
-     "(archived: `external/sources_2026-12-02_names/pages/001_giantmidi_tismir_doi.html`; the same sentences are in arXiv 2010.07061 v3, "
-     "`external/sources_2026-12-02_names/pages/003_giantmidi_arxiv_v3_pdf.pdf`). The authors' repository, `manual_labels/composers_manually_checked.csv` "
+     "(archived: `external/sources_2026-12-02_names/pages/001_giantmidi_tismir_doi.html`; arXiv 2010.07061 v3 has the same content in slightly different words: the sentence of section 3.1 writes 'meta information' and 'internet', and that of section 4.3 reads 'The nationality of 2,786 composers are initially obtained from Wikipedia and are later manually checked'; "
+     "archived: `external/sources_2026-12-02_names/pages/002_giantmidi_arxiv_v3_abs.html` and `external/sources_2026-12-02_names/pages/003_giantmidi_arxiv_v3_pdf.pdf`). The authors' repository, `manual_labels/composers_manually_checked.csv` "
      "(commit f00c0723, 2021-11-02)"),
     ("PBSCR IMSLP piano metadata",
      "The IMSLP metadata released with PBSCR for the works of its unlabelled part (the IMSLP piano bootleg scores, v1.1), "
@@ -221,7 +224,7 @@ def readme() -> str:
         "| `results/README.md` | description of the results tables |",
         *t,
         *v,
-        "| `sources/sources_index.csv` | every web page archived for this project: address, path of the archived file in the repository, SHA-256, time of retrieval and HTTP status |",
+        "| `sources/sources_index.csv` | every web page archived as evidence for this project: address, path of the archived file in the repository, SHA-256, time of retrieval and HTTP status |",
         "",
         "## Where the numbers come from",
         "",
@@ -260,6 +263,8 @@ def sources_index() -> tuple[list[list[str]], list[str]]:
     rows, problems = [], []
     for m in sorted((BASE / "external").rglob("manifest.csv")):
         mdir = m.parent
+        if rel(mdir) in SOURCES_NOT_INCLUDED:
+            continue
         with open(m, encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(f):
                 saved = r.get("saved_file") or r.get("file") or ""
@@ -305,7 +310,7 @@ def main() -> None:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(SOURCES_COLUMNS)
         w.writerows(rows)
-    manifest.append(["sources/sources_index.csv", "generated by make_release.py from external/**/manifest.csv", sha(REL / "sources" / "sources_index.csv")])
+    manifest.append(["sources/sources_index.csv", "generated by make_release.py from the manifests of external/ named in its column manifest", sha(REL / "sources" / "sources_index.csv")])
     (REL / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
     if "—" in (REL / "README.md").read_text(encoding="utf-8"):
         stop("em dash in release/README.md")

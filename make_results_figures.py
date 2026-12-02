@@ -9,6 +9,9 @@ Needs matplotlib. On this machine run it with the miniconda base interpreter:
 read with ast (that script is not imported, because it needs the database driver); the figures show the short names of the
 documents. Options: --out-dir (default results/figures/), --data-dir (write the values of each figure as CSV, with the table,
 line and column each comes from, before the figure is saved), --text-svg-dir (a second copy of each SVG, for searching its text).
+
+2026-12-03 (v17): percentage labels with one decimal (figures 2, 4, 6, 7, 8 and 9) are computed from the counts in the tables and
+not from the percentages already rounded to two decimals; figure 1 always was. Bars are drawn as before.
 """
 from __future__ import annotations
 
@@ -63,6 +66,7 @@ CORPORA = [TABLE, PB100, MAE, SMD, MAPS]
 SHORT = {TABLE: text_rename("GiantMIDI-Piano composer list"), REF: text_rename("IMSLP solo piano list"), PB100: "PBSCR 100",
          MAE: "MAESTRO", SMD: "SMD", MAPS: "MAPS MUS", RERUN: "GiantMIDI-Piano candidate list (2026)",
          AUTHORS22: "Authors' 2022 candidate list"}
+IN_PB100, IN_PBSCR = text_rename("composers_in_100_composer_list"), text_rename("composers_in_full_metadata")  # columns of table 6
 REF_LABEL = SHORT[REF] + ", the reference"
 NEITHER_GREY = "#c2c2c2"
 MIN_EXPECTED = 5  # fig10: cells whose expected count is below this are not coloured (2026-11-26)
@@ -214,6 +218,11 @@ def pct_text(v: float) -> str:
     return f"{v:.1f}%"
 
 
+def pct_label(stem: str, label: str, formula: str, a: str, b: str) -> str:
+    """Text of a percentage label, computed from two counts and not from the rounded percentage of the table (2026-12-03, v17)."""
+    return pct_text(computed(stem, "label", label, formula, f(a) / f(b) * 100))
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -279,10 +288,13 @@ def main() -> None:
             v = f(use("fig2_regions_by_corpus", "bar", f"{SHORT[name]} | {rg}", reg[(name, "merged", rg)], "percent"))
             ax.barh(y, v, left=left, color=REGION_COLOR[rg], height=0.7, label=rg if name == CORPORA[0] else None)
             left += v
-        out = f(use("fig2_regions_by_corpus", "text", f"{SHORT[name]} | outside Europe", reg[(name, "merged", "outside Europe")], "percent"))
+        ro = reg[(name, "merged", "outside Europe")]
+        use("fig2_regions_by_corpus", "input", f"{SHORT[name]} | outside Europe", ro, "composers")
+        out = pct_label("fig2_regions_by_corpus", f"{SHORT[name]} | outside Europe", "100*composers/composers_with_nationality",
+                        ro["composers"], ro["composers_with_nationality"])
         for c in ("composers_with_nationality", "composers_total"):
             use("fig2_regions_by_corpus", "text", f"{SHORT[name]} | {c}", reg[(name, "merged", "Europe")], c)
-        ax.text(101.5, y, f"outside Europe {pct_text(out)}", ha="left", va="center", fontsize=8.5, color=TEXT)
+        ax.text(101.5, y, f"outside Europe {out}", ha="left", va="center", fontsize=8.5, color=TEXT)
     ax.set_yticks(list(ypos.values()), [f"{display(n)}  {counts(n, 'merged')[0]:,} / {counts(n, 'merged')[1]:,}" for n in ypos])
     ax.set_xlim(0, 100)
     ax.set_xlabel("Share of composers with a nationality (%)", color=MUTED)
@@ -335,7 +347,7 @@ def main() -> None:
     fig = plt.figure(figsize=(17, 6.2))
     gs = GridSpec(1, 4, figure=fig, width_ratios=[1, 1, 1, 1], left=0.07, right=0.97, top=0.70, bottom=0.12, wspace=0.75)
     xmax = 0.0
-    data = {}
+    data, top_label = {}, {}
     for name in [p for p in panels if p]:
         if name == PB100:
             rows = [r for r in t9 if r["section"] == "nationality (figure grouping)" and r["rank"]]
@@ -360,6 +372,9 @@ def main() -> None:
         if keep > FIG4_TOP:
             print(f"fig4 {name}: {keep - FIG4_TOP} more countries tied with rank {FIG4_TOP}: {[c for c, *_ in items[FIG4_TOP - 1:keep]]}")
         data[name] = items[:keep]
+        top_label[name] = pct_label("fig4_countries_by_corpus", f"{SHORT[name]} | {items[0][0]} | merged label",
+                                    "100*count/denominator" if name == PB100 else "100*composers_merged/composers_with_nationality_merged",
+                                    repr(counts_[0]), items[0][3])
         cols4 = (("percent", "musicbrainz_only_percent", "denominator", "musicbrainz_only_denominator", "count") if name == PB100 else
                  ("merged_percent", "musicbrainz_only_percent", "composers_with_nationality_merged",
                   "composers_with_musicbrainz_nationality", "composers_merged"))
@@ -383,7 +398,7 @@ def main() -> None:
         ax.set_xlim(0, math.ceil(xmax / 5) * 5)
         style(ax)
         top = items[0]
-        ax.text(top[1] + 0.5, -0.2, pct_text(top[1]), va="center", fontsize=8, color=TEXT)
+        ax.text(top[1] + 0.5, -0.2, top_label[name], va="center", fontsize=8, color=TEXT)
         d_m, d_b = int(float(items[0][3])), int(float(items[0][4]))
         ax.set_title(f"{display(name)}\nmerged n = {d_m:,}\nMusicBrainz n = {d_b:,}", fontsize=9, loc="left", color=TEXT)
         ax.set_xlabel("% of composers with a nationality", color=MUTED, fontsize=8.5)
@@ -434,7 +449,11 @@ def main() -> None:
             use("fig6_long_tail", "text", f"{SHORT[name]} | {g} | composers", by[(name, g)], "composers")
         ax.bar(xs, vs, width=w, color=COLORS[k], label=f"{SHORT[name]}, n = {int(by[(name, 'all')]['composers']):,}")
         for i in (0, 3):
-            ax.text(xs[i], vs[i] + 1.2, pct_text(vs[i]), ha="center", fontsize=8.5, color=TEXT)
+            r6 = by[(name, groups[i])]
+            use("fig6_long_tail", "input", f"{SHORT[name]} | {groups[i]}", r6, "matched_to_musicbrainz")
+            t6_ = pct_label("fig6_long_tail", f"{SHORT[name]} | {groups[i]}", "100*matched_to_musicbrainz/composers",
+                            r6["matched_to_musicbrainz"], r6["composers"])
+            ax.text(xs[i], vs[i] + 1.2, t6_, ha="center", fontsize=8.5, color=TEXT)
     ax.set_xticks(range(4), [f"{g}\n" + " / ".join(f"{int(by[(n, g)]['composers']):,}" for n in lists6) for g in groups])
     ax.set_xlabel(f"Rows per composer in the list. Composers in each group: {SHORT[REF]} / {SHORT[RERUN]}", color=MUTED)
     ax.set_ylabel("% matched to MusicBrainz", color=MUTED)
@@ -477,7 +496,9 @@ def main() -> None:
             ax.set_ylabel("% of composers with a MusicBrainz birth year", color=MUTED, fontsize=8.5)
         style(ax, "y")
         k = max(range(10), key=lambda i: vs[i])
-        ax.text(k, vs[k] + 1.2, pct_text(vs[k]), ha="center", fontsize=8, color=TEXT)
+        t7_ = pct_label("fig7_birth_years", f"{SHORT[name]} | {yr[k]}", "100*composers/sum of composers",
+                        by5[(name, yr[k])]["composers"], str(n_year))
+        ax.text(k, vs[k] + 1.2, t7_, ha="center", fontsize=8, color=TEXT)
     first.set_ylim(0, 60)
     header(fig, "Birth years of composers by corpus",
            "MusicBrainz birth year in 50-year groups (label = first year of the group), as a share of composers with a MusicBrainz birth year.",
@@ -495,16 +516,17 @@ def main() -> None:
     fig.subplots_adjust(left=0.36, right=0.96, top=0.86, bottom=0.08)
     vals = [f(use("fig8_pbscr_selection", "bar", r["imslp_nationality_category"], r, "selection_percent")) for r in rows8]
     for r in rows8:
-        for c in ("composers_in_100_composer_list", "composers_in_full_metadata"):
+        for c in (IN_PB100, IN_PBSCR):
             use("fig8_pbscr_selection", "text", f"{r['imslp_nationality_category']} | {c}", r, c)
     ax.barh(range(len(rows8)), vals, color=COLORS[0], height=0.66)
-    ax.set_yticks(range(len(rows8)), [f"{r['imslp_nationality_category']}  ({r['composers_in_100_composer_list']} / {r['composers_in_full_metadata']})"
+    ax.set_yticks(range(len(rows8)), [f"{r['imslp_nationality_category']}  ({r[IN_PB100]} / {r[IN_PBSCR]})"
                                       for r in rows8], fontsize=8.5)
     ax.invert_yaxis()
     ax.axvline(ref8, color=MUTED, linestyle="--", linewidth=1)
     ax.text(ref8 + 0.15, len(rows8) - 0.6, f"all composers {ref8:.2f}%", color=MUTED, fontsize=8.5, va="bottom")
-    for y, v in enumerate(vals[:3]):
-        ax.text(v + 0.15, y, pct_text(v), va="center", fontsize=8.5, color=TEXT)
+    for y, (v, r) in enumerate(zip(vals[:3], rows8)):
+        t8_ = pct_label("fig8_pbscr_selection", r["imslp_nationality_category"], f"100*{IN_PB100}/{IN_PBSCR}", r[IN_PB100], r[IN_PBSCR])
+        ax.text(v + 0.15, y, t8_, va="center", fontsize=8.5, color=TEXT)
     ax.set_xlabel("% of composers in the category that are in PBSCR 100", color=MUTED)
     style(ax)
     header(fig, "Selection into PBSCR 100",
@@ -520,11 +542,12 @@ def main() -> None:
     fig.subplots_adjust(left=0.27, right=0.95, top=0.74, bottom=0.17)
     vals = [int(use("fig9_giantmidi_disagreements", "bar", r["category"], r, "composers")) for r in cats]
     for r in cats:
-        use("fig9_giantmidi_disagreements", "text", f"{r['category']} | percent", r, "percent")
+        use("fig9_giantmidi_disagreements", "input", f"{r['category']} | denominator", r, "denominator")
     use("fig9_giantmidi_disagreements", "text", "denominator", cats[0], "denominator")
     ax.barh(range(5), vals, color=COLORS[0], height=0.62)
     for y, r in enumerate(cats):
-        ax.text(int(r["composers"]) + 1, y, f"{r['composers']} ({f(r['percent']):.1f}%)", va="center", fontsize=8.5, color=TEXT)
+        t9_ = pct_label("fig9_giantmidi_disagreements", r["category"], "100*composers/denominator", r["composers"], r["denominator"])
+        ax.text(int(r["composers"]) + 1, y, f"{r['composers']} ({t9_})", va="center", fontsize=8.5, color=TEXT)
     ax.set_yticks(range(5), [r["category"] for r in cats])
     ax.invert_yaxis()
     ax.set_xlim(0, max(vals) * 1.2)

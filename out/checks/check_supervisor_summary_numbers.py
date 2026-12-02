@@ -141,9 +141,9 @@ add("8.84", "*PBSCR 100 is chosen", f"{T6}, Russian people, column selection_per
     cell("table6_pbscr_selection", "selection_percent", imslp_nationality_category="Russian people"))
 add("0.93", "*PBSCR 100 is chosen", f"{T6}, American people, column selection_percent",
     cell("table6_pbscr_selection", "selection_percent", imslp_nationality_category="American people"))
-add("14", "*PBSCR 100 is chosen", f"{T6}, Brazilian people, column composers_in_full_metadata (in the 100-composer list: "
-    f"{cell('table6_pbscr_selection', 'composers_in_100_composer_list', imslp_nationality_category='Brazilian people')})",
-    cell("table6_pbscr_selection", "composers_in_full_metadata", imslp_nationality_category="Brazilian people"))
+add("14", "*PBSCR 100 is chosen", f"{T6}, Brazilian people, column composers_in_pbscr_metadata (in the 100-composer list: "
+    f"{cell('table6_pbscr_selection', 'composers_in_pbscr_100', imslp_nationality_category='Brazilian people')})",
+    cell("table6_pbscr_selection", "composers_in_pbscr_metadata", imslp_nationality_category="Brazilian people"))
 
 ln = doc_line("docs/METHODS.md", "MAESTRO has 43 to 46 composers and 1 to 2 from outside Europe")
 for n in ("43", "46", "1", "2"):
@@ -290,7 +290,7 @@ checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*PBSCR 100 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
     "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-02_v15": "folder names",
+    "frozen_2026-11-30, frozen_2026-12-03_v17": "folder names",
     "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
     "knowledge_labels_2026-11-30": "file name",

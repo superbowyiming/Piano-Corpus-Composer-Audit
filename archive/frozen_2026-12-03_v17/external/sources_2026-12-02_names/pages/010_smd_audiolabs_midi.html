@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>AudioLabs - SMD MIDI-Audio Piano Music</title>
+    <meta charset="utf-8" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta name="robots" content="index, follow" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" sizes="32x32" href="https://www.audiolabs-erlangen.de/assets/images/favicon32.png">
+    <link rel="icon" sizes="152x152" href="https://www.audiolabs-erlangen.de/assets/images/favicon152.png">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="https://www.audiolabs-erlangen.de/assets/images/favicon152.png"/>
+    <link href="https://www.audiolabs-erlangen.de/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">    <link href="https://www.audiolabs-erlangen.de/assets/styles/styles.css" rel="stylesheet">    <link href="https://www.audiolabs-erlangen.de/assets/styles/oldstyles.css" rel="stylesheet">    <script src="https://www.audiolabs-erlangen.de/assets/jquery/jquery-2.1.4.min.js"></script>    <script src="https://www.audiolabs-erlangen.de/assets/bootstrap/js/bootstrap.min.js"></script>    <script src="https://www.audiolabs-erlangen.de/assets/youtube_wall/index.js"></script>    <link href="https://www.audiolabs-erlangen.de/assets/youtube_wall/video.css" rel="stylesheet">    <link href="https://www.audiolabs-erlangen.de/assets/font-awesome/css/font-awesome.min.css" rel="stylesheet">    </head>
+<body>
+<div class="streifen hidden-sm hidden-xs"></div>
+<div class="container-fluid" id="page-midi">
+    <div class="row header">
+        <div class="col-md-12">
+            <h1><a href="https://www.audiolabs-erlangen.de">International Audio Laboratories Erlangen</a></h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-3">
+            <div class="sidebar-nav">
+                    <ul class="nav nav-list">
+
+                                <li class="">
+                <a href="/home">Home</a>
+                            </li>
+                                            <li class="">
+                <a href="/about">About</a>
+                            </li>
+                                            <li class="">
+                <a href="/research">Research</a>
+                            </li>
+                                            <li class="">
+                <a href="/education">Education</a>
+                            </li>
+                                            <li class="">
+                <a href="/fraunhofer">AudioLabs @ Fraunhofer IIS</a>
+                            </li>
+                                            <li class="">
+                <a href="/fau">AudioLabs @ FAU</a>
+                            </li>
+                                            <li class="">
+                <a href="/career">Career</a>
+                            </li>
+                                            <li class="">
+                <a href="/news">News</a>
+                            </li>
+                                            <li class="">
+                <a href="/events">Events</a>
+                            </li>
+                                            <li class="">
+                <a href="/resources-static">Resources</a>
+                            </li>
+                                            <li class="">
+                <a href="/contact">Contact</a>
+                            </li>
+                                                                                    </ul>
+            </div>
+
+            <div class="hidden-sm hidden-xs sidebar-logos">
+                <p>Follow us on <a href="https://www.linkedin.com/company/audiolabs/"><img width="70" src="https://www.audiolabs-erlangen.de/assets/images/LinkedIn.png" alt="LinkedIn" /></a></p>
+                <p>AudioLabs is a joint institution of
+                    <a href="http://www.iis.fraunhofer.de/en.html"><img width="170" height="47" src="https://www.audiolabs-erlangen.de/assets/images/iis.svg" alt="Fraunhofer IIS"/></a>
+                    <a href="http://www.fau.eu/"><img width="190" height="90" src="https://www.audiolabs-erlangen.de/assets/images/fau_H.svg" alt="University Erlangen-Nuremberg" /></a>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-sm-9">
+    <section class="content default">
+        <h2>SMD MIDI-Audio Piano Music</h2>
+	<p>Saarland Music Data provides audio recordings along with perfectly synchronized MIDI files for various piano pieces.
+The pieces were performed by students of the  <a href="http://www.hfm.saarland.de">Hochschule für Musik Saar</a> on a
+hybrid acoustic/digital piano <a href="http://www.yamaha.com/Products/Disklavier.html">Yamaha Disklavier</a>.
+The Disklavier allows for capturing key and pedal movements of the piano while playing.
+This information, which can be stored in a MIDI file, yields an accurate annotation of the corresponding audio recording in form of a symbolic
+description of all played musical note events. The SMD MIDI-Audio pairs constitute a valuable dataset for various music analysis tasks such as
+music transcription, performance analysis, music synchronization, audio alignment, or source separation.</p>
+<p>If you publish results obtained using this dataset, please cite:</p>
+<ol class="publications"><li>Meinard Müller, Verena Konz, Wolfgang Bogler, and Vlora Arifi-Müller<br> <strong>Saarland Music Data (SMD)</strong><br>In Late-Breaking and Demo Session of the 12th International Conference on Music Information Retrieval (ISMIR), 2011. 
+                <button type="button" class="btn btn-default btn-xs" data-toggle="collapse" data-target="#bibtex-091d9ba0000496f01b6839f5b92524460548ed95">
+                <span class="glyphicon glyphicon-download-alt"></span> Bibtex
+                </button><a class="btn btn-default btn-xs" href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/2011_MuellerKonzBoglerArifi_SaarlandMusicData_ISMIR-LateBreaking.pdf">
+                        <span class="glyphicon glyphicon-file"></span> PDF
+                        </a><a class="btn btn-default btn-xs" href="https://www.audiolabs-erlangen.de/resources/MIR/SMD">
+                    <span class="glyphicon glyphicon-eye-open"></span> Details
+                    </a><div id="bibtex-091d9ba0000496f01b6839f5b92524460548ed95" class="collapse">
+                <pre>@inproceedings{MuellerKBA11_SMD_ISMIR-lateBreaking,
+author = {Meinard M{\"u}ller and Verena Konz and Wolfgang Bogler and Vlora Arifi-M{\"u}ller},
+title = {Saarland Music Data ({SMD})},
+booktitle = {Late-Breaking and Demo Session of the 12th International Conference on Music Information Retrieval ({ISMIR})},
+address = {Miami, USA},
+year = {2011},
+url-pdf = {2011_MuellerKonzBoglerArifi_SaarlandMusicData_ISMIR-LateBreaking.pdf},
+url-details = {https://www.audiolabs-erlangen.de/resources/MIR/SMD}
+}</pre>
+                </div>
+                </li></ol>
+<h3>Download</h3>
+<p><span style="color:red">
+The full dataset is available via the corresponding Zenodo link as uncompressed WAV files:<br />
+<a href="https://zenodo.org/doi/10.5281/zenodo.10847280">zenodo.org/doi/10.5281/zenodo.10847280</a><br />
+For research purposes, please use the original WAV files from Zenodo rather than the MP3 preview files provided on this website.
+</span></p>
+<p><a href="http://creativecommons.org/licenses/by-nc-sa/3.0/"><img alt="copyright" class="" src="https://www.audiolabs-erlangen.de/media/pages/resources/MIR/SMD/da283f13ab-1448979594/copyright.png"></a></p>
+<p>Saarland Music Data (SMD) by <a href="/resources/MIR/SMD">Saarland Music Data (SMD)</a> is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/3.0/">Creative Commons
+Attribution-NonCommercial-ShareAlike 3.0 Unported License</a>.</p>
+<h3>Naming Convention</h3>
+<p>For the audio and MIDI files, we use the following naming convention:</p>
+<p><strong>Composer_Work_Performer_Version.mp3</strong>
+<strong>Composer_Work_Performer_Version.mid</strong></p>
+<p>For the variables, the following conventions are taken into account:</p>
+<ul>
+<li><strong>Composer</strong>: Last name of composer such as <strong>Beethoven</strong> or <strong>Mozart</strong>.</li>
+<li><strong>Work</strong>: Op (or similar) + 3 digits (for movements: + '-' + 2 digits) such as <strong>Op057-02</strong>, <strong>Op002No2-03</strong>, <strong>BWV123</strong>, <strong>KV012</strong>
+If no work number is available, a suitable acronym is used such as <strong>CarminaBurana-05</strong>.</li>
+<li><strong>Performer</strong>: The performer (orchestra, conductor, soloist) is left anonymous. Instead we use three digit identifier.</li>
+<li><strong>Version</strong>: Recording date in the form <strong>yyyymmdd</strong> or possibly other information ending with <strong>-SMD</strong>.</li>
+</ul>
+<p>Example: <strong>Beethoven_Op057-02_013_20090221-SMD.mp3</strong>
+MP3 recording of Beethoven's piano sonata Opus 57,
+second movement, played by pianist 013 recorded on Feb. 21, 2009.</p>
+<h3>Technical Information</h3>
+<p>All performances were recorded in the studios of the <a href="http://www.hfm.saarland.de">Hochschule für Musik Saar</a>,
+played by students of piano classes of different levels,
+on a <a href="http://www.yamaha.com/Products/Disklavier.html">Yamaha Disklavier</a> model <a href="http://www.yamaha.com/yamahavgn/CDA/ContentDetail/ModelSeriesDetail.html?CNTID=556850&amp;CNTYP=PRODUCT">DCFIIISM4PRO</a>.
+Using two cardioid-condenser microphones fixed over the resonating body of the piano, all performances were directly recorded into Steinberg Cubase 4.
+Except for trimming the beginnings and ends of the recordings, no further post-processing (filters, effects) was applied to the
+musical material. From each Cubase project, an audio file (44.1 kHz, stereo) as well as a synchronized standard MIDI file (SMF) were exported. Besides these files, we also provide the audio files as WAV (22.05 kHz, mono) and the MIDI files encoded as CSV files and as WAV files (22.05 kHz, mono) rendered using the Software synthesizer <a href="https://www.fluidsynth.org/">FluidSynth</a>.</p>
+<p><span style="color:red"> Note: The audio and MIDI files are temporally synchronized. In the original data collection (<a href="/resources/MIR/SMD/midi_version_0">Version 0</a>), we provided MP3 files rather than WAV files. Additionally, there were global offsets between the MIDI and audio versions. On this website, we offer WAV files and corrected MIDI files to compensate for these global offsets. However, note that the overall temporal accuracy is constrained by internal delays of the Disklavier and the speed of sound.</span></p>
+<h3>Database Contents</h3>
+<p>SMD MIDI-Audio Piano Music (<span style="color:red">Version 2.1</span>) contains the following data:</p>
+<ul>
+<li><strong>WAV-44:</strong> Audio file (44.1 kHz, stereo)</li>
+<li><strong>WAV-22:</strong> Audio file (22.05 kHz, mono)</li>
+<li><strong>MIDI:</strong> MIDI file</li>
+<li><strong>CSV:</strong> Export of note events from MIDI file into CSV format</li>
+<li><strong>WAV-MIDI:</strong> MIDI file rendered as audio file (22.05 kHz, mono)</li>
+</ul>
+<h3>Release Notes</h3>
+<p>Updates of Version 2.1 compared to Version 2:</p>
+<ul>
+<li>Remove duplicate note events in midi and csv of Liszt_KonzertetuedeNo2LaLeggierezza_003_20090916-SMD</li>
+</ul>
+<p>Updates of Version 2 compared to Version 1:</p>
+<ul>
+<li>MIDI files of Version 2 include control messages (sustain and soft pedal), which were lost during the processing of Version 1</li>
+<li>midi_wav_22050_mono files are synthesized with pedal information, Version 1 was synthesized with only note information</li>
+</ul>
+<h3>Database (Version 2)</h3>
+<p><span style="color:red">
+For research purposes, please use the original WAV files from Zenodo rather than the MP3 preview files provided on this website.
+</span></p>
+<table style="margin: 0;">
+    <tr>
+        <th width="5%" align="center" valign="top"><b> No. </b></th>
+        <th width="35%" align="left" valign="top"><b> Filename </b></th>
+
+        <th width="8%" align="left" valign="top"><b> MP3 </b></th>
+        <th width="8%" align="left" valign="top"><b> MIDI</b></th>
+        <th width="8%" align="left" valign="top"><b> CSV</b></th>
+        <th width="10%" align="left" valign="top"><b> MP3-MIDI </b></th>
+    </tr>
+
+<tr>
+    <td align="center" valign="top"> 1 </td>
+    <td align="left" valign="top"><samp> Bach_BWV849-01_001_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bach_BWV849-01_001_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bach_BWV849-01_001_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bach_BWV849-01_001_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bach_BWV849-01_001_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 2 </td>
+    <td align="left" valign="top"><samp> Bach_BWV849-02_001_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bach_BWV849-02_001_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bach_BWV849-02_001_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bach_BWV849-02_001_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bach_BWV849-02_001_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 3 </td>
+    <td align="left" valign="top"><samp> Bach_BWV871-01_002_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bach_BWV871-01_002_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bach_BWV871-01_002_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bach_BWV871-01_002_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bach_BWV871-01_002_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 4 </td>
+    <td align="left" valign="top"><samp> Bach_BWV871-02_002_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bach_BWV871-02_002_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bach_BWV871-02_002_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bach_BWV871-02_002_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bach_BWV871-02_002_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 5 </td>
+    <td align="left" valign="top"><samp> Bach_BWV875-01_002_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bach_BWV875-01_002_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bach_BWV875-01_002_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bach_BWV875-01_002_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bach_BWV875-01_002_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 6 </td>
+    <td align="left" valign="top"><samp> Bach_BWV875-02_002_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bach_BWV875-02_002_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bach_BWV875-02_002_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bach_BWV875-02_002_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bach_BWV875-02_002_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 7 </td>
+    <td align="left" valign="top"><samp> Bach_BWV888-01_008_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bach_BWV888-01_008_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bach_BWV888-01_008_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bach_BWV888-01_008_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bach_BWV888-01_008_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 8 </td>
+    <td align="left" valign="top"><samp> Bach_BWV888-02_008_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bach_BWV888-02_008_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bach_BWV888-02_008_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bach_BWV888-02_008_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bach_BWV888-02_008_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 9 </td>
+    <td align="left" valign="top"><samp> Bartok_SZ080-01_002_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bartok_SZ080-01_002_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bartok_SZ080-01_002_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bartok_SZ080-01_002_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bartok_SZ080-01_002_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 10 </td>
+    <td align="left" valign="top"><samp> Bartok_SZ080-02_002_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bartok_SZ080-02_002_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bartok_SZ080-02_002_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bartok_SZ080-02_002_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bartok_SZ080-02_002_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 11 </td>
+    <td align="left" valign="top"><samp> Bartok_SZ080-03_002_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Bartok_SZ080-03_002_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Bartok_SZ080-03_002_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Bartok_SZ080-03_002_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Bartok_SZ080-03_002_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 12 </td>
+    <td align="left" valign="top"><samp> Beethoven_Op027No1-01_003_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Beethoven_Op027No1-01_003_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Beethoven_Op027No1-01_003_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Beethoven_Op027No1-01_003_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Beethoven_Op027No1-01_003_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 13 </td>
+    <td align="left" valign="top"><samp> Beethoven_Op027No1-02_003_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Beethoven_Op027No1-02_003_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Beethoven_Op027No1-02_003_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Beethoven_Op027No1-02_003_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Beethoven_Op027No1-02_003_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 14 </td>
+    <td align="left" valign="top"><samp> Beethoven_Op027No1-03_003_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Beethoven_Op027No1-03_003_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Beethoven_Op027No1-03_003_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Beethoven_Op027No1-03_003_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Beethoven_Op027No1-03_003_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 15 </td>
+    <td align="left" valign="top"><samp> Beethoven_Op031No2-01_002_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Beethoven_Op031No2-01_002_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Beethoven_Op031No2-01_002_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Beethoven_Op031No2-01_002_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Beethoven_Op031No2-01_002_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 16 </td>
+    <td align="left" valign="top"><samp> Beethoven_Op031No2-02_002_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Beethoven_Op031No2-02_002_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Beethoven_Op031No2-02_002_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Beethoven_Op031No2-02_002_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Beethoven_Op031No2-02_002_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 17 </td>
+    <td align="left" valign="top"><samp> Beethoven_Op031No2-03_002_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Beethoven_Op031No2-03_002_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Beethoven_Op031No2-03_002_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Beethoven_Op031No2-03_002_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Beethoven_Op031No2-03_002_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 18 </td>
+    <td align="left" valign="top"><samp> Beethoven_WoO080_001_20081107-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Beethoven_WoO080_001_20081107-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Beethoven_WoO080_001_20081107-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Beethoven_WoO080_001_20081107-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Beethoven_WoO080_001_20081107-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 19 </td>
+    <td align="left" valign="top"><samp> Brahms_Op005-01_002_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Brahms_Op005-01_002_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Brahms_Op005-01_002_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Brahms_Op005-01_002_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Brahms_Op005-01_002_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 20 </td>
+    <td align="left" valign="top"><samp> Brahms_Op010No1_003_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Brahms_Op010No1_003_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Brahms_Op010No1_003_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Brahms_Op010No1_003_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Brahms_Op010No1_003_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 21 </td>
+    <td align="left" valign="top"><samp> Brahms_Op010No2_003_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Brahms_Op010No2_003_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Brahms_Op010No2_003_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Brahms_Op010No2_003_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Brahms_Op010No2_003_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 22 </td>
+    <td align="left" valign="top"><samp> Chopin_Op010-03_007_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op010-03_007_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op010-03_007_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op010-03_007_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op010-03_007_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 23 </td>
+    <td align="left" valign="top"><samp> Chopin_Op010-04_007_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op010-04_007_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op010-04_007_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op010-04_007_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op010-04_007_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 24 </td>
+    <td align="left" valign="top"><samp> Chopin_Op026No1_003_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op026No1_003_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op026No1_003_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op026No1_003_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op026No1_003_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 25 </td>
+    <td align="left" valign="top"><samp> Chopin_Op026No2_005_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op026No2_005_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op026No2_005_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op026No2_005_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op026No2_005_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 26 </td>
+    <td align="left" valign="top"><samp> Chopin_Op028-01_003_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op028-01_003_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op028-01_003_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op028-01_003_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op028-01_003_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 27 </td>
+    <td align="left" valign="top"><samp> Chopin_Op028-03_003_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op028-03_003_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op028-03_003_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op028-03_003_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op028-03_003_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 28 </td>
+    <td align="left" valign="top"><samp> Chopin_Op028-04_003_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op028-04_003_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op028-04_003_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op028-04_003_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op028-04_003_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 29 </td>
+    <td align="left" valign="top"><samp> Chopin_Op028-11_003_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op028-11_003_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op028-11_003_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op028-11_003_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op028-11_003_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 30 </td>
+    <td align="left" valign="top"><samp> Chopin_Op028-15_006_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op028-15_006_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op028-15_006_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op028-15_006_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op028-15_006_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 31 </td>
+    <td align="left" valign="top"><samp> Chopin_Op028-17_005_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op028-17_005_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op028-17_005_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op028-17_005_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op028-17_005_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 32 </td>
+    <td align="left" valign="top"><samp> Chopin_Op029_004_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op029_004_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op029_004_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op029_004_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op029_004_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 33 </td>
+    <td align="left" valign="top"><samp> Chopin_Op048No1_007_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op048No1_007_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op048No1_007_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op048No1_007_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op048No1_007_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 34 </td>
+    <td align="left" valign="top"><samp> Chopin_Op066_006_20100611-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Chopin_Op066_006_20100611-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Chopin_Op066_006_20100611-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Chopin_Op066_006_20100611-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Chopin_Op066_006_20100611-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 35 </td>
+    <td align="left" valign="top"><samp> Haydn_Hob017No4_003_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Haydn_Hob017No4_003_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Haydn_Hob017No4_003_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Haydn_Hob017No4_003_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Haydn_Hob017No4_003_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 36 </td>
+    <td align="left" valign="top"><samp> Haydn_HobXVINo52-01_008_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Haydn_HobXVINo52-01_008_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Haydn_HobXVINo52-01_008_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Haydn_HobXVINo52-01_008_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Haydn_HobXVINo52-01_008_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 37 </td>
+    <td align="left" valign="top"><samp> Haydn_HobXVINo52-02_008_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Haydn_HobXVINo52-02_008_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Haydn_HobXVINo52-02_008_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Haydn_HobXVINo52-02_008_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Haydn_HobXVINo52-02_008_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 38 </td>
+    <td align="left" valign="top"><samp> Haydn_HobXVINo52-03_008_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Haydn_HobXVINo52-03_008_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Haydn_HobXVINo52-03_008_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Haydn_HobXVINo52-03_008_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Haydn_HobXVINo52-03_008_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 39 </td>
+    <td align="left" valign="top"><samp> Liszt_AnnesDePelerinage-LectureDante_002_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Liszt_AnnesDePelerinage-LectureDante_002_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Liszt_AnnesDePelerinage-LectureDante_002_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Liszt_AnnesDePelerinage-LectureDante_002_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Liszt_AnnesDePelerinage-LectureDante_002_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 40 </td>
+    <td align="left" valign="top"><samp> Liszt_KonzertetuedeNo2LaLeggierezza<wbr>_003_20090916-SMD </wbr></samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Liszt_KonzertetuedeNo2LaLeggierezza_003_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Liszt_KonzertetuedeNo2LaLeggierezza_003_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Liszt_KonzertetuedeNo2LaLeggierezza_003_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Liszt_KonzertetuedeNo2LaLeggierezza_003_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 41 </td>
+    <td align="left" valign="top"><samp> Liszt_<wbr>VariationenBachmotivWeinenKlag<wbr>enSorgenZagen_001_20090916-SMD </wbr></wbr></samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Liszt_VariationenBachmotivWeinenKlagenSorgenZagen_001_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Liszt_VariationenBachmotivWeinenKlagenSorgenZagen_001_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Liszt_VariationenBachmotivWeinenKlagenSorgenZagen_001_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Liszt_VariationenBachmotivWeinenKlagenSorgenZagen_001_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 42 </td>
+    <td align="left" valign="top"><samp> Mozart_KV265_006_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Mozart_KV265_006_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Mozart_KV265_006_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Mozart_KV265_006_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Mozart_KV265_006_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 43 </td>
+    <td align="left" valign="top"><samp> Mozart_KV398_002_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Mozart_KV398_002_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Mozart_KV398_002_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Mozart_KV398_002_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Mozart_KV398_002_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 44 </td>
+    <td align="left" valign="top"><samp> Rachmaninoff_Op036-01_007_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Rachmaninoff_Op036-01_007_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Rachmaninoff_Op036-01_007_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Rachmaninoff_Op036-01_007_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Rachmaninoff_Op036-01_007_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 45 </td>
+    <td align="left" valign="top"><samp> Rachmaninoff_Op036-02_007_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Rachmaninoff_Op036-02_007_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Rachmaninoff_Op036-02_007_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Rachmaninoff_Op036-02_007_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Rachmaninoff_Op036-02_007_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 46 </td>
+    <td align="left" valign="top"><samp> Rachmaninoff_Op036-03_007_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Rachmaninoff_Op036-03_007_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Rachmaninoff_Op036-03_007_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Rachmaninoff_Op036-03_007_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Rachmaninoff_Op036-03_007_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 47 </td>
+    <td align="left" valign="top"><samp> Rachmaninov_Op039No1_002_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Rachmaninov_Op039No1_002_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Rachmaninov_Op039No1_002_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Rachmaninov_Op039No1_002_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Rachmaninov_Op039No1_002_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 48 </td>
+    <td align="left" valign="top"><samp> Ravel_JeuxDEau_008_20110315-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Ravel_JeuxDEau_008_20110315-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Ravel_JeuxDEau_008_20110315-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Ravel_JeuxDEau_008_20110315-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Ravel_JeuxDEau_008_20110315-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 49 </td>
+    <td align="left" valign="top"><samp> Ravel_ValsesNoblesEtSentimentales<wbr>_003_20090916-SMD </wbr></samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Ravel_ValsesNoblesEtSentimentales_003_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Ravel_ValsesNoblesEtSentimentales_003_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Ravel_ValsesNoblesEtSentimentales_003_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Ravel_ValsesNoblesEtSentimentales_003_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+<tr>
+    <td align="center" valign="top"> 50 </td>
+    <td align="left" valign="top"><samp> Skryabin_Op008No8_003_20090916-SMD </samp></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/mp3_44100_stereo/Skryabin_Op008No8_003_20090916-SMD.mp3" controls></audio></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/midi/Skryabin_Op008No8_003_20090916-SMD.mid">mid</a></td>
+    <td align="left" valign="top"><a download href="https://www.audiolabs-erlangen.de/content/resources/MIR/SMD/02_midi/data/csv/Skryabin_Op008No8_003_20090916-SMD.csv">csv</a></td>
+    <td align="left" valign="top"><audio src="/resources/MIR/SMD/midi/data/midi_mp3_22050_mono/Skryabin_Op008No8_003_20090916-SMD.mp3" controls></audio></td>
+</tr>
+
+</table>
+<h3>Acknowledgment</h3>
+<p>We would like to express our gratitude to my former students for their help and feedback. In particular, we thank <a href="https://www.audiolabs-erlangen.de/fau/assistant/zeitler">Johannes Zeitler</a> for his technical support and assistance with data adjustment.</p>    </section>
+</div>
+    </div>
+    <div class="row hidden-sm hidden-xs">
+        <div class="col-md-12">
+            <footer>
+                <p>2015-2026 AudioLabs Erlangen</p> - <a href="/imprint">Imprint</a>
+            </footer>
+        </div>
+    </div>
+</div>
+
+</body>
+        <script src="https://www.audiolabs-erlangen.de/assets/js/konami.js"></script>    <script src="https://www.audiolabs-erlangen.de/assets/js/script.js"></script></html>

@@ -1,0 +1,1680 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+  
+    
+  
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="5fPGCLllnWrvFxH9QWI0l1TadV7byeEvfPcyK2VkS_s"/>
+    <meta name="google-site-verification" content="Rp5zp04IKW-s1IbpTOGB7Z6XY60oloZD5C3kTM-AiY4"/>
+
+    
+    
+    <meta name="generator" content="InvenioRDM 15.0"/>
+
+    
+    
+    
+      <meta  name="robots" content="noindex, nofollow">
+    
+  <meta property="og:image" content="https://zenodo.org/static/images/zenodo-og.png" />
+  <meta name="twitter:image" content="https://zenodo.org/static/images/zenodo-og.png" />
+  
+    <meta name="description" content="MAESTRO (MIDI and Audio Edited for Synchronous TRacks and Organization) is a dataset composed of about 200 hours of virtuosic piano performances captured with…" />
+    <meta name="citation_title" content="MAESTRO" />
+    <meta name="citation_author" content="Hawthorne, Curtis" />
+    <meta name="citation_author" content="Stasyuk, Andriy" />
+    <meta name="citation_author" content="Roberts, Adam" />
+    <meta name="citation_author" content="Simon, Ian" />
+    <meta name="citation_author" content="Huang, Cheng-Zhi Anna" />
+    <meta name="citation_author" content="Dieleman, Sander" />
+    <meta name="citation_author" content="Elsen, Erich" />
+    <meta name="citation_author" content="Engel, Jesse" />
+    <meta name="citation_author" content="Eck, Douglas" />
+    <meta name="citation_doi" content="10.5281/zenodo.4734828" />
+    <meta name="citation_keywords" content="automatic music transcription" />
+    <meta name="citation_keywords" content="piano" />
+    <meta name="citation_keywords" content="midi" />
+    <meta name="citation_keywords" content="audio" />
+    <meta name="citation_abstract_html_url" content="https://zenodo.org/records/4734828" />
+    <meta property="og:title" content="MAESTRO" />
+    <meta property="og:description" content="MAESTRO (MIDI and Audio Edited for Synchronous TRacks and Organization) is a dataset composed of about 200 hours of virtuosic piano performances captured with…" />
+    <meta property="og:url" content="https://zenodo.org/records/4734828" />
+    <meta property="og:site_name" content="Zenodo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@zenodo_org" />
+    <meta name="twitter:title" content="MAESTRO" />
+    <meta name="twitter:description" content="MAESTRO (MIDI and Audio Edited for Synchronous TRacks and Organization) is a dataset composed of about 200 hours of virtuosic piano performances captured with…" />
+    
+    <link rel="alternate" type="application/zip" href="https://zenodo.org/records/4734828/files/maestro-v3.0.0.zip">
+    <link rel="item" type="application/zip" href="https://zenodo.org/records/4734828/files/maestro-v3.0.0.zip">
+    
+    <link rel="alternate" type="application/json" href="https://zenodo.org/records/4734828/files/maestro-v3.0.0.json">
+    <link rel="item" type="application/json" href="https://zenodo.org/records/4734828/files/maestro-v3.0.0.json">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/4734828/files/maestro-v3.0.0.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/4734828/files/maestro-v3.0.0.csv">
+    
+    <link rel="alternate" type="application/zip" href="https://zenodo.org/records/4734828/files/maestro-v3.0.0-midi.zip">
+    <link rel="item" type="application/zip" href="https://zenodo.org/records/4734828/files/maestro-v3.0.0-midi.zip">
+
+
+<link rel="canonical" href="https://zenodo.org/records/4734828">
+      
+      
+      <title>MAESTRO | Zenodo</title>
+      <link rel="shortcut icon" type="image/x-icon" href="/static/favicon.ico"/>
+          <link rel="apple-touch-icon" sizes="120x120" href="/static/apple-touch-icon-120.png"/>
+          <link rel="apple-touch-icon" sizes="152x152" href="/static/apple-touch-icon-152.png"/>
+          <link rel="apple-touch-icon" sizes="167x167" href="/static/apple-touch-icon-167.png"/>
+          <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon-180.png"/>
+    
+      <link rel="stylesheet" href="/static/dist/css/6874.1c28cc9c772807d0.css" />
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+    
+  </head>
+
+  <body data-invenio-config='{"isMathJaxEnabled": "//cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js?config=TeX-AMS-MML_HTMLorMML"}'  itemscope itemtype="http://schema.org/WebPage" data-spy="scroll" data-target=".scrollspy-target">
+      <a id="skip-to-main" class="ui button primary ml-5 mt-5 skip-link" href="#main">Skip to main</a>
+      <!--[if lt IE 8]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+      <![endif]-->
+    
+
+<div>
+  <header class="theme header">
+
+    <div class="outer-navbar">
+      <div class="ui container invenio-header-container">
+        <nav id="invenio-nav" class="ui inverted menu borderless p-0">
+          <div class="item logo p-0">
+                      <a class="logo-link" href="https://zenodo.org/">
+                      <img class="ui image rdm-logo"
+                            src="/static/images/invenio-rdm.svg"
+                            alt="Zenodo home"/>
+                    </a>
+          </div>
+
+          <div id="rdm-burger-toggle">
+            <button
+              id="rdm-burger-menu-icon"
+              class="ui button transparent"
+              aria-label="Menu"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="invenio-menu"
+            >
+              <span class="navicon" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <nav
+            id="invenio-menu"
+            aria-labelledby="rdm-burger-menu-icon"
+            class="ui fluid menu borderless mobile-hidden"
+          >
+            <button
+              id="rdm-close-burger-menu-icon"
+              class="ui button transparent"
+              aria-label="Close menu"
+            >
+              <span class="navicon" aria-hidden="true"></span>
+            </button>
+
+    
+    
+    
+      <div class="item p-0 search-bar">
+        <div id="header-search-bar" data-options='[{"key": "records", "text": "All Zenodo", "value": "/search"}]'>
+          <div class="ui fluid search">
+            <div class="ui icon input">
+              <input
+                autocomplete="off"
+                aria-label="Search records"
+                placeholder="Search records..."
+                type="text"
+                tabindex="0"
+                class="prompt"
+                value=""
+              >
+              <button class="ui icon button right-floated search" aria-label="Search">
+                <i aria-hidden="true" class="search icon"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+                  <div class="item">
+                    <a href="/communities">Communities</a>
+                  </div>
+
+              
+                <div class="item">
+                  <a href="/me/uploads">My dashboard</a>
+                </div>
+              
+              <div class="right menu item">
+    <form>
+      <a
+        href="/login/?next=/records/4734828"
+        class="ui button auth-button" aria-busy="false" aria-live="polite" aria-label="Log in"
+      >
+        <i class="sign-in icon auth-icon" aria-hidden="true"></i>
+        Log in
+      </a>
+      
+        <a href="/signup/" class="ui button signup">
+          <i class="edit outline icon"></i>
+          Sign up
+        </a>
+      
+    </form>
+              </div>
+          </nav>
+        </nav>
+      </div>
+    </div>
+      
+      
+    
+      
+    
+    
+  </header>
+</div>
+
+  <main id="main">
+    <div class="invenio-page-body">
+<span id="detail-share-btn-require-link-expiration"
+        data-share-btn-require-link-expiration='false'>
+
+  <section id="banners" class="banners" aria-label="Information banner">
+    <!-- COMMUNITY HEADER: hide it when displaying the submission request -->
+    
+      
+    
+    <!-- /COMMUNITY HEADER -->
+
+    <!-- PREVIEW HEADER -->
+    
+    <!-- /PREVIEW HEADER -->
+
+    
+  </section>
+
+
+  <div class="ui container">
+    <div class="ui relaxed grid mt-5">
+      <div class="two column row top-padded">
+
+        
+        <article
+          class="sixteen wide tablet eleven wide computer column main-record-content">
+          
+
+              
+
+              
+
+              <section id="record-info"
+                       aria-label="Publication date and version number">
+                <div class="ui grid middle aligned">
+                  <div class="two column row">
+                    <div class="left floated left aligned column">
+                      <span class="ui" title="Publication date">
+                        Published November 30, 2020
+                      </span>
+                      <span
+                        class="label text-muted"> | Version 3.0.0</span>
+                    </div>
+                    <div class="right floated right aligned column">
+
+                      
+                      
+                        
+                          
+                        
+                        
+                          
+                        
+                        <a href="/search?q=&amp;f=resource_type%3Adataset"
+                           role="note"
+                           class="ui label horizontal small neutral mb-5"
+                           aria-label="Resource type"
+                        >
+                          Dataset
+                        </a>
+                      
+
+                      <span role="note"
+                            class="ui label horizontal small access-status open mb-5"
+                            data-tooltip="The record and files are publicly accessible."
+                            data-inverted=""
+                            aria-label="Access status"
+                      >
+                        
+                          <i class="icon unlock"
+                             aria-hidden="true"></i>
+                        
+                        <span
+                          aria-label="The record and files are publicly accessible.">
+                          Open
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div class="ui divider hidden"></div><section id="record-title-section"
+                       aria-label="Record title, authors and contributors">
+                <h1 id="record-title"
+                    class="wrap-overflowing-text">MAESTRO</h1>
+
+                
+                  <section id="creatibutors"
+                           aria-label="Authors and contributors"><div class="ui grid">
+
+  
+    <div id="creators-section" class="row ui accordion affiliations">
+      <div class="sixteen wide mobile twelve wide tablet thirteen wide computer column">
+        <h3 class="sr-only">Authors/Creators</h3>
+        <ul class="creatibutors">
+          
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Google Brain">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Google Brain"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Hawthorne,+Curtis%22"
+    >
+      <span class="creatibutor-name">Hawthorne, Curtis</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Google Brain">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Google Brain"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Stasyuk,+Andriy%22"
+    >
+      <span class="creatibutor-name">Stasyuk, Andriy</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Google Brain">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Google Brain"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Roberts,+Adam%22"
+    >
+      <span class="creatibutor-name">Roberts, Adam</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Google Brain">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Google Brain"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Simon,+Ian%22"
+    >
+      <span class="creatibutor-name">Simon, Ian</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Google Brain">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Google Brain"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Huang,+Cheng-Zhi+Anna%22"
+    >
+      <span class="creatibutor-name">Huang, Cheng-Zhi Anna</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="2"
+      data-affiliations="DeepMind">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="DeepMind"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Dieleman,+Sander%22"
+    >
+      <span class="creatibutor-name">Dieleman, Sander</span><sup class="font-tiny">2</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Google Brain">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Google Brain"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Elsen,+Erich%22"
+    >
+      <span class="creatibutor-name">Elsen, Erich</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Google Brain">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Google Brain"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Engel,+Jesse%22"
+    >
+      <span class="creatibutor-name">Engel, Jesse</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Google Brain">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Google Brain"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Eck,+Douglas%22"
+    >
+      <span class="creatibutor-name">Eck, Douglas</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+        </ul>
+      </div>
+
+      
+        
+<div id="creators-affiliations-title"
+     class="ui sixteen wide tablet three wide computer column title right aligned bottom aligned">
+  <button class="ui affiliations-button trigger button mini mr-0"
+          aria-controls="creators-affiliations"
+          data-open-text="Show affiliations"
+          data-close-text="Hide affiliations"
+          aria-expanded="false"
+  >
+    Show affiliations
+  </button>
+</div>
+
+<section class="ui sixteen wide column content" id="creators-affiliations" aria-label="Affiliations for creators">
+  
+  <ul>
+    
+    <li data-affiliation-ref="1">
+      1.
+
+      
+
+      Google Brain
+    </li>
+    
+    <li data-affiliation-ref="2">
+      2.
+
+      
+
+      DeepMind
+    </li>
+    
+  </ul>
+
+</section>
+
+      
+    </div>
+  
+
+  
+
+</div>
+                  </section>
+                
+              </section>
+
+
+
+  <section id="description" class="rel-mt-2 rich-input-content" aria-label="Record description">
+    <h2 id="description-heading" class="sr-only">Description</h2>
+    
+    <div style="word-wrap: break-word;">
+      <p>MAESTRO (MIDI and Audio Edited for Synchronous TRacks and Organization) is a dataset composed of about 200 hours of virtuosic piano performances captured with fine alignment (~3 ms) between note labels and audio waveforms.</p>
+
+<p>We partnered with organizers of the <a href="http://piano-e-competition.com/">International Piano-e-Competition</a> for the raw data used in this dataset. During each installment of the competition virtuoso pianists perform on Yamaha Disklaviers which, in addition to being concert-quality acoustic grand pianos, utilize an integrated high-precision MIDI capture and playback system. Recorded MIDI data is of sufficient fidelity to allow the audition stage of the competition to be judged remotely by listening to contestant performances reproduced over the wire on another Disklavier instrument.</p>
+
+<p>The dataset contains about 200 hours of paired audio and MIDI recordings from ten years of International Piano-e-Competition. The MIDI data includes key strike velocities and sustain/sostenuto/una corda pedal positions. Audio and MIDI files are aligned with &sim;3 ms accuracy and sliced to individual musical pieces, which are annotated with composer, title, and year of performance. Uncompressed audio is of CD quality or higher (44.1&ndash;48 kHz 16-bit PCM stereo).</p>
+
+<p>A train/validation/test split configuration is also proposed, so that the same composition, even if performed by multiple contestants, does not appear in multiple subsets. Repertoire is mostly classical, including composers from the 17th to early 20th century.</p>
+
+<p>For more information about how the dataset was created and several applications of it, please see the paper where it was introduced:&nbsp;<a href="https://goo.gl/magenta/maestro-paper">Enabling Factorized Piano Music Modeling and Generation with the MAESTRO Dataset</a>.</p>
+
+<p>For an example application of the dataset, see our blog post on&nbsp;<a href="https://g.co/magenta/wave2midi2wave">Wave2Midi2Wave</a>.</p>
+
+<p>Additional information is available on the Magenta website:&nbsp;<a href="https://g.co/magenta/maestro-dataset">The MAESTRO Dataset</a></p>
+
+<p>If you use the MAESTRO dataset in your work, please cite the <a href="https://goo.gl/magenta/maestro-paper">paper</a> where it was introduced:</p>
+
+<pre>Curtis Hawthorne, Andriy Stasyuk, Adam Roberts, Ian Simon, Cheng-Zhi Anna Huang,
+  Sander Dieleman, Erich Elsen, Jesse Engel, and Douglas Eck. &quot;Enabling
+  Factorized Piano Music Modeling and Generation with the MAESTRO Dataset.&quot;
+  In International Conference on Learning Representations, 2019.
+</pre>
+
+<p>You can also use the following BibTeX entry:</p>
+
+<pre>@inproceedings{
+  hawthorne2018enabling,
+  title={Enabling Factorized Piano Music Modeling and Generation with the {MAESTRO} Dataset},
+  author={Curtis Hawthorne and Andriy Stasyuk and Adam Roberts and Ian Simon and Cheng-Zhi Anna Huang and Sander Dieleman and Erich Elsen and Jesse Engel and Douglas Eck},
+  booktitle={International Conference on Learning Representations},
+  year={2019},
+  url={https://openreview.net/forum?id=r1lYRjC9F7},
+}
+</pre>
+
+<p>Please also make sure to specify which version of the dataset you are using.</p>
+
+<p>MAESTRO is provided as a zip file containing the MIDI and WAV files as well as metadata in CSV and JSON formats. A MIDI-only archive of the dataset is also available.</p>
+    </div>
+  </section>
+
+
+<section
+      id="record-files" class="rel-mt-2 rel-mb-3"
+      aria-label="Files"
+    ><h2 id="files-heading">Files</h2>
+            
+  <div class="ui accordion panel mb-10 open" href="#files-preview-accordion-panel">
+    <h3 class="active title panel-heading open m-0">
+      <div
+        role="button"
+        id="files-preview-accordion-trigger"
+        aria-controls="files-preview-accordion-panel"
+        aria-expanded="true"
+        tabindex="0"
+        class="trigger"
+        aria-label="File preview"
+      >
+        <span id="preview-file-title">maestro-v3.0.0-midi.zip</span>
+        <i class="angle right icon" aria-hidden="true"></i>
+      </div>
+    </h3>
+    <div
+      role="region"
+      id="files-preview-accordion-panel"
+      aria-labelledby="files-preview-accordion-trigger"
+      class="active content preview-container pt-0 open"
+    >
+      <div>
+        
+  
+  <iframe
+    title="Preview"
+    class="preview-iframe"
+    id="preview-iframe"
+    name="preview-iframe"
+    src="/records/4734828/preview/maestro-v3.0.0-midi.zip?include_deleted=0"
+    tabindex="-1"
+  >
+  </iframe>
+      </div>
+    </div>
+  </div>
+  <div class="ui accordion panel mb-10 open" href="#files-list-accordion-panel">
+    <h3 class="active title panel-heading open m-0">
+      <div role="button" id="files-list-accordion-trigger" aria-controls="files-list-accordion-panel" aria-expanded="true" tabindex="0" class="trigger">
+        Files
+        <small class="text-muted"> (108.5 GB)</small>
+        <i class="angle right icon" aria-hidden="true"></i>
+      </div>
+    </h3>
+
+    <div role="region" id="files-list-accordion-panel" aria-labelledby="files-list-accordion-trigger" class="active content pt-0">
+      
+      <div>
+        
+  <table id="file-list-table" class="ui striped table files fluid open">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Size</th>
+        <th class>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/4734828/files/maestro-v3.0.0-midi.zip?download=1">maestro-v3.0.0-midi.zip</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:b7656589d0ff8f1170d13f69837390ba
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>58.4 MB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/4734828/preview/maestro-v3.0.0-midi.zip?include_deleted=0" target="preview-iframe" data-file-key="maestro-v3.0.0-midi.zip">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/4734828/files/maestro-v3.0.0-midi.zip?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/4734828/files/maestro-v3.0.0.csv?download=1">maestro-v3.0.0.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:a58880e1f235de49a5914979dcc543ee
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>299.0 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/4734828/preview/maestro-v3.0.0.csv?include_deleted=0" target="preview-iframe" data-file-key="maestro-v3.0.0.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/4734828/files/maestro-v3.0.0.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/4734828/files/maestro-v3.0.0.json?download=1">maestro-v3.0.0.json</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:74e2015e0c667f5a59c2fb168128ae52
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>369.2 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/4734828/preview/maestro-v3.0.0.json?include_deleted=0" target="preview-iframe" data-file-key="maestro-v3.0.0.json">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/4734828/files/maestro-v3.0.0.json?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/4734828/files/maestro-v3.0.0.zip?download=1">maestro-v3.0.0.zip</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:41941abdcd786c8066d532002e3b79b9
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>108.4 GB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/4734828/preview/maestro-v3.0.0.zip?include_deleted=0" target="preview-iframe" data-file-key="maestro-v3.0.0.zip">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/4734828/files/maestro-v3.0.0.zip?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+    </tbody>
+  </table>
+      </div>
+    </div>
+  </div>
+
+    </section>
+              
+
+  <section id="additional-details" class="rel-mt-2" aria-label="Additional record details">
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  </section>
+    
+    <section
+      id="citations-search"
+      data-record-pids='{"doi": {"client": "datacite", "identifier": "10.5281/zenodo.4734828", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:4734828", "provider": "oai"}}'
+      data-record-parent-pids='{"doi": {"client": "datacite", "identifier": "10.5281/zenodo.4654123", "provider": "datacite"}}'
+      data-citations-endpoint="https://zenodo-broker.web.cern.ch/api/relationships"
+      aria-label="Record citations"
+      class="rel-mb-1"
+    >
+    </section>
+  
+        </article>
+
+        
+        <aside class="sixteen wide tablet five wide computer column sidebar"
+               aria-label="Record details">
+          
+
+
+
+
+<section id="metrics" aria-label="Metrics" class="ui segment rdm-sidebar sidebar-container">
+
+
+<div class="ui tiny two statistics rel-mt-1">
+  
+  
+
+  <div class="ui statistic">
+    <div class="value">2K</div>
+    <div class="label">
+      <i aria-hidden="true" class="eye icon"></i>
+      Views
+    </div>
+  </div>
+
+  <div class="ui statistic">
+    <div class="value">508</div>
+    <div class="label">
+      <i aria-hidden="true" class="download icon"></i>
+      Downloads
+    </div>
+  </div>
+</div>
+
+<div class="ui accordion rel-mt-1 centered">
+  <div class="title trigger" tabindex="0">
+    <i class="caret right icon" aria-hidden="true"></i>
+    <span
+      data-open-text="Show more details"
+      data-close-text="Show less details"
+    >
+      Show more details
+    </span>
+  </div>
+
+  <div class="content">
+    <table id="record-statistics" class="ui definition table fluid">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="right aligned">All versions</th>
+          <th class="right aligned">This version</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Views
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total views
+            </p>
+          </td>
+          <td data-label="All versions" class="right aligned">
+  
+    2,198
+  
+</td>
+          <td data-label="This version" class="right aligned">
+  
+    1,171
+  
+</td>
+        </tr>
+        <tr>
+          <td>
+            Downloads
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total downloads
+            </p>
+          </td>
+          <td data-label="All versions" class="right aligned">
+  
+    508
+  
+</td>
+          <td data-label="This version" class="right aligned">
+  
+    303
+  
+</td>
+        </tr>
+        <tr>
+          <td>
+            Data volume
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total data volume
+            </p>
+          </td>
+
+          <td data-label="All versions" class="right aligned">16.0 TB</td>
+          <td data-label="This version" class="right aligned">12.6 TB</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="text-align-center rel-mt-1">
+      <small>
+        <a href="https://zenodo.org/help/statistics">More info on how stats are collected....</a>
+      </small>
+    </p>
+  </div>
+
+</div>
+
+</section>
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Versions</h2>
+  <div id="record-versions" class="ui segment rdm-sidebar bottom attached pl-0 pr-0 pt-0">
+    <div class="versions">
+      <div id="recordVersions" data-record='{"access": {"embargo": {"active": false, "reason": null}, "files": "public", "record": "public", "status": "open"}, "created": "2021-05-03T22:45:08.731217+00:00", "custom_fields": {}, "deletion_status": {"is_deleted": false, "status": "P"}, "expanded": {"parent": {"access": {"owned_by": {"active": null, "blocked_at": null, "confirmed_at": null, "email": "", "id": "88732", "is_current_user": false, "links": {"avatar": "https://zenodo.org/api/users/88732/avatar.svg", "records_html": "https://zenodo.org/search?q=parent.access.owned_by.user:88732", "self": "https://zenodo.org/api/users/88732"}, "profile": {"affiliations": "", "full_name": "Curtis Hawthorne"}, "username": "cghawthorne", "verified_at": null}}}}, "files": {"count": 4, "enabled": true, "entries": {"maestro-v3.0.0-midi.zip": {"access": {"hidden": false}, "checksum": "md5:b7656589d0ff8f1170d13f69837390ba", "ext": "zip", "id": "f9829143-a2ae-4b6e-bb53-741f802386d5", "key": "maestro-v3.0.0-midi.zip", "links": {"container": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0-midi.zip/container", "content": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0-midi.zip/content", "self": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0-midi.zip"}, "metadata": null, "mimetype": "application/zip", "size": 58416533, "storage_class": "L"}, "maestro-v3.0.0.csv": {"access": {"hidden": false}, "checksum": "md5:a58880e1f235de49a5914979dcc543ee", "ext": "csv", "id": "e1b9200b-94fc-4c35-ad27-fe3c5989f9a5", "key": "maestro-v3.0.0.csv", "links": {"content": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.csv/content", "self": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.csv"}, "metadata": null, "mimetype": "text/csv", "size": 298977, "storage_class": "L"}, "maestro-v3.0.0.json": {"access": {"hidden": false}, "checksum": "md5:74e2015e0c667f5a59c2fb168128ae52", "ext": "json", "id": "635415e3-fc59-400d-b4d5-383d1a50eb72", "key": "maestro-v3.0.0.json", "links": {"content": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.json/content", "self": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.json"}, "metadata": null, "mimetype": "application/json", "size": 369237, "storage_class": "L"}, "maestro-v3.0.0.zip": {"access": {"hidden": false}, "checksum": "md5:41941abdcd786c8066d532002e3b79b9", "ext": "zip", "id": "47fb730e-05e6-438e-994f-221eb50166d6", "key": "maestro-v3.0.0.zip", "links": {"container": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.zip/container", "content": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.zip/content", "self": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.zip"}, "metadata": null, "mimetype": "application/zip", "size": 108445099632, "storage_class": "L"}}, "order": [], "total_bytes": 108504184379}, "id": "4734828", "is_draft": false, "is_published": true, "links": {"access": "https://zenodo.org/api/records/4734828/access", "access_grants": "https://zenodo.org/api/records/4734828/access/grants", "access_links": "https://zenodo.org/api/records/4734828/access/links", "access_request": "https://zenodo.org/api/records/4734828/access/request", "access_users": "https://zenodo.org/api/records/4734828/access/users", "communities": "https://zenodo.org/api/records/4734828/communities", "communities-suggestions": "https://zenodo.org/api/records/4734828/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.4734828", "draft": "https://zenodo.org/api/records/4734828/draft", "file_modification": "https://zenodo.org/api/records/4734828/file-modification", "files": "https://zenodo.org/api/records/4734828/files", "latest": "https://zenodo.org/api/records/4734828/versions/latest", "latest_html": "https://zenodo.org/records/4734828/latest", "media_files": "https://zenodo.org/api/records/4734828/media-files", "parent": "https://zenodo.org/api/records/4654123", "parent_doi": "https://doi.org/10.5281/zenodo.4654123", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4654123", "parent_html": "https://zenodo.org/records/4654123", "preview_html": "https://zenodo.org/records/4734828?preview=1", "quota_increase": "https://zenodo.org/api/records/4734828/quota-increase", "request_deletion": "https://zenodo.org/api/records/4734828/request-deletion", "requests": "https://zenodo.org/api/records/4734828/requests", "reserve_doi": "https://zenodo.org/api/records/4734828/draft/pids/doi", "self": "https://zenodo.org/api/records/4734828", "self_doi": "https://doi.org/10.5281/zenodo.4734828", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4734828", "self_html": "https://zenodo.org/records/4734828", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:4734828/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:4734828/sequence/default", "versions": "https://zenodo.org/api/records/4734828/versions"}, "media_files": {"count": 0, "enabled": false, "entries": {}, "order": [], "total_bytes": 0}, "metadata": {"creators": [{"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Hawthorne", "given_name": "Curtis", "name": "Hawthorne, Curtis", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Stasyuk", "given_name": "Andriy", "name": "Stasyuk, Andriy", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Roberts", "given_name": "Adam", "name": "Roberts, Adam", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Simon", "given_name": "Ian", "name": "Simon, Ian", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Huang", "given_name": "Cheng-Zhi Anna", "name": "Huang, Cheng-Zhi Anna", "type": "personal"}}, {"affiliations": [{"name": "DeepMind"}], "person_or_org": {"family_name": "Dieleman", "given_name": "Sander", "name": "Dieleman, Sander", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Elsen", "given_name": "Erich", "name": "Elsen, Erich", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Engel", "given_name": "Jesse", "name": "Engel, Jesse", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Eck", "given_name": "Douglas", "name": "Eck, Douglas", "type": "personal"}}], "description": "\u003cp\u003eMAESTRO (MIDI and Audio Edited for Synchronous TRacks and Organization) is a dataset composed of about 200 hours of virtuosic piano performances captured with fine alignment (~3 ms) between note labels and audio waveforms.\u003c/p\u003e\n\n\u003cp\u003eWe partnered with organizers of the \u003ca href=\"http://piano-e-competition.com/\"\u003eInternational Piano-e-Competition\u003c/a\u003e for the raw data used in this dataset. During each installment of the competition virtuoso pianists perform on Yamaha Disklaviers which, in addition to being concert-quality acoustic grand pianos, utilize an integrated high-precision MIDI capture and playback system. Recorded MIDI data is of sufficient fidelity to allow the audition stage of the competition to be judged remotely by listening to contestant performances reproduced over the wire on another Disklavier instrument.\u003c/p\u003e\n\n\u003cp\u003eThe dataset contains about 200 hours of paired audio and MIDI recordings from ten years of International Piano-e-Competition. The MIDI data includes key strike velocities and sustain/sostenuto/una corda pedal positions. Audio and MIDI files are aligned with \u0026sim;3 ms accuracy and sliced to individual musical pieces, which are annotated with composer, title, and year of performance. Uncompressed audio is of CD quality or higher (44.1\u0026ndash;48 kHz 16-bit PCM stereo).\u003c/p\u003e\n\n\u003cp\u003eA train/validation/test split configuration is also proposed, so that the same composition, even if performed by multiple contestants, does not appear in multiple subsets. Repertoire is mostly classical, including composers from the 17th to early 20th century.\u003c/p\u003e\n\n\u003cp\u003eFor more information about how the dataset was created and several applications of it, please see the paper where it was introduced:\u0026nbsp;\u003ca href=\"https://goo.gl/magenta/maestro-paper\"\u003eEnabling Factorized Piano Music Modeling and Generation with the MAESTRO Dataset\u003c/a\u003e.\u003c/p\u003e\n\n\u003cp\u003eFor an example application of the dataset, see our blog post on\u0026nbsp;\u003ca href=\"https://g.co/magenta/wave2midi2wave\"\u003eWave2Midi2Wave\u003c/a\u003e.\u003c/p\u003e\n\n\u003cp\u003eAdditional information is available on the Magenta website:\u0026nbsp;\u003ca href=\"https://g.co/magenta/maestro-dataset\"\u003eThe MAESTRO Dataset\u003c/a\u003e\u003c/p\u003e\n\n\u003cp\u003eIf you use the MAESTRO dataset in your work, please cite the \u003ca href=\"https://goo.gl/magenta/maestro-paper\"\u003epaper\u003c/a\u003e where it was introduced:\u003c/p\u003e\n\n\u003cpre\u003eCurtis Hawthorne, Andriy Stasyuk, Adam Roberts, Ian Simon, Cheng-Zhi Anna Huang,\n  Sander Dieleman, Erich Elsen, Jesse Engel, and Douglas Eck. \u0026quot;Enabling\n  Factorized Piano Music Modeling and Generation with the MAESTRO Dataset.\u0026quot;\n  In International Conference on Learning Representations, 2019.\n\u003c/pre\u003e\n\n\u003cp\u003eYou can also use the following BibTeX entry:\u003c/p\u003e\n\n\u003cpre\u003e@inproceedings{\n  hawthorne2018enabling,\n  title={Enabling Factorized Piano Music Modeling and Generation with the {MAESTRO} Dataset},\n  author={Curtis Hawthorne and Andriy Stasyuk and Adam Roberts and Ian Simon and Cheng-Zhi Anna Huang and Sander Dieleman and Erich Elsen and Jesse Engel and Douglas Eck},\n  booktitle={International Conference on Learning Representations},\n  year={2019},\n  url={https://openreview.net/forum?id=r1lYRjC9F7},\n}\n\u003c/pre\u003e\n\n\u003cp\u003ePlease also make sure to specify which version of the dataset you are using.\u003c/p\u003e\n\n\u003cp\u003eMAESTRO is provided as a zip file containing the MIDI and WAV files as well as metadata in CSV and JSON formats. A MIDI-only archive of the dataset is also available.\u003c/p\u003e", "publication_date": "2020-11-30", "publisher": "Zenodo", "resource_type": {"id": "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": ""}, "icon": "cc-by-nc-sa-icon", "id": "cc-by-nc-sa-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode"}, "title": {"en": "Creative Commons Attribution Non Commercial Share Alike 4.0 International"}}], "subjects": [{"subject": "automatic music transcription"}, {"subject": "piano"}, {"subject": "midi"}, {"subject": "audio"}], "title": "MAESTRO", "version": "3.0.0"}, "parent": {"access": {"owned_by": {"user": "88732"}, "settings": {"accept_conditions_text": null, "allow_guest_requests": false, "allow_user_requests": false, "secret_link_expiration": 0}}, "communities": {}, "id": "4654123", "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.4654123", "provider": "datacite"}}}, "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.4734828", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:4734828", "provider": "oai"}}, "revision_id": 2, "stats": {"all_versions": {"data_volume": 15995473064497.0, "downloads": 563, "unique_downloads": 508, "unique_views": 2198, "views": 2235}, "this_version": {"data_volume": 12584533428214.0, "downloads": 358, "unique_downloads": 303, "unique_views": 1171, "views": 1200}}, "status": "published", "swh": {}, "ui": {"access_status": {"description_l10n": "The record and files are publicly accessible.", "embargo_date_l10n": null, "icon": "unlock", "id": "open", "message_class": "", "title_l10n": "Open"}, "created_date_l10n_long": "May 3, 2021", "creators": {"affiliations": [[1, "Google Brain", null], [2, "DeepMind", null]], "creators": [{"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Hawthorne", "given_name": "Curtis", "name": "Hawthorne, Curtis", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Stasyuk", "given_name": "Andriy", "name": "Stasyuk, Andriy", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Roberts", "given_name": "Adam", "name": "Roberts, Adam", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Simon", "given_name": "Ian", "name": "Simon, Ian", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Huang", "given_name": "Cheng-Zhi Anna", "name": "Huang, Cheng-Zhi Anna", "type": "personal"}}, {"affiliations": [[2, "DeepMind"]], "person_or_org": {"family_name": "Dieleman", "given_name": "Sander", "name": "Dieleman, Sander", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Elsen", "given_name": "Erich", "name": "Elsen, Erich", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Engel", "given_name": "Jesse", "name": "Engel, Jesse", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Eck", "given_name": "Douglas", "name": "Eck, Douglas", "type": "personal"}}]}, "custom_fields": {}, "description_stripped": "MAESTRO (MIDI and Audio Edited for Synchronous TRacks and Organization) is a dataset composed of about 200 hours of virtuosic piano performances captured with fine alignment (~3 ms) between note labels and audio waveforms.\n\n\nWe partnered with organizers of the International Piano-e-Competition for the raw data used in this dataset. During each installment of the competition virtuoso pianists perform on Yamaha Disklaviers which, in addition to being concert-quality acoustic grand pianos, utilize an integrated high-precision MIDI capture and playback system. Recorded MIDI data is of sufficient fidelity to allow the audition stage of the competition to be judged remotely by listening to contestant performances reproduced over the wire on another Disklavier instrument.\n\n\nThe dataset contains about 200 hours of paired audio and MIDI recordings from ten years of International Piano-e-Competition. The MIDI data includes key strike velocities and sustain/sostenuto/una corda pedal positions. Audio and MIDI files are aligned with \u223c3 ms accuracy and sliced to individual musical pieces, which are annotated with composer, title, and year of performance. Uncompressed audio is of CD quality or higher (44.1\u201348 kHz 16-bit PCM stereo).\n\n\nA train/validation/test split configuration is also proposed, so that the same composition, even if performed by multiple contestants, does not appear in multiple subsets. Repertoire is mostly classical, including composers from the 17th to early 20th century.\n\n\nFor more information about how the dataset was created and several applications of it, please see the paper where it was introduced:\u00a0Enabling Factorized Piano Music Modeling and Generation with the MAESTRO Dataset.\n\n\nFor an example application of the dataset, see our blog post on\u00a0Wave2Midi2Wave.\n\n\nAdditional information is available on the Magenta website:\u00a0The MAESTRO Dataset\n\n\nIf you use the MAESTRO dataset in your work, please cite the paper where it was introduced:\n\n\nCurtis Hawthorne, Andriy Stasyuk, Adam Roberts, Ian Simon, Cheng-Zhi Anna Huang,\n  Sander Dieleman, Erich Elsen, Jesse Engel, and Douglas Eck. \"Enabling\n  Factorized Piano Music Modeling and Generation with the MAESTRO Dataset.\"\n  In International Conference on Learning Representations, 2019.\n\n\n\nYou can also use the following BibTeX entry:\n\n\n@inproceedings{\n  hawthorne2018enabling,\n  title={Enabling Factorized Piano Music Modeling and Generation with the {MAESTRO} Dataset},\n  author={Curtis Hawthorne and Andriy Stasyuk and Adam Roberts and Ian Simon and Cheng-Zhi Anna Huang and Sander Dieleman and Erich Elsen and Jesse Engel and Douglas Eck},\n  booktitle={International Conference on Learning Representations},\n  year={2019},\n  url={https://openreview.net/forum?id=r1lYRjC9F7},\n}\n\n\n\nPlease also make sure to specify which version of the dataset you are using.\n\n\nMAESTRO is provided as a zip file containing the MIDI and WAV files as well as metadata in CSV and JSON formats. A MIDI-only archive of the dataset is also available.", "is_draft": false, "publication_date_l10n_long": "November 30, 2020", "publication_date_l10n_medium": "Nov 30, 2020", "resource_type": {"id": "dataset", "title_l10n": "Dataset"}, "rights": [{"description_l10n": "", "icon": "cc-by-nc-sa-icon", "id": "cc-by-nc-sa-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode"}, "title_l10n": "Creative Commons Attribution Non Commercial Share Alike 4.0 International"}], "updated_date_l10n_long": "May 4, 2021", "version": "3.0.0"}, "updated": "2021-05-04T01:48:16.389986+00:00", "versions": {"index": 3, "is_latest": true}}' data-preview='false'>
+        <div class="rel-p-1"></div>
+        <div class="ui fluid placeholder rel-mr-1 rel-ml-1"></div>
+        <div class="header">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="sidebar-container">
+  <h2 class="ui small top attached header">External resources</h2>
+  <dl id="external-resource" aria-label="External resources" class="ui bottom attached segment rdm-sidebar external resource details-list">
+
+    <dt class="ui tiny header">Indexed in</dt>
+      <ul class="ui list no-bullet m-0">
+              <li class="item flex align-items-center">
+
+                
+                  <img class="ui image" src="/static/images/openaire.svg" alt="" width="32">
+                
+
+                <div class="content">
+                  <a
+                    class="header"
+                    href="https://explore.openaire.eu/search/result?pid=10.5281/zenodo.4734828"
+                    target="_blank"
+                    rel="noreferrer"
+                  >OpenAIRE
+                  </a>
+
+                  </div>
+              </li></ul></dl>
+</div>
+<div
+  id="sidebar-communities-manage"
+  data-user-communities-memberships='{}'
+  data-record-community-endpoint='https://zenodo.org/api/records/4734828/communities'
+  data-record-community-search-endpoint='https://zenodo.org/api/records/4734828/communities-suggestions'
+  data-record-community-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "funder", "field": "metadata.funding.funder", "title": "Funders"}, {"aggName": "organization", "field": "metadata.organizations", "title": "Organizations"}], "appId": "InvenioAppRdm.RecordCommunitiesSuggestions", "defaultSortingOnEmptyQueryString": {"sortBy": "newest"}, "initialQueryState": {"filters": [], "hiddenParams": null, "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}]}, "searchApi": {"axios": {"headers": {"Accept": "application/vnd.inveniordm.v1+json"}, "url": "https://zenodo.org/api/records/4734828/communities-suggestions", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}], "sortOrderDisabled": true}'
+  data-record-user-community-search-endpoint=''
+  data-record-user-community-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "funder", "field": "metadata.funding.funder", "title": "Funders"}, {"aggName": "organization", "field": "metadata.organizations", "title": "Organizations"}], "appId": "InvenioAppRdm.RecordUserCommunitiesSuggestions", "defaultSortingOnEmptyQueryString": {"sortBy": "newest"}, "initialQueryState": {"filters": [], "hiddenParams": [["membership", "true"]], "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}]}, "searchApi": {"axios": {"headers": {"Accept": "application/vnd.inveniordm.v1+json"}, "url": "https://zenodo.org/api/records/4734828/communities-suggestions", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}], "sortOrderDisabled": true}'
+  data-pending-communities-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "status", "field": "status", "title": "Status"}], "appId": "InvenioAppRdm.RecordRequests", "defaultSortingOnEmptyQueryString": {"sortBy": "newest"}, "initialQueryState": {"filters": [], "hiddenParams": [["expand", "1"], ["is_open", "true"], ["type", "community-inclusion"], ["type", "community-submission"]], "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}, {"text": "50", "value": 50}]}, "searchApi": {"axios": {"headers": {"Accept": "application/json"}, "url": "https://zenodo.org/api/records/4734828/requests", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}, {"sortBy": "newestactivity", "text": "Newest activity"}, {"sortBy": "oldestactivity", "text": "Oldest activity"}], "sortOrderDisabled": true}'
+  data-permissions='{"can_edit": false, "can_immediately_delete": false, "can_manage": false, "can_media_read_files": true, "can_moderate": false, "can_new_version": false, "can_read_files": true, "can_remove_community_from_record": false, "can_request_deletion": false, "can_review": false, "can_update_draft": false, "can_view": false, "removable_community_ids": []}'
+  data-record='{"access": {"embargo": {"active": false, "reason": null}, "files": "public", "record": "public", "status": "open"}, "created": "2021-05-03T22:45:08.731217+00:00", "custom_fields": {}, "deletion_status": {"is_deleted": false, "status": "P"}, "expanded": {"parent": {"access": {"owned_by": {"active": null, "blocked_at": null, "confirmed_at": null, "email": "", "id": "88732", "is_current_user": false, "links": {"avatar": "https://zenodo.org/api/users/88732/avatar.svg", "records_html": "https://zenodo.org/search?q=parent.access.owned_by.user:88732", "self": "https://zenodo.org/api/users/88732"}, "profile": {"affiliations": "", "full_name": "Curtis Hawthorne"}, "username": "cghawthorne", "verified_at": null}}}}, "files": {"count": 4, "enabled": true, "entries": {"maestro-v3.0.0-midi.zip": {"access": {"hidden": false}, "checksum": "md5:b7656589d0ff8f1170d13f69837390ba", "ext": "zip", "id": "f9829143-a2ae-4b6e-bb53-741f802386d5", "key": "maestro-v3.0.0-midi.zip", "links": {"container": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0-midi.zip/container", "content": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0-midi.zip/content", "self": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0-midi.zip"}, "metadata": null, "mimetype": "application/zip", "size": 58416533, "storage_class": "L"}, "maestro-v3.0.0.csv": {"access": {"hidden": false}, "checksum": "md5:a58880e1f235de49a5914979dcc543ee", "ext": "csv", "id": "e1b9200b-94fc-4c35-ad27-fe3c5989f9a5", "key": "maestro-v3.0.0.csv", "links": {"content": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.csv/content", "self": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.csv"}, "metadata": null, "mimetype": "text/csv", "size": 298977, "storage_class": "L"}, "maestro-v3.0.0.json": {"access": {"hidden": false}, "checksum": "md5:74e2015e0c667f5a59c2fb168128ae52", "ext": "json", "id": "635415e3-fc59-400d-b4d5-383d1a50eb72", "key": "maestro-v3.0.0.json", "links": {"content": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.json/content", "self": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.json"}, "metadata": null, "mimetype": "application/json", "size": 369237, "storage_class": "L"}, "maestro-v3.0.0.zip": {"access": {"hidden": false}, "checksum": "md5:41941abdcd786c8066d532002e3b79b9", "ext": "zip", "id": "47fb730e-05e6-438e-994f-221eb50166d6", "key": "maestro-v3.0.0.zip", "links": {"container": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.zip/container", "content": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.zip/content", "self": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.zip"}, "metadata": null, "mimetype": "application/zip", "size": 108445099632, "storage_class": "L"}}, "order": [], "total_bytes": 108504184379}, "id": "4734828", "is_draft": false, "is_published": true, "links": {"access": "https://zenodo.org/api/records/4734828/access", "access_grants": "https://zenodo.org/api/records/4734828/access/grants", "access_links": "https://zenodo.org/api/records/4734828/access/links", "access_request": "https://zenodo.org/api/records/4734828/access/request", "access_users": "https://zenodo.org/api/records/4734828/access/users", "communities": "https://zenodo.org/api/records/4734828/communities", "communities-suggestions": "https://zenodo.org/api/records/4734828/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.4734828", "draft": "https://zenodo.org/api/records/4734828/draft", "file_modification": "https://zenodo.org/api/records/4734828/file-modification", "files": "https://zenodo.org/api/records/4734828/files", "latest": "https://zenodo.org/api/records/4734828/versions/latest", "latest_html": "https://zenodo.org/records/4734828/latest", "media_files": "https://zenodo.org/api/records/4734828/media-files", "parent": "https://zenodo.org/api/records/4654123", "parent_doi": "https://doi.org/10.5281/zenodo.4654123", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4654123", "parent_html": "https://zenodo.org/records/4654123", "preview_html": "https://zenodo.org/records/4734828?preview=1", "quota_increase": "https://zenodo.org/api/records/4734828/quota-increase", "request_deletion": "https://zenodo.org/api/records/4734828/request-deletion", "requests": "https://zenodo.org/api/records/4734828/requests", "reserve_doi": "https://zenodo.org/api/records/4734828/draft/pids/doi", "self": "https://zenodo.org/api/records/4734828", "self_doi": "https://doi.org/10.5281/zenodo.4734828", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4734828", "self_html": "https://zenodo.org/records/4734828", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:4734828/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:4734828/sequence/default", "versions": "https://zenodo.org/api/records/4734828/versions"}, "media_files": {"count": 0, "enabled": false, "entries": {}, "order": [], "total_bytes": 0}, "metadata": {"creators": [{"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Hawthorne", "given_name": "Curtis", "name": "Hawthorne, Curtis", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Stasyuk", "given_name": "Andriy", "name": "Stasyuk, Andriy", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Roberts", "given_name": "Adam", "name": "Roberts, Adam", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Simon", "given_name": "Ian", "name": "Simon, Ian", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Huang", "given_name": "Cheng-Zhi Anna", "name": "Huang, Cheng-Zhi Anna", "type": "personal"}}, {"affiliations": [{"name": "DeepMind"}], "person_or_org": {"family_name": "Dieleman", "given_name": "Sander", "name": "Dieleman, Sander", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Elsen", "given_name": "Erich", "name": "Elsen, Erich", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Engel", "given_name": "Jesse", "name": "Engel, Jesse", "type": "personal"}}, {"affiliations": [{"name": "Google Brain"}], "person_or_org": {"family_name": "Eck", "given_name": "Douglas", "name": "Eck, Douglas", "type": "personal"}}], "description": "\u003cp\u003eMAESTRO (MIDI and Audio Edited for Synchronous TRacks and Organization) is a dataset composed of about 200 hours of virtuosic piano performances captured with fine alignment (~3 ms) between note labels and audio waveforms.\u003c/p\u003e\n\n\u003cp\u003eWe partnered with organizers of the \u003ca href=\"http://piano-e-competition.com/\"\u003eInternational Piano-e-Competition\u003c/a\u003e for the raw data used in this dataset. During each installment of the competition virtuoso pianists perform on Yamaha Disklaviers which, in addition to being concert-quality acoustic grand pianos, utilize an integrated high-precision MIDI capture and playback system. Recorded MIDI data is of sufficient fidelity to allow the audition stage of the competition to be judged remotely by listening to contestant performances reproduced over the wire on another Disklavier instrument.\u003c/p\u003e\n\n\u003cp\u003eThe dataset contains about 200 hours of paired audio and MIDI recordings from ten years of International Piano-e-Competition. The MIDI data includes key strike velocities and sustain/sostenuto/una corda pedal positions. Audio and MIDI files are aligned with \u0026sim;3 ms accuracy and sliced to individual musical pieces, which are annotated with composer, title, and year of performance. Uncompressed audio is of CD quality or higher (44.1\u0026ndash;48 kHz 16-bit PCM stereo).\u003c/p\u003e\n\n\u003cp\u003eA train/validation/test split configuration is also proposed, so that the same composition, even if performed by multiple contestants, does not appear in multiple subsets. Repertoire is mostly classical, including composers from the 17th to early 20th century.\u003c/p\u003e\n\n\u003cp\u003eFor more information about how the dataset was created and several applications of it, please see the paper where it was introduced:\u0026nbsp;\u003ca href=\"https://goo.gl/magenta/maestro-paper\"\u003eEnabling Factorized Piano Music Modeling and Generation with the MAESTRO Dataset\u003c/a\u003e.\u003c/p\u003e\n\n\u003cp\u003eFor an example application of the dataset, see our blog post on\u0026nbsp;\u003ca href=\"https://g.co/magenta/wave2midi2wave\"\u003eWave2Midi2Wave\u003c/a\u003e.\u003c/p\u003e\n\n\u003cp\u003eAdditional information is available on the Magenta website:\u0026nbsp;\u003ca href=\"https://g.co/magenta/maestro-dataset\"\u003eThe MAESTRO Dataset\u003c/a\u003e\u003c/p\u003e\n\n\u003cp\u003eIf you use the MAESTRO dataset in your work, please cite the \u003ca href=\"https://goo.gl/magenta/maestro-paper\"\u003epaper\u003c/a\u003e where it was introduced:\u003c/p\u003e\n\n\u003cpre\u003eCurtis Hawthorne, Andriy Stasyuk, Adam Roberts, Ian Simon, Cheng-Zhi Anna Huang,\n  Sander Dieleman, Erich Elsen, Jesse Engel, and Douglas Eck. \u0026quot;Enabling\n  Factorized Piano Music Modeling and Generation with the MAESTRO Dataset.\u0026quot;\n  In International Conference on Learning Representations, 2019.\n\u003c/pre\u003e\n\n\u003cp\u003eYou can also use the following BibTeX entry:\u003c/p\u003e\n\n\u003cpre\u003e@inproceedings{\n  hawthorne2018enabling,\n  title={Enabling Factorized Piano Music Modeling and Generation with the {MAESTRO} Dataset},\n  author={Curtis Hawthorne and Andriy Stasyuk and Adam Roberts and Ian Simon and Cheng-Zhi Anna Huang and Sander Dieleman and Erich Elsen and Jesse Engel and Douglas Eck},\n  booktitle={International Conference on Learning Representations},\n  year={2019},\n  url={https://openreview.net/forum?id=r1lYRjC9F7},\n}\n\u003c/pre\u003e\n\n\u003cp\u003ePlease also make sure to specify which version of the dataset you are using.\u003c/p\u003e\n\n\u003cp\u003eMAESTRO is provided as a zip file containing the MIDI and WAV files as well as metadata in CSV and JSON formats. A MIDI-only archive of the dataset is also available.\u003c/p\u003e", "publication_date": "2020-11-30", "publisher": "Zenodo", "resource_type": {"id": "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": ""}, "icon": "cc-by-nc-sa-icon", "id": "cc-by-nc-sa-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode"}, "title": {"en": "Creative Commons Attribution Non Commercial Share Alike 4.0 International"}}], "subjects": [{"subject": "automatic music transcription"}, {"subject": "piano"}, {"subject": "midi"}, {"subject": "audio"}], "title": "MAESTRO", "version": "3.0.0"}, "parent": {"access": {"owned_by": {"user": "88732"}, "settings": {"accept_conditions_text": null, "allow_guest_requests": false, "allow_user_requests": false, "secret_link_expiration": 0}}, "communities": {}, "id": "4654123", "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.4654123", "provider": "datacite"}}}, "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.4734828", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:4734828", "provider": "oai"}}, "revision_id": 2, "stats": {"all_versions": {"data_volume": 15995473064497.0, "downloads": 563, "unique_downloads": 508, "unique_views": 2198, "views": 2235}, "this_version": {"data_volume": 12584533428214.0, "downloads": 358, "unique_downloads": 303, "unique_views": 1171, "views": 1200}}, "status": "published", "swh": {}, "ui": {"access_status": {"description_l10n": "The record and files are publicly accessible.", "embargo_date_l10n": null, "icon": "unlock", "id": "open", "message_class": "", "title_l10n": "Open"}, "created_date_l10n_long": "May 3, 2021", "creators": {"affiliations": [[1, "Google Brain", null], [2, "DeepMind", null]], "creators": [{"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Hawthorne", "given_name": "Curtis", "name": "Hawthorne, Curtis", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Stasyuk", "given_name": "Andriy", "name": "Stasyuk, Andriy", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Roberts", "given_name": "Adam", "name": "Roberts, Adam", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Simon", "given_name": "Ian", "name": "Simon, Ian", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Huang", "given_name": "Cheng-Zhi Anna", "name": "Huang, Cheng-Zhi Anna", "type": "personal"}}, {"affiliations": [[2, "DeepMind"]], "person_or_org": {"family_name": "Dieleman", "given_name": "Sander", "name": "Dieleman, Sander", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Elsen", "given_name": "Erich", "name": "Elsen, Erich", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Engel", "given_name": "Jesse", "name": "Engel, Jesse", "type": "personal"}}, {"affiliations": [[1, "Google Brain"]], "person_or_org": {"family_name": "Eck", "given_name": "Douglas", "name": "Eck, Douglas", "type": "personal"}}]}, "custom_fields": {}, "description_stripped": "MAESTRO (MIDI and Audio Edited for Synchronous TRacks and Organization) is a dataset composed of about 200 hours of virtuosic piano performances captured with fine alignment (~3 ms) between note labels and audio waveforms.\n\n\nWe partnered with organizers of the International Piano-e-Competition for the raw data used in this dataset. During each installment of the competition virtuoso pianists perform on Yamaha Disklaviers which, in addition to being concert-quality acoustic grand pianos, utilize an integrated high-precision MIDI capture and playback system. Recorded MIDI data is of sufficient fidelity to allow the audition stage of the competition to be judged remotely by listening to contestant performances reproduced over the wire on another Disklavier instrument.\n\n\nThe dataset contains about 200 hours of paired audio and MIDI recordings from ten years of International Piano-e-Competition. The MIDI data includes key strike velocities and sustain/sostenuto/una corda pedal positions. Audio and MIDI files are aligned with \u223c3 ms accuracy and sliced to individual musical pieces, which are annotated with composer, title, and year of performance. Uncompressed audio is of CD quality or higher (44.1\u201348 kHz 16-bit PCM stereo).\n\n\nA train/validation/test split configuration is also proposed, so that the same composition, even if performed by multiple contestants, does not appear in multiple subsets. Repertoire is mostly classical, including composers from the 17th to early 20th century.\n\n\nFor more information about how the dataset was created and several applications of it, please see the paper where it was introduced:\u00a0Enabling Factorized Piano Music Modeling and Generation with the MAESTRO Dataset.\n\n\nFor an example application of the dataset, see our blog post on\u00a0Wave2Midi2Wave.\n\n\nAdditional information is available on the Magenta website:\u00a0The MAESTRO Dataset\n\n\nIf you use the MAESTRO dataset in your work, please cite the paper where it was introduced:\n\n\nCurtis Hawthorne, Andriy Stasyuk, Adam Roberts, Ian Simon, Cheng-Zhi Anna Huang,\n  Sander Dieleman, Erich Elsen, Jesse Engel, and Douglas Eck. \"Enabling\n  Factorized Piano Music Modeling and Generation with the MAESTRO Dataset.\"\n  In International Conference on Learning Representations, 2019.\n\n\n\nYou can also use the following BibTeX entry:\n\n\n@inproceedings{\n  hawthorne2018enabling,\n  title={Enabling Factorized Piano Music Modeling and Generation with the {MAESTRO} Dataset},\n  author={Curtis Hawthorne and Andriy Stasyuk and Adam Roberts and Ian Simon and Cheng-Zhi Anna Huang and Sander Dieleman and Erich Elsen and Jesse Engel and Douglas Eck},\n  booktitle={International Conference on Learning Representations},\n  year={2019},\n  url={https://openreview.net/forum?id=r1lYRjC9F7},\n}\n\n\n\nPlease also make sure to specify which version of the dataset you are using.\n\n\nMAESTRO is provided as a zip file containing the MIDI and WAV files as well as metadata in CSV and JSON formats. A MIDI-only archive of the dataset is also available.", "is_draft": false, "publication_date_l10n_long": "November 30, 2020", "publication_date_l10n_medium": "Nov 30, 2020", "resource_type": {"id": "dataset", "title_l10n": "Dataset"}, "rights": [{"description_l10n": "", "icon": "cc-by-nc-sa-icon", "id": "cc-by-nc-sa-4.0", "props": {"scheme": "spdx", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode"}, "title_l10n": "Creative Commons Attribution Non Commercial Share Alike 4.0 International"}], "updated_date_l10n_long": "May 4, 2021", "version": "3.0.0"}, "updated": "2021-05-04T01:48:16.389986+00:00", "versions": {"index": 3, "is_latest": true}}'
+  data-record-requests='{}'
+  class='sidebar-container'
+>
+
+  <h2 class="ui medium top attached header">Communities</h2>
+
+  <div class="ui segment bottom attached rdm-sidebar">
+    <div class="ui fluid placeholder">
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Keywords and subjects</h2>
+    <div id="keywords-and-subjects" aria-label="Keywords and subjects"
+            class="ui segment bottom attached rdm-sidebar">
+  
+  
+  <h3 class="hidden">Keywords</h3>
+  <ul class="ui horizontal list no-bullets subjects">
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22automatic+music+transcription%22"
+          class="subject"
+          title="Search results for automatic music transcription"
+      >
+        automatic music transcription
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22piano%22"
+          class="subject"
+          title="Search results for piano"
+      >
+        piano
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22midi%22"
+          class="subject"
+          title="Search results for midi"
+      >
+        midi
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22audio%22"
+          class="subject"
+          title="Search results for audio"
+      >
+        audio
+      </a>
+    </li>
+  </ul>
+  
+
+    </div>
+  </div>
+
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Details</h2>
+  <div id="record-details" class="ui segment bottom attached rdm-sidebar">
+
+    <dl class="details-list">
+      
+
+ 
+  <dt class="ui tiny header">DOI
+    
+  </dt>
+  <dd>
+    <span class="get-badge details-doi-section" data-toggle="tooltip" data-placement="bottom">
+      <img id='record-doi-badge' data-target="[data-modal='10.5281/zenodo.4734828']" title="Get the DOI badge!"
+        src="/badge/DOI/10.5281/zenodo.4734828.svg" alt="10.5281/zenodo.4734828" />
+      <div id="copy-button-record-doi-badge" class="copy-doi-button" data-value=https://doi.org/10.5281/zenodo.4734828 data-size="mini"></div>
+    </span>
+
+    <div id="doi-modal" class="ui modal fade badge-modal" data-modal="10.5281/zenodo.4734828">
+      <div class="header">DOI Badge</div>
+      <div class="content">
+        <h4>
+          <small>DOI</small>
+        </h4>
+        <h4>
+          <pre>10.5281/zenodo.4734828</pre>
+        </h4>
+        
+        
+
+    <h3 class="ui small header">
+      Markdown
+    </h3>
+    <div class="ui message code">
+      <pre>[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.4734828.svg)](https://doi.org/10.5281/zenodo.4734828)</pre>
+    </div>
+
+    <h3 class="ui small header">
+      reStructuredText
+    </h3>
+      <div class="ui message code">
+        <pre>.. image:: https://zenodo.org/badge/DOI/10.5281/zenodo.4734828.svg
+  :target: https://doi.org/10.5281/zenodo.4734828</pre>
+      </div>
+
+    <h3 class="ui small header">
+      HTML
+    </h3>
+    <div class="ui message code">
+      <pre>&lt;a href="https://doi.org/10.5281/zenodo.4734828"&gt;&lt;img src="https://zenodo.org/badge/DOI/10.5281/zenodo.4734828.svg" alt="DOI"&gt;&lt;/a&gt;</pre>
+    </div>
+
+    <h3 class="ui small header">
+      Image URL
+    </h3>
+    <div class="ui message code">
+      <pre>https://zenodo.org/badge/DOI/10.5281/zenodo.4734828.svg</pre>
+    </div>
+
+    <h3 class="ui small header">
+    Target URL
+    </h3>
+    <div class="ui message code">
+      <pre>https://doi.org/10.5281/zenodo.4734828</pre>
+    </div>
+      </div>
+    </div>
+  </dd>
+
+      
+      
+  <dt class="ui tiny header">Resource type</dt>
+  <dd>Dataset</dd>
+      
+      
+  <dt class="ui tiny header">Publisher</dt>
+  <dd>Zenodo</dd>
+      
+      
+      
+      
+      
+      
+      
+    </dl>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Rights</h2>
+    <div id="licenses" class="ui segment bottom attached rdm-sidebar">
+      <dl class="details-list">
+      
+        <dt class="ui tiny header">License</dt>
+            
+            
+            <dd id="license-cc-by-nc-sa-4.0-1">
+              <div class="license">
+                
+                  <a class="license-content" href="https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode" target="_blank"
+                     rel="noopener noreferrer" title="Opens in new tab">
+                    
+  
+    
+    <span class="icon-wrap">
+      <img class="icon" src="/static/icons/licenses/cc-by-nc-sa-icon.svg"
+           alt="cc-by-nc-sa-4.0 icon"/>
+    </span>
+  
+  <span class="title-text">
+    Creative Commons Attribution Non Commercial Share Alike 4.0 International
+  </span>
+
+                  </a>
+                
+              </div>
+            </dd>
+          
+      
+      
+      </dl>
+    </div>
+  </div>
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Citation</h2>
+  <div id="citation" class="ui segment bottom attached rdm-sidebar"><div id="recordCitation"
+  data-record-links='{"access": "https://zenodo.org/api/records/4734828/access", "access_grants": "https://zenodo.org/api/records/4734828/access/grants", "access_links": "https://zenodo.org/api/records/4734828/access/links", "access_request": "https://zenodo.org/api/records/4734828/access/request", "access_users": "https://zenodo.org/api/records/4734828/access/users", "communities": "https://zenodo.org/api/records/4734828/communities", "communities-suggestions": "https://zenodo.org/api/records/4734828/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.4734828", "draft": "https://zenodo.org/api/records/4734828/draft", "file_modification": "https://zenodo.org/api/records/4734828/file-modification", "files": "https://zenodo.org/api/records/4734828/files", "latest": "https://zenodo.org/api/records/4734828/versions/latest", "latest_html": "https://zenodo.org/records/4734828/latest", "media_files": "https://zenodo.org/api/records/4734828/media-files", "parent": "https://zenodo.org/api/records/4654123", "parent_doi": "https://doi.org/10.5281/zenodo.4654123", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4654123", "parent_html": "https://zenodo.org/records/4654123", "preview_html": "https://zenodo.org/records/4734828?preview=1", "quota_increase": "https://zenodo.org/api/records/4734828/quota-increase", "request_deletion": "https://zenodo.org/api/records/4734828/request-deletion", "requests": "https://zenodo.org/api/records/4734828/requests", "reserve_doi": "https://zenodo.org/api/records/4734828/draft/pids/doi", "self": "https://zenodo.org/api/records/4734828", "self_doi": "https://doi.org/10.5281/zenodo.4734828", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4734828", "self_html": "https://zenodo.org/records/4734828", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:4734828/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:4734828/sequence/default", "versions": "https://zenodo.org/api/records/4734828/versions"}'
+  data-record-citation='"Hawthorne, C., Stasyuk, A., Roberts, A., Simon, I., Huang, C.-Z. A., Dieleman, S., Elsen, E., Engel, J., \u0026 Eck, D. (2020). MAESTRO (Version 3.0.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.4734828"'
+  data-styles='[["apa", "APA"], ["harvard-cite-them-right", "Harvard"], ["modern-language-association", "MLA"], ["nlm-citation-sequence", "Vancouver"], ["chicago-notes-bibliography", "Chicago"], ["ieee", "IEEE"]]'
+  data-defaultstyle='"apa"'
+  data-include-deleted='false'>
+</div>
+  </div>
+</div>
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Export</h2>
+    <div id="export-record" class="ui segment bottom attached exports rdm-sidebar">
+
+      
+      
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        <div id="recordExportDownload" data-formats='[{"export_url": "/records/4734828/export/json", "name": "JSON"}, {"export_url": "/records/4734828/export/json-ld", "name": "JSON-LD"}, {"export_url": "/records/4734828/export/csl", "name": "CSL"}, {"export_url": "/records/4734828/export/datacite-json", "name": "DataCite JSON"}, {"export_url": "/records/4734828/export/datacite-xml", "name": "DataCite XML"}, {"export_url": "/records/4734828/export/dublincore", "name": "Dublin Core XML"}, {"export_url": "/records/4734828/export/marcxml", "name": "MARCXML"}, {"export_url": "/records/4734828/export/bibtex", "name": "BibTeX"}, {"export_url": "/records/4734828/export/geojson", "name": "GeoJSON"}, {"export_url": "/records/4734828/export/dcat-ap", "name": "DCAT"}, {"export_url": "/records/4734828/export/codemeta", "name": "Codemeta"}, {"export_url": "/records/4734828/export/cff", "name": "Citation File Format"}, {"export_url": "/records/4734828/export/datapackage", "name": "Data Package JSON"}]'></div>
+    </div>
+  </div>
+
+<section
+  id="upload-info"
+  role="note"
+  aria-label="Upload information"
+  class="sidebar-container ui segment rdm-sidebar text-muted"
+>
+  <h2 class="ui small header text-muted p-0 mb-5"><small>Technical metadata</small></h2>
+  <dl class="m-0">
+    <dt class="inline"><small>Created</small></dt>
+    <dd class="inline">
+      <small>May 3, 2021</small>
+    </dd>
+    <div>
+      <dt class="rel-mt-1 inline"><small>Modified</small></dt>
+      <dd class="inline">
+        <small>May 4, 2021</small>
+      </dd>
+    </div>
+  </dl>
+</section>
+          
+        </aside>
+      </div>
+    </div>
+
+    <div class="ui container">
+      <div class="ui relaxed grid">
+        <div class="two column row">
+          <div class="sixteen wide tablet eleven wide computer column">
+            <div class="ui grid">
+                <div class="centered row rel-mt-1">
+                  <button id="jump-btn" class="jump-to-top ui button labeled icon"
+                          aria-label="Jump to top of page">
+                    <i class="arrow alternate circle up outline icon"></i>
+                    Jump up
+                  </button>
+                </div>
+              </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </main>
+    <footer id="rdm-footer-element">
+        
+
+  <div class="footer-top">
+    <div class="ui container app-rdm-footer">
+<div class="ui equal width stackable grid zenodo-footer">
+  <div class="column">
+    <h2 class="ui inverted tiny header">About</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://about.zenodo.org">About</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/policies">Policies</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/infrastructure">Infrastructure</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/principles">Principles</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/projects/">Projects</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/roadmap/">Roadmap</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/contact">Contact</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Blog</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://blog.zenodo.org">Blog</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Support</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://help.zenodo.org/">Help</a>
+      </li>
+      <li class="item">
+        <a href="https://support.zenodo.org/help/">FAQ</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Developers</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://developers.zenodo.org">REST API</a>
+      </li>
+      <li class="item">
+        <a href="https://developers.zenodo.org#oai-pmh">OAI-PMH</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Contribute</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://github.com/zenodo/zenodo-rdm">
+          <i class="icon external" aria-hidden="true"></i>
+          GitHub
+        </a>
+      </li>
+      <li class="item">
+        <a href="/donate">
+          <i class="icon external" aria-hidden="true"></i>
+          Donate
+        </a>
+      </li>
+    </ul>
+  </div>
+      <div class="six wide column right aligned">
+  <h2 class="ui inverted tiny header">Funded by</h2>
+  <ul class="ui horizontal link list">
+    <li class="item">
+      <a href="https://home.cern" aria-label="CERN">
+        <img src="/static/images/cern.png" width="60" height="60" alt="" />
+      </a>
+    </li>
+    <li class="item">
+      <a href="https://www.openaire.eu" aria-label="OpenAIRE">
+        <img src="/static/images/openaire.png" width="60" height="60" alt="" />
+      </a>
+    </li>
+    <li class="item">
+      <a href="https://commission.europa.eu/index_en" aria-label="European Commission">
+        <img src="/static/images/eu.png" width="88" height="60" alt="" />
+      </a>
+    </li>
+  </ul>
+      </div>
+      </div>
+    </div>
+
+  </div>
+        
+<div class="footer-bottom">
+  <div class="ui inverted container">
+    <div class="ui grid">
+      <div class="eight wide column left middle aligned">
+        <p class="m-0">
+          Powered by
+          <a href="https://home.cern/science/computing/data-centre">CERN Data Centre</a> & <a href="https://inveniordm.docs.cern.ch/">InvenioRDM</a>
+        </p>
+      </div>
+      <div class="eight wide column right aligned">
+        <ul class="ui inverted horizontal link list">
+          <li class="item">
+            <a href="https://stats.uptimerobot.com/vlYOVuWgM/">Status</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/privacy-policy">Privacy policy</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/cookie-policy">Cookie policy</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/terms">Terms of Use</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+    </footer>
+  
+  
+    
+
+        
+          <script type="text/javascript">
+            window.MathJax = {
+              tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                processEscapes: true // Allows escaping $ signs if needed
+              }
+            };
+          </script>
+          <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        
+
+        
+<script src="/static/dist/js/manifest.a13cf3f34e6827b5.js"></script>
+<script src="/static/dist/js/2210.fea8dceff8145a9a.js"></script>
+<script src="/static/dist/js/6874.c72e69d9ad93526c.js"></script>
+<script src="/static/dist/js/theme.d57cde58071708b2.js"></script>
+<script src="/static/dist/js/6666.2b5af36b3d22080f.js"></script>
+<script src="/static/dist/js/5433.2c2afc40199a24f9.js"></script>
+<script src="/static/dist/js/2766.b05738e7ef8cbe92.js"></script>
+<script src="/static/dist/js/1514.ecb6baaec8d9a6aa.js"></script>
+<script src="/static/dist/js/6687.c70bcb5308ae6273.js"></script>
+<script src="/static/dist/js/6555.9cfe87edd7163954.js"></script>
+<script src="/static/dist/js/2028.4bfcc5e5b47c3368.js"></script>
+<script src="/static/dist/js/8357.0bbfc5a4a14519cc.js"></script>
+<script src="/static/dist/js/240.e1579e3bbea081ac.js"></script>
+<script src="/static/dist/js/1242.30bfc9d42a3dee38.js"></script>
+<script src="/static/dist/js/1930.200ea3d0da13b9dc.js"></script>
+<script src="/static/dist/js/700.1964394c2b7ef072.js"></script>
+<script src="/static/dist/js/8532.452b9943b796dd86.js"></script>
+<script src="/static/dist/js/1246.ee63b9a3671146dd.js"></script>
+<script src="/static/dist/js/2487.ca08fa0f466badab.js"></script>
+<script src="/static/dist/js/2620.6bb322c084fd9960.js"></script>
+<script src="/static/dist/js/7954.34afb880c0ce4f5c.js"></script>
+<script src="/static/dist/js/5631.cec69aae0963ce0d.js"></script>
+<script src="/static/dist/js/base-theme-rdm.0f3e4ca90eac5ea0.js"></script>
+<script src="/static/dist/js/i18n_app.7abb5289d7660b6b.js"></script>
+<script src="/static/dist/js/6035.8559d56924e8a951.js"></script>
+<script src="/static/dist/js/1947.32988134305121f9.js"></script>
+<script src="/static/dist/js/5250.d09e02abe76d98ba.js"></script>
+<script src="/static/dist/js/overridable-registry.1c3340f0647198aa.js"></script>
+  
+    
+      <script type='application/ld+json'>{"@context": "http://schema.org", "@id": "https://doi.org/10.5281/zenodo.4734828", "@type": "https://schema.org/Dataset", "author": [{"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Hawthorne", "givenName": "Curtis", "name": "Hawthorne, Curtis"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Stasyuk", "givenName": "Andriy", "name": "Stasyuk, Andriy"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Roberts", "givenName": "Adam", "name": "Roberts, Adam"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Simon", "givenName": "Ian", "name": "Simon, Ian"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Huang", "givenName": "Cheng-Zhi Anna", "name": "Huang, Cheng-Zhi Anna"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "DeepMind"}], "familyName": "Dieleman", "givenName": "Sander", "name": "Dieleman, Sander"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Elsen", "givenName": "Erich", "name": "Elsen, Erich"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Engel", "givenName": "Jesse", "name": "Engel, Jesse"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Eck", "givenName": "Douglas", "name": "Eck, Douglas"}], "contentSize": "101.05 GB", "creator": [{"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Hawthorne", "givenName": "Curtis", "name": "Hawthorne, Curtis"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Stasyuk", "givenName": "Andriy", "name": "Stasyuk, Andriy"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Roberts", "givenName": "Adam", "name": "Roberts, Adam"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Simon", "givenName": "Ian", "name": "Simon, Ian"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Huang", "givenName": "Cheng-Zhi Anna", "name": "Huang, Cheng-Zhi Anna"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "DeepMind"}], "familyName": "Dieleman", "givenName": "Sander", "name": "Dieleman, Sander"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Elsen", "givenName": "Erich", "name": "Elsen, Erich"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Engel", "givenName": "Jesse", "name": "Engel, Jesse"}, {"@type": "Person", "affiliation": [{"@type": "Organization", "name": "Google Brain"}], "familyName": "Eck", "givenName": "Douglas", "name": "Eck, Douglas"}], "dateCreated": "2021-05-03T22:45:08.731217+00:00", "dateModified": "2021-05-04T01:48:16.389986+00:00", "datePublished": "2020-11-30", "description": "\u003cp\u003eMAESTRO (MIDI and Audio Edited for Synchronous TRacks and Organization) is a dataset composed of about 200 hours of virtuosic piano performances captured with fine alignment (~3 ms) between note labels and audio waveforms.\u003c/p\u003e\n\n\u003cp\u003eWe partnered with organizers of the \u003ca href=\"http://piano-e-competition.com/\"\u003eInternational Piano-e-Competition\u003c/a\u003e for the raw data used in this dataset. During each installment of the competition virtuoso pianists perform on Yamaha Disklaviers which, in addition to being concert-quality acoustic grand pianos, utilize an integrated high-precision MIDI capture and playback system. Recorded MIDI data is of sufficient fidelity to allow the audition stage of the competition to be judged remotely by listening to contestant performances reproduced over the wire on another Disklavier instrument.\u003c/p\u003e\n\n\u003cp\u003eThe dataset contains about 200 hours of paired audio and MIDI recordings from ten years of International Piano-e-Competition. The MIDI data includes key strike velocities and sustain/sostenuto/una corda pedal positions. Audio and MIDI files are aligned with \u0026sim;3 ms accuracy and sliced to individual musical pieces, which are annotated with composer, title, and year of performance. Uncompressed audio is of CD quality or higher (44.1\u0026ndash;48 kHz 16-bit PCM stereo).\u003c/p\u003e\n\n\u003cp\u003eA train/validation/test split configuration is also proposed, so that the same composition, even if performed by multiple contestants, does not appear in multiple subsets. Repertoire is mostly classical, including composers from the 17th to early 20th century.\u003c/p\u003e\n\n\u003cp\u003eFor more information about how the dataset was created and several applications of it, please see the paper where it was introduced:\u0026nbsp;\u003ca href=\"https://goo.gl/magenta/maestro-paper\"\u003eEnabling Factorized Piano Music Modeling and Generation with the MAESTRO Dataset\u003c/a\u003e.\u003c/p\u003e\n\n\u003cp\u003eFor an example application of the dataset, see our blog post on\u0026nbsp;\u003ca href=\"https://g.co/magenta/wave2midi2wave\"\u003eWave2Midi2Wave\u003c/a\u003e.\u003c/p\u003e\n\n\u003cp\u003eAdditional information is available on the Magenta website:\u0026nbsp;\u003ca href=\"https://g.co/magenta/maestro-dataset\"\u003eThe MAESTRO Dataset\u003c/a\u003e\u003c/p\u003e\n\n\u003cp\u003eIf you use the MAESTRO dataset in your work, please cite the \u003ca href=\"https://goo.gl/magenta/maestro-paper\"\u003epaper\u003c/a\u003e where it was introduced:\u003c/p\u003e\n\n\u003cpre\u003eCurtis Hawthorne, Andriy Stasyuk, Adam Roberts, Ian Simon, Cheng-Zhi Anna Huang,\n  Sander Dieleman, Erich Elsen, Jesse Engel, and Douglas Eck. \u0026quot;Enabling\n  Factorized Piano Music Modeling and Generation with the MAESTRO Dataset.\u0026quot;\n  In International Conference on Learning Representations, 2019.\n\u003c/pre\u003e\n\n\u003cp\u003eYou can also use the following BibTeX entry:\u003c/p\u003e\n\n\u003cpre\u003e@inproceedings{\n  hawthorne2018enabling,\n  title={Enabling Factorized Piano Music Modeling and Generation with the {MAESTRO} Dataset},\n  author={Curtis Hawthorne and Andriy Stasyuk and Adam Roberts and Ian Simon and Cheng-Zhi Anna Huang and Sander Dieleman and Erich Elsen and Jesse Engel and Douglas Eck},\n  booktitle={International Conference on Learning Representations},\n  year={2019},\n  url={https://openreview.net/forum?id=r1lYRjC9F7},\n}\n\u003c/pre\u003e\n\n\u003cp\u003ePlease also make sure to specify which version of the dataset you are using.\u003c/p\u003e\n\n\u003cp\u003eMAESTRO is provided as a zip file containing the MIDI and WAV files as well as metadata in CSV and JSON formats. A MIDI-only archive of the dataset is also available.\u003c/p\u003e", "distribution": [{"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.zip/content", "encodingFormat": "application/zip"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.json/content", "encodingFormat": "application/json"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/4734828/files/maestro-v3.0.0-midi.zip/content", "encodingFormat": "application/zip"}], "identifier": "https://doi.org/10.5281/zenodo.4734828", "keywords": "automatic music transcription, piano, midi, audio", "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode", "name": "MAESTRO", "publisher": {"@type": "Organization", "name": "Zenodo"}, "size": "101.05 GB", "url": "https://zenodo.org/records/4734828", "version": "3.0.0"}</script>
+
+  <script src="/static/dist/js/invenio-app-rdm-landing-page-theme.e4f48acfe896a45d.js"></script>
+  <script src="/static/dist/js/4505.1fa430c57974ba8c.js"></script>
+<script src="/static/dist/js/5004.ec409fc123393cf1.js"></script>
+<script src="/static/dist/js/4272.3dffb887aaee45d3.js"></script>
+<script src="/static/dist/js/8397.655789bc2d7dcae6.js"></script>
+<script src="/static/dist/js/3557.a5f4a6a51cea6dd5.js"></script>
+<script src="/static/dist/js/6437.46da5e360f0692bd.js"></script>
+<script src="/static/dist/js/9530.0f8da12f3087534c.js"></script>
+<script src="/static/dist/js/3646.d9cec236bd11122d.js"></script>
+<script src="/static/dist/js/8193.55632994c48c98e5.js"></script>
+<script src="/static/dist/js/5729.ae9189d4fdd7c506.js"></script>
+<script src="/static/dist/js/9075.cb306f8a814ec34f.js"></script>
+<script src="/static/dist/js/6039.5e9e07adf4d1025d.js"></script>
+<script src="/static/dist/js/9002.3d942ffd0d8438d2.js"></script>
+<script src="/static/dist/js/1030.a18c86a4b69d7e4a.js"></script>
+<script src="/static/dist/js/invenio-app-rdm-landing-page.d60bb5bd7bd04f0a.js"></script>
+  <script src="/static/dist/js/previewer_theme.fd6f6c37bc32037b.js"></script>
+  <script src="/static/dist/js/zenodo-rdm-citations.441944f8d3f83b52.js"></script>
+  
+
+        <div class="ui container info message cookie-banner hidden">
+  <i class="close icon"></i>
+  <div>
+    <i aria-hidden="true" class="info icon"></i>
+    <p class="inline">This site uses cookies. Find out more on <a href="https://about.zenodo.org/cookie-policy">how we use cookies</a></p>
+  </div>
+  <div class="buttons">
+    <button class="ui button small primary" id="cookies-all">Accept all cookies</button>
+    <button class="ui button small" id="cookies-essential">Accept only essential cookies</button>
+  </div>
+</div>
+
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['requireCookieConsent']);
+
+  (function() {
+    var u="https://webanalytics.web.cern.ch/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '366']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+
+  const cookieConsent = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("cookie_consent="))
+    ?.split("=")[1];
+
+  if (cookieConsent) {
+    if (cookieConsent === "all") {
+      matomo();
+    }
+  } else {
+    document.querySelector(".cookie-banner").classList.remove("hidden")
+    _paq.push(['forgetConsentGiven']);
+  }
+
+  $('.cookie-banner .close')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","essential");
+    });
+
+  $('#cookies-essential')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","essential");
+    });
+
+  $('#cookies-all')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","all");
+      _paq.push(['rememberCookieConsentGiven']);
+      matomo();
+    });
+
+  function matomo() {
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+  }
+
+  function setCookie(cname, cvalue) {
+    var d = new Date();
+    d.setTime(d.getTime() + (365 * 24 * 60 * 60 * 1000)); // one year
+    var expires = "expires=" + d.toUTCString();
+    var cookie = cname + "=" + cvalue + ";" + expires + ";"
+    cookie += "Domain=zenodo.org;Path=/;SameSite=None; Secure";
+    document.cookie = cookie;
+  }
+</script>
+  </body>
+</html>

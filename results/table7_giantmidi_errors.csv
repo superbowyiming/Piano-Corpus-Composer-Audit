@@ -1,4 +1,4 @@
-row_type,category,confidence,composer_name,nationality_in_giantmidi_piano_composer_list,musicbrainz_nationality,composers,denominator,percent,note
+row_type,category,confidence,composer_name,nationality_in_giantmidi_piano_composer_table,musicbrainz_nationality,composers,denominator,percent,note
 count,error,,,,,16,130,12.31,
 count,error,high,,,,13,130,10.00,
 count,error,medium,,,,3,130,2.31,

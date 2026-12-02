@@ -1,0 +1,936 @@
+{
+ "run_at_utc": "2026-11-29T09:38:37Z",
+ "replication": [
+  [
+   "31",
+   "190240",
+   "2026-11-04 00:22:23.592249+00:00"
+  ]
+ ],
+ "queries": [
+  {
+   "label": "replication_control",
+   "sql": "SELECT current_schema_sequence, current_replication_sequence, last_replication_date FROM replication_control",
+   "args": [],
+   "rows": [
+    [
+     "31",
+     "190240",
+     "2026-11-04 00:22:23.592249+00:00"
+    ]
+   ]
+  },
+  {
+   "label": "link_type IMSLP artist-url",
+   "sql": "SELECT id FROM link_type WHERE name = 'IMSLP' AND entity_type0 = 'artist' AND entity_type1 = 'url'",
+   "args": [],
+   "rows": [
+    [
+     "754"
+    ]
+   ]
+  },
+  {
+   "label": "link_type composer artist-work",
+   "sql": "SELECT id FROM link_type WHERE name = 'composer' AND entity_type0 = 'artist' AND entity_type1 = 'work'",
+   "args": [],
+   "rows": [
+    [
+     "168"
+    ]
+   ]
+  },
+  {
+   "label": "artist by gid: Johannes Brahms",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE a.gid = %s::uuid",
+   "args": [
+    "168",
+    "754",
+    "c70d12a2-24fe-4f83-a6e6-57d84f8efb51"
+   ],
+   "rows": [
+    [
+     "c70d12a2-24fe-4f83-a6e6-57d84f8efb51",
+     "Johannes Brahms",
+     "Brahms, Johannes",
+     "Person",
+     "1833",
+     "5",
+     "7",
+     "1897",
+     "4",
+     "3",
+     "Germany",
+     "Hamburg",
+     "German composer",
+     "1975",
+     "https://imslp.org/wiki/Category:Brahms,_Johannes"
+    ]
+   ]
+  },
+  {
+   "label": "artist by gid: Heinrich Lichner",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE a.gid = %s::uuid",
+   "args": [
+    "168",
+    "754",
+    "e3877cf0-6855-41cf-85b2-fcbac3780552"
+   ],
+   "rows": [
+    [
+     "e3877cf0-6855-41cf-85b2-fcbac3780552",
+     "Heinrich Lichner",
+     "Lichner, Heinrich",
+     "Person",
+     "1829",
+     "3",
+     "6",
+     "1898",
+     "1",
+     "7",
+     "Germany",
+     null,
+     "German composer",
+     "1",
+     "https://imslp.org/wiki/Category:Lichner,_Heinrich"
+    ]
+   ]
+  },
+  {
+   "label": "artist by gid: Gustav Lange",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE a.gid = %s::uuid",
+   "args": [
+    "168",
+    "754",
+    "e901439c-78ea-4674-bbe7-462492de9a08"
+   ],
+   "rows": [
+    [
+     "e901439c-78ea-4674-bbe7-462492de9a08",
+     "Gustav Lange",
+     "Lange, Gustav",
+     "Person",
+     "1830",
+     "8",
+     "13",
+     "1889",
+     "7",
+     "20",
+     "Germany",
+     "Schwerstedt",
+     "German composer",
+     "6",
+     "https://imslp.org/wiki/Category:Lange,_Gustav"
+    ]
+   ]
+  },
+  {
+   "label": "artist by gid: Robert Leonard",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE a.gid = %s::uuid",
+   "args": [
+    "168",
+    "754",
+    "45888e35-611f-4968-9c6b-b9255b7247da"
+   ],
+   "rows": [
+    [
+     "45888e35-611f-4968-9c6b-b9255b7247da",
+     "Robert Léonard",
+     "Léonard, Robert",
+     "Person",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "",
+     "1",
+     null
+    ]
+   ]
+  },
+  {
+   "label": "composer works of 45888e35 (Robert Léonard)",
+   "sql": "SELECT w.gid::text, w.name FROM l_artist_work l JOIN link k ON k.id = l.link JOIN work w ON w.id = l.entity1 JOIN artist a ON a.id = l.entity0 WHERE k.link_type = %s AND a.gid = %s::uuid ORDER BY w.name",
+   "args": [
+    "168",
+    "45888e35-611f-4968-9c6b-b9255b7247da"
+   ],
+   "rows": [
+    [
+     "bae599d3-9662-49d5-a9a3-564de69fcd4d",
+     "Weihnachts‐Fantasie, Op. 99"
+    ]
+   ]
+  },
+  {
+   "label": "artist by name (case-insensitive): Johannes Brahms",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Johannes Brahms"
+   ],
+   "rows": [
+    [
+     "c70d12a2-24fe-4f83-a6e6-57d84f8efb51",
+     "Johannes Brahms",
+     "Brahms, Johannes",
+     "Person",
+     "1833",
+     "5",
+     "7",
+     "1897",
+     "4",
+     "3",
+     "Germany",
+     "Hamburg",
+     "German composer",
+     "1975",
+     "https://imslp.org/wiki/Category:Brahms,_Johannes"
+    ]
+   ]
+  },
+  {
+   "label": "artist by name (case-insensitive): Heinrich Lichner",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Heinrich Lichner"
+   ],
+   "rows": [
+    [
+     "e3877cf0-6855-41cf-85b2-fcbac3780552",
+     "Heinrich Lichner",
+     "Lichner, Heinrich",
+     "Person",
+     "1829",
+     "3",
+     "6",
+     "1898",
+     "1",
+     "7",
+     "Germany",
+     null,
+     "German composer",
+     "1",
+     "https://imslp.org/wiki/Category:Lichner,_Heinrich"
+    ]
+   ]
+  },
+  {
+   "label": "artist by name (case-insensitive): Gustav Lange",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Gustav Lange"
+   ],
+   "rows": [
+    [
+     "e901439c-78ea-4674-bbe7-462492de9a08",
+     "Gustav Lange",
+     "Lange, Gustav",
+     "Person",
+     "1830",
+     "8",
+     "13",
+     "1889",
+     "7",
+     "20",
+     "Germany",
+     "Schwerstedt",
+     "German composer",
+     "6",
+     "https://imslp.org/wiki/Category:Lange,_Gustav"
+    ]
+   ]
+  },
+  {
+   "label": "artist by name (case-insensitive): Robert Leonard",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Robert Leonard"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by name (case-insensitive): Robert Léonard",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Robert Léonard"
+   ],
+   "rows": [
+    [
+     "45888e35-611f-4968-9c6b-b9255b7247da",
+     "Robert Léonard",
+     "Léonard, Robert",
+     "Person",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "",
+     "1",
+     null
+    ]
+   ]
+  },
+  {
+   "label": "artist by name (case-insensitive): Robert Leonhardt",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Robert Leonhardt"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by name (case-insensitive): Max Paul Heller",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Max Paul Heller"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by name (case-insensitive): M. P. Heller",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "M. P. Heller"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by name (case-insensitive): M.P. Heller",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "M.P. Heller"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by name (case-insensitive): Paul Heller",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Paul Heller"
+   ],
+   "rows": [
+    [
+     "5c2ee1e6-a0a0-4235-86a3-7b598b4913ba",
+     "Paul Heller",
+     "Heller, Paul",
+     "Person",
+     "1991",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "Germany",
+     null,
+     "tenor and composer",
+     "1",
+     null
+    ],
+    [
+     "9cf6254a-6450-42ff-8740-33ad8a760674",
+     "Paul Heller",
+     "Heller, Paul",
+     "Person",
+     "1971",
+     "4",
+     "21",
+     null,
+     null,
+     null,
+     "Germany",
+     "Jülich",
+     "saxophone",
+     "34",
+     null
+    ]
+   ]
+  },
+  {
+   "label": "artist by name (case-insensitive): Max Heller",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Max Heller"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by name (case-insensitive): Ferd. Keller",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Ferd. Keller"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by name (case-insensitive): Ferdinand Keller",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Ferdinand Keller"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by sort name (case-insensitive): Brahms, Johannes",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.sort_name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Brahms, Johannes"
+   ],
+   "rows": [
+    [
+     "c70d12a2-24fe-4f83-a6e6-57d84f8efb51",
+     "Johannes Brahms",
+     "Brahms, Johannes",
+     "Person",
+     "1833",
+     "5",
+     "7",
+     "1897",
+     "4",
+     "3",
+     "Germany",
+     "Hamburg",
+     "German composer",
+     "1975",
+     "https://imslp.org/wiki/Category:Brahms,_Johannes"
+    ]
+   ]
+  },
+  {
+   "label": "artist by sort name (case-insensitive): Lichner, Heinrich",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.sort_name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Lichner, Heinrich"
+   ],
+   "rows": [
+    [
+     "e3877cf0-6855-41cf-85b2-fcbac3780552",
+     "Heinrich Lichner",
+     "Lichner, Heinrich",
+     "Person",
+     "1829",
+     "3",
+     "6",
+     "1898",
+     "1",
+     "7",
+     "Germany",
+     null,
+     "German composer",
+     "1",
+     "https://imslp.org/wiki/Category:Lichner,_Heinrich"
+    ]
+   ]
+  },
+  {
+   "label": "artist by sort name (case-insensitive): Lange, Gustav",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.sort_name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Lange, Gustav"
+   ],
+   "rows": [
+    [
+     "e901439c-78ea-4674-bbe7-462492de9a08",
+     "Gustav Lange",
+     "Lange, Gustav",
+     "Person",
+     "1830",
+     "8",
+     "13",
+     "1889",
+     "7",
+     "20",
+     "Germany",
+     "Schwerstedt",
+     "German composer",
+     "6",
+     "https://imslp.org/wiki/Category:Lange,_Gustav"
+    ]
+   ]
+  },
+  {
+   "label": "artist by sort name (case-insensitive): Leonard, Robert",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.sort_name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Leonard, Robert"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by sort name (case-insensitive): Léonard, Robert",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.sort_name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Léonard, Robert"
+   ],
+   "rows": [
+    [
+     "45888e35-611f-4968-9c6b-b9255b7247da",
+     "Robert Léonard",
+     "Léonard, Robert",
+     "Person",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "",
+     "1",
+     null
+    ]
+   ]
+  },
+  {
+   "label": "artist by sort name (case-insensitive): Heller, Max Paul",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.sort_name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Heller, Max Paul"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by sort name (case-insensitive): Heller, M. P.",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.sort_name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Heller, M. P."
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by sort name (case-insensitive): Keller, Ferd.",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.sort_name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Keller, Ferd."
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist by sort name (case-insensitive): Keller, Ferdinand",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, t.name AS type, a.begin_date_year, a.begin_date_month, a.begin_date_day, a.end_date_year, a.end_date_month, a.end_date_day, ar.name AS area, ba.name AS begin_area, a.comment, (SELECT count(*) FROM l_artist_work l JOIN link k ON k.id = l.link WHERE l.entity0 = a.id AND k.link_type = %s) AS n_composer_works, (SELECT string_agg(u.url, ' ' ORDER BY u.url) FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 WHERE l.entity0 = a.id AND k.link_type = %s) AS imslp_urls FROM artist a LEFT JOIN artist_type t ON t.id = a.type LEFT JOIN area ar ON ar.id = a.area LEFT JOIN area ba ON ba.id = a.begin_area WHERE lower(a.sort_name) = lower(%s)",
+   "args": [
+    "168",
+    "754",
+    "Keller, Ferdinand"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist alias like: Lichner",
+   "sql": "SELECT a.gid::text, a.name, al.name, al.sort_name FROM artist_alias al JOIN artist a ON a.id = al.artist WHERE al.name ILIKE %s OR al.sort_name ILIKE %s ORDER BY a.name",
+   "args": [
+    "%Lichner%",
+    "%Lichner%"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist alias like: Leonhardt",
+   "sql": "SELECT a.gid::text, a.name, al.name, al.sort_name FROM artist_alias al JOIN artist a ON a.id = al.artist WHERE al.name ILIKE %s OR al.sort_name ILIKE %s ORDER BY a.name",
+   "args": [
+    "%Leonhardt%",
+    "%Leonhardt%"
+   ],
+   "rows": [
+    [
+     "60d005d1-877f-495e-8f15-80c54eeb167d",
+     "Dr. Downs",
+     "Magnus Leonhardt",
+     "Leonhardt, Magnus"
+    ],
+    [
+     "c768bdc3-ea2e-49cb-a586-d4e1a07ad974",
+     "Erik Leonhardt",
+     "Eric Leonhardt",
+     "Eric Leonhardt"
+    ],
+    [
+     "fdcb74c4-2c5f-4d57-a052-b9ae935a3302",
+     "Leonhardt‐Consort",
+     "Leonhardt Baroque Ensemble",
+     "Leonhardt Baroque Ensemble"
+    ],
+    [
+     "fdcb74c4-2c5f-4d57-a052-b9ae935a3302",
+     "Leonhardt‐Consort",
+     "Leonhardt Consort",
+     "Leonhardt Consort"
+    ],
+    [
+     "38464a8d-7181-4599-841c-a19f5c623942",
+     "Tom Leonhardt",
+     "Leonhardt Tom",
+     "Leonhardt Tom"
+    ]
+   ]
+  },
+  {
+   "label": "artist alias like: Ferd% Keller",
+   "sql": "SELECT a.gid::text, a.name, al.name, al.sort_name FROM artist_alias al JOIN artist a ON a.id = al.artist WHERE al.name ILIKE %s OR al.sort_name ILIKE %s ORDER BY a.name",
+   "args": [
+    "%Ferd% Keller%",
+    "%Ferd% Keller%"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist alias like: Keller, Ferd%",
+   "sql": "SELECT a.gid::text, a.name, al.name, al.sort_name FROM artist_alias al JOIN artist a ON a.id = al.artist WHERE al.name ILIKE %s OR al.sort_name ILIKE %s ORDER BY a.name",
+   "args": [
+    "%Keller, Ferd%%",
+    "%Keller, Ferd%%"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist alias like: M. P. Heller",
+   "sql": "SELECT a.gid::text, a.name, al.name, al.sort_name FROM artist_alias al JOIN artist a ON a.id = al.artist WHERE al.name ILIKE %s OR al.sort_name ILIKE %s ORDER BY a.name",
+   "args": [
+    "%M. P. Heller%",
+    "%M. P. Heller%"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist alias like: M.P. Heller",
+   "sql": "SELECT a.gid::text, a.name, al.name, al.sort_name FROM artist_alias al JOIN artist a ON a.id = al.artist WHERE al.name ILIKE %s OR al.sort_name ILIKE %s ORDER BY a.name",
+   "args": [
+    "%M.P. Heller%",
+    "%M.P. Heller%"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist alias like: Max Paul Heller",
+   "sql": "SELECT a.gid::text, a.name, al.name, al.sort_name FROM artist_alias al JOIN artist a ON a.id = al.artist WHERE al.name ILIKE %s OR al.sort_name ILIKE %s ORDER BY a.name",
+   "args": [
+    "%Max Paul Heller%",
+    "%Max Paul Heller%"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artist alias like: Heller, Max Paul",
+   "sql": "SELECT a.gid::text, a.name, al.name, al.sort_name FROM artist_alias al JOIN artist a ON a.id = al.artist WHERE al.name ILIKE %s OR al.sort_name ILIKE %s ORDER BY a.name",
+   "args": [
+    "%Heller, Max Paul%",
+    "%Heller, Max Paul%"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artists with surname Keller and given name starting Ferd",
+   "sql": "SELECT a.gid::text, a.name, a.sort_name, a.begin_date_year, a.end_date_year FROM artist a WHERE a.sort_name ILIKE 'Keller, Ferd%%' OR a.name ILIKE 'Ferd%% Keller'",
+   "args": [],
+   "rows": []
+  },
+  {
+   "label": "artists whose IMSLP link is Category:Brahms,_Johannes",
+   "sql": "SELECT a.gid::text, a.name, u.url FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 JOIN artist a ON a.id = l.entity0 WHERE k.link_type = %s AND u.url ILIKE %s",
+   "args": [
+    "754",
+    "%/Category:Brahms,_Johannes"
+   ],
+   "rows": [
+    [
+     "c70d12a2-24fe-4f83-a6e6-57d84f8efb51",
+     "Johannes Brahms",
+     "https://imslp.org/wiki/Category:Brahms,_Johannes"
+    ]
+   ]
+  },
+  {
+   "label": "artists whose IMSLP link is Category:Lichner,_Heinrich",
+   "sql": "SELECT a.gid::text, a.name, u.url FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 JOIN artist a ON a.id = l.entity0 WHERE k.link_type = %s AND u.url ILIKE %s",
+   "args": [
+    "754",
+    "%/Category:Lichner,_Heinrich"
+   ],
+   "rows": [
+    [
+     "e3877cf0-6855-41cf-85b2-fcbac3780552",
+     "Heinrich Lichner",
+     "https://imslp.org/wiki/Category:Lichner,_Heinrich"
+    ]
+   ]
+  },
+  {
+   "label": "artists whose IMSLP link is Category:Lange,_Gustav",
+   "sql": "SELECT a.gid::text, a.name, u.url FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 JOIN artist a ON a.id = l.entity0 WHERE k.link_type = %s AND u.url ILIKE %s",
+   "args": [
+    "754",
+    "%/Category:Lange,_Gustav"
+   ],
+   "rows": [
+    [
+     "e901439c-78ea-4674-bbe7-462492de9a08",
+     "Gustav Lange",
+     "https://imslp.org/wiki/Category:Lange,_Gustav"
+    ]
+   ]
+  },
+  {
+   "label": "artists whose IMSLP link is Category:Leonard,_Robert",
+   "sql": "SELECT a.gid::text, a.name, u.url FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 JOIN artist a ON a.id = l.entity0 WHERE k.link_type = %s AND u.url ILIKE %s",
+   "args": [
+    "754",
+    "%/Category:Leonard,_Robert"
+   ],
+   "rows": []
+  },
+  {
+   "label": "artists whose IMSLP link is Category:Heller,_Max_Paul",
+   "sql": "SELECT a.gid::text, a.name, u.url FROM l_artist_url l JOIN link k ON k.id = l.link JOIN url u ON u.id = l.entity1 JOIN artist a ON a.id = l.entity0 WHERE k.link_type = %s AND u.url ILIKE %s",
+   "args": [
+    "754",
+    "%/Category:Heller,_Max_Paul"
+   ],
+   "rows": []
+  }
+ ],
+ "local_lists": {
+  "Brahms": {
+   "IMSLP solo piano list": [
+    "Brahms, Johannes"
+   ],
+   "GiantMIDI candidate list (2026 re-run)": [
+    "Brahms, Johannes"
+   ]
+  },
+  "Lichner": {
+   "IMSLP solo piano list": [
+    "Lichner, Heinrich"
+   ],
+   "GiantMIDI candidate list (2026 re-run)": [
+    "Lichner, Heinrich"
+   ]
+  },
+  "Lange": {
+   "IMSLP solo piano list": [
+    "Lange, Arthur",
+    "Lange, Fr. Gustav",
+    "Lange, Gustav",
+    "Lange, Gustav Frederik",
+    "Lange, Henry",
+    "Lange, N.",
+    "Lange, Otto Heinrich"
+   ],
+   "GiantMIDI candidate list (2026 re-run)": [
+    "Lange, Arthur",
+    "Lange, Daniël de",
+    "Lange, Fr. Gustav",
+    "Lange, Gregor",
+    "Lange, Gustav",
+    "Lange, Gustav Frederik",
+    "Lange, Hans",
+    "Lange, Henry",
+    "Lange, Julius",
+    "Lange, N.",
+    "Lange, Otto Heinrich"
+   ]
+  },
+  "Leonard": {
+   "IMSLP solo piano list": [
+    "Leonard, Robert",
+    "Léonard, Rafaël"
+   ],
+   "GiantMIDI candidate list (2026 re-run)": [
+    "Leonard, Eddie",
+    "Leonard, Jeremiah Buchanan",
+    "Leonard, Robert",
+    "Leonard, W. A.",
+    "Léonard, Hubert",
+    "Léonard, Rafaël"
+   ]
+  },
+  "Leonhardt": {
+   "IMSLP solo piano list": [],
+   "GiantMIDI candidate list (2026 re-run)": []
+  },
+  "Heller": {
+   "IMSLP solo piano list": [
+    "Heller, Ferdinand",
+    "Heller, J. G.",
+    "Heller, Jerome",
+    "Heller, Max Paul",
+    "Heller, Robert",
+    "Heller, Stephen"
+   ],
+   "GiantMIDI candidate list (2026 re-run)": [
+    "Heller, Ferdinand",
+    "Heller, Henryk",
+    "Heller, Herman",
+    "Heller, J. G.",
+    "Heller, James Gutheim",
+    "Heller, Jerome",
+    "Heller, Max Paul",
+    "Heller, Robert",
+    "Heller, Stephen"
+   ]
+  },
+  "Keller": {
+   "IMSLP solo piano list": [
+    "Keller, Ludwig",
+    "Keller, Oswin",
+    "Keller, Paul",
+    "Keller, Robert"
+   ],
+   "GiantMIDI candidate list (2026 re-run)": [
+    "Keller, August",
+    "Keller, F.J.",
+    "Keller, Karl",
+    "Keller, Ludwig",
+    "Keller, Matthias",
+    "Keller, Oswin",
+    "Keller, Otto",
+    "Keller, Robert"
+   ]
+  }
+ },
+ "reviewed_r3_maps": {
+  "imslp": [
+   {
+    "source_key": "Brahms, Johannes",
+    "method": "imslp_url",
+    "usable_for_corpus": "yes",
+    "mb_gid": "c70d12a2-24fe-4f83-a6e6-57d84f8efb51",
+    "mb_name": "Johannes Brahms",
+    "mb_birth_year": "1833",
+    "mb_death_year": "1897"
+   },
+   {
+    "source_key": "Heller, Max Paul",
+    "method": "unmatched",
+    "usable_for_corpus": "no",
+    "mb_gid": "",
+    "mb_name": "",
+    "mb_birth_year": "",
+    "mb_death_year": ""
+   },
+   {
+    "source_key": "Lange, Gustav",
+    "method": "imslp_url",
+    "usable_for_corpus": "yes",
+    "mb_gid": "e901439c-78ea-4674-bbe7-462492de9a08",
+    "mb_name": "Gustav Lange",
+    "mb_birth_year": "1830",
+    "mb_death_year": "1889"
+   },
+   {
+    "source_key": "Leonard, Robert",
+    "method": "sort_name",
+    "usable_for_corpus": "yes",
+    "mb_gid": "45888e35-611f-4968-9c6b-b9255b7247da",
+    "mb_name": "Robert Léonard",
+    "mb_birth_year": "",
+    "mb_death_year": ""
+   },
+   {
+    "source_key": "Lichner, Heinrich",
+    "method": "imslp_url",
+    "usable_for_corpus": "yes",
+    "mb_gid": "e3877cf0-6855-41cf-85b2-fcbac3780552",
+    "mb_name": "Heinrich Lichner",
+    "mb_birth_year": "1829",
+    "mb_death_year": "1898"
+   }
+  ],
+  "giantmidi": [
+   {
+    "source_key": "Brahms, Johannes",
+    "method": "imslp_url",
+    "usable_for_corpus": "yes",
+    "mb_gid": "c70d12a2-24fe-4f83-a6e6-57d84f8efb51",
+    "mb_name": "Johannes Brahms",
+    "mb_birth_year": "1833",
+    "mb_death_year": "1897"
+   },
+   {
+    "source_key": "Heller, Max Paul",
+    "method": "unmatched",
+    "usable_for_corpus": "no",
+    "mb_gid": "",
+    "mb_name": "",
+    "mb_birth_year": "",
+    "mb_death_year": ""
+   },
+   {
+    "source_key": "Lange, Gustav",
+    "method": "imslp_url",
+    "usable_for_corpus": "yes",
+    "mb_gid": "e901439c-78ea-4674-bbe7-462492de9a08",
+    "mb_name": "Gustav Lange",
+    "mb_birth_year": "1830",
+    "mb_death_year": "1889"
+   },
+   {
+    "source_key": "Leonard, Robert",
+    "method": "sort_name",
+    "usable_for_corpus": "yes",
+    "mb_gid": "45888e35-611f-4968-9c6b-b9255b7247da",
+    "mb_name": "Robert Léonard",
+    "mb_birth_year": "",
+    "mb_death_year": ""
+   },
+   {
+    "source_key": "Lichner, Heinrich",
+    "method": "imslp_url",
+    "usable_for_corpus": "yes",
+    "mb_gid": "e3877cf0-6855-41cf-85b2-fcbac3780552",
+    "mb_name": "Heinrich Lichner",
+    "mb_birth_year": "1829",
+    "mb_death_year": "1898"
+   }
+  ]
+ }
+}

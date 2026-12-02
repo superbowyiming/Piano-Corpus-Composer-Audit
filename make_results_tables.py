@@ -244,6 +244,11 @@ TEXT_RENAME = [
     ("GiantMIDI-Piano composer list", "GiantMIDI-Piano composer table"),
     ("the 2022 candidate list", "the authors' 2022 candidate list"),
     ("in the 2026 re-run", "in the GiantMIDI-Piano candidate list (2026)"),
+    # 2026-12-03 (v17): the cells of table 4 that say "the 2022 list", and column names of tables 6 and 7
+    ("the 2022 list", "the authors' 2022 candidate list"),
+    ("composers_in_full_metadata", "composers_in_pbscr_metadata"),
+    ("composers_in_100_composer_list", "composers_in_pbscr_100"),
+    ("nationality_in_giantmidi_piano_composer_list", "nationality_in_giantmidi_piano_composer_table"),
 ]
 
 

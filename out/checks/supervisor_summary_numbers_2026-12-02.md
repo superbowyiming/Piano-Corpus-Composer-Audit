@@ -74,7 +74,7 @@ Checked numbers: 122; agree: 122; disagree: 0. Number tokens of the summary not 
 | 66 | 2.68 | 42 | - *PBSCR 100 is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have available on IMSLP" and t... | results/table6_pbscr_selection.csv, all composers, column selection_percent | 2.68 | yes |
 | 67 | 8.84 | 42 | - *PBSCR 100 is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have available on IMSLP" and t... | results/table6_pbscr_selection.csv, Russian people, column selection_percent | 8.84 | yes |
 | 68 | 0.93 | 42 | - *PBSCR 100 is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have available on IMSLP" and t... | results/table6_pbscr_selection.csv, American people, column selection_percent | 0.93 | yes |
-| 69 | 14 | 42 | - *PBSCR 100 is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have available on IMSLP" and t... | results/table6_pbscr_selection.csv, Brazilian people, column composers_in_full_metadata (in the 100-composer list: 0) | 14 | yes |
+| 69 | 14 | 42 | - *PBSCR 100 is chosen by data volume.* The authors "first ranked all composers by the total amount of bootleg score data they have available on IMSLP" and t... | results/table6_pbscr_selection.csv, Brazilian people, column composers_in_pbscr_metadata (in the 100-composer list: 0) | 14 | yes |
 | 70 | 43 | 46 | - Under two simpler rules for pieces by two people, MAESTRO has 43 to 46 composers and 1 to 2 from outside Europe; SMD and MAPS have none from outside Europe... | docs/METHODS.md line 246 (section 3.10): 'MAESTRO has 43 to 46 composers and 1 to 2 from outside Europe' | 43 | yes |
 | 71 | 46 | 46 | - Under two simpler rules for pieces by two people, MAESTRO has 43 to 46 composers and 1 to 2 from outside Europe; SMD and MAPS have none from outside Europe... | docs/METHODS.md line 246 (section 3.10): 'MAESTRO has 43 to 46 composers and 1 to 2 from outside Europe' | 46 | yes |
 | 72 | 1 | 46 | - Under two simpler rules for pieces by two people, MAESTRO has 43 to 46 composers and 1 to 2 from outside Europe; SMD and MAPS have none from outside Europe... | docs/METHODS.md line 246 (section 3.10): 'MAESTRO has 43 to 46 composers and 1 to 2 from outside Europe' | 1 | yes |
@@ -134,7 +134,7 @@ Checked numbers: 122; agree: 122; disagree: 0. Number tokens of the summary not 
 | Text | Why |
 |---|---|
 | 2 December 2026 | date of the summary |
-| frozen_2026-11-30, frozen_2026-12-02_v15 | folder names |
+| frozen_2026-11-30, frozen_2026-12-03_v17 | folder names |
 | added on 2026-12-01 (first paragraph) | date of the later round of updates (document date) |
 | author's decision of 2026-11-30 (first paragraph) | date of the author's decision on Émile Wesly |
 | knowledge_labels_2026-11-30 | file name |
