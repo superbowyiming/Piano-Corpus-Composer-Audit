@@ -30,7 +30,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-02_v14/"
+FROZEN_SET = "archive/frozen_2026-12-02_v15/"
 DATA_COMMIT = "0aaca5d"
 
 TABLES = {
@@ -39,11 +39,11 @@ TABLES = {
     "table3_matching_by_works.csv": "share matched to MusicBrainz by the number of works a composer has in the list",
     "table4_brazilian_composers.csv": "Brazilian people: shares, selection rates and IMSLP page creation dates",
     "table5_birth_years.csv": "MusicBrainz birth years in 50-year groups",
-    "table6_pbscr_selection.csv": "selection rate of the PBSCR 100-composer labelled set by IMSLP nationality category",
+    "table6_pbscr_selection.csv": "selection rate of PBSCR 100 by IMSLP nationality category",
     "table7_giantmidi_errors.csv": "classification of the 130 nationality disagreements between the GiantMIDI-Piano composer table and MusicBrainz, and the 16 errors",
     "table8_regions.csv": "composers by world region under three nationality sources",
-    "table9_pbscr100.csv": "the PBSCR 100-composer labelled set: coverage and nationalities",
-    "table10_representation.csv": "regional shares of the five corpora against the IMSLP piano list (For piano category) (merged nationality; supplement)",
+    "table9_pbscr100.csv": "PBSCR 100: coverage and nationalities",
+    "table10_representation.csv": "regional shares of the five corpora against the IMSLP piano list (merged nationality; supplement)",
     "table11_error_checks.csv": "checks of the matching, with Wilson 95% intervals",
     "table12_wikidata_birthyear.csv": "MusicBrainz birth years compared with Wikidata",
     "table13_era_region.csv": "IMSLP period by world region (merged nationality; supplement)",
@@ -75,7 +75,8 @@ VALIDATION_NOT_COPIED = {"maps_br_bk_identification_log.md": "process record of 
 SOURCES_COLUMNS = ["url", "archived_file", "sha256", "fetched_at", "http_status", "manifest"]
 SINCE = ("the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the "
          "Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as "
-         "a supplement; the period shares of table 18; this folder; and judgements described by their basis")
+         "a supplement; the period shares of table 18; this folder; judgements described by their basis; and the names of the "
+         "lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD")
 
 
 def stop(msg: str) -> None:
@@ -104,7 +105,7 @@ LISTS = [
      "instrumentations, before the YouTube search and the classification of recordings; re-created by running the authors' "
      "`dataset.py` in 2026, with at most 200 rows per composer.",
      "`raw/full_music_pieces.tsv`", ("table1", "GiantMIDI-Piano candidate list (re-created 2026)"),
-     "Kong, Li, Chen and Wang, GiantMIDI-Piano paper (v0.4 in the authors' repository, folder `paper/`), section 3.1; "
+     "Kong, Li, Chen and Wang, GiantMIDI-Piano, TISMIR 5(1), published 2022-05-12 (doi 10.5334/tismir.80), section 3.1 (archived: `external/sources_2026-12-02_names/pages/001_giantmidi_tismir_doi.html`); "
      "the authors' `dataset.py`"),
     ("GiantMIDI-Piano candidate list (authors' 2022 release)",
      "The same first list as published in the authors' repository; used only for table 4.",
@@ -112,10 +113,12 @@ LISTS = [
      "The authors' repository; 18,032 composer keys after removing non-person names (`methods/METHODS.md`, section 2.1)"),
     ("GiantMIDI-Piano composer table",
      "The 2,786 composers of the GiantMIDI-Piano dataset with nationality, birth and death, published in the authors' "
-     "repository; the authors' code describes these values as manually checked.",
+     "repository; the authors' paper says that these values were checked by hand.",
      "`raw/composers_manually_checked.csv`", ("table1", "GiantMIDI-Piano composer table"),
-     "The authors' repository, `manual_labels/composers_manually_checked.csv` (commit f00c0723, 2021-11-02); "
-     "`calculate_statistics.py`, function `plot_nationalities`"),
+     "Kong, Li, Chen and Wang, GiantMIDI-Piano, TISMIR 5(1), published 2022-05-12 (doi 10.5334/tismir.80), section 3.1: 'As the automatically parsed meta-information of composers from the Internet is incomplete, we manually check the nationalities, births, and deaths for 2,786 composers.' Section 4.3: 'The nationalities of 2,786 composers are initially obtained from Wikipedia and are later manually checked.' "
+     "(archived: `external/sources_2026-12-02_names/pages/001_giantmidi_tismir_doi.html`; the same sentences are in arXiv 2010.07061 v3, "
+     "`external/sources_2026-12-02_names/pages/003_giantmidi_arxiv_v3_pdf.pdf`). The authors' repository, `manual_labels/composers_manually_checked.csv` "
+     "(commit f00c0723, 2021-11-02)"),
     ("PBSCR IMSLP piano metadata",
      "The IMSLP metadata released with PBSCR for the works of its unlabelled part (the IMSLP piano bootleg scores, v1.1), "
      "one entry per IMSLP composer key.",
@@ -129,11 +132,17 @@ LISTS = [
      "The metadata file of MAESTRO version 3.0.0: one row per recorded performance, with its composer, title, audio and MIDI "
      "file names.",
      "`raw/maestro-v3.0.0.csv`", ("table1", "MAESTRO v3.0.0"),
-     "The release's README (http://g.co/magenta/maestro-dataset); licence CC BY-NC-SA 4.0 (the release's LICENSE file)"),
+     "Hawthorne et al., 'Enabling Factorized Piano Music Modeling and Generation with the MAESTRO Dataset', ICLR 2019 (arXiv 1810.12247 v5). Dataset page: 'We partnered with organizers of the International Piano-e-Competition for the raw data used in this dataset.' and 'Repertoire is mostly classical, including composers from the 17th to early 20th century.' (archived: `external/sources_2026-12-02_names/pages/004_maestro_magenta.html`). "
+     "Zenodo record 4734828 (doi 10.5281/zenodo.4734828), Version 3.0.0, published 2020-11-30 "
+     "(`external/sources_2026-12-02_names/pages/005_maestro_zenodo_4734828.html`); its maestro-v3.0.0.csv has the same MD5 as `raw/maestro-v3.0.0.csv`. "
+     "Licence CC BY-NC-SA 4.0"),
     ("SMD",
-     "The file list of the SMD dataset folder (SMD-piano_v2), compiled by the author; the composer is taken from each file name.",
+     "The file list of the SMD folder SMD-piano_v2 (the MIDI files of SMD version 2.0), compiled by the author; the composer is "
+     "taken from each file name.",
      "`raw/SMD_files.csv`", ("table1", "SMD"),
-     "No documentation of SMD is kept with the files or in this repository; the folder is named SMD-piano_v2"),
+     "Müller, Konz, Bogler and Arifi-Müller, 'Saarland Music Data (SMD)', ISMIR 2011, late-breaking paper: 'one finds audio recordings along with perfectly synchronized MIDI files for 50 pieces or movements from the Western piano music literature' and 'The pieces were performed by students of the Hochschule für Musik Saar on a hybrid acoustic/digital piano (Yamaha Disklavier).' (archived: `external/sources_2026-12-02_names/pages/012_smd_paper_pdf.pdf`). "
+     "Zenodo record 13753319 (doi 10.5281/zenodo.13753319), Version 2.0, published 2024-09-12, file SMD-piano_v2.zip "
+     "(`external/sources_2026-12-02_names/pages/011_smd_zenodo_13753319.html`)"),
     ("MAPS MUS part",
      "The MUS part of MAPS (pieces of music); the other three parts are isolated notes and monophonic excerpts (ISOL), random "
      "chords (RAND) and usual chords (UCHO). File list compiled by the author.",
@@ -176,17 +185,21 @@ def readme() -> str:
         "",
         "## The lists",
         "",
-        "The composer lists compared in this project. The names are those used in the tables and documents; the counts are "
+        "The composer lists compared in this project. The first column gives the full names, as used in the results tables; "
+        "the counts are "
         "composer keys after removing non-person names such as Anonymous or Folk Songs.",
         "",
         "| List | What it is | Original file | Composers | Source |",
         "|---|---|---|---|---|",
         *lists,
         "",
+        "After this table the lists are called the IMSLP piano list, the GiantMIDI-Piano candidate list (2026), the authors' "
+        "2022 candidate list, the GiantMIDI-Piano composer table, the PBSCR metadata, PBSCR 100, MAESTRO, SMD and MAPS MUS.",
+        "",
         "## What the project is",
         "",
         "Part of a PhD project on selection bias in classical piano corpora. The composers of several piano lists (the IMSLP "
-        "piano list (For piano category) as the reference, the GiantMIDI-Piano composer table, the PBSCR 100-composer labelled set, MAESTRO, SMD and MAPS, "
+        "piano list as the reference, the GiantMIDI-Piano composer table, PBSCR 100, MAESTRO, SMD and MAPS MUS, "
         "and two intermediate lists) are matched to a local copy of MusicBrainz, and their nationalities, world regions, birth "
         "years and IMSLP periods are counted. Nationality comes from two databases, MusicBrainz and IMSLP's nationality "
         "categories, and the main results give them side by side; a merged nationality is a supplement.",

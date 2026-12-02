@@ -1,6 +1,6 @@
 # Who is the composer of a piece that involves two people: the RDA rule
 
-Decided by the author, 2026-11-30. Applies to the corpora whose composers this project assigns: MAESTRO, SMD and MAPS (MUS subset). The other lists (IMSLP solo piano list, GiantMIDI candidate list (2026 re-run), GiantMIDI-Piano composer list, PBSCR, PBSCR 100-composer list) take their composer keys from IMSLP or from the datasets and are not changed by this rule.
+Decided by the author, 2026-11-30. Applies to the corpora whose composers this project assigns: MAESTRO, SMD and MAPS MUS. The other lists (the IMSLP piano list, the GiantMIDI-Piano candidate list (2026), the GiantMIDI-Piano composer table, the PBSCR metadata and PBSCR 100) take their composer keys from IMSLP or from the datasets and are not changed by this rule.
 
 The classification of every piece is in validation/en/two_person_pieces_rda.csv. The rule follows the library cataloguing standard RDA (Resource Description and Access), which separates an arrangement (a new expression of the original work) from an adaptation (a new work). The texts are archived in external/sources_2026-11-30/pages/ (files 001 to 005).
 

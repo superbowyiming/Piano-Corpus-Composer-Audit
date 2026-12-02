@@ -236,6 +236,21 @@ LIST_RENAME = {
     "MAPS (MUS subset)": "MAPS MUS part",
 }
 LIST_COLUMNS = ("list", "corpus", "list_or_group")
+# 2026-12-02 (v15): old list names inside other text cells and in one column name, renamed when the table is written; the
+# texts the script compares with its sources are not changed. Applied in order to every text cell and header of every table.
+TEXT_RENAME = [
+    ("imslp_solo_piano_list_percent", "imslp_piano_list_percent"),
+    ("IMSLP solo piano list", "IMSLP piano list"),
+    ("GiantMIDI-Piano composer list", "GiantMIDI-Piano composer table"),
+    ("the 2022 candidate list", "the authors' 2022 candidate list"),
+    ("in the 2026 re-run", "in the GiantMIDI-Piano candidate list (2026)"),
+]
+
+
+def text_rename(v: str) -> str:
+    for a, b in TEXT_RENAME:
+        v = v.replace(a, b)
+    return v
 
 
 def write(name: str, header: list[str], rows: list[list]) -> None:
@@ -245,6 +260,8 @@ def write(name: str, header: list[str], rows: list[list]) -> None:
     cols = [i for i, h in enumerate(header) if h in LIST_COLUMNS]
     check(len(cols) <= 1, f"{name}: more than one list column")
     out = [[LIST_RENAME.get(c, c) if i in cols else c for i, c in enumerate(r)] for r in rows]  # copies; rows stay unchanged
+    out = [[text_rename(c) if isinstance(c, str) else c for c in r] for r in out]
+    header = [text_rename(h) for h in header]
     with open(OUT_DIR / name, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(header)
