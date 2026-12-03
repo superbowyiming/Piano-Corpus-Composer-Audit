@@ -1,0 +1,142 @@
+figure,element,label,source_table,source_line,source_column,source_value,value
+fig4_countries_by_corpus,label,GiantMIDI-Piano composer table | Germany | merged label,computed,,100*composers_merged/composers_with_nationality_merged,,16.938995215311003
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Germany | merged,results/table2_nationality.csv,34,merged_percent,16.94,16.94
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Germany | MusicBrainz only,results/table2_nationality.csv,34,musicbrainz_only_percent,16.44,16.44
+fig4_countries_by_corpus,input,GiantMIDI-Piano composer table | Germany | count (rank and ties),results/table2_nationality.csv,34,composers_merged,424.83,424.83
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | France | merged,results/table2_nationality.csv,35,merged_percent,16.20,16.2
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | France | MusicBrainz only,results/table2_nationality.csv,35,musicbrainz_only_percent,17.47,17.47
+fig4_countries_by_corpus,input,GiantMIDI-Piano composer table | France | count (rank and ties),results/table2_nationality.csv,35,composers_merged,406.33,406.33
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | United States | merged,results/table2_nationality.csv,36,merged_percent,13.71,13.71
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | United States | MusicBrainz only,results/table2_nationality.csv,36,musicbrainz_only_percent,11.30,11.3
+fig4_countries_by_corpus,input,GiantMIDI-Piano composer table | United States | count (rank and ties),results/table2_nationality.csv,36,composers_merged,343.75,343.75
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | United Kingdom | merged,results/table2_nationality.csv,37,merged_percent,8.03,8.03
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | United Kingdom | MusicBrainz only,results/table2_nationality.csv,37,musicbrainz_only_percent,8.80,8.8
+fig4_countries_by_corpus,input,GiantMIDI-Piano composer table | United Kingdom | count (rank and ties),results/table2_nationality.csv,37,composers_merged,201.33,201.33
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Italy | merged,results/table2_nationality.csv,38,merged_percent,7.12,7.12
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Italy | MusicBrainz only,results/table2_nationality.csv,38,musicbrainz_only_percent,7.90,7.9
+fig4_countries_by_corpus,input,GiantMIDI-Piano composer table | Italy | count (rank and ties),results/table2_nationality.csv,38,composers_merged,178.50,178.5
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Russia | merged,results/table2_nationality.csv,39,merged_percent,5.06,5.06
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Russia | MusicBrainz only,results/table2_nationality.csv,39,musicbrainz_only_percent,5.01,5.01
+fig4_countries_by_corpus,input,GiantMIDI-Piano composer table | Russia | count (rank and ties),results/table2_nationality.csv,39,composers_merged,127,127.0
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Austria | merged,results/table2_nationality.csv,40,merged_percent,3.67,3.67
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Austria | MusicBrainz only,results/table2_nationality.csv,40,musicbrainz_only_percent,4.50,4.5
+fig4_countries_by_corpus,input,GiantMIDI-Piano composer table | Austria | count (rank and ties),results/table2_nationality.csv,40,composers_merged,92,92.0
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Poland | merged,results/table2_nationality.csv,41,merged_percent,3.48,3.48
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Poland | MusicBrainz only,results/table2_nationality.csv,41,musicbrainz_only_percent,3.15,3.15
+fig4_countries_by_corpus,input,GiantMIDI-Piano composer table | Poland | count (rank and ties),results/table2_nationality.csv,41,composers_merged,87.33,87.33
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Spain | merged,results/table2_nationality.csv,42,merged_percent,2.52,2.52
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Spain | MusicBrainz only,results/table2_nationality.csv,42,musicbrainz_only_percent,2.76,2.76
+fig4_countries_by_corpus,input,GiantMIDI-Piano composer table | Spain | count (rank and ties),results/table2_nationality.csv,42,composers_merged,63.25,63.25
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Belgium | merged,results/table2_nationality.csv,43,merged_percent,2.49,2.49
+fig4_countries_by_corpus,bar,GiantMIDI-Piano composer table | Belgium | MusicBrainz only,results/table2_nationality.csv,43,musicbrainz_only_percent,3.28,3.28
+fig4_countries_by_corpus,input,GiantMIDI-Piano composer table | Belgium | count (rank and ties),results/table2_nationality.csv,43,composers_merged,62.50,62.5
+fig4_countries_by_corpus,text,GiantMIDI-Piano composer table | composers_with_nationality_merged,results/table2_nationality.csv,34,composers_with_nationality_merged,2508,2508.0
+fig4_countries_by_corpus,text,GiantMIDI-Piano composer table | composers_with_musicbrainz_nationality,results/table2_nationality.csv,34,composers_with_musicbrainz_nationality,1557,1557.0
+fig4_countries_by_corpus,label,PBSCR 100 | Germany | merged label,computed,,100*count/denominator,,33.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Germany | merged,results/table9_pbscr100.csv,5,percent,33.00,33.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Germany | MusicBrainz only,results/table9_pbscr100.csv,5,musicbrainz_only_percent,35.48,35.48
+fig4_countries_by_corpus,input,PBSCR 100 | Germany | count (rank and ties),results/table9_pbscr100.csv,5,count,33,33.0
+fig4_countries_by_corpus,bar,PBSCR 100 | France | merged,results/table9_pbscr100.csv,6,percent,15.00,15.0
+fig4_countries_by_corpus,bar,PBSCR 100 | France | MusicBrainz only,results/table9_pbscr100.csv,6,musicbrainz_only_percent,13.98,13.98
+fig4_countries_by_corpus,input,PBSCR 100 | France | count (rank and ties),results/table9_pbscr100.csv,6,count,15,15.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Russia | merged,results/table9_pbscr100.csv,7,percent,9.50,9.5
+fig4_countries_by_corpus,bar,PBSCR 100 | Russia | MusicBrainz only,results/table9_pbscr100.csv,7,musicbrainz_only_percent,9.68,9.68
+fig4_countries_by_corpus,input,PBSCR 100 | Russia | count (rank and ties),results/table9_pbscr100.csv,7,count,9.50,9.5
+fig4_countries_by_corpus,bar,PBSCR 100 | Austria | merged,results/table9_pbscr100.csv,8,percent,8.00,8.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Austria | MusicBrainz only,results/table9_pbscr100.csv,8,musicbrainz_only_percent,7.53,7.53
+fig4_countries_by_corpus,input,PBSCR 100 | Austria | count (rank and ties),results/table9_pbscr100.csv,8,count,8,8.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Poland | merged,results/table9_pbscr100.csv,9,percent,6.00,6.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Poland | MusicBrainz only,results/table9_pbscr100.csv,9,musicbrainz_only_percent,5.38,5.38
+fig4_countries_by_corpus,input,PBSCR 100 | Poland | count (rank and ties),results/table9_pbscr100.csv,9,count,6,6.0
+fig4_countries_by_corpus,bar,PBSCR 100 | United Kingdom | merged,results/table9_pbscr100.csv,10,percent,6.00,6.0
+fig4_countries_by_corpus,bar,PBSCR 100 | United Kingdom | MusicBrainz only,results/table9_pbscr100.csv,10,musicbrainz_only_percent,5.38,5.38
+fig4_countries_by_corpus,input,PBSCR 100 | United Kingdom | count (rank and ties),results/table9_pbscr100.csv,10,count,6,6.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Hungary | merged,results/table9_pbscr100.csv,11,percent,3.00,3.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Hungary | MusicBrainz only,results/table9_pbscr100.csv,11,musicbrainz_only_percent,3.23,3.23
+fig4_countries_by_corpus,input,PBSCR 100 | Hungary | count (rank and ties),results/table9_pbscr100.csv,11,count,3,3.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Italy | merged,results/table9_pbscr100.csv,12,percent,3.00,3.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Italy | MusicBrainz only,results/table9_pbscr100.csv,12,musicbrainz_only_percent,3.23,3.23
+fig4_countries_by_corpus,input,PBSCR 100 | Italy | count (rank and ties),results/table9_pbscr100.csv,12,count,3,3.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Norway | merged,results/table9_pbscr100.csv,13,percent,3.00,3.0
+fig4_countries_by_corpus,bar,PBSCR 100 | Norway | MusicBrainz only,results/table9_pbscr100.csv,13,musicbrainz_only_percent,3.23,3.23
+fig4_countries_by_corpus,input,PBSCR 100 | Norway | count (rank and ties),results/table9_pbscr100.csv,13,count,3,3.0
+fig4_countries_by_corpus,bar,PBSCR 100 | United States | merged,results/table9_pbscr100.csv,14,percent,2.50,2.5
+fig4_countries_by_corpus,bar,PBSCR 100 | United States | MusicBrainz only,results/table9_pbscr100.csv,14,musicbrainz_only_percent,2.15,2.15
+fig4_countries_by_corpus,input,PBSCR 100 | United States | count (rank and ties),results/table9_pbscr100.csv,14,count,2.50,2.5
+fig4_countries_by_corpus,text,PBSCR 100 | denominator,results/table9_pbscr100.csv,5,denominator,100,100.0
+fig4_countries_by_corpus,text,PBSCR 100 | musicbrainz_only_denominator,results/table9_pbscr100.csv,5,musicbrainz_only_denominator,93,93.0
+fig4_countries_by_corpus,label,MAESTRO | Germany | merged label,computed,,100*composers_merged/composers_with_nationality_merged,,18.6046511627907
+fig4_countries_by_corpus,bar,MAESTRO | Germany | merged,results/table2_nationality.csv,66,merged_percent,18.60,18.6
+fig4_countries_by_corpus,bar,MAESTRO | Germany | MusicBrainz only,results/table2_nationality.csv,66,musicbrainz_only_percent,18.60,18.6
+fig4_countries_by_corpus,input,MAESTRO | Germany | count (rank and ties),results/table2_nationality.csv,66,composers_merged,8,8.0
+fig4_countries_by_corpus,bar,MAESTRO | Russia | merged,results/table2_nationality.csv,67,merged_percent,18.60,18.6
+fig4_countries_by_corpus,bar,MAESTRO | Russia | MusicBrainz only,results/table2_nationality.csv,67,musicbrainz_only_percent,18.60,18.6
+fig4_countries_by_corpus,input,MAESTRO | Russia | count (rank and ties),results/table2_nationality.csv,67,composers_merged,8,8.0
+fig4_countries_by_corpus,bar,MAESTRO | Austria | merged,results/table2_nationality.csv,68,merged_percent,13.95,13.95
+fig4_countries_by_corpus,bar,MAESTRO | Austria | MusicBrainz only,results/table2_nationality.csv,68,musicbrainz_only_percent,13.95,13.95
+fig4_countries_by_corpus,input,MAESTRO | Austria | count (rank and ties),results/table2_nationality.csv,68,composers_merged,6,6.0
+fig4_countries_by_corpus,bar,MAESTRO | France | merged,results/table2_nationality.csv,69,merged_percent,13.95,13.95
+fig4_countries_by_corpus,bar,MAESTRO | France | MusicBrainz only,results/table2_nationality.csv,69,musicbrainz_only_percent,13.95,13.95
+fig4_countries_by_corpus,input,MAESTRO | France | count (rank and ties),results/table2_nationality.csv,69,composers_merged,6,6.0
+fig4_countries_by_corpus,bar,MAESTRO | United Kingdom | merged,results/table2_nationality.csv,70,merged_percent,9.30,9.3
+fig4_countries_by_corpus,bar,MAESTRO | United Kingdom | MusicBrainz only,results/table2_nationality.csv,70,musicbrainz_only_percent,9.30,9.3
+fig4_countries_by_corpus,input,MAESTRO | United Kingdom | count (rank and ties),results/table2_nationality.csv,70,composers_merged,4,4.0
+fig4_countries_by_corpus,bar,MAESTRO | Italy | merged,results/table2_nationality.csv,71,merged_percent,4.65,4.65
+fig4_countries_by_corpus,bar,MAESTRO | Italy | MusicBrainz only,results/table2_nationality.csv,71,musicbrainz_only_percent,4.65,4.65
+fig4_countries_by_corpus,input,MAESTRO | Italy | count (rank and ties),results/table2_nationality.csv,71,composers_merged,2,2.0
+fig4_countries_by_corpus,bar,MAESTRO | Spain | merged,results/table2_nationality.csv,72,merged_percent,4.65,4.65
+fig4_countries_by_corpus,bar,MAESTRO | Spain | MusicBrainz only,results/table2_nationality.csv,72,musicbrainz_only_percent,4.65,4.65
+fig4_countries_by_corpus,input,MAESTRO | Spain | count (rank and ties),results/table2_nationality.csv,72,composers_merged,2,2.0
+fig4_countries_by_corpus,bar,MAESTRO | United States | merged,results/table2_nationality.csv,73,merged_percent,4.65,4.65
+fig4_countries_by_corpus,bar,MAESTRO | United States | MusicBrainz only,results/table2_nationality.csv,73,musicbrainz_only_percent,4.65,4.65
+fig4_countries_by_corpus,input,MAESTRO | United States | count (rank and ties),results/table2_nationality.csv,73,composers_merged,2,2.0
+fig4_countries_by_corpus,bar,MAESTRO | Czechia | merged,results/table2_nationality.csv,74,merged_percent,2.33,2.33
+fig4_countries_by_corpus,bar,MAESTRO | Czechia | MusicBrainz only,results/table2_nationality.csv,74,musicbrainz_only_percent,2.33,2.33
+fig4_countries_by_corpus,input,MAESTRO | Czechia | count (rank and ties),results/table2_nationality.csv,74,composers_merged,1,1.0
+fig4_countries_by_corpus,bar,MAESTRO | Hungary | merged,results/table2_nationality.csv,75,merged_percent,2.33,2.33
+fig4_countries_by_corpus,bar,MAESTRO | Hungary | MusicBrainz only,results/table2_nationality.csv,75,musicbrainz_only_percent,2.33,2.33
+fig4_countries_by_corpus,input,MAESTRO | Hungary | count (rank and ties),results/table2_nationality.csv,75,composers_merged,1,1.0
+fig4_countries_by_corpus,bar,MAESTRO | Norway | merged,results/table2_nationality.csv,76,merged_percent,2.33,2.33
+fig4_countries_by_corpus,bar,MAESTRO | Norway | MusicBrainz only,results/table2_nationality.csv,76,musicbrainz_only_percent,2.33,2.33
+fig4_countries_by_corpus,input,MAESTRO | Norway | count (rank and ties),results/table2_nationality.csv,76,composers_merged,1,1.0
+fig4_countries_by_corpus,bar,MAESTRO | Poland | merged,results/table2_nationality.csv,77,merged_percent,2.33,2.33
+fig4_countries_by_corpus,bar,MAESTRO | Poland | MusicBrainz only,results/table2_nationality.csv,77,musicbrainz_only_percent,2.33,2.33
+fig4_countries_by_corpus,input,MAESTRO | Poland | count (rank and ties),results/table2_nationality.csv,77,composers_merged,1,1.0
+fig4_countries_by_corpus,bar,MAESTRO | Romania | merged,results/table2_nationality.csv,78,merged_percent,2.33,2.33
+fig4_countries_by_corpus,bar,MAESTRO | Romania | MusicBrainz only,results/table2_nationality.csv,78,musicbrainz_only_percent,2.33,2.33
+fig4_countries_by_corpus,input,MAESTRO | Romania | count (rank and ties),results/table2_nationality.csv,78,composers_merged,1,1.0
+fig4_countries_by_corpus,text,MAESTRO | composers_with_nationality_merged,results/table2_nationality.csv,66,composers_with_nationality_merged,43,43.0
+fig4_countries_by_corpus,text,MAESTRO | composers_with_musicbrainz_nationality,results/table2_nationality.csv,66,composers_with_musicbrainz_nationality,43,43.0
+fig4_countries_by_corpus,label,IMSLP piano list | United States | merged label,computed,,100*composers_merged/composers_with_nationality_merged,,15.90827230159683
+fig4_countries_by_corpus,bar,IMSLP piano list | United States | merged,results/table2_nationality.csv,2,merged_percent,15.91,15.91
+fig4_countries_by_corpus,bar,IMSLP piano list | United States | MusicBrainz only,results/table2_nationality.csv,2,musicbrainz_only_percent,15.12,15.12
+fig4_countries_by_corpus,input,IMSLP piano list | United States | count (rank and ties),results/table2_nationality.csv,2,composers_merged,1325,1325.0
+fig4_countries_by_corpus,bar,IMSLP piano list | France | merged,results/table2_nationality.csv,3,merged_percent,14.50,14.5
+fig4_countries_by_corpus,bar,IMSLP piano list | France | MusicBrainz only,results/table2_nationality.csv,3,musicbrainz_only_percent,16.21,16.21
+fig4_countries_by_corpus,input,IMSLP piano list | France | count (rank and ties),results/table2_nationality.csv,3,composers_merged,1207.58,1207.58
+fig4_countries_by_corpus,bar,IMSLP piano list | Germany | merged,results/table2_nationality.csv,4,merged_percent,13.45,13.45
+fig4_countries_by_corpus,bar,IMSLP piano list | Germany | MusicBrainz only,results/table2_nationality.csv,4,musicbrainz_only_percent,15.40,15.4
+fig4_countries_by_corpus,input,IMSLP piano list | Germany | count (rank and ties),results/table2_nationality.csv,4,composers_merged,1120.25,1120.25
+fig4_countries_by_corpus,bar,IMSLP piano list | Brazil | merged,results/table2_nationality.csv,5,merged_percent,10.47,10.47
+fig4_countries_by_corpus,bar,IMSLP piano list | Brazil | MusicBrainz only,results/table2_nationality.csv,5,musicbrainz_only_percent,1.45,1.45
+fig4_countries_by_corpus,input,IMSLP piano list | Brazil | count (rank and ties),results/table2_nationality.csv,5,composers_merged,872,872.0
+fig4_countries_by_corpus,bar,IMSLP piano list | United Kingdom | merged,results/table2_nationality.csv,6,merged_percent,7.76,7.76
+fig4_countries_by_corpus,bar,IMSLP piano list | United Kingdom | MusicBrainz only,results/table2_nationality.csv,6,musicbrainz_only_percent,8.83,8.83
+fig4_countries_by_corpus,input,IMSLP piano list | United Kingdom | count (rank and ties),results/table2_nationality.csv,6,composers_merged,646.42,646.42
+fig4_countries_by_corpus,bar,IMSLP piano list | Italy | merged,results/table2_nationality.csv,7,merged_percent,4.21,4.21
+fig4_countries_by_corpus,bar,IMSLP piano list | Italy | MusicBrainz only,results/table2_nationality.csv,7,musicbrainz_only_percent,4.70,4.7
+fig4_countries_by_corpus,input,IMSLP piano list | Italy | count (rank and ties),results/table2_nationality.csv,7,composers_merged,350.50,350.5
+fig4_countries_by_corpus,bar,IMSLP piano list | Poland | merged,results/table2_nationality.csv,8,merged_percent,3.52,3.52
+fig4_countries_by_corpus,bar,IMSLP piano list | Poland | MusicBrainz only,results/table2_nationality.csv,8,musicbrainz_only_percent,2.68,2.68
+fig4_countries_by_corpus,input,IMSLP piano list | Poland | count (rank and ties),results/table2_nationality.csv,8,composers_merged,293,293.0
+fig4_countries_by_corpus,bar,IMSLP piano list | Austria | merged,results/table2_nationality.csv,9,merged_percent,3.24,3.24
+fig4_countries_by_corpus,bar,IMSLP piano list | Austria | MusicBrainz only,results/table2_nationality.csv,9,musicbrainz_only_percent,5.23,5.23
+fig4_countries_by_corpus,input,IMSLP piano list | Austria | count (rank and ties),results/table2_nationality.csv,9,composers_merged,269.67,269.67
+fig4_countries_by_corpus,bar,IMSLP piano list | Russia | merged,results/table2_nationality.csv,10,merged_percent,3.15,3.15
+fig4_countries_by_corpus,bar,IMSLP piano list | Russia | MusicBrainz only,results/table2_nationality.csv,10,musicbrainz_only_percent,4.27,4.27
+fig4_countries_by_corpus,input,IMSLP piano list | Russia | count (rank and ties),results/table2_nationality.csv,10,composers_merged,262.25,262.25
+fig4_countries_by_corpus,bar,IMSLP piano list | Spain | merged,results/table2_nationality.csv,11,merged_percent,2.80,2.8
+fig4_countries_by_corpus,bar,IMSLP piano list | Spain | MusicBrainz only,results/table2_nationality.csv,11,musicbrainz_only_percent,2.19,2.19
+fig4_countries_by_corpus,input,IMSLP piano list | Spain | count (rank and ties),results/table2_nationality.csv,11,composers_merged,232.92,232.92
+fig4_countries_by_corpus,text,IMSLP piano list | composers_with_nationality_merged,results/table2_nationality.csv,2,composers_with_nationality_merged,8329,8329.0
+fig4_countries_by_corpus,text,IMSLP piano list | composers_with_musicbrainz_nationality,results/table2_nationality.csv,2,composers_with_musicbrainz_nationality,2831,2831.0
