@@ -16,10 +16,13 @@ edited by hand; the internal working files stay where they are. Each run empties
 Read only outside release/, except that it writes the check report out/checks/release_check_<date>.md (Chinese characters
 and named judges in release/; the files are only listed, not changed). No network, no database.
 
-Usage (from the project root): python make_release.py
+Usage (from the project root): python make_release.py --frozen-set frozen_YYYY-MM-DD_vN
+--frozen-set is the frozen set made in the same round; the script stops unless FROZEN_SET below and every place of CURRENT_FROZEN
+(README.md, docs/METHODS.md, the summary, release/README.md) name it.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import datetime
 import hashlib
@@ -31,8 +34,18 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-03_v17/"
+FROZEN_SET = "archive/frozen_2026-12-03_v19/"
 DATA_COMMIT = "0aaca5d"
+# where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
+CURRENT_FROZEN = [
+    ("README.md", "The current frozen set is `archive/{}/`", 1),
+    ("README.md", "and are frozen in `archive/{}/`; ask the author", 1),
+    ("README.md", "in the current frozen set, `archive/{}/`", 1),
+    ("docs/METHODS.md", "the current frozen set is `archive/{}/` (section 9.5)", 1),
+    ("docs/METHODS.md", "The current frozen set is `archive/{}/`: the files", 1),
+    ("docs/supervisor_summary_2026-12-02.md", "added on 2026-12-01 (`archive/{}/`)", 1),
+    ("release/README.md", "The current frozen set is `archive/{}/`, created", 1),
+]
 
 TABLES = {
     "table1_coverage.csv": "composers per list, matched to MusicBrainz, with a MusicBrainz nationality and with a merged nationality",
@@ -153,6 +166,22 @@ LISTS = [
      "MAPS documentation (`MAPS_doc.pdf`, distributed with MAPS), sections 3.1 to 3.4: the MUS pieces are MIDI files from "
      "B. Krueger's piano-midi.de, 30 drawn at random for each recording condition; Emiya, Badeau and David"),
 ]
+
+
+def check_frozen_set(name: str, files: set[str]) -> list[str]:
+    """Stop unless each place of CURRENT_FROZEN in these files names the frozen set; a place that is not found stops too."""
+    out, wrong = [], []
+    for f, pattern, n in CURRENT_FROZEN:
+        if f not in files:
+            continue
+        rx = re.escape(pattern).replace(r"\{\}", r"(frozen_[0-9A-Za-z_-]+)")
+        found = [(i, m) for i, l in enumerate((BASE / f).read_text(encoding="utf-8").split("\n"), 1) for m in re.findall(rx, l)]
+        if len(found) != n or any(m != name for _, m in found):
+            wrong.append(f"{f}: {pattern!r} found {found}, expected {n} x {name}")
+        out += [f"| {f} | {i} | {m} |" for i, m in found]
+    if wrong:
+        stop("current frozen set: " + "; ".join(wrong))
+    return out
 
 
 def list_counts() -> dict:
@@ -284,6 +313,12 @@ def sources_index() -> tuple[list[list[str]], list[str]]:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-03_v19")
+    name = ap.parse_args().frozen_set
+    if FROZEN_SET != f"archive/{name}/":
+        stop(f"FROZEN_SET in this script is {FROZEN_SET!r}, --frozen-set is {name!r}")
+    frozen_rows = check_frozen_set(name, {f for f, _, _ in CURRENT_FROZEN if f != "release/README.md"})
     res = sorted(p.name for p in (BASE / "results").glob("*.csv"))
     if set(res) != set(TABLES):
         stop(f"results/ tables differ from the list in this script: {set(res) ^ set(TABLES)}")
@@ -324,10 +359,12 @@ def main() -> None:
           f"{len({r[5] for r in rows})} manifests; archived-file problems: {len(problems)}")
     for p in problems:
         print("   ", p)
-    check_report(problems)
+    frozen_rows += check_frozen_set(name, {"release/README.md"})
+    print(f"current frozen set {name}: {len(frozen_rows)} places agree")
+    check_report(problems, name, frozen_rows)
 
 
-def check_report(problems: list[str]) -> None:
+def check_report(problems: list[str], frozen_name: str, frozen_rows: list[str]) -> None:
     """Chinese characters and named judges in release/ (listed only)."""
     cjk = re.compile(r"[　-〿㐀-䶿一-鿿＀-￯]")
     judge_col = re.compile(r"_by$|^author_check$", re.I)
@@ -400,6 +437,7 @@ def check_report(problems: list[str]) -> None:
                 out.append(f"| {p.relative_to(REL).as_posix()} | {i} | {ctx} |")
     out += ["", "## 6. Archived files named in the manifests of external/", ""]
     out += [f"- {p}" for p in problems] or ["Every archived file named in a manifest exists and has the SHA-256 given there."]
+    out += ["", f"## 7. Places that name the current frozen set (all must be {frozen_name}; the script stops otherwise)", "", "| File | Line | Name |", "|---|---|---|", *frozen_rows]
     CHECK_OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"wrote {rel(CHECK_OUT)}")
 

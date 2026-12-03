@@ -14,10 +14,11 @@ composer; only a link to exactly one IMSLP composer category page counts). The c
 IMSLP nationality categories: saved out/bias_chapter/imslp_nationality_probe/responses.json; IMSLP time-period
 categories: saved out/bias_chapter/imslp_period_probe/responses.json. MB: read-only SELECTs, connection closed.
 
-Writes only out/bias_chapter/imslp_nationality_2022.md.
+Writes only out/bias_chapter/imslp_nationality_2022.md (--out writes elsewhere).
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -45,14 +46,42 @@ MAP_2022 = BASE_DIR / "out" / "stage1_composer" / "composer_map_giantmidi_author
 CHECK_2022 = BASE_DIR / "out" / "stage1_composer" / "composer_map_giantmidi_authors2022_check.md"
 JUDGMENTS = BASE_DIR / "validation" / "nationality_accuracy_judgments.csv"
 
-FROZEN = full.FROZEN
+# 2026-12-03 (v19): this script's own list of the files it reads, with the fingerprints it expects; bias_imslp_nationality_full.FROZEN (the
+# 14 files frozen on 2026-11-21) stays as it is for the other scripts. Eleven of those 14 files were changed on purpose in 1f2fe7b, 00224e5,
+# 8688f7e and 0aaca5d; the only input that changes a number here is composer_map_maestro.csv (00224e5: Paganini / Liszt credited to Liszt,
+# author's decision of 2026-11-28), MAESTRO 44 -> 43. The responses.json files and bias_imslp_nationality_full.py are in PREVIOUS.
+EXPECTED_INPUTS = {
+    "validation/stage1_r3_review.csv": "0873bc2d",  # 076255a0 before 0aaca5d (2026-12-01, Wesly reversal)
+    "stage1_r3_review.py": "8ee53f4b",  # 36a2b040 before 0aaca5d
+    "out/stage1_composer/composer_map_imslp_r3.csv": "9156533d",
+    "out/stage1_composer/composer_map_giantmidi_r3.csv": "f7c38c42",
+    "out/stage1_composer/composer_map_manual_checked_r3.csv": "2506ccd9",
+    "out/stage3_composer_r3/composer_master.csv": "1c9c6b27",  # acaf0568 before 00224e5, 8688f7e and 0aaca5d; only nationality_approx of the MAESTRO composers is read, and it is not used in the report
+    "bias_nationality_comparison_r3.py": "971a0289",  # 2cb75fbd before 1f2fe7b, 00224e5, 8688f7e and 0aaca5d; NEW_MASTER, NEW_MASTER_SHA and read are imported
+    # read before without a fingerprint check
+    "out/stage1_composer/composer_map_maestro.csv": "fc7ae104",  # changed in 00224e5 and 8688f7e
+    "out/stage1_composer/composer_map_giantmidi_authors2022.csv": "44105a4f",
+    "out/stage1_composer/composer_map_imslp_r2.csv": "ba54bb29",
+    "out/stage1_composer/composer_map_giantmidi_r2.csv": "d3ab8d0c",
+    "out/stage1_composer/composer_map_manual_checked.csv": "a385c4e2",
+    "out/bias_chapter/imslp_nationality_probe/meta.json": "58a84449",
+    "out/bias_chapter/imslp_period_probe/meta.json": "0ae1001b",
+    "bias_imslp_nationality_probe.py": "bc4f8c6d",
+    "bias_nationality_comparison.py": "7682bf09",
+    "bias_data_provenance.py": "a1d1aa9c",
+    "bias_unmatched_check.py": "98b2a895",
+    "bias_wikidata_probe.py": "ac8d2847",
+    "stage1_composer_alignment.py": "d466e8b8",
+}
+MB_REPLICATION_SEQUENCE = 190240  # the local MusicBrainz database (2026-11-04), read before without a check
+FROZEN = full.FROZEN  # the 14 files; only checked not to change during the run
 PREVIOUS = {
     "bias_imslp_nationality_full.py": "d7a106e1",
     "out/bias_chapter/imslp_nationality_full.md": "fb65ef95",
     "out/bias_chapter/nationality_accuracy_sample.md": "0c46cc6b",
     "out/bias_chapter/imslp_period_probe/responses.json": "73c5f137",
     "out/bias_chapter/imslp_nationality_probe/responses.json": "a3f498a6",
-    "validation/nationality_accuracy_judgments.csv": "9629124e",
+    "validation/nationality_accuracy_judgments.csv": "e374c915",  # not read; 9629124e before 1f2fe7b and 2222fba (explanation column only)
 }
 LATIN = ["Brazilian people", "Argentinian people", "Mexican people", "Cuban people", "Ecuadorian people", "Chilean people"]
 BRAZIL = "Brazilian people"
@@ -64,8 +93,8 @@ NAMES = {
     "author": "GiantMIDI 作者作曲家表",
     "MAESTRO": "MAESTRO",
 }
-EXPECTED_DEN = {"IMSLP": 10485, "repro": 27386, "a2022": 18067 - 35, "author": 2783, "MAESTRO": 44}
-EXPECTED_HAS = {"IMSLP": 8300, "repro": 21554, "author": 2489, "MAESTRO": 44}
+EXPECTED_DEN = {"IMSLP": 10485, "repro": 27386, "a2022": 18067 - 35, "author": 2783, "MAESTRO": 43}  # MAESTRO 44 before 00224e5 (Paganini / Liszt credited to Liszt, author's decision of 2026-11-28)
+EXPECTED_HAS = {"IMSLP": 8300, "repro": 21554, "author": 2489, "MAESTRO": 43}  # MAESTRO 44 before 00224e5, as above
 NO_PREVIOUS_HAS = {"a2022"}  # 2026-12-03 (v18): lists without a number of the previous round; any other missing list stops the script
 EXPECTED_AUTHOR_BY = {full.MATCH_KEY: 2464, full.MATCH_LINK: 25}
 EXPECTED_BRAZIL_A = {"IMSLP": 882, "repro": 1095}
@@ -93,9 +122,13 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     script_sha = sha8(Path(__file__))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=REPORT)  # 2026-12-03 (v19): write elsewhere without overwriting the report
+    args = ap.parse_args()
     run_at = datetime.now()
     before = fp(FROZEN)
-    check(before == FROZEN, f"冻结文件的指纹不对：{ {p: v for p, v in before.items() if v != FROZEN[p]} }")
+    inputs = fp(EXPECTED_INPUTS)
+    check(inputs == EXPECTED_INPUTS, f"输入文件的指纹不对：{ {p: v for p, v in inputs.items() if v != EXPECTED_INPUTS[p]} }")
     prev = fp(PREVIOUS)
     check(prev == PREVIOUS, f"上一轮文件的指纹不对：{ {p: v for p, v in prev.items() if v != PREVIOUS[p]} }")
     check(sha8(NEW_MASTER) == NEW_MASTER_SHA, "总表指纹不对")
@@ -150,6 +183,8 @@ def main() -> None:
     try:
         conn.set_session(readonly=True, autocommit=True)
         cur = conn.cursor()
+        cur.execute("SELECT current_replication_sequence FROM musicbrainz.replication_control")
+        check(cur.fetchall() == [(MB_REPLICATION_SEQUENCE,)], "本地 MB 库不是 2026-11-04 的快照")
         cur.execute("SELECT id FROM musicbrainz.link_type WHERE name = 'IMSLP' AND entity_type0 = 'artist' AND entity_type1 = 'url'")
         lt = cur.fetchall()
         check(len(lt) == 1, f"link_type IMSLP（artist→url）不是正好一个：{lt}")
@@ -186,11 +221,13 @@ def main() -> None:
     maestro["match"] = [full.MATCH_LINK if k else "" for k in maestro["key"]]
     frames["MAESTRO"] = maestro
 
+    n_lists_checked = 0
     for s, f in frames.items():
         f["cats"] = f["key"].map(lambda k: sorted(key_cats.get(k, ())) if k else [])
         f["im_cat"] = f["cats"].map(bool)
         f["periods"] = f["key"].map(lambda k: sorted(key_periods.get(k, ())) if k else [])
         check(len(f) == EXPECTED_DEN[s], f"{s} 分母 {len(f)}，预期 {EXPECTED_DEN[s]}")
+        n_lists_checked += 1
         check((s in EXPECTED_HAS) != (s in NO_PREVIOUS_HAS), f"{s} 没有上一轮的人数可核对，也不在 NO_PREVIOUS_HAS 里")
         if s not in NO_PREVIOUS_HAS:
             check(int(f["im_cat"].sum()) == EXPECTED_HAS[s], f"{s} 有 IMSLP 国籍分类 {int(f['im_cat'].sum())}，和上一轮的 {EXPECTED_HAS[s]} 不同")
@@ -252,6 +289,7 @@ def main() -> None:
 
     after = fp(FROZEN)
     check(after == before, "冻结文件的指纹在运行中变了")
+    check(fp(EXPECTED_INPUTS) == EXPECTED_INPUTS, "输入文件的指纹在运行中变了")
     check(fp(PREVIOUS) == PREVIOUS, "上一轮文件在运行中变了")
 
     # ---- report
@@ -293,7 +331,8 @@ def main() -> None:
     w("## 1. 自检（都通过）")
     w("")
     w(md_table(["检查", "结果"], [
-        ["14 个冻结文件运行开始、结束", "和 CLAUDE.md 第 0 节相同"],
+        ["14 个冻结文件运行开始、结束", "运行中没有变"],
+        [f"这个脚本读的 {len(EXPECTED_INPUTS)} 个文件（EXPECTED_INPUTS）", "指纹和脚本里写的相同"],
         ["上一轮文件和判断表", "、".join(f"{p} {v}" for p, v in prev.items())],
         ["有至少一个 IMSLP 国籍分类（和上一轮相同）", "、".join(f"{NAMES[s]} {EXPECTED_HAS[s]:,}" for s in EXPECTED_HAS)],
         [f"{NAMES['author']}按办法分", f"{full.MATCH_KEY} {by[full.MATCH_KEY]:,}、{full.MATCH_LINK} {by[full.MATCH_LINK]:,}（和上一轮相同）"],
@@ -350,8 +389,9 @@ def main() -> None:
     w("- key 只按名字逐字比较，同名的另一个人会被当成同一个人，写法不同的同一个人会被当成两个人；没有核对。")
     w("- IMSLP 分类是 2026-11 取的状态；2022 年作者生成候选表时，IMSLP 的分类和作曲家页可能不同，这里看不出来。")
     w("- 只取了分类的直接成员。")
-    REPORT.write_text("\n".join(L) + "\n", encoding="utf-8")
-    check(fp(FROZEN) == FROZEN, "写报告之后冻结文件的指纹变了")
+    args.out.write_text("\n".join(L) + "\n", encoding="utf-8")
+    check(fp(FROZEN) == before, "写报告之后冻结文件的指纹变了")
+    print(f"EXPECTED_HAS or NO_PREVIOUS_HAS checked for {n_lists_checked} lists: {list(frames)}")
     print(json.dumps(dict(C=c_stats, has={s: int(f["im_cat"].sum()) for s, f in frames.items()}, overlap=overlap,
                           latin_b={c: {s: round(dists[s][2][c], 2) for s in ORDER} for c in LATIN}), ensure_ascii=False, indent=1))
 

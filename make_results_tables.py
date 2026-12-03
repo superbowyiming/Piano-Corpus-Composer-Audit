@@ -263,6 +263,22 @@ TEXT_RENAME = [
 ]
 
 
+# 2026-12-03 (v19): values of the list columns that are samples or groups, not lists, so they are not in LIST_RENAME; any other
+# value that is not in LIST_RENAME stops write(). Texts as used inside the script, before TEXT_RENAME.
+NOT_LIST_NAMES = {
+    # table 4, list_or_group: groups of composers
+    "Brazilian people": "the composers with that IMSLP category",
+    "all composers with at least one IMSLP nationality category": "all composers of the list that can be selected from",
+    "added: Brazilian people in the 2026 re-run, not in the 2022 list": "page-date sample, added group",
+    "control: Brazilian people in both lists": "page-date sample, control group",
+    # table 11, list: the samples of the nationality accuracy check
+    "sample 1 (all three sources): MusicBrainz nationality": "accuracy sample 1",
+    "sample 1 (all three sources): Wikidata citizenship": "accuracy sample 1",
+    "sample 1 (all three sources): IMSLP nationality category": "accuracy sample 1",
+    "sample 2 (IMSLP category only): IMSLP nationality category": "accuracy sample 2",
+}
+
+
 def text_rename(v: str) -> str:
     for a, b in TEXT_RENAME:
         v = v.replace(a, b)
@@ -275,6 +291,8 @@ def write(name: str, header: list[str], rows: list[list]) -> None:
         check(not any("—" in str(c) for c in r), f"{name}: em dash")
     cols = [i for i, h in enumerate(header) if h in LIST_COLUMNS]
     check(len(cols) <= 1, f"{name}: more than one list column")
+    unknown = sorted({str(r[i]) for r in rows for i in cols if r[i] not in LIST_RENAME and r[i] not in NOT_LIST_NAMES})
+    check(not unknown, f"{name}: names in the list column that are neither in LIST_RENAME nor in NOT_LIST_NAMES: {unknown}")
     out = [[LIST_RENAME.get(c, c) if i in cols else c for i, c in enumerate(r)] for r in rows]  # copies; rows stay unchanged
     out = [[text_rename(c) if isinstance(c, str) else c for c in r] for r in out]
     header = [text_rename(h) for h in header]
@@ -362,7 +380,10 @@ def main() -> None:
         else:
             check(int(n_mb) == mb and report_pct(mb, den) == p_mb, f"table1 {name}: MB nationality differs from new_corpora.md")
         check(report_pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
-        note = {"SMD": "matched = MusicBrainz composer assigned to each file prefix, citing the file names and the MusicBrainz entry used (validation/en/smd_composers.csv); confirmed by the author on 2026-11-25"}.get(name, "")
+        note = {"SMD": "matched = MusicBrainz composer assigned to each file prefix, citing the file names and the MusicBrainz entry used (validation/en/smd_composers.csv); confirmed by the author on 2026-11-25",
+                "GiantMIDI 作者作曲家表": "", "PBSCR 元数据全集": ""}
+        check(name in note, f"table1 {name}: no entry in the notes (2026-12-03, v19: before, the note was left empty)")
+        note = note[name]
         t1.append([EN[name], den, matched, pct(matched, den), mb, pct(mb, den), int(merged[0]), pct(int(merged[0]), den), note])
         findings[f"t1 {name}"] = (matched / den * 100, mb / den * 100, int(merged[0]) / den * 100)
     write("table1_coverage.csv", ["list", "composers", "matched_to_musicbrainz", "matched_percent",
@@ -812,31 +833,17 @@ def main() -> None:
         add11("nationality accuracy sample (IMSLP solo piano list)", label, n_exp, c["符合"], c["错"], c["判断不了"], c["标准不同"],
               "validation/nationality_accuracy_judgments.csv",
               f"other = 'different standard' {c['标准不同']} (a true but different fact, e.g. birthplace); seed 20261124; based on the evidence collected by script in out/bias_chapter/nationality_accuracy_sample.md")
-    # MusicBrainz side of the disagreements with the GiantMIDI-Piano composer list (2026-11-27): all comparable composers,
-    # not a sample. The 16 "error" rows were assigned a side in out/bias_chapter/giantmidi_error_side.csv.
+    # The 16 "error" rows were assigned a side in out/bias_chapter/giantmidi_error_side.csv (2026-11-27). The row of table 11 for all
+    # comparable composers was removed on 2026-12-03 (v19, author's decision): it is not an error rate. The checks are kept.
     v74 = {r[0]: r[2] for r in table(ncr3, "### 7.4 人工核对表和 MB 的国籍比较")}
-    agree, disagree = int(cell(v74["一致"])[0]), int(cell(v74["不一致"])[0])
+    disagree = int(cell(v74["不一致"])[0])
     with open(ERROR_SIDE, encoding="utf-8-sig", newline="") as f:
         side = list(csv.DictReader(f))
     check(len(side) == cat_n["error"] == 16 and {r["composer_name"] for r in side} == {r["composer_name"] for r in errs},
           "table11: error-side file does not list the 16 error rows")
     sides = Counter(r["side"] for r in side)
     check(set(sides) <= set(SIDES), f"table11: unknown side values {set(sides)}")
-    mb_wrong = sides[SIDES[0]] + sides[SIDES[1]]
-    unclear = sides[SIDES[3]]
-    not_judged = cat_n["possibly a different person"] + cat_n["uncertain"]
     check(sum(cat_n.values()) == disagree == 130, "table11: classification count differs from section 7.4")
-    n_cmp = agree + disagree
-    other_cats = disagree - cat_n["error"] - not_judged
-    correct = agree + other_cats + sides[SIDES[2]]
-    unclear_text = f" and {unclear} errors whose side is unclear" if unclear else ""
-    add11("MusicBrainz match or nationality judged wrong, among composers comparable with the GiantMIDI-Piano composer list's own nationality",
-          "GiantMIDI-Piano composer list", n_cmp, correct, mb_wrong, not_judged + unclear, 0,
-          "validation/manual_checked_vs_mb_review_r3.csv; out/bias_chapter/giantmidi_error_side.csv",
-          f"all {n_cmp:,} comparable composers, not a sample; an error can be found only where the two sides disagree. "
-          f"correct = {agree:,} agreeing, {other_cats} disagreements classified as emigration or birthplace or as historical territory, "
-          f"and {sides[SIDES[2]]} errors on the GiantMIDI side; cannot judge = {cat_n['possibly a different person']} 'possibly a different person' "
-          f"and {cat_n['uncertain']} 'uncertain'{unclear_text}; classification with a reason for each row, side of the 16 errors read from its notes")
     # PBSCR new matches: all 37 checked (2026-11-27)
     with open(PBSCR_JUDG, encoding="utf-8-sig", newline="") as f:
         pj = Counter(r["judgement"] for r in csv.DictReader(f))

@@ -2,6 +2,8 @@
 
 Start here: [release/README.md](release/README.md)
 
+Index of all scripts: [docs/SCRIPTS.md](docs/SCRIPTS.md)
+
 ## About this repository
 
 This repository aligns the composers of several piano corpora and reference lists to MusicBrainz: the IMSLP piano list (For piano category), the GiantMIDI-Piano candidate list (re-created 2026), the GiantMIDI-Piano candidate list (authors' 2022 release), the GiantMIDI-Piano composer table, MAESTRO v3.0.0, SMD, the MAPS MUS part, the PBSCR IMSLP piano metadata and the PBSCR 100-composer labelled set. After this paragraph they are called the IMSLP piano list, the GiantMIDI-Piano candidate list (2026), the authors' 2022 candidate list, the GiantMIDI-Piano composer table, MAESTRO, SMD, MAPS MUS, the PBSCR metadata and PBSCR 100; what each one is and where it comes from is under "Data sources and licences" below. The aim is to see how the composers in each corpus are distributed by nationality and by birth year, and how those distributions were produced by the way each corpus was selected. It is part of a PhD research project; the matching is designed to be auditable, so every value can be traced to MusicBrainz or to the source list.
@@ -70,7 +72,7 @@ The aim is an auditable alignment rather than a cleaned dataset: every value can
 
 ## Current status
 
-- **Frozen data.** The data behind `results/` were first frozen at commit 8688f7e (2026-11-30, `archive/frozen_2026-11-30/`) and last changed at commit 0aaca5d (2026-11-30: the author reversed the three rejects of Émile Wesly). The current frozen set is `archive/frozen_2026-12-03_v17/`: copies of the files that the results and the documents depend on (data, judgement and override tables, pipeline scripts, results tables, documents and `release/`) at their original paths, with a `MANIFEST.csv` of their SHA-256 fingerprints. Earlier frozen sets (`archive/frozen_2026-11-20/` to `archive/frozen_2026-12-02_v16/`) are kept unchanged.
+- **Frozen data.** The data behind `results/` were first frozen at commit 8688f7e (2026-11-30, `archive/frozen_2026-11-30/`) and last changed at commit 0aaca5d (2026-11-30: the author reversed the three rejects of Émile Wesly). The current frozen set is `archive/frozen_2026-12-03_v19/`: copies of the files that the results and the documents depend on (data, judgement and override tables, pipeline scripts, results tables, documents and `release/`) at their original paths, with a `MANIFEST.csv` of their SHA-256 fingerprints. Earlier frozen sets (`archive/frozen_2026-11-20/` to `archive/frozen_2026-12-03_v18/`) are kept unchanged.
 - **Changes since commit 8688f7e:** the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as a supplement; the period shares of table 18; the folder `release/` for outside readers; judgements described by their basis in the files for outside readers; and the names of the lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD.
 - **Completed:**
   - matching of every list to MusicBrainz, the manual review (117 rejects, 2 accepts; PBSCR its own review file; three rejects of Émile Wesly reversed by the author on 2026-11-30, `validation/en/review_reversals.csv`) and the checks of the matching (tables 11 and 12);
@@ -166,11 +168,11 @@ The full order that produced the frozen results is in [`docs/METHODS.md`](docs/M
 3. `stage1_r3_review.py`: applies the review table `validation/stage1_r3_review.csv` whenever the r3 maps are read.
 4. `stage2_work_alignment.py` (MAESTRO work level, read by stage 3 for arranger rows), then `stage3_composer_master_r3.py`: the composer master table.
 5. `bias_nationality_comparison_r3.py` and `bias_era_comparison.py`: the nationality and era comparisons.
-6. `bias_nationality_merged.py` (merged nationality), `bias_era_periods.py` (IMSLP period groups), then `make_results_tables.py` and `make_release.py` (which writes `release/`). (`make_results_figures.py` draws the figures; the figures are being redesigned and are not included in the files for outside readers.)
+6. `bias_nationality_merged.py` (merged nationality), `bias_era_periods.py` (IMSLP period groups), then `make_results_tables.py` and `make_release.py --frozen-set NAME` (which writes `release/`; NAME is the frozen set of the same round). (`make_results_figures.py` draws the figures; the figures are being redesigned and are not included in the files for outside readers.)
 
 Scripts not to re-run:
 
-- **The pipeline scripts.** The data were last changed at commit 0aaca5d and are frozen in `archive/frozen_2026-12-03_v17/`; ask the author before re-running or changing any of them.
+- **The pipeline scripts.** The data were last changed at commit 0aaca5d and are frozen in `archive/frozen_2026-12-03_v19/`; ask the author before re-running or changing any of them.
 - **`bias_new_corpora.py` and `bias_new_corpora_step2.py`.** They expect one composer per MAPS prefix and cannot be rerun as they are since the MAPS prefix bk was given five composers on 2026-11-29.
 - **`bias_era_year_mismatch.py` and `bias_risky_matches.py`.** Their expected counts (and, for the second, the master-table fingerprint) date from before the review rounds of 2026-11-20, so a re-run would stop.
 - **`bias_unverified_sample.py`.** Its expectations are imported from the review script and follow the current maps, so a re-run would not stop and would overwrite the report that has already been reviewed.
@@ -229,7 +231,7 @@ Older names that remain in file names, column names and earlier reports:
 ## Fingerprints
 
 - **What is recorded.** CLAUDE.md, the index and the reports record the first 8 hex digits of each file's SHA-256, computed on the working copy on this machine.
-- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies and the `MANIFEST.csv` in the current frozen set, `archive/frozen_2026-12-03_v17/`.
+- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies and the `MANIFEST.csv` in the current frozen set, `archive/frozen_2026-12-03_v19/`.
 
 ## More detail
 
