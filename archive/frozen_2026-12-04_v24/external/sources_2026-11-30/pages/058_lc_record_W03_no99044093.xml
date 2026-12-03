@@ -1,0 +1,77 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>01584cz  a2200217n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">no99044093</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250805014606.3</marcxml:controlfield>
+  <marcxml:controlfield tag="008">990621n| azannaabn          |a aaa     c</marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">no 99044093 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">TxU-Mu</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">TxU-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Rhapsodies hongroises.</marcxml:subfield>
+    <marcxml:subfield code="n">No 2;</marcxml:subfield>
+    <marcxml:subfield code="o">arranged</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="w">nnea</marcxml:subfield>
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Rhapsodies hongroises.</marcxml:subfield>
+    <marcxml:subfield code="n">No 2;</marcxml:subfield>
+    <marcxml:subfield code="o">arr.</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Rhapsodies hongroises,</marcxml:subfield>
+    <marcxml:subfield code="m">orchestra.</marcxml:subfield>
+    <marcxml:subfield code="n">No 2</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Rhapsodies hongroises,</marcxml:subfield>
+    <marcxml:subfield code="m">piano, 4 hands.</marcxml:subfield>
+    <marcxml:subfield code="n">No 2</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Ungarische Rhapsodien,</marcxml:subfield>
+    <marcxml:subfield code="m">orchestra.</marcxml:subfield>
+    <marcxml:subfield code="n">Nr. 2</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Ungarische Rhapsodien,</marcxml:subfield>
+    <marcxml:subfield code="m">piano, 4 hands.</marcxml:subfield>
+    <marcxml:subfield code="n">Nr. 2</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="667" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Use the order established in Short. The order in Searle, Raabe, and Grove (14, 12, 6, 2, 5, 9) only applied to the 1st edition; all other editions use the order 14, 2, 6, 12, 5, 9 so as to better match up with the original piano numbering.</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Rhapsodies for orchestra [SR] 195-:</marcxml:subfield>
+    <marcxml:subfield code="b">container (Hungarian rhapsody no. 4 in C sharp minor; keyboard original: no. 2 in C sharp minor)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">New Grove</marcxml:subfield>
+    <marcxml:subfield code="b">(S 244: Hungarian rhapsodies. 2. Lento a capriccio; S 359: no. 4 in the set arr. for orchestra by Liszt and F. Doppler)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Short, M. Ferenc Liszt, 2004</marcxml:subfield>
+    <marcxml:subfield code="b">(S359, R441, LW G21, Rapsodies hongroises; six numbers, untitled (see S244 &amp; S621; XIV; II; VI; XII; V; IX); NB. In first edition, nos. 2 &amp; 4 issued in reverse order, but subsequently republished better to agree with pf. numbering)</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

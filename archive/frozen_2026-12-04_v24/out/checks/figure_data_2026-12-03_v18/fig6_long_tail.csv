@@ -1,0 +1,27 @@
+figure,element,label,source_table,source_line,source_column,source_value,value
+fig6_long_tail,bar,IMSLP piano list | 1,results/table3_matching_by_works.csv,2,matched_percent,19.26,19.26
+fig6_long_tail,bar,IMSLP piano list | 2-9,results/table3_matching_by_works.csv,3,matched_percent,34.64,34.64
+fig6_long_tail,bar,IMSLP piano list | 10-99,results/table3_matching_by_works.csv,4,matched_percent,56.72,56.72
+fig6_long_tail,bar,IMSLP piano list | 100 or more,results/table3_matching_by_works.csv,5,matched_percent,67.57,67.57
+fig6_long_tail,text,IMSLP piano list | 1 | composers,results/table3_matching_by_works.csv,2,composers,5347,5347.0
+fig6_long_tail,text,IMSLP piano list | 2-9 | composers,results/table3_matching_by_works.csv,3,composers,3992,3992.0
+fig6_long_tail,text,IMSLP piano list | 10-99 | composers,results/table3_matching_by_works.csv,4,composers,1109,1109.0
+fig6_long_tail,text,IMSLP piano list | 100 or more | composers,results/table3_matching_by_works.csv,5,composers,37,37.0
+fig6_long_tail,text,IMSLP piano list | all | composers,results/table3_matching_by_works.csv,6,composers,10485,10485.0
+fig6_long_tail,input,IMSLP piano list | 1,results/table3_matching_by_works.csv,2,matched_to_musicbrainz,1030,1030.0
+fig6_long_tail,label,IMSLP piano list | 1,computed,,100*matched_to_musicbrainz/composers,,19.263138208341125
+fig6_long_tail,input,IMSLP piano list | 100 or more,results/table3_matching_by_works.csv,5,matched_to_musicbrainz,25,25.0
+fig6_long_tail,label,IMSLP piano list | 100 or more,computed,,100*matched_to_musicbrainz/composers,,67.56756756756756
+fig6_long_tail,bar,GiantMIDI-Piano candidate list (2026) | 1,results/table3_matching_by_works.csv,7,matched_percent,14.66,14.66
+fig6_long_tail,bar,GiantMIDI-Piano candidate list (2026) | 2-9,results/table3_matching_by_works.csv,8,matched_percent,32.74,32.74
+fig6_long_tail,bar,GiantMIDI-Piano candidate list (2026) | 10-99,results/table3_matching_by_works.csv,9,matched_percent,61.23,61.23
+fig6_long_tail,bar,GiantMIDI-Piano candidate list (2026) | 100 or more,results/table3_matching_by_works.csv,10,matched_percent,75.09,75.09
+fig6_long_tail,text,GiantMIDI-Piano candidate list (2026) | 1 | composers,results/table3_matching_by_works.csv,7,composers,11986,11986.0
+fig6_long_tail,text,GiantMIDI-Piano candidate list (2026) | 2-9 | composers,results/table3_matching_by_works.csv,8,composers,10931,10931.0
+fig6_long_tail,text,GiantMIDI-Piano candidate list (2026) | 10-99 | composers,results/table3_matching_by_works.csv,9,composers,4176,4176.0
+fig6_long_tail,text,GiantMIDI-Piano candidate list (2026) | 100 or more | composers,results/table3_matching_by_works.csv,10,composers,293,293.0
+fig6_long_tail,text,GiantMIDI-Piano candidate list (2026) | all | composers,results/table3_matching_by_works.csv,11,composers,27386,27386.0
+fig6_long_tail,input,GiantMIDI-Piano candidate list (2026) | 1,results/table3_matching_by_works.csv,7,matched_to_musicbrainz,1757,1757.0
+fig6_long_tail,label,GiantMIDI-Piano candidate list (2026) | 1,computed,,100*matched_to_musicbrainz/composers,,14.658768563323878
+fig6_long_tail,input,GiantMIDI-Piano candidate list (2026) | 100 or more,results/table3_matching_by_works.csv,10,matched_to_musicbrainz,220,220.0
+fig6_long_tail,label,GiantMIDI-Piano candidate list (2026) | 100 or more,computed,,100*matched_to_musicbrainz/composers,,75.08532423208192

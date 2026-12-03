@@ -72,7 +72,7 @@ The aim is an auditable alignment rather than a cleaned dataset: every value can
 
 ## Current status
 
-- **Frozen data.** The data behind `results/` were first frozen at commit 8688f7e (2026-11-30, `archive/frozen_2026-11-30/`) and last changed at commit 0aaca5d (2026-11-30: the author reversed the three rejects of Émile Wesly). The current frozen set is `archive/frozen_2026-12-03_v23/`: copies of the files that the results and the documents depend on (data, judgement and override tables, pipeline scripts, results tables, documents and `release/`) at their original paths, with a `MANIFEST.csv` of their SHA-256 fingerprints. Earlier frozen sets (`archive/frozen_2026-11-20/` to `archive/frozen_2026-12-03_v22/`) are kept unchanged.
+- **Frozen data.** The data behind `results/` were first frozen at commit 8688f7e (2026-11-30, `archive/frozen_2026-11-30/`) and last changed at commit 0aaca5d (2026-11-30: the author reversed the three rejects of Émile Wesly). The current frozen set is `archive/frozen_2026-12-04_v24/`: copies of the files that the results and the documents depend on (data, judgement and override tables, pipeline scripts, results tables, documents and `release/`) at their original paths, with a `MANIFEST.csv` of their SHA-256 fingerprints. Earlier frozen sets (`archive/frozen_2026-11-20/` to `archive/frozen_2026-12-03_v23/`) are kept unchanged.
 - **Changes since commit 8688f7e:** the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as a supplement; the period shares of table 18; the folder `release/` for outside readers; judgements described by their basis in the files for outside readers; and the names of the lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD.
 - **Completed:**
   - matching of every list to MusicBrainz, the manual review (117 rejects, 2 accepts; PBSCR its own review file; three rejects of Émile Wesly reversed by the author on 2026-11-30, `validation/en/review_reversals.csv`) and the checks of the matching (tables 11 and 12);
@@ -172,7 +172,7 @@ The full order that produced the frozen results is in [`docs/METHODS.md`](docs/M
 
 Scripts not to re-run:
 
-- **The pipeline scripts.** The data were last changed at commit 0aaca5d and are frozen in `archive/frozen_2026-12-03_v23/`; ask the author before re-running or changing any of them.
+- **The pipeline scripts.** The data were last changed at commit 0aaca5d and are frozen in `archive/frozen_2026-12-04_v24/`; ask the author before re-running or changing any of them.
 - **`bias_era_year_mismatch.py` and `bias_risky_matches.py`.** Their expected counts (and, for the second, the master-table fingerprint) date from before the review rounds of 2026-11-20, so a re-run would stop.
 - **`bias_unverified_sample.py`.** Its expectations are imported from the review script and follow the current maps, so a re-run would not stop; since 2026-12-03 it writes a new file in `out/checks/` and does not overwrite the report that has already been reviewed.
 - **Probe scripts that went online.** They read their stored responses in `out/bias_chapter/*/` instead of fetching again; do not delete those responses.
@@ -230,7 +230,7 @@ Older names that remain in file names, column names and earlier reports:
 ## Fingerprints
 
 - **What is recorded.** CLAUDE.md, the index and the reports record the first 8 hex digits of each file's SHA-256, computed on the working copy on this machine.
-- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies and the `MANIFEST.csv` in the current frozen set, `archive/frozen_2026-12-03_v23/`.
+- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies and the `MANIFEST.csv` in the current frozen set, `archive/frozen_2026-12-04_v24/`.
 
 ## More detail
 

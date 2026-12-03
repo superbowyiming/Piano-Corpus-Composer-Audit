@@ -1,0 +1,18 @@
+name	url	notes
+imslp_Chopin_Barcarolle_Op60	https://imslp.org/wiki/Barcarolle%2C_Op.60_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Beethoven_Op35	https://imslp.org/wiki/Variations_and_Fugue_in_E-flat_major%2C_Op.35_%28Beethoven%2C_Ludwig_van%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Mozart_K576	https://imslp.org/wiki/Piano_Sonata_No.18_in_D_major%2C_K.576_%28Mozart%2C_Wolfgang_Amadeus%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Mozart_K573	https://imslp.org/wiki/9_Variations_on_a_Minuet_by_Duport%2C_K.573_%28Mozart%2C_Wolfgang_Amadeus%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Debussy_Preludes_Livre2	https://imslp.org/wiki/Pr%C3%A9ludes%2C_Livre_2%2C_CD_131_%28Debussy%2C_Claude%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Schubert_D958	https://imslp.org/wiki/Piano_Sonata_in_C_minor%2C_D.958_%28Schubert%2C_Franz%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Schubert_D959	https://imslp.org/wiki/Piano_Sonata_in_A_major%2C_D.959_%28Schubert%2C_Franz%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Schubert_D960	https://imslp.org/wiki/Piano_Sonata_in_B-flat_major%2C_D.960_%28Schubert%2C_Franz%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Schubert_D894	https://imslp.org/wiki/Piano_Sonata_in_G_major%2C_D.894_%28Schubert%2C_Franz%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Schubert_D845	https://imslp.org/wiki/Piano_Sonata_in_A_minor%2C_D.845_%28Schubert%2C_Franz%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Schubert_D840	https://imslp.org/wiki/Piano_Sonata_in_C_major%2C_D.840_%28Schubert%2C_Franz%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Chopin_Scherzo2_Op31	https://imslp.org/wiki/Scherzo_No.2%2C_Op.31_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Liszt_HR10	https://imslp.org/wiki/Hungarian_Rhapsody_No.10%2C_S.244/10_%28Liszt%2C_Franz%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Beethoven_Op22	https://imslp.org/wiki/Piano_Sonata_No.11%2C_Op.22_%28Beethoven%2C_Ludwig_van%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Scriabin_Op8	https://imslp.org/wiki/12_Etudes%2C_Op.8_%28Scriabin%2C_Aleksandr%29	IMSLP work page, MAESTRO metadata error check (URL from raw/imslp_piano_solo.csv)
+imslp_Mozart_K537_guess	https://imslp.org/wiki/Piano_Concerto_No.26_in_D_major,_K.537_(Mozart,_Wolfgang_Amadeus)	IMSLP work page, title not taken from the crawl (guessed); to show what K. 537 is
+imslp_Bach_English_Suite3_guess	https://imslp.org/wiki/English_Suite_No.3_in_G_minor,_BWV_808_(Bach,_Johann_Sebastian)	IMSLP work page, title not taken from the crawl (guessed)
