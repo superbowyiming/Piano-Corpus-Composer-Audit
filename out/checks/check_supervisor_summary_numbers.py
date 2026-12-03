@@ -7,7 +7,11 @@ import html
 import re
 import subprocess
 import sys
+from fractions import Fraction
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from half_up import half_up, percent  # noqa: E402  (2026-12-03, v18)
 
 SUM = Path("docs/supervisor_summary_2026-12-02.md")
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("out/checks/supervisor_summary_numbers_2026-12-02.md")
@@ -35,7 +39,8 @@ def doc_line(path, snippet):
 
 
 def fmt_int(v):
-    return f"{int(float(v)):,}"
+    assert Fraction(v).denominator == 1, v
+    return half_up(v, 0, commas=True)
 
 
 checks = []  # (number as written, summary line snippet, source text, source value, ok)
@@ -122,8 +127,15 @@ checks.append(("(largest period in every list)", [i for i, l in enumerate(lines,
                "Romantic" if set(largest.values()) == {"Romantic"} else "not all Romantic", set(largest.values()) == {"Romantic"}))
 
 ln = doc_line("README.md", "Brazilian people make up 1.3%")
-for n in ("1.3", "5.0", "82.8"):
-    add(n, "*GiantMIDI-Piano was built", f"README.md line {ln} (table 4: 1.25, 5.01, 82.83)", n)
+t4_ = {}
+for r in table("table4_brazilian_composers"):
+    t4_[(r["measure"], r["list_or_group"])] = r
+B22 = t4_[("share of Brazilian people", "GiantMIDI-Piano candidate list (authors' 2022 release)")]
+B26 = t4_[("share of Brazilian people", "GiantMIDI-Piano candidate list (re-created 2026)")]
+BNI = t4_[("Brazilian people in the GiantMIDI-Piano candidate list (2026) but not in the authors' 2022 candidate list", "GiantMIDI-Piano candidate list (re-created 2026)")]
+for n, r in (("1.3", B22), ("5.0", B26), ("82.8", BNI)):
+    add(n, "*GiantMIDI-Piano was built", f"README.md line {ln}; table 4: {r['count']} / {r['denominator']} ({r['percent']}), one decimal, half up",
+        percent(r["count"], r["denominator"], 1))
 T4 = "results/table4_brazilian_composers.csv"
 add("2020-04-11", "In a sample, those added", f"{T4}, IMSLP composer page creation date, added group, column earliest",
     [r for r in table("table4_brazilian_composers") if r["list_or_group"].startswith("added")][0]["earliest"])
@@ -172,7 +184,7 @@ add("0.22", MG, f"README.md line {ln}: 'and 0.22 era-adjusted (2 against 9.1 exp
 
 r1 = [r for r in table("table1_coverage") if r["list"] == "IMSLP piano list (For piano category)"][0]
 add("29.3", "**Low MusicBrainz coverage:**", f"results/table1_coverage.csv, IMSLP piano list (For piano category): matched_to_musicbrainz / composers = {r1['matched_to_musicbrainz']} / {r1['composers']} ({r1['matched_percent']}%), rounded from the raw fraction to one decimal; README.md line {doc_line('README.md', 'Only 29.3% of the 10,485 composers')}",
-    f"{100 * int(r1['matched_to_musicbrainz']) / int(r1['composers']):.1f}")
+    percent(r1["matched_to_musicbrainz"], r1["composers"], 1))
 msg = subprocess.run(["git", "log", "-1", "--format=%s", "0aaca5d"], capture_output=True, text=True, encoding="utf-8").stdout.strip()
 add("0aaca5d", "Data first frozen at commit", f"git log -1 0aaca5d: '{msg}'", "0aaca5d" if "Wesly reversal" in msg else "not the Wesly reversal")
 AUD = "out/checks/knowledge_labels_2026-11-30.md"

@@ -43,7 +43,8 @@ REPORT = BASE_DIR / "out" / "bias_chapter" / "imslp_page_dates.md"
 MAP_2022 = BASE_DIR / "out" / "stage1_composer" / "composer_map_giantmidi_authors2022.csv"
 
 FROZEN = full.FROZEN
-PREVIOUS = {"bias_imslp_nationality_2022.py": "b5d27e56", "out/bias_chapter/imslp_nationality_2022.md": "deb35b66",
+PREVIOUS = {"bias_imslp_nationality_2022.py": "54ca475f",  # 2026-12-03 (v18): b5d27e56 before (a missing expected number stops the script)
+            "out/bias_chapter/imslp_nationality_2022.md": "deb35b66",
             "out/bias_chapter/imslp_nationality_probe/responses.json": "a3f498a6",
             "out/bias_chapter/imslp_period_probe/responses.json": "73c5f137"}
 BRAZIL = "Brazilian people"

@@ -1,0 +1,145 @@
+figure,element,label,source_table,source_line,source_column,source_value,value
+fig3_regions_by_source,text,GiantMIDI-Piano composer table | musicbrainz_only | composers_with_nationality,results/table8_regions.csv,2,composers_with_nationality,1557,1557.0
+fig3_regions_by_source,text,GiantMIDI-Piano composer table | musicbrainz_only | composers_total,results/table8_regions.csv,2,composers_total,2783,2783.0
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | musicbrainz_only | Europe,results/table8_regions.csv,2,percent,83.56,83.56
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | musicbrainz_only | Northern America,results/table8_regions.csv,3,percent,11.56,11.56
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | musicbrainz_only | Latin America and the Caribbean,results/table8_regions.csv,4,percent,3.21,3.21
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | musicbrainz_only | Asia,results/table8_regions.csv,5,percent,1.16,1.16
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | musicbrainz_only | Africa,results/table8_regions.csv,6,percent,0.00,0.0
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | musicbrainz_only | Oceania,results/table8_regions.csv,7,percent,0.51,0.51
+fig3_regions_by_source,text,GiantMIDI-Piano composer table | imslp_category_only | composers_with_nationality,results/table8_regions.csv,9,composers_with_nationality,2488,2488.0
+fig3_regions_by_source,text,GiantMIDI-Piano composer table | imslp_category_only | composers_total,results/table8_regions.csv,9,composers_total,2783,2783.0
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | imslp_category_only | Europe,results/table8_regions.csv,9,percent,79.12,79.12
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | imslp_category_only | Northern America,results/table8_regions.csv,10,percent,14.18,14.18
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | imslp_category_only | Latin America and the Caribbean,results/table8_regions.csv,11,percent,3.70,3.7
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | imslp_category_only | Asia,results/table8_regions.csv,12,percent,1.96,1.96
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | imslp_category_only | Africa,results/table8_regions.csv,13,percent,0.06,0.06
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | imslp_category_only | Oceania,results/table8_regions.csv,14,percent,0.98,0.98
+fig3_regions_by_source,text,GiantMIDI-Piano composer table | merged | composers_with_nationality,results/table8_regions.csv,16,composers_with_nationality,2508,2508.0
+fig3_regions_by_source,text,GiantMIDI-Piano composer table | merged | composers_total,results/table8_regions.csv,16,composers_total,2783,2783.0
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | merged | Europe,results/table8_regions.csv,16,percent,78.93,78.93
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | merged | Northern America,results/table8_regions.csv,17,percent,14.36,14.36
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | merged | Latin America and the Caribbean,results/table8_regions.csv,18,percent,3.65,3.65
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | merged | Asia,results/table8_regions.csv,19,percent,1.97,1.97
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | merged | Africa,results/table8_regions.csv,20,percent,0.06,0.06
+fig3_regions_by_source,bar,GiantMIDI-Piano composer table | merged | Oceania,results/table8_regions.csv,21,percent,1.03,1.03
+fig3_regions_by_source,text,PBSCR 100 | musicbrainz_only | composers_with_nationality,results/table8_regions.csv,23,composers_with_nationality,93,93.0
+fig3_regions_by_source,text,PBSCR 100 | musicbrainz_only | composers_total,results/table8_regions.csv,23,composers_total,100,100.0
+fig3_regions_by_source,bar,PBSCR 100 | musicbrainz_only | Europe,results/table8_regions.csv,23,percent,97.85,97.85
+fig3_regions_by_source,bar,PBSCR 100 | musicbrainz_only | Northern America,results/table8_regions.csv,24,percent,2.15,2.15
+fig3_regions_by_source,bar,PBSCR 100 | musicbrainz_only | Latin America and the Caribbean,results/table8_regions.csv,25,percent,0.00,0.0
+fig3_regions_by_source,bar,PBSCR 100 | musicbrainz_only | Asia,results/table8_regions.csv,26,percent,0.00,0.0
+fig3_regions_by_source,bar,PBSCR 100 | musicbrainz_only | Africa,results/table8_regions.csv,27,percent,0.00,0.0
+fig3_regions_by_source,bar,PBSCR 100 | musicbrainz_only | Oceania,results/table8_regions.csv,28,percent,0.00,0.0
+fig3_regions_by_source,text,PBSCR 100 | imslp_category_only | composers_with_nationality,results/table8_regions.csv,30,composers_with_nationality,100,100.0
+fig3_regions_by_source,text,PBSCR 100 | imslp_category_only | composers_total,results/table8_regions.csv,30,composers_total,100,100.0
+fig3_regions_by_source,bar,PBSCR 100 | imslp_category_only | Europe,results/table8_regions.csv,30,percent,96.25,96.25
+fig3_regions_by_source,bar,PBSCR 100 | imslp_category_only | Northern America,results/table8_regions.csv,31,percent,3.25,3.25
+fig3_regions_by_source,bar,PBSCR 100 | imslp_category_only | Latin America and the Caribbean,results/table8_regions.csv,32,percent,0.50,0.5
+fig3_regions_by_source,bar,PBSCR 100 | imslp_category_only | Asia,results/table8_regions.csv,33,percent,0.00,0.0
+fig3_regions_by_source,bar,PBSCR 100 | imslp_category_only | Africa,results/table8_regions.csv,34,percent,0.00,0.0
+fig3_regions_by_source,bar,PBSCR 100 | imslp_category_only | Oceania,results/table8_regions.csv,35,percent,0.00,0.0
+fig3_regions_by_source,text,PBSCR 100 | merged | composers_with_nationality,results/table8_regions.csv,37,composers_with_nationality,100,100.0
+fig3_regions_by_source,text,PBSCR 100 | merged | composers_total,results/table8_regions.csv,37,composers_total,100,100.0
+fig3_regions_by_source,bar,PBSCR 100 | merged | Europe,results/table8_regions.csv,37,percent,97.00,97.0
+fig3_regions_by_source,bar,PBSCR 100 | merged | Northern America,results/table8_regions.csv,38,percent,2.50,2.5
+fig3_regions_by_source,bar,PBSCR 100 | merged | Latin America and the Caribbean,results/table8_regions.csv,39,percent,0.50,0.5
+fig3_regions_by_source,bar,PBSCR 100 | merged | Asia,results/table8_regions.csv,40,percent,0.00,0.0
+fig3_regions_by_source,bar,PBSCR 100 | merged | Africa,results/table8_regions.csv,41,percent,0.00,0.0
+fig3_regions_by_source,bar,PBSCR 100 | merged | Oceania,results/table8_regions.csv,42,percent,0.00,0.0
+fig3_regions_by_source,text,MAESTRO | musicbrainz_only | composers_with_nationality,results/table8_regions.csv,44,composers_with_nationality,43,43.0
+fig3_regions_by_source,text,MAESTRO | musicbrainz_only | composers_total,results/table8_regions.csv,44,composers_total,43,43.0
+fig3_regions_by_source,bar,MAESTRO | musicbrainz_only | Europe,results/table8_regions.csv,44,percent,95.35,95.35
+fig3_regions_by_source,bar,MAESTRO | musicbrainz_only | Northern America,results/table8_regions.csv,45,percent,4.65,4.65
+fig3_regions_by_source,bar,MAESTRO | musicbrainz_only | Latin America and the Caribbean,results/table8_regions.csv,46,percent,0.00,0.0
+fig3_regions_by_source,bar,MAESTRO | musicbrainz_only | Asia,results/table8_regions.csv,47,percent,0.00,0.0
+fig3_regions_by_source,bar,MAESTRO | musicbrainz_only | Africa,results/table8_regions.csv,48,percent,0.00,0.0
+fig3_regions_by_source,bar,MAESTRO | musicbrainz_only | Oceania,results/table8_regions.csv,49,percent,0.00,0.0
+fig3_regions_by_source,text,MAESTRO | imslp_category_only | composers_with_nationality,results/table8_regions.csv,51,composers_with_nationality,43,43.0
+fig3_regions_by_source,text,MAESTRO | imslp_category_only | composers_total,results/table8_regions.csv,51,composers_total,43,43.0
+fig3_regions_by_source,bar,MAESTRO | imslp_category_only | Europe,results/table8_regions.csv,51,percent,94.19,94.19
+fig3_regions_by_source,bar,MAESTRO | imslp_category_only | Northern America,results/table8_regions.csv,52,percent,4.65,4.65
+fig3_regions_by_source,bar,MAESTRO | imslp_category_only | Latin America and the Caribbean,results/table8_regions.csv,53,percent,0.00,0.0
+fig3_regions_by_source,bar,MAESTRO | imslp_category_only | Asia,results/table8_regions.csv,54,percent,0.00,0.0
+fig3_regions_by_source,bar,MAESTRO | imslp_category_only | Africa,results/table8_regions.csv,55,percent,0.00,0.0
+fig3_regions_by_source,bar,MAESTRO | imslp_category_only | Oceania,results/table8_regions.csv,56,percent,1.16,1.16
+fig3_regions_by_source,text,MAESTRO | merged | composers_with_nationality,results/table8_regions.csv,58,composers_with_nationality,43,43.0
+fig3_regions_by_source,text,MAESTRO | merged | composers_total,results/table8_regions.csv,58,composers_total,43,43.0
+fig3_regions_by_source,bar,MAESTRO | merged | Europe,results/table8_regions.csv,58,percent,95.35,95.35
+fig3_regions_by_source,bar,MAESTRO | merged | Northern America,results/table8_regions.csv,59,percent,4.65,4.65
+fig3_regions_by_source,bar,MAESTRO | merged | Latin America and the Caribbean,results/table8_regions.csv,60,percent,0.00,0.0
+fig3_regions_by_source,bar,MAESTRO | merged | Asia,results/table8_regions.csv,61,percent,0.00,0.0
+fig3_regions_by_source,bar,MAESTRO | merged | Africa,results/table8_regions.csv,62,percent,0.00,0.0
+fig3_regions_by_source,bar,MAESTRO | merged | Oceania,results/table8_regions.csv,63,percent,0.00,0.0
+fig3_regions_by_source,text,SMD | musicbrainz_only | composers_with_nationality,results/table8_regions.csv,65,composers_with_nationality,11,11.0
+fig3_regions_by_source,text,SMD | musicbrainz_only | composers_total,results/table8_regions.csv,65,composers_total,11,11.0
+fig3_regions_by_source,bar,SMD | musicbrainz_only | Europe,results/table8_regions.csv,65,percent,100.00,100.0
+fig3_regions_by_source,bar,SMD | musicbrainz_only | Northern America,results/table8_regions.csv,66,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | musicbrainz_only | Latin America and the Caribbean,results/table8_regions.csv,67,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | musicbrainz_only | Asia,results/table8_regions.csv,68,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | musicbrainz_only | Africa,results/table8_regions.csv,69,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | musicbrainz_only | Oceania,results/table8_regions.csv,70,percent,0.00,0.0
+fig3_regions_by_source,text,SMD | imslp_category_only | composers_with_nationality,results/table8_regions.csv,72,composers_with_nationality,11,11.0
+fig3_regions_by_source,text,SMD | imslp_category_only | composers_total,results/table8_regions.csv,72,composers_total,11,11.0
+fig3_regions_by_source,bar,SMD | imslp_category_only | Europe,results/table8_regions.csv,72,percent,95.45,95.45
+fig3_regions_by_source,bar,SMD | imslp_category_only | Northern America,results/table8_regions.csv,73,percent,4.55,4.55
+fig3_regions_by_source,bar,SMD | imslp_category_only | Latin America and the Caribbean,results/table8_regions.csv,74,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | imslp_category_only | Asia,results/table8_regions.csv,75,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | imslp_category_only | Africa,results/table8_regions.csv,76,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | imslp_category_only | Oceania,results/table8_regions.csv,77,percent,0.00,0.0
+fig3_regions_by_source,text,SMD | merged | composers_with_nationality,results/table8_regions.csv,79,composers_with_nationality,11,11.0
+fig3_regions_by_source,text,SMD | merged | composers_total,results/table8_regions.csv,79,composers_total,11,11.0
+fig3_regions_by_source,bar,SMD | merged | Europe,results/table8_regions.csv,79,percent,100.00,100.0
+fig3_regions_by_source,bar,SMD | merged | Northern America,results/table8_regions.csv,80,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | merged | Latin America and the Caribbean,results/table8_regions.csv,81,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | merged | Asia,results/table8_regions.csv,82,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | merged | Africa,results/table8_regions.csv,83,percent,0.00,0.0
+fig3_regions_by_source,bar,SMD | merged | Oceania,results/table8_regions.csv,84,percent,0.00,0.0
+fig3_regions_by_source,text,MAPS MUS | musicbrainz_only | composers_with_nationality,results/table8_regions.csv,86,composers_with_nationality,21,21.0
+fig3_regions_by_source,text,MAPS MUS | musicbrainz_only | composers_total,results/table8_regions.csv,86,composers_total,24,24.0
+fig3_regions_by_source,bar,MAPS MUS | musicbrainz_only | Europe,results/table8_regions.csv,86,percent,100.00,100.0
+fig3_regions_by_source,bar,MAPS MUS | musicbrainz_only | Northern America,results/table8_regions.csv,87,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | musicbrainz_only | Latin America and the Caribbean,results/table8_regions.csv,88,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | musicbrainz_only | Asia,results/table8_regions.csv,89,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | musicbrainz_only | Africa,results/table8_regions.csv,90,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | musicbrainz_only | Oceania,results/table8_regions.csv,91,percent,0.00,0.0
+fig3_regions_by_source,text,MAPS MUS | imslp_category_only | composers_with_nationality,results/table8_regions.csv,93,composers_with_nationality,23,23.0
+fig3_regions_by_source,text,MAPS MUS | imslp_category_only | composers_total,results/table8_regions.csv,93,composers_total,24,24.0
+fig3_regions_by_source,bar,MAPS MUS | imslp_category_only | Europe,results/table8_regions.csv,93,percent,100.00,100.0
+fig3_regions_by_source,bar,MAPS MUS | imslp_category_only | Northern America,results/table8_regions.csv,94,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | imslp_category_only | Latin America and the Caribbean,results/table8_regions.csv,95,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | imslp_category_only | Asia,results/table8_regions.csv,96,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | imslp_category_only | Africa,results/table8_regions.csv,97,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | imslp_category_only | Oceania,results/table8_regions.csv,98,percent,0.00,0.0
+fig3_regions_by_source,text,MAPS MUS | merged | composers_with_nationality,results/table8_regions.csv,100,composers_with_nationality,23,23.0
+fig3_regions_by_source,text,MAPS MUS | merged | composers_total,results/table8_regions.csv,100,composers_total,24,24.0
+fig3_regions_by_source,bar,MAPS MUS | merged | Europe,results/table8_regions.csv,100,percent,100.00,100.0
+fig3_regions_by_source,bar,MAPS MUS | merged | Northern America,results/table8_regions.csv,101,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | merged | Latin America and the Caribbean,results/table8_regions.csv,102,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | merged | Asia,results/table8_regions.csv,103,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | merged | Africa,results/table8_regions.csv,104,percent,0.00,0.0
+fig3_regions_by_source,bar,MAPS MUS | merged | Oceania,results/table8_regions.csv,105,percent,0.00,0.0
+fig3_regions_by_source,text,IMSLP piano list | musicbrainz_only | composers_with_nationality,results/table8_regions.csv,107,composers_with_nationality,2831,2831.0
+fig3_regions_by_source,text,IMSLP piano list | musicbrainz_only | composers_total,results/table8_regions.csv,107,composers_total,10485,10485.0
+fig3_regions_by_source,bar,IMSLP piano list | musicbrainz_only | Europe,results/table8_regions.csv,107,percent,78.21,78.21
+fig3_regions_by_source,bar,IMSLP piano list | musicbrainz_only | Northern America,results/table8_regions.csv,108,percent,15.82,15.82
+fig3_regions_by_source,bar,IMSLP piano list | musicbrainz_only | Latin America and the Caribbean,results/table8_regions.csv,109,percent,4.27,4.27
+fig3_regions_by_source,bar,IMSLP piano list | musicbrainz_only | Asia,results/table8_regions.csv,110,percent,1.24,1.24
+fig3_regions_by_source,bar,IMSLP piano list | musicbrainz_only | Africa,results/table8_regions.csv,111,percent,0.00,0.0
+fig3_regions_by_source,bar,IMSLP piano list | musicbrainz_only | Oceania,results/table8_regions.csv,112,percent,0.46,0.46
+fig3_regions_by_source,text,IMSLP piano list | imslp_category_only | composers_with_nationality,results/table8_regions.csv,114,composers_with_nationality,8292,8292.0
+fig3_regions_by_source,text,IMSLP piano list | imslp_category_only | composers_total,results/table8_regions.csv,114,composers_total,10485,10485.0
+fig3_regions_by_source,bar,IMSLP piano list | imslp_category_only | Europe,results/table8_regions.csv,114,percent,66.00,66.0
+fig3_regions_by_source,bar,IMSLP piano list | imslp_category_only | Northern America,results/table8_regions.csv,115,percent,16.51,16.51
+fig3_regions_by_source,bar,IMSLP piano list | imslp_category_only | Latin America and the Caribbean,results/table8_regions.csv,116,percent,14.23,14.23
+fig3_regions_by_source,bar,IMSLP piano list | imslp_category_only | Asia,results/table8_regions.csv,117,percent,2.37,2.37
+fig3_regions_by_source,bar,IMSLP piano list | imslp_category_only | Africa,results/table8_regions.csv,118,percent,0.07,0.07
+fig3_regions_by_source,bar,IMSLP piano list | imslp_category_only | Oceania,results/table8_regions.csv,119,percent,0.82,0.82
+fig3_regions_by_source,text,IMSLP piano list | merged | composers_with_nationality,results/table8_regions.csv,121,composers_with_nationality,8329,8329.0
+fig3_regions_by_source,text,IMSLP piano list | merged | composers_total,results/table8_regions.csv,121,composers_total,10485,10485.0
+fig3_regions_by_source,bar,IMSLP piano list | merged | Europe,results/table8_regions.csv,121,percent,65.75,65.75
+fig3_regions_by_source,bar,IMSLP piano list | merged | Northern America,results/table8_regions.csv,122,percent,16.86,16.86
+fig3_regions_by_source,bar,IMSLP piano list | merged | Latin America and the Caribbean,results/table8_regions.csv,123,percent,14.18,14.18
+fig3_regions_by_source,bar,IMSLP piano list | merged | Asia,results/table8_regions.csv,124,percent,2.33,2.33
+fig3_regions_by_source,bar,IMSLP piano list | merged | Africa,results/table8_regions.csv,125,percent,0.07,0.07
+fig3_regions_by_source,bar,IMSLP piano list | merged | Oceania,results/table8_regions.csv,126,percent,0.81,0.81

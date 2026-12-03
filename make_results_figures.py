@@ -12,6 +12,7 @@ line and column each comes from, before the figure is saved), --text-svg-dir (a 
 
 2026-12-03 (v17): percentage labels with one decimal (figures 2, 4, 6, 7, 8 and 9) are computed from the counts in the tables and
 not from the percentages already rounded to two decimals; figure 1 always was. Bars are drawn as before.
+2026-12-03 (v18): every number printed is rounded half up from an exact value (half_up.py).
 """
 from __future__ import annotations
 
@@ -20,9 +21,12 @@ import ast
 import csv
 import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import matplotlib
+
+from half_up import half_up
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -214,13 +218,15 @@ def save(fig, stem: str) -> None:
     print(f"wrote {stem}.png and .svg to {OPT.out_dir}; {len(drawn)} bars, {len(REC.get(stem, []))} recorded values")
 
 
-def pct_text(v: float) -> str:
-    return f"{v:.1f}%"
+def pct_text(v: Fraction) -> str:
+    return half_up(v, 1) + "%"  # rounded half up (2026-12-03, v18)
 
 
 def pct_label(stem: str, label: str, formula: str, a: str, b: str) -> str:
     """Text of a percentage label, computed from two counts and not from the rounded percentage of the table (2026-12-03, v17)."""
-    return pct_text(computed(stem, "label", label, formula, f(a) / f(b) * 100))
+    v = Fraction(a) / Fraction(b) * 100
+    computed(stem, "label", label, formula, float(v))
+    return pct_text(v)
 
 
 def main() -> None:
@@ -266,8 +272,8 @@ def main() -> None:
             ax.barh(y, v, left=left, color=PART_COLORS[k], height=0.7, label=parts[k] if name == CORPORA[0] else None)
             left += v
         if vals[0] >= 9:
-            ax.text(vals[0] / 2, y, pct_text(vals[0]), ha="center", va="center", color="white", fontsize=8.5, fontweight="bold")
-        ax.text(101.5, y, f"{pct_text(vals[0] + vals[1])} with a nationality", ha="left", va="center", fontsize=8.5, color=TEXT)
+            ax.text(vals[0] / 2, y, pct_text(Fraction(100 * mb, total)), ha="center", va="center", color="white", fontsize=8.5, fontweight="bold")
+        ax.text(101.5, y, f"{pct_text(Fraction(100 * merged, total))} with a nationality", ha="left", va="center", fontsize=8.5, color=TEXT)
     ax.set_yticks(list(ypos.values()), [f"{display(n)}  (n = {counts(n, 'merged')[1]:,})" for n in ypos])
     ax.set_xlim(0, 100)
     ax.set_xlabel("Share of all composers in the list (%)", color=MUTED)
@@ -366,7 +372,9 @@ def main() -> None:
         other = [r for r in (t9 if name == PB100 else t2)
                  if (name == PB100 and r["section"] == "nationality (figure grouping)" and not r["rank"])
                  or (name != PB100 and r.get("list") == name and not r["rank"])]
-        truncated = len(other) == 1 and not (other[0].get("item") or other[0].get("nationality", "")).startswith("Other (0 labels)")
+        if len(other) != 1:  # 2026-12-03 (v18): before, the check below was skipped when no "Other" row was found
+            stop(f"fig4: {len(other)} 'Other' rows for {name}, expected 1")
+        truncated = not (other[0].get("item") or other[0].get("nationality", "")).startswith("Other (0 labels)")
         if keep == len(items) and keep > FIG4_TOP and truncated:
             stop(f"fig4: the tie with rank {FIG4_TOP} for {name} reaches the last listed row, so it may continue beyond the table")
         if keep > FIG4_TOP:
@@ -424,7 +432,7 @@ def main() -> None:
             use("fig5_brazil", "text", f"{SHORT[n]} | {c}", share[n], c)
     ax.barh(range(5), vals, color=COLORS[0], height=0.62)
     for y, (n, v) in enumerate(zip(order5, vals)):
-        ax.text(v + 0.15, y, f"{v:.2f}%  ({int(share[n]['composers_count']):,} composers)", va="center", fontsize=8.5, color=TEXT)
+        ax.text(v + 0.15, y, f"{half_up(share[n]['percent'], 2)}%  ({int(share[n]['composers_count']):,} composers)", va="center", fontsize=8.5, color=TEXT)
     ax.set_yticks(range(5), [f"{SHORT[n]}, n = {int(share[n]['denominator']):,}" for n in order5])
     ax.invert_yaxis()
     ax.set_xlim(0, max(vals) * 1.35)
@@ -523,7 +531,7 @@ def main() -> None:
                                       for r in rows8], fontsize=8.5)
     ax.invert_yaxis()
     ax.axvline(ref8, color=MUTED, linestyle="--", linewidth=1)
-    ax.text(ref8 + 0.15, len(rows8) - 0.6, f"all composers {ref8:.2f}%", color=MUTED, fontsize=8.5, va="bottom")
+    ax.text(ref8 + 0.15, len(rows8) - 0.6, f"all composers {half_up(allr[0]['selection_percent'], 2)}%", color=MUTED, fontsize=8.5, va="bottom")
     for y, (v, r) in enumerate(zip(vals[:3], rows8)):
         t8_ = pct_label("fig8_pbscr_selection", r["imslp_nationality_category"], f"100*{IN_PB100}/{IN_PBSCR}", r[IN_PB100], r[IN_PBSCR])
         ax.text(v + 0.15, y, t8_, va="center", fontsize=8.5, color=TEXT)
@@ -579,8 +587,7 @@ def main() -> None:
             for col10 in ("ratio", "composers", "expected_if_like_imslp"):
                 use("fig10_representation", "text", f"{SHORT[name]} | {c} | {col10}", r, col10)
             expected = f(r["expected_if_like_imslp"])
-            actual = f(r["composers"])
-            actual_text = f"{actual:.0f}" if abs(actual - round(actual)) < 1e-9 else f"{actual:.1f}"
+            actual_text = half_up(r["composers"], 1 if Fraction(r["composers"]).denominator != 1 else 0)
             if r["ratio"] == "" or expected < MIN_EXPECTED:
                 ax.add_patch(plt.Rectangle((x - 0.5, i - 0.5), 1, 1, facecolor="white", edgecolor="#d0d0d0"))
                 ax.text(x, i - 0.12, "too few", ha="center", va="center", fontsize=8.5, color=MUTED)
@@ -590,7 +597,7 @@ def main() -> None:
             lv = max(-lim, min(lim, math.log2(v))) if v > 0 else -lim
             ax.add_patch(plt.Rectangle((x - 0.5, i - 0.5), 1, 1, facecolor=cmap(norm(lv)), edgecolor="white", linewidth=1.5))
             tc = "white" if abs(lv) > 2 else TEXT
-            ax.text(x, i - 0.12, f"{v:.2f}", ha="center", va="center", fontsize=9.5, color=tc)
+            ax.text(x, i - 0.12, half_up(r["ratio"], 2), ha="center", va="center", fontsize=9.5, color=tc)
             ax.text(x, i + 0.2, f"{actual_text} / {r['expected_if_like_imslp']}", ha="center", va="center", fontsize=7, color=tc)
     ax.set_xlim(-0.5, xpos[-1] + 0.5)
     ax.set_ylim(len(CORPORA) - 0.5, -0.5)

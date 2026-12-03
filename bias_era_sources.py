@@ -25,6 +25,7 @@ MAESTRO, SMD and MAPS: only (a).
 from __future__ import annotations
 
 import argparse
+import ast
 import contextlib
 import csv
 import hashlib
@@ -47,6 +48,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 from bias_era_comparison import GROUPS, group, parse_birth
 from bias_wikidata_birthcheck import wd_year
 from bias_wikidata_probe import RAW_DIR as WD_DIR, normalize_p839, qid
+from half_up import half_up
 from stage1_composer_alignment import DB_CONFIG, first_year
 from stage1_composer_alignment_pbscr import load_reviewed_pbscr
 from stage1_r3_review import load_reviewed_map
@@ -77,9 +79,10 @@ LISTS = [("IMSLP", "IMSLP solo piano list"), ("REPRO", "GiantMIDI candidate list
          ("MANUAL", "GiantMIDI-Piano composer list"), ("PBSCR", "PBSCR (full metadata)"), ("PB100", "PBSCR 100-composer list"),
          ("MAESTRO", "MAESTRO"), ("SMD", "SMD"), ("MAPS", "MAPS (MUS subset)")]
 EN = dict(LISTS)
-TABLE8_NAME = {"IMSLP": "IMSLP solo piano list", "REPRO": "GiantMIDI candidate list (2026 re-run)",
-               "MANUAL": "GiantMIDI-Piano composer list", "PBSCR": "PBSCR (full metadata)", "PB100": "PBSCR 100-composer list",
-               "MAESTRO": "MAESTRO", "SMD": "SMD", "MAPS": "MAPS (MUS subset)"}
+# 2026-12-03 (v18): names of the lists in results/table8_regions.csv, from LIST_RENAME in make_results_tables.py (read with ast, as in
+# make_results_figures.py); before, this script had its own copy of the old names, and the check against table 8 was skipped
+LIST_RENAME = next(ast.literal_eval(n.value) for n in ast.parse((BASE / "make_results_tables.py").read_text(encoding="utf-8")).body
+                   if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "LIST_RENAME")
 SOURCES = {"a": "MusicBrainz birth year", "b": "IMSLP period category", "c": "earliest work year in the list",
            "d": "birth year in the list", "e": "Wikidata birth year", "f": "any of (a) to (e)"}
 HAS = {"IMSLP": "abce", "REPRO": "abde", "MANUAL": "abde", "PBSCR": "abce", "PB100": "abce", "MAESTRO": "a", "SMD": "a", "MAPS": "a"}
@@ -158,15 +161,22 @@ def main() -> None:
     # check region totals against results/table8_regions.csv (merged)
     with open(TABLE8, encoding="utf-8", newline="") as f:
         t8 = {(r["list"], r["region"]): r for r in csv.DictReader(f) if r["nationality_source"] == "merged"}
-    for code, _ in LISTS:
+    n_t8 = 0
+    for code, name in LISTS:
+        check(name in LIST_RENAME, f"list {name!r} is not in LIST_RENAME of make_results_tables.py")
+        t8_name = LIST_RENAME[name]
         tot = defaultdict(Fraction)
         for p in people[code]:
             for reg, v in p["regions"].items():
                 tot[reg] += v
         for reg in REGIONS:
-            if (TABLE8_NAME[code], reg) in t8:
-                check(num(tot[reg]).replace(",", "") == t8[(TABLE8_NAME[code], reg)]["composers"],
-                      f"{code} {reg}: {num(tot[reg])} differs from table8")
+            check((t8_name, reg) in t8, f"{code}: no merged row for {t8_name!r}, {reg!r} in {TABLE8.name}")
+            check(half_up(tot[reg], 2 if tot[reg].denominator != 1 else 0) == t8[(t8_name, reg)]["composers"],
+                  f"{code} {reg}: {num(tot[reg])} differs from table8 ({t8[(t8_name, reg)]['composers']})")
+            n_t8 += 1
+    check(n_t8 == len(LISTS) * len(REGIONS), f"table8: {n_t8} cells compared")
+    check({n for n, _ in t8} == {LIST_RENAME[name] for _, name in LISTS}, f"table8 has other lists: {sorted({n for n, _ in t8})}")
+    print(f"check against {TABLE8.name}: {n_t8} cells (8 lists x 6 regions) compared, all equal")
 
     # ---- (a) MB birth years
     master = pd.read_csv(MASTER, dtype=str, keep_default_na=False).set_index("mb_gid")

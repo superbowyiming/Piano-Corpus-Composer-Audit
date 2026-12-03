@@ -1,0 +1,13 @@
+﻿composer_spelling,files,suggested_mb_composer,mb_gid,mb_birth_death,matching_evidence,status,author_check
+Bach,8,Johann Sebastian Bach,24f1766e-9635-4d58-a4d4-9413f9f98a4c,1685-1750,same surname; file names contain BWV (the catalogue of J. S. Bach); this composer is in the MAESTRO match table,to be checked,confirmed by the author 2026-11-25
+Bartok,3,Béla Bartók,fd14da1b-3c2d-4cc8-9ca6-fc8c62ce6988,1881-1945,"same surname (no accent in the file names); file names contain SZ (Sz., the catalogue of Bartók); this composer is in composer_master.csv",to be checked,confirmed by the author 2026-11-25
+Beethoven,7,Ludwig van Beethoven,1f9df192-a621-4f54-8850-2c5373b7eac9,1770-1827,same surname; file names contain Op. and WoO; this composer is in the MAESTRO match table,to be checked,confirmed by the author 2026-11-25
+Brahms,3,Johannes Brahms,c70d12a2-24fe-4f83-a6e6-57d84f8efb51,1833-1897,same surname; this composer is in the MAESTRO match table,to be checked,confirmed by the author 2026-11-25
+Chopin,13,Frédéric Chopin,09ff1fe8-d61c-4b98-bb82-18487c74d7b7,1810-1849,same surname; this composer is in the MAESTRO match table,to be checked,confirmed by the author 2026-11-25
+Haydn,4,Joseph Haydn,c130b0fb-5dce-449d-9f40-1437f889f7fe,1732-1809,same surname; file names contain Hob (the catalogue of Joseph Haydn); this composer is in the MAESTRO match table,to be checked,confirmed by the author 2026-11-25
+Liszt,3,Franz Liszt,2cd475bb-1abd-40c4-9904-6d4b691c752c,1811-1886,same surname; this composer is in the MAESTRO match table,to be checked,confirmed by the author 2026-11-25
+Mozart,2,Wolfgang Amadeus Mozart,b972f589-fb0e-474e-b64a-803b0364fa75,1756-1791,same surname; file names contain KV (the catalogue of W. A. Mozart); this composer is in the MAESTRO match table,to be checked,confirmed by the author 2026-11-25
+Rachmaninoff,3,Sergei Rachmaninoff,44b16e44-da77-4580-b851-0d765904573e,1873-1943,same surname; this composer is in the MAESTRO match table,to be checked,confirmed by the author 2026-11-25
+Rachmaninov,1,Sergei Rachmaninoff,44b16e44-da77-4580-b851-0d765904573e,1873-1943,different spelling (Rachmaninov / Rachmaninoff); Op.39 is the opus number of Rachmaninoff's Études-tableaux; this composer is in the MAESTRO match table,to be checked,confirmed by the author 2026-11-25
+Ravel,2,Maurice Ravel,6fdd3b3e-1ea6-4da9-8d6f-8f8de01c133a,1875-1937,same surname; the titles Jeux d'eau and Valses nobles et sentimentales are by Ravel; this composer is in composer_master.csv,to be checked,confirmed by the author 2026-11-25
+Skryabin,1,Alexander Scriabin,a4eba7b5-aceb-4acf-b297-3c0a3cd42757,1872-1915,different spelling (Skryabin / Scriabin); this composer is in the MAESTRO match table,to be checked,confirmed by the author 2026-11-25

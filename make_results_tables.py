@@ -19,7 +19,8 @@ Sources (all in this repository):
   out/bias_chapter/nationality_comparison_r3.md   section 6.1 (classification counts)
   out/bias_chapter/imslp_nationality_full.md      section D (how the GiantMIDI-Piano composer list reaches IMSLP categories)
   validation/en/manual_checked_vs_mb_review_r3.csv English copy of the classification table (error rows)
-Percentages are rounded directly from the raw fractions to two decimals, as in the reports.
+Numbers are rounded half up, directly from the raw fractions (half_up.py; 2026-12-03). The reports were written with format
+strings of floats, so numbers copied from them are compared in that format and then rounded again from the raw fractions.
 
 2026-11-29 data change (MAESTRO row Paganini / Liszt credited to Liszt, author's decision of 2026-11-28; MAPS prefixes br and bk
 assigned, author's decision of 2026-11-29): bias_new_corpora.py and bias_new_corpora_step2.py were not rerun, so new_corpora.md,
@@ -35,14 +36,15 @@ import contextlib
 import csv
 import hashlib
 import io
-import math
 import re
 import sys
 from collections import Counter, defaultdict
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 
 from bias_era_comparison import group as era_group
+from half_up import half_up, percent
 from stage1_composer_alignment import is_excluded
 from stage1_composer_alignment_pbscr import OUT as PBSCR_MAP, REVIEW as PBSCR_REVIEW, load_reviewed_pbscr
 
@@ -105,19 +107,23 @@ ERA_REGIONS = ["outside Europe", "Latin America and the Caribbean", "Northern Am
 # composers with a merged nationality and an IMSLP period category, from out/bias_chapter/era_sources_coverage.md section 1
 EXPECTED_WITH_PERIOD = {"IMSLP 钢琴曲表": 8313, "GiantMIDI 候选表（2026 年复现）": 21652, "GiantMIDI 作者作曲家表": 2495,
                         "PBSCR 元数据全集": 3125, "PBSCR 100-composer list": 100}
+NO_EXPECTED_PERIOD = {"MAESTRO", "SMD", "MAPS（MUS 子集）"}  # 2026-12-03 (v18): lists without a number in that report; any other missing list stops the script
 AUDIT_SAMPLE = 100  # bias_unmatched_audit.SAMPLE_SIZE, per list
-Z95 = 1.959963984540054  # two-sided 95% normal quantile
+Z95 = Decimal("1.959963984540054")  # two-sided 95% normal quantile
 
 
 def wilson(k: int, n: int) -> tuple[str, str]:
     """Wilson score interval for k successes in n trials, as percentages with two decimals ("" if n is 0)."""
     if n == 0:
         return "", ""
-    p = k / n
-    denom = 1 + Z95 * Z95 / n
-    centre = (p + Z95 * Z95 / (2 * n)) / denom
-    half = Z95 * math.sqrt(p * (1 - p) / n + Z95 * Z95 / (4 * n * n)) / denom
-    return f"{max(0.0, centre - half) * 100:.2f}", f"{min(1.0, centre + half) * 100:.2f}"
+    with localcontext() as ctx:
+        ctx.prec = 60
+        p = Decimal(k) / n
+        denom = 1 + Z95 * Z95 / n
+        centre = (p + Z95 * Z95 / (2 * n)) / denom
+        half = Z95 * (p * (1 - p) / n + Z95 * Z95 / (4 * n * n)).sqrt() / denom
+        low, high = max(Decimal(0), centre - half) * 100, min(Decimal(1), centre + half) * 100
+    return half_up(low, 2), half_up(high, 2)
 
 
 def wikidata_recount() -> dict:
@@ -181,19 +187,24 @@ def sha8(p: Path) -> str:
 
 
 def pct(a, b) -> str:
-    """Percent with two decimals, rounded from the raw fraction (same formula as the reports)."""
-    return f"{float(a) / float(b) * 100:.2f}"
+    """Percent with two decimals, rounded half up from the raw fraction (2026-12-03, v18; before, a format string of a float)."""
+    return percent(a, b)
 
 
 def num(x) -> str:
-    x = float(x)
-    return f"{x:.2f}" if abs(x - round(x)) > 1e-9 else str(int(round(x)))
+    x = Fraction(x)
+    return half_up(x, 2) if x.denominator != 1 else str(x.numerator)
 
 
 def num_report(x) -> str:
-    """Number as printed in the reports (thousands separator)."""
+    """Number as printed in the reports (thousands separator); used only to compare with the reports."""
     x = float(x)
     return f"{x:,.2f}" if abs(x - round(x)) > 1e-9 else f"{int(round(x)):,}"
+
+
+def report_pct(a, b) -> str:
+    """Percent as printed in the reports (format string of a float); used only to compare with the reports, never written."""
+    return f"{float(a) / float(b) * 100:.2f}"
 
 
 def table(md: str, heading: str) -> list[list[str]]:
@@ -316,8 +327,8 @@ def main() -> None:
             note = {"MAESTRO": "row Niccolò Paganini / Franz Liszt credited to Liszt (author's decision 2026-11-28)",
                     "MAPS（MUS 子集）": "matched = MusicBrainz composers assigned from the archived piano-midi.de pages (validation/en/maps_prefixes_sources.csv), confirmed by the author on 2026-11-27; "
                                        "prefixes br (Brahms) and bk (five composers, one unidentified) added and confirmed by the author on 2026-11-29"}[name]
-            check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
-            t1.append([EN[name], den, p_matched, pct(p_matched, den), mb, pct(mb, den), int(merged[0]), merged[1], note])
+            check(report_pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
+            t1.append([EN[name], den, p_matched, pct(p_matched, den), mb, pct(mb, den), int(merged[0]), pct(int(merged[0]), den), note])
             findings[f"t1 {name}"] = (p_matched / den * 100, mb / den * 100, int(merged[0]) / den * 100)
             continue
         if name in FROM_PERSONS_2026_11_30:
@@ -333,8 +344,8 @@ def main() -> None:
             check(int(cell(cov["分母"][i])[0]) == den and p_matched == nc_matched + 1 and p_mb == nc_mb + 1,
                   f"table1 {name}: differs from new_corpora.md by more than Wesly, Emile")
             print(f"table1 {name} new_corpora.md -> person-level table (2026-11-30): matched {nc_matched} -> {p_matched}; MB nationality {nc_mb} -> {p_mb}")
-            check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
-            t1.append([EN[name], den, p_matched, pct(p_matched, den), mb, pct(mb, den), int(merged[0]), merged[1], ""])
+            check(report_pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
+            t1.append([EN[name], den, p_matched, pct(p_matched, den), mb, pct(mb, den), int(merged[0]), pct(int(merged[0]), den), ""])
             findings[f"t1 {name}"] = (p_matched / den * 100, mb / den * 100, int(merged[0]) / den * 100)
             continue
         check(int(cell(cov["分母"][i])[0]) == den, f"table1 {name}: denominator differs between reports")
@@ -342,17 +353,17 @@ def main() -> None:
         check(bool(mt), f"table1 {name}: cannot read matched cell {cov['MB 配上率'][i]!r}")
         matched = int((mt.group(1) or mt.group(4)).replace(",", ""))
         if mt.group(3):
-            check(pct(matched, den) == mt.group(3), f"table1 {name}: matched percent")
+            check(report_pct(matched, den) == mt.group(3), f"table1 {name}: matched percent")
         n_mb, p_mb = cell(cov["MB 国籍覆盖率"][i])
         if name == "PBSCR 元数据全集":
             check(den == len(pmap), "table1 PBSCR: denominator differs from the PBSCR map")
             print(f"PBSCR borrowed -> own matching: matched {matched} -> {pb_matched}; MB nationality {n_mb} -> {mb}; merged {merged[0]}")
             matched = pb_matched
         else:
-            check(int(n_mb) == mb and pct(mb, den) == p_mb, f"table1 {name}: MB nationality differs from new_corpora.md")
-        check(pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
+            check(int(n_mb) == mb and report_pct(mb, den) == p_mb, f"table1 {name}: MB nationality differs from new_corpora.md")
+        check(report_pct(int(merged[0]), den) == merged[1], f"table1 {name}: merged percent")
         note = {"SMD": "matched = MusicBrainz composer assigned to each file prefix, citing the file names and the MusicBrainz entry used (validation/en/smd_composers.csv); confirmed by the author on 2026-11-25"}.get(name, "")
-        t1.append([EN[name], den, matched, pct(matched, den), mb, pct(mb, den), int(merged[0]), merged[1], note])
+        t1.append([EN[name], den, matched, pct(matched, den), mb, pct(mb, den), int(merged[0]), pct(int(merged[0]), den), note])
         findings[f"t1 {name}"] = (matched / den * 100, mb / den * 100, int(merged[0]) / den * 100)
     write("table1_coverage.csv", ["list", "composers", "matched_to_musicbrainz", "matched_percent",
                                   "with_musicbrainz_nationality", "with_musicbrainz_nationality_percent",
@@ -387,7 +398,7 @@ def main() -> None:
         for row in table(sub, "### 2、3. 合并后的分布（按 1/n 计），旁边并列只用 MB 国籍"):
             if row[0].startswith("其余") or row[0].startswith("合计"):
                 continue
-            check(num_report(total[row[0]]) == row[3] and pct(total[row[0]], has_nat) + "%" == row[5], f"table2 {name} {row[0]}: merged value differs from the report")
+            check(num_report(total[row[0]]) == row[3] and report_pct(total[row[0]], has_nat) + "%" == row[5], f"table2 {name} {row[0]}: merged value differs from the report")
             check(f"{mb_only.get(row[0], 0):,}" == row[6], f"table2 {name} {row[0]}: MB-only count differs from the report")
         gt, gm = Counter(), Counter()
         for l, v in total.items():
@@ -400,7 +411,7 @@ def main() -> None:
             rep = table(nm, f"### {name}")
             check([r[0] for r in rep] == top, f"table2 {name}: top-15 labels differ from section 图用的分组")
             for r in rep:
-                check(pct(gt[r[0]], has_nat) + "%" == r[1] and pct(gm.get(r[0], 0), g1) + "%" == r[2], f"table2 {name} {r[0]}: grouped share differs from the report")
+                check(report_pct(gt[r[0]], has_nat) + "%" == r[1] and report_pct(gm.get(r[0], 0), g1) + "%" == r[2], f"table2 {name} {r[0]}: grouped share differs from the report")
         for rank, l in enumerate(top, 1):
             t2.append([EN[name], rank, l, num(gt[l]), num(has_nat), pct(gt[l], has_nat), gm.get(l, 0), g1, pct(gm.get(l, 0), g1)])
         ot, om = has_nat - sum(gt[l] for l in top), g1 - sum(gm.get(l, 0) for l in top)
@@ -419,8 +430,8 @@ def main() -> None:
         for r in rows:
             n = int(cell(r[1])[0])
             m, p = cell(r[3])
-            check(pct(int(m), n) == p, f"table3 {name} {r[0]}: percent")
-            t3.append([EN[name], groups[r[0]], n, int(m), p])
+            check(report_pct(int(m), n) == p, f"table3 {name} {r[0]}: percent")
+            t3.append([EN[name], groups[r[0]], n, int(m), pct(int(m), n)])
             findings[f"t3 {name} {groups[r[0]]}"] = int(m) / n * 100
     check(t3[4][2] == 10485 and t3[4][3] == 3067 and t3[9][2] == 27386 and t3[9][3] == 8113,  # 2026-11-30: Wesly (3066, 8112 before)
            "table3: totals differ from table1")
@@ -436,7 +447,8 @@ def main() -> None:
     for name in b_share:
         w_, p = cell(b_share[name])
         den = int(with_cat[name][0])
-        check(pct(Fraction(w_), den) == p, f"table4 {name}: Brazilian share")
+        check(report_pct(Fraction(w_), den) == p, f"table4 {name}: Brazilian share")
+        p = pct(Fraction(w_), den)
         bc = int(cell(b_count[name])[0])
         if name in FROM_PERSONS_2026_11_29:  # 2026-11-29: MAESTRO from the person-level table (raw IMSLP categories, 1/n)
             cats_l = [r["IMSLP 原标签"].split("; ") for r in persons_t1[name] if r["IMSLP 原标签"]]
@@ -451,7 +463,8 @@ def main() -> None:
     ov = {r[0].strip("\u3000 "): r[1] for r in table(n22, "## 4. 只对 Brazilian people（IMSLP 国籍分类）：名单之间的重叠（逐字对 key）")}
     sel_n, sel_p = cell(ov["其中在GiantMIDI 作者作曲家表里的（按上一轮的对上办法得到的 key）"])
     b22 = int(cell(ov["GiantMIDI 作者候选表（2022）里带 Brazilian people 的"])[0])
-    check(b22 == int(cell(b_count["GiantMIDI 作者候选表（2022）"])[0]) and pct(int(sel_n), b22) == sel_p, "table4: selection of Brazilian people")
+    check(b22 == int(cell(b_count["GiantMIDI 作者候选表（2022）"])[0]) and report_pct(int(sel_n), b22) == sel_p, "table4: selection of Brazilian people")
+    sel_p = pct(int(sel_n), b22)
     t4.append(["selection from the 2022 candidate list into the GiantMIDI-Piano composer list", "Brazilian people", int(sel_n), b22, sel_p, "",
                "composers of the 2022 candidate list with Brazilian people whose key is in the GiantMIDI-Piano composer list"])
     a_all, a22 = int(with_cat["GiantMIDI 作者作曲家表"][0]), int(with_cat["GiantMIDI 作者候选表（2022）"][0])
@@ -463,7 +476,8 @@ def main() -> None:
     findings["t4 selection"] = (int(sel_n) / b22 * 100, a_all / a22 * 100)
     b26 = int(cell(ov["GiantMIDI 候选表（2026 年复现）里带 Brazilian people 的"])[0])
     notin, notin_p = cell(ov["其中 key 不在GiantMIDI 作者候选表（2022）里的"])
-    check(pct(int(notin), b26) == notin_p and b26 - int(notin) == 188, "table4: Brazilian people not in the 2022 list")
+    check(report_pct(int(notin), b26) == notin_p and b26 - int(notin) == 188, "table4: Brazilian people not in the 2022 list")
+    notin_p = pct(int(notin), b26)
     check("新增组（抽 40）" in pd_ and "对照组（抽 40）" in pd_ and "random.Random(20261125)" in pd_, "table4: page-date samples")
     t4.append(["Brazilian people in the 2026 re-run but not in the 2022 list", EN["GiantMIDI 候选表（2026 年复现）"], int(notin), b26, notin_p, "",
                "keys compared exactly"])
@@ -494,8 +508,8 @@ def main() -> None:
         s = 0
         for r in era_rows[:-1]:
             n, p = cell(r[i + 1])
-            check(pct(int(n), dens[name]) == p, f"table5 {name} {r[0]}: percent")
-            t5.append([EN[name], grp_en.get(r[0], r[0]), int(n), dens[name], p])
+            check(report_pct(int(n), dens[name]) == p, f"table5 {name} {r[0]}: percent")
+            t5.append([EN[name], grp_en.get(r[0], r[0]), int(n), dens[name], pct(int(n), dens[name])])
             s += int(n)
         check(s == dens[name], f"table5 {name}: groups do not add up")
     findings["t5 MAESTRO after 1900"] = [r for r in t5 if r[0] == "MAESTRO" and r[1] in ("1900-1949", "1950-1999", "2000 or later")]
@@ -506,8 +520,8 @@ def main() -> None:
         for g in groups5:
             g_src = {"配上了但 MB 没有出生年": "MB 没有出生年", "没配上 MB": "没配 MB"}.get(g, g)
             if g_src in got:
-                check(pct(int(got[g_src]), den) == pcs[g_src], f"table5 {name} {g}: percent")
-                t5.append([EN[name], grp_en.get(g, g), int(got[g_src]), den, pcs[g_src]])
+                check(report_pct(int(got[g_src]), den) == pcs[g_src], f"table5 {name} {g}: percent")
+                t5.append([EN[name], grp_en.get(g, g), int(got[g_src]), den, pct(int(got[g_src]), den)])
             else:
                 t5.append([EN[name], grp_en.get(g, g), "", den, ""])
         check(sum(int(v) for v in got.values()) == den, f"table5 {name}: groups do not add up")
@@ -573,14 +587,22 @@ def main() -> None:
             continue
         check(with_year[EN[name]] == int(cell(by_year_cov[i].split("（")[0])[0]), f"table5 {name}: birth-year denominator differs from new_corpora.md")
     sec2 = {(EN[name], grp_en.get(r[0], r[0])): cell(r[i + 1]) for i, name in enumerate(era_lists) for r in era2[:-1]}
+    SEC2_LISTS = {EN[name] for name in era_lists}
+    NOT_IN_SEC2 = {EN[name] for name in ("SMD", "MAPS（MUS 子集）", "PBSCR 元数据全集", PB100)}
+    sec2_used: set[tuple] = set()
     for r in t5:
         if r[1] in no_year or r[2] == "":
             r.append("")
         else:
             p = pct(r[2], with_year[r[0]])
-            if (r[0], r[1]) in sec2:
-                check(sec2[(r[0], r[1])] == (str(r[2]), p), f"table5 {r[0]} {r[1]}: differs from era_comparison.md section 2")
+            # 2026-12-03 (v18): a row of a list of section 2 that is not found there stops the script (it was skipped before)
+            check(r[0] in SEC2_LISTS or r[0] in NOT_IN_SEC2, f"table5 {r[0]}: list neither in era_comparison.md section 2 nor in NOT_IN_SEC2")
+            if r[0] in SEC2_LISTS:
+                check((r[0], r[1]) in sec2, f"table5 {r[0]} {r[1]}: not found in era_comparison.md section 2")
+                sec2_used.add((r[0], r[1]))
+                check(sec2[(r[0], r[1])] == (str(r[2]), report_pct(r[2], with_year[r[0]])), f"table5 {r[0]} {r[1]}: differs from era_comparison.md section 2")
             r.append(p)
+    check(sec2_used == set(sec2), f"table5: rows of era_comparison.md section 2 not compared: {set(sec2) - sec2_used}")
     imslp19 = sum(r[2] for r in t5 if r[0] == EN["IMSLP 钢琴曲表"] and r[1] in ("1800-1849", "1850-1899"))
     maestro19 = sum(r[2] for r in t5 if r[0] == "MAESTRO" and r[1] in ("1800-1849", "1850-1899"))
     check((imslp19, with_year[EN["IMSLP 钢琴曲表"]], maestro19, with_year["MAESTRO"]) == (2240, 2901, 28, 43), "table5: 19th-century check")  # 2026-11-30: Wesly (2239, 2900 before)  # 2026-11-29: MAESTRO 44 -> 43
@@ -590,13 +612,13 @@ def main() -> None:
     t6 = []
     for r in table(s2, "### E.2e "):
         full, sel, rate = int(cell(r[1])[0]), int(cell(r[2])[0]), r[3].rstrip("%")
-        check(full >= 10 and pct(sel, full) == rate, f"table6 {r[0]}: rate")
-        t6.append([r[0], full, sel, rate])
+        check(full >= 10 and report_pct(sel, full) == rate, f"table6 {r[0]}: rate")
+        t6.append([r[0], full, sel, pct(sel, full)])
         findings[f"t6 {r[0]}"] = (sel, full, sel / full * 100)
     m = re.search(r"全部：100/3,726（([\d.]+)%）；有国籍分类的：100/3,114（([\d.]+)%）。", s2)
-    check(bool(m) and pct(100, 3726) == m.group(1) and pct(100, 3114) == m.group(2), "table6: totals line")
-    t6.append(["all composers", 3726, 100, m.group(1)])
-    t6.append(["composers with at least one IMSLP nationality category", 3114, 100, m.group(2)])
+    check(bool(m) and report_pct(100, 3726) == m.group(1) and report_pct(100, 3114) == m.group(2), "table6: totals line")
+    t6.append(["all composers", 3726, 100, pct(100, 3726)])
+    t6.append(["composers with at least one IMSLP nationality category", 3114, 100, pct(100, 3114)])
     findings["t6 all"] = 100 / 3726 * 100
     write("table6_pbscr_selection.csv", ["imslp_nationality_category", "composers_in_full_metadata", "composers_in_100_composer_list", "selection_percent"], t6)
 
@@ -735,11 +757,11 @@ def main() -> None:
         for reg in REGIONS + ["outside Europe"]:
             c = has - rc["Europe"] if reg == "outside Europe" else rc[reg]
             i = has_ref - rc_ref["Europe"] if reg == "outside Europe" else rc_ref[reg]
-            ratio = f"{float((c / has) / (i / has_ref)):.2f}" if i else ""
+            ratio = half_up((Fraction(c) / has) / (Fraction(i) / has_ref), 2) if i else ""
             # expected count if the corpus had the IMSLP list's share (unrounded share, one decimal) (2026-11-26)
             expected = Fraction(has) * Fraction(i) / Fraction(has_ref)
-            t10.append([EN[name], reg, pct(c, has), pct(i, has_ref), ratio, num(c), has, f"{float(expected):.1f}"])
-            expected_check[(EN[name], reg)] = f"{float(expected):.1f}"
+            t10.append([EN[name], reg, pct(c, has), pct(i, has_ref), ratio, num(c), has, half_up(expected, 1)])
+            expected_check[(EN[name], reg)] = half_up(expected, 1)
     # 2026-11-29: 15.1 before (MAESTRO 44 -> 43 composers)
     check(expected_check[("MAESTRO", "outside Europe")] == "14.7", f"table10: MAESTRO outside Europe expected {expected_check[('MAESTRO', 'outside Europe')]}")
     check(expected_check[(PB100, "outside Europe")] == ("34.2" if region_counts[(PB100, "merged")][1] == 100 else expected_check[(PB100, "outside Europe")]),
@@ -888,7 +910,8 @@ def main() -> None:
         check(has_nat == region_counts[(name, "merged")][1], f"table13 {name}: composers with a nationality differ from table8")
         total = sum(sum(c.values()) for c in cnt.values())
         check(total == has_nat - no_period, f"table13 {name}: weights do not add up")
-        check(name not in EXPECTED_WITH_PERIOD or total == EXPECTED_WITH_PERIOD[name], f"table13 {name}: {total} with a period, expected {EXPECTED_WITH_PERIOD.get(name)}")
+        check((name in EXPECTED_WITH_PERIOD) != (name in NO_EXPECTED_PERIOD), f"table13 {name}: no expected number and not in NO_EXPECTED_PERIOD")
+        check(name in NO_EXPECTED_PERIOD or total == EXPECTED_WITH_PERIOD[name], f"table13 {name}: {total} with a period, expected {EXPECTED_WITH_PERIOD.get(name)}")
         era[name] = (cnt, has_nat, no_period, total)
 
     def reg_val(c: Counter, reg: str):
@@ -925,7 +948,7 @@ def main() -> None:
         cnt, _, _, total = era[name]
         for reg in ERA_REGIONS:
             actual = sum(reg_val(cnt[pg], reg) for pg in PERIOD_GROUPS)
-            exp_all = total * sum(reg_val(ref_cnt[pg], reg) for pg in PERIOD_GROUPS) / ref_total
+            exp_all = Fraction(total) * sum(reg_val(ref_cnt[pg], reg) for pg in PERIOD_GROUPS) / ref_total
             exp_adj = Fraction(0)
             for pg in PERIOD_GROUPS:
                 n_pg = sum(cnt[pg].values())
@@ -934,14 +957,14 @@ def main() -> None:
                     check(ref_pg > 0, f"table14 {name}: period {pg} has composers but the IMSLP list has none")
                     exp_adj += n_pg * reg_val(ref_cnt[pg], reg) / ref_pg
             notes = []
-            r_all = f"{float(actual / exp_all):.2f}" if exp_all >= 5 else ""
-            r_adj = f"{float(actual / exp_adj):.2f}" if exp_adj >= 5 else ""
+            r_all = half_up(actual / exp_all, 2) if exp_all >= 5 else ""
+            r_adj = half_up(actual / exp_adj, 2) if exp_adj >= 5 else ""
             if exp_all < 5:
                 notes.append("too few (overall expected count below 5)")
             if exp_adj < 5:
                 notes.append("too few (era-adjusted expected count below 5)")
-            t14.append([EN[name], reg, num(total), num(actual), f"{float(exp_all):.1f}", f"{float(exp_adj):.1f}", r_all, r_adj, "; ".join(notes)])
-            c4.append((EN[name], reg, f"{float(exp_all):.1f}", t10_exp[(EN[name], reg)]))
+            t14.append([EN[name], reg, num(total), num(actual), half_up(exp_all, 1), half_up(exp_adj, 1), r_all, r_adj, "; ".join(notes)])
+            c4.append((EN[name], reg, half_up(exp_all, 1), t10_exp[(EN[name], reg)]))
     write("table14_era_adjusted.csv", ["corpus", "region", "composers_with_nationality_and_period", "actual", "expected_overall",
                                        "expected_era_adjusted", "ratio_overall", "ratio_era_adjusted", "note"], t14)
     print("C4: expected_overall (table14) against expected_if_like_imslp (table10):")
@@ -998,7 +1021,7 @@ def main() -> None:
             row.append(note15[short])
             t15.append(row)
             rr = rep2[EN[name]]
-            check(rr[1 + 2 * i] == f"{has:,}" and rr[2 + 2 * i] == f"{pct(rc['Europe'], has)}%",
+            check(rr[1 + 2 * i] == f"{has:,}" and rr[2 + 2 * i] == f"{report_pct(rc['Europe'], has)}%",
                   f"table15 {name} {short}: differs from nationality_by_source_2026-12-01.md section 2 ({rr})")
     hdr15 = ["list", "version", "composers_total", "composers_with_nationality", "europe_share", "outside_europe_composers", "outside_europe_share"]
     for reg in REGIONS:
@@ -1016,30 +1039,31 @@ def main() -> None:
             total = sum(sum(c.values()) for c in cnt.values())
             ref_total_v = sum(sum(c.values()) for c in ref_cnt_v.values())
             actual = sum(reg_val(cnt[pg], "outside Europe") for pg in PERIOD_GROUPS)
-            exp_all = total * sum(reg_val(ref_cnt_v[pg], "outside Europe") for pg in PERIOD_GROUPS) / ref_total_v
+            exp_all = Fraction(total) * sum(reg_val(ref_cnt_v[pg], "outside Europe") for pg in PERIOD_GROUPS) / ref_total_v
             exp_adj = Fraction(0)
             for pg in PERIOD_GROUPS:
                 n_pg, ref_pg = sum(cnt[pg].values()), sum(ref_cnt_v[pg].values())
                 if n_pg:
                     check(ref_pg > 0, f"table16 {name} {short}: period {pg} has composers but the reference has none")
                     exp_adj += n_pg * reg_val(ref_cnt_v[pg], "outside Europe") / ref_pg
-            r_all = f"{float(actual / exp_all):.2f}" if exp_all >= 5 else ""
-            r_adj = f"{float(actual / exp_adj):.2f}" if exp_adj >= 5 else ""
+            r_all = half_up(actual / exp_all, 2) if exp_all >= 5 else ""
+            r_adj = half_up(actual / exp_adj, 2) if exp_adj >= 5 else ""
             notes = []
             if exp_all < 5:
                 notes.append("too few (overall expected count below 5)")
             if exp_adj < 5:
                 notes.append("too few (era-adjusted expected count below 5)")
-            t16.append([EN[name], short, num(total), num(ref_total_v), num(actual), f"{float(exp_all):.1f}", r_all,
-                        f"{float(exp_adj):.1f}", r_adj, "; ".join(notes)])
+            t16.append([EN[name], short, num(total), num(ref_total_v), num(actual), half_up(exp_all, 1), r_all,
+                        half_up(exp_adj, 1), r_adj, "; ".join(notes)])
             rr = rep3[(EN[name], rep_v)]
+            rep_r = lambda e: f"{float(actual / e):.2f}" if e >= 5 else f"too few (expected {float(e):.1f})"  # the report's own format
             want = [f"{float(total):g}", f"{float(actual):.2f}", f"{float(exp_all):.1f}",
-                    r_all or f"too few (expected {float(exp_all):.1f})", f"{float(exp_adj):.1f}", r_adj or f"too few (expected {float(exp_adj):.1f})"]
+                    rep_r(exp_all), f"{float(exp_adj):.1f}", rep_r(exp_adj)]
             check(rr[2:8] == want, f"table16 {name} {short}: differs from nationality_by_source_2026-12-01.md section 3 ({rr[2:8]} vs {want})")
             if short == "merged":
                 r14 = t14_out[EN[name]]
-                check([r14[2], r14[3], r14[4], r14[5], r14[6], r14[7]] == [num(total), num(actual), f"{float(exp_all):.1f}",
-                      f"{float(exp_adj):.1f}", r_all, r_adj], f"table16 {name}: merged version differs from table14")
+                check([r14[2], r14[3], r14[4], r14[5], r14[6], r14[7]] == [num(total), num(actual), half_up(exp_all, 1),
+                      half_up(exp_adj, 1), r_all, r_adj], f"table16 {name}: merged version differs from table14")
     write("table16_outside_europe_by_source.csv", ["corpus", "version", "composers_with_nationality_and_period",
                                                    "reference_composers_with_nationality_and_period", "actual_outside_europe",
                                                    "expected_overall", "ratio_overall", "expected_era_adjusted",
@@ -1056,7 +1080,7 @@ def main() -> None:
             t17.append([EN[name], short, num(n), num(out_eu), pct(out_eu, n) if n else "",
                         "IMSLP period category Romantic; a composer with n nationality labels and m period groups counts 1/(n x m); "
                         "composers without an IMSLP period category are not counted"])
-            check(rep4[EN[name]][1 + i] == (f"{pct(out_eu, n)}% of {float(n):.2f}" if n else ""),
+            check(rep4[EN[name]][1 + i] == (f"{report_pct(out_eu, n)}% of {float(n):.2f}" if n else ""),
                   f"table17 {name} {short}: differs from nationality_by_source_2026-12-01.md section 4")
             if short == "merged":
                 check(t13_rom[EN[name]][3] == num(n) and t13_rom[EN[name]][-2] == pct(out_eu, n), f"table17 {name}: merged version differs from table13")

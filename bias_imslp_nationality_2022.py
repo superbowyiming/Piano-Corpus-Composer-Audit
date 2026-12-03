@@ -66,6 +66,7 @@ NAMES = {
 }
 EXPECTED_DEN = {"IMSLP": 10485, "repro": 27386, "a2022": 18067 - 35, "author": 2783, "MAESTRO": 44}
 EXPECTED_HAS = {"IMSLP": 8300, "repro": 21554, "author": 2489, "MAESTRO": 44}
+NO_PREVIOUS_HAS = {"a2022"}  # 2026-12-03 (v18): lists without a number of the previous round; any other missing list stops the script
 EXPECTED_AUTHOR_BY = {full.MATCH_KEY: 2464, full.MATCH_LINK: 25}
 EXPECTED_BRAZIL_A = {"IMSLP": 882, "repro": 1095}
 TOP_REPLY = 30
@@ -190,7 +191,8 @@ def main() -> None:
         f["im_cat"] = f["cats"].map(bool)
         f["periods"] = f["key"].map(lambda k: sorted(key_periods.get(k, ())) if k else [])
         check(len(f) == EXPECTED_DEN[s], f"{s} 分母 {len(f)}，预期 {EXPECTED_DEN[s]}")
-        if s in EXPECTED_HAS:
+        check((s in EXPECTED_HAS) != (s in NO_PREVIOUS_HAS), f"{s} 没有上一轮的人数可核对，也不在 NO_PREVIOUS_HAS 里")
+        if s not in NO_PREVIOUS_HAS:
             check(int(f["im_cat"].sum()) == EXPECTED_HAS[s], f"{s} 有 IMSLP 国籍分类 {int(f['im_cat'].sum())}，和上一轮的 {EXPECTED_HAS[s]} 不同")
     by = {m: int(((au["match"] == m) & au["im_cat"]).sum()) for m in EXPECTED_AUTHOR_BY}
     check(by == EXPECTED_AUTHOR_BY, f"GiantMIDI 作者作曲家表按办法分的有分类人数 {by}，和上一轮不同")
