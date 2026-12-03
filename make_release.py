@@ -34,7 +34,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-03_v22/"
+FROZEN_SET = "archive/frozen_2026-12-03_v23/"
 DATA_COMMIT = "0aaca5d"
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
 CURRENT_FROZEN = [
@@ -317,7 +317,7 @@ def sources_index() -> tuple[list[list[str]], list[str]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-03_v22")
+    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-03_v23")
     name = ap.parse_args().frozen_set
     if FROZEN_SET != f"archive/{name}/":
         stop(f"FROZEN_SET in this script is {FROZEN_SET!r}, --frozen-set is {name!r}")

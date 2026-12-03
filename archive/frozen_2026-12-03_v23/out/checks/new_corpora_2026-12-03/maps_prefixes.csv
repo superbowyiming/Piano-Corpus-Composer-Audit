@@ -1,0 +1,28 @@
+﻿前缀,piece_code 数,录音行数,建议的作曲家,依据,把握程度,piece_code
+alb,11,16,Isaac Albéniz,推测：alb 像 Albéniz；alb_esp、alb_se 像《西班牙》Op.165、《西班牙组曲》,中,alb_esp2;alb_esp3;alb_esp4;alb_esp5;alb_esp6;alb_se2;alb_se3;alb_se4;alb_se6;alb_se7;alb_se8
+appass,2,3,Ludwig van Beethoven,推测：appass 像 Appassionata（Beethoven Op.57）,中,appass_1;appass_3
+bach,3,6,Johann Sebastian Bach,推测：bach_846、847、850 对得上 BWV 846、847、850,高,bach_846;bach_847;bach_850
+bk,5,15,"bk: Lichner, Heinrich；bk: Keller, Ferd. (unidentified)；bk: Leonard, Robert；bk: Heller, Max Paul；bk: Lange, Gustav","archived piano-midi.de page xmas.htm (Wayback 20080914153549): bk_xmas1 to bk_xmas5 are five pieces by Heinrich Lichner, Ferd. Keller, Robert Leonard, M. P. Heller and Gustav Lange; confirmed by the author 2026-11-29 (Keller unidentified)",中,bk_xmas1;bk_xmas2;bk_xmas3;bk_xmas4;bk_xmas5
+bor,4,6,Alexander Borodin,推测：bor_ps 像 Borodin《小组曲》（Petite Suite）,中,bor_ps1;bor_ps2;bor_ps5;bor_ps6
+br,3,6,br,"archived piano-midi.de page brahms.htm (Wayback 20080407194246): br_im2, br_im5, br_im6 are Nos. 2, 5 and 6 of 7 Fantasia, Opus 116 by Brahms; confirmed by the author 2026-11-29",高,br_im2;br_im5;br_im6
+burg,2,2,Friedrich Burgmüller,推测：burg_perlen、burg_quelle 像 Burgmüller 练习曲的曲名（Les perles、La source）；Burgmüller 有 Friedrich、Norbert 两位，按常见的钢琴教学曲推成 Friedrich,中,burg_perlen;burg_quelle
+chp,2,3,Frédéric Chopin,推测：chp_op18、op31 对得上 Chopin 的作品号,高,chp_op18;chp_op31
+chpn,36,53,Frédéric Chopin,推测：chpn-p 像 Op.28 前奏曲，chpn_op10、op25 等是 Chopin 的作品号,高,chpn-e01;chpn-p1;chpn-p10;chpn-p11;chpn-p11-format0;chpn-p12;chpn-p13;chpn-p14;chpn-p15;chpn-p16;chpn-p19;chpn-p2;chpn-p20;chpn-p21;chpn-p24;chpn-p3;chpn-p4;chpn-p6;chpn-p7;chpn-p8;chpn-p9;chpn_op10_e01;chpn_op10_e05;chpn_op10_e12;chpn_op25_e2;chpn_op25_e3;chpn_op25_e4;chpn_op27_1;chpn_op27_2;chpn_op33_2;chpn_op33_4;chpn_op35_1;chpn_op35_3;chpn_op66;chpn_op7_1;chpn_op7_2
+deb,3,5,Claude Debussy,推测：deb_clai、deb_menu、deb_pass 像 Clair de lune、Menuet、Passepied（《贝加莫组曲》）,高,deb_clai;deb_menu;deb_pass
+gra,3,4,Enrique Granados,推测：gra_esp 像 Granados《西班牙舞曲》,中,gra_esp_2;gra_esp_3;gra_esp_4
+grieg,8,16,Edvard Grieg,推测：前缀就是姓,高,grieg_butterfly;grieg_elfentanz;grieg_halling;grieg_kobold;grieg_waechter;grieg_walzer;grieg_wanderer;grieg_zwerge
+hay,1,1,Joseph Haydn,推测：hay 像 Haydn；hay_40_1 是哪一首不确定,中,hay_40_1
+liz,12,22,Franz Liszt,推测：liz_et、liz_rhap 像 Liszt 的练习曲和匈牙利狂想曲,高,liz_et1;liz_et2;liz_et3;liz_et4;liz_et5;liz_et6;liz_et_trans4;liz_et_trans5;liz_rhap02;liz_rhap09;liz_rhap10;liz_rhap12
+mendel,2,3,Felix Mendelssohn,推测：mendel_op62、op53 对得上 Felix Mendelssohn《无词歌》Op.62、Op.53,高,mendel_op53_5;mendel_op62_5
+mond,3,5,Ludwig van Beethoven,推测：mond 像 Mondschein（《月光》Op.27 No.2），1 到 3 像乐章,中,mond_1;mond_2;mond_3
+mos,1,1,Moritz Moszkowski,推测：mos_op36_6 像 Moszkowski Op.36,中,mos_op36_6
+muss,5,5,Modest Mussorgsky,推测：muss 像 Mussorgsky；1 到 5 是哪几首不知道,中,muss_1;muss_2;muss_3;muss_4;muss_5
+mz,12,24,Wolfgang Amadeus Mozart,推测：mz_311、330 到 333、545、570 对得上 Mozart 的 K. 号,高,mz_311_1;mz_330_1;mz_331_1;mz_331_2;mz_331_3;mz_332_1;mz_332_2;mz_333_1;mz_333_2;mz_333_3;mz_545_3;mz_570_1
+pathetique,3,5,Ludwig van Beethoven,推测：Pathétique（Beethoven Op.13）,高,pathetique_1;pathetique_2;pathetique_3
+schu,3,5,Franz Schubert,推测：schu_143 像 Schubert 奏鸣曲 Op.143（D 784）；schu 也可能指 Schumann,中,schu_143_1;schu_143_2;schu_143_3
+schub,3,5,Franz Schubert,推测：schub_d760、d960 对得上 Schubert 的 D 号,高,schub_d760_1;schub_d760_3;schub_d960_3
+schuim,2,4,Franz Schubert,推测：schuim 像 Schubert 即兴曲（Impromptus）,中,schuim-1;schuim-3
+schumm,4,5,Franz Schubert,推测：schumm 像 Schubert《音乐的瞬间》（Moments musicaux）,中,schumm-1;schumm-2;schumm-3;schumm-6
+scn,14,25,Robert Schumann,推测：scn15、scn16 像 Schumann Op.15（《童年情景》）、Op.16（《克莱斯勒偶记》）,中,scn15_11;scn15_12;scn15_13;scn15_2;scn15_3;scn15_5;scn15_6;scn15_7;scn15_9;scn16_2;scn16_3;scn16_4;scn16_5;scn16_7
+ty,10,20,Pyotr Ilyich Tchaikovsky,推测：ty_ 后面是德语月份名，像 Tchaikovsky《四季》,中,ty_dezember;ty_februar;ty_januar;ty_juli;ty_juni;ty_maerz;ty_mai;ty_november;ty_oktober;ty_september
+waldstein,3,5,Ludwig van Beethoven,推测：Waldstein 奏鸣曲（Beethoven Op.53）,高,waldstein_1;waldstein_2;waldstein_3

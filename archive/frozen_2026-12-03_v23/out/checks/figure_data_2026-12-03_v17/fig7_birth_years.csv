@@ -1,0 +1,133 @@
+figure,element,label,source_table,source_line,source_column,source_value,value
+fig7_birth_years,bar,GiantMIDI-Piano composer table | before 1600,results/table5_birth_years.csv,38,percent_of_composers_with_birth_year,4.53,4.53
+fig7_birth_years,bar,GiantMIDI-Piano composer table | 1600-1649,results/table5_birth_years.csv,39,percent_of_composers_with_birth_year,1.07,1.07
+fig7_birth_years,bar,GiantMIDI-Piano composer table | 1650-1699,results/table5_birth_years.csv,40,percent_of_composers_with_birth_year,2.39,2.39
+fig7_birth_years,bar,GiantMIDI-Piano composer table | 1700-1749,results/table5_birth_years.csv,41,percent_of_composers_with_birth_year,3.40,3.4
+fig7_birth_years,bar,GiantMIDI-Piano composer table | 1750-1799,results/table5_birth_years.csv,42,percent_of_composers_with_birth_year,8.56,8.56
+fig7_birth_years,bar,GiantMIDI-Piano composer table | 1800-1849,results/table5_birth_years.csv,43,percent_of_composers_with_birth_year,26.68,26.68
+fig7_birth_years,bar,GiantMIDI-Piano composer table | 1850-1899,results/table5_birth_years.csv,44,percent_of_composers_with_birth_year,47.77,47.77
+fig7_birth_years,bar,GiantMIDI-Piano composer table | 1900-1949,results/table5_birth_years.csv,45,percent_of_composers_with_birth_year,2.83,2.83
+fig7_birth_years,bar,GiantMIDI-Piano composer table | 1950-1999,results/table5_birth_years.csv,46,percent_of_composers_with_birth_year,2.71,2.71
+fig7_birth_years,bar,GiantMIDI-Piano composer table | 2000 or later,results/table5_birth_years.csv,47,percent_of_composers_with_birth_year,0.06,0.06
+fig7_birth_years,input,GiantMIDI-Piano composer table | before 1600 | composers,results/table5_birth_years.csv,38,composers,72,72.0
+fig7_birth_years,input,GiantMIDI-Piano composer table | 1600-1649 | composers,results/table5_birth_years.csv,39,composers,17,17.0
+fig7_birth_years,input,GiantMIDI-Piano composer table | 1650-1699 | composers,results/table5_birth_years.csv,40,composers,38,38.0
+fig7_birth_years,input,GiantMIDI-Piano composer table | 1700-1749 | composers,results/table5_birth_years.csv,41,composers,54,54.0
+fig7_birth_years,input,GiantMIDI-Piano composer table | 1750-1799 | composers,results/table5_birth_years.csv,42,composers,136,136.0
+fig7_birth_years,input,GiantMIDI-Piano composer table | 1800-1849 | composers,results/table5_birth_years.csv,43,composers,424,424.0
+fig7_birth_years,input,GiantMIDI-Piano composer table | 1850-1899 | composers,results/table5_birth_years.csv,44,composers,759,759.0
+fig7_birth_years,input,GiantMIDI-Piano composer table | 1900-1949 | composers,results/table5_birth_years.csv,45,composers,45,45.0
+fig7_birth_years,input,GiantMIDI-Piano composer table | 1950-1999 | composers,results/table5_birth_years.csv,46,composers,43,43.0
+fig7_birth_years,input,GiantMIDI-Piano composer table | 2000 or later | composers,results/table5_birth_years.csv,47,composers,1,1.0
+fig7_birth_years,text,GiantMIDI-Piano composer table | n with a birth year,computed,,sum of composers,,1589.0
+fig7_birth_years,label,GiantMIDI-Piano composer table | 1850-1899,computed,,100*composers/sum of composers,,47.76589049716803
+fig7_birth_years,bar,PBSCR 100 | before 1600,results/table5_birth_years.csv,86,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,bar,PBSCR 100 | 1600-1649,results/table5_birth_years.csv,87,percent_of_composers_with_birth_year,1.06,1.06
+fig7_birth_years,bar,PBSCR 100 | 1650-1699,results/table5_birth_years.csv,88,percent_of_composers_with_birth_year,3.19,3.19
+fig7_birth_years,bar,PBSCR 100 | 1700-1749,results/table5_birth_years.csv,89,percent_of_composers_with_birth_year,1.06,1.06
+fig7_birth_years,bar,PBSCR 100 | 1750-1799,results/table5_birth_years.csv,90,percent_of_composers_with_birth_year,18.09,18.09
+fig7_birth_years,bar,PBSCR 100 | 1800-1849,results/table5_birth_years.csv,91,percent_of_composers_with_birth_year,52.13,52.13
+fig7_birth_years,bar,PBSCR 100 | 1850-1899,results/table5_birth_years.csv,92,percent_of_composers_with_birth_year,24.47,24.47
+fig7_birth_years,bar,PBSCR 100 | 1900-1949,results/table5_birth_years.csv,93,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,bar,PBSCR 100 | 1950-1999,results/table5_birth_years.csv,94,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,bar,PBSCR 100 | 2000 or later,results/table5_birth_years.csv,95,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,input,PBSCR 100 | before 1600 | composers,results/table5_birth_years.csv,86,composers,0,0.0
+fig7_birth_years,input,PBSCR 100 | 1600-1649 | composers,results/table5_birth_years.csv,87,composers,1,1.0
+fig7_birth_years,input,PBSCR 100 | 1650-1699 | composers,results/table5_birth_years.csv,88,composers,3,3.0
+fig7_birth_years,input,PBSCR 100 | 1700-1749 | composers,results/table5_birth_years.csv,89,composers,1,1.0
+fig7_birth_years,input,PBSCR 100 | 1750-1799 | composers,results/table5_birth_years.csv,90,composers,17,17.0
+fig7_birth_years,input,PBSCR 100 | 1800-1849 | composers,results/table5_birth_years.csv,91,composers,49,49.0
+fig7_birth_years,input,PBSCR 100 | 1850-1899 | composers,results/table5_birth_years.csv,92,composers,23,23.0
+fig7_birth_years,input,PBSCR 100 | 1900-1949 | composers,results/table5_birth_years.csv,93,composers,0,0.0
+fig7_birth_years,input,PBSCR 100 | 1950-1999 | composers,results/table5_birth_years.csv,94,composers,0,0.0
+fig7_birth_years,input,PBSCR 100 | 2000 or later | composers,results/table5_birth_years.csv,95,composers,0,0.0
+fig7_birth_years,text,PBSCR 100 | n with a birth year,computed,,sum of composers,,94.0
+fig7_birth_years,label,PBSCR 100 | 1800-1849,computed,,100*composers/sum of composers,,52.12765957446809
+fig7_birth_years,bar,MAESTRO | before 1600,results/table5_birth_years.csv,14,percent_of_composers_with_birth_year,2.33,2.33
+fig7_birth_years,bar,MAESTRO | 1600-1649,results/table5_birth_years.csv,15,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,bar,MAESTRO | 1650-1699,results/table5_birth_years.csv,16,percent_of_composers_with_birth_year,13.95,13.95
+fig7_birth_years,bar,MAESTRO | 1700-1749,results/table5_birth_years.csv,17,percent_of_composers_with_birth_year,4.65,4.65
+fig7_birth_years,bar,MAESTRO | 1750-1799,results/table5_birth_years.csv,18,percent_of_composers_with_birth_year,11.63,11.63
+fig7_birth_years,bar,MAESTRO | 1800-1849,results/table5_birth_years.csv,19,percent_of_composers_with_birth_year,37.21,37.21
+fig7_birth_years,bar,MAESTRO | 1850-1899,results/table5_birth_years.csv,20,percent_of_composers_with_birth_year,27.91,27.91
+fig7_birth_years,bar,MAESTRO | 1900-1949,results/table5_birth_years.csv,21,percent_of_composers_with_birth_year,2.33,2.33
+fig7_birth_years,bar,MAESTRO | 1950-1999,results/table5_birth_years.csv,22,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,bar,MAESTRO | 2000 or later,results/table5_birth_years.csv,23,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,input,MAESTRO | before 1600 | composers,results/table5_birth_years.csv,14,composers,1,1.0
+fig7_birth_years,input,MAESTRO | 1600-1649 | composers,results/table5_birth_years.csv,15,composers,0,0.0
+fig7_birth_years,input,MAESTRO | 1650-1699 | composers,results/table5_birth_years.csv,16,composers,6,6.0
+fig7_birth_years,input,MAESTRO | 1700-1749 | composers,results/table5_birth_years.csv,17,composers,2,2.0
+fig7_birth_years,input,MAESTRO | 1750-1799 | composers,results/table5_birth_years.csv,18,composers,5,5.0
+fig7_birth_years,input,MAESTRO | 1800-1849 | composers,results/table5_birth_years.csv,19,composers,16,16.0
+fig7_birth_years,input,MAESTRO | 1850-1899 | composers,results/table5_birth_years.csv,20,composers,12,12.0
+fig7_birth_years,input,MAESTRO | 1900-1949 | composers,results/table5_birth_years.csv,21,composers,1,1.0
+fig7_birth_years,input,MAESTRO | 1950-1999 | composers,results/table5_birth_years.csv,22,composers,0,0.0
+fig7_birth_years,input,MAESTRO | 2000 or later | composers,results/table5_birth_years.csv,23,composers,0,0.0
+fig7_birth_years,text,MAESTRO | n with a birth year,computed,,sum of composers,,43.0
+fig7_birth_years,label,MAESTRO | 1800-1849,computed,,100*composers/sum of composers,,37.2093023255814
+fig7_birth_years,bar,SMD | before 1600,results/table5_birth_years.csv,50,percent_of_composers_with_birth_year,,0.0
+fig7_birth_years,bar,SMD | 1600-1649,results/table5_birth_years.csv,51,percent_of_composers_with_birth_year,,0.0
+fig7_birth_years,bar,SMD | 1650-1699,results/table5_birth_years.csv,52,percent_of_composers_with_birth_year,9.09,9.09
+fig7_birth_years,bar,SMD | 1700-1749,results/table5_birth_years.csv,53,percent_of_composers_with_birth_year,9.09,9.09
+fig7_birth_years,bar,SMD | 1750-1799,results/table5_birth_years.csv,54,percent_of_composers_with_birth_year,18.18,18.18
+fig7_birth_years,bar,SMD | 1800-1849,results/table5_birth_years.csv,55,percent_of_composers_with_birth_year,27.27,27.27
+fig7_birth_years,bar,SMD | 1850-1899,results/table5_birth_years.csv,56,percent_of_composers_with_birth_year,36.36,36.36
+fig7_birth_years,bar,SMD | 1900-1949,results/table5_birth_years.csv,57,percent_of_composers_with_birth_year,,0.0
+fig7_birth_years,bar,SMD | 1950-1999,results/table5_birth_years.csv,58,percent_of_composers_with_birth_year,,0.0
+fig7_birth_years,bar,SMD | 2000 or later,results/table5_birth_years.csv,59,percent_of_composers_with_birth_year,,0.0
+fig7_birth_years,input,SMD | before 1600 | composers,results/table5_birth_years.csv,50,composers,,0.0
+fig7_birth_years,input,SMD | 1600-1649 | composers,results/table5_birth_years.csv,51,composers,,0.0
+fig7_birth_years,input,SMD | 1650-1699 | composers,results/table5_birth_years.csv,52,composers,1,1.0
+fig7_birth_years,input,SMD | 1700-1749 | composers,results/table5_birth_years.csv,53,composers,1,1.0
+fig7_birth_years,input,SMD | 1750-1799 | composers,results/table5_birth_years.csv,54,composers,2,2.0
+fig7_birth_years,input,SMD | 1800-1849 | composers,results/table5_birth_years.csv,55,composers,3,3.0
+fig7_birth_years,input,SMD | 1850-1899 | composers,results/table5_birth_years.csv,56,composers,4,4.0
+fig7_birth_years,input,SMD | 1900-1949 | composers,results/table5_birth_years.csv,57,composers,,0.0
+fig7_birth_years,input,SMD | 1950-1999 | composers,results/table5_birth_years.csv,58,composers,,0.0
+fig7_birth_years,input,SMD | 2000 or later | composers,results/table5_birth_years.csv,59,composers,,0.0
+fig7_birth_years,text,SMD | n with a birth year,computed,,sum of composers,,11.0
+fig7_birth_years,label,SMD | 1850-1899,computed,,100*composers/sum of composers,,36.36363636363637
+fig7_birth_years,bar,MAPS MUS | before 1600,results/table5_birth_years.csv,62,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,bar,MAPS MUS | 1600-1649,results/table5_birth_years.csv,63,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,bar,MAPS MUS | 1650-1699,results/table5_birth_years.csv,64,percent_of_composers_with_birth_year,4.76,4.76
+fig7_birth_years,bar,MAPS MUS | 1700-1749,results/table5_birth_years.csv,65,percent_of_composers_with_birth_year,4.76,4.76
+fig7_birth_years,bar,MAPS MUS | 1750-1799,results/table5_birth_years.csv,66,percent_of_composers_with_birth_year,14.29,14.29
+fig7_birth_years,bar,MAPS MUS | 1800-1849,results/table5_birth_years.csv,67,percent_of_composers_with_birth_year,57.14,57.14
+fig7_birth_years,bar,MAPS MUS | 1850-1899,results/table5_birth_years.csv,68,percent_of_composers_with_birth_year,19.05,19.05
+fig7_birth_years,bar,MAPS MUS | 1900-1949,results/table5_birth_years.csv,69,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,bar,MAPS MUS | 1950-1999,results/table5_birth_years.csv,70,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,bar,MAPS MUS | 2000 or later,results/table5_birth_years.csv,71,percent_of_composers_with_birth_year,0.00,0.0
+fig7_birth_years,input,MAPS MUS | before 1600 | composers,results/table5_birth_years.csv,62,composers,0,0.0
+fig7_birth_years,input,MAPS MUS | 1600-1649 | composers,results/table5_birth_years.csv,63,composers,0,0.0
+fig7_birth_years,input,MAPS MUS | 1650-1699 | composers,results/table5_birth_years.csv,64,composers,1,1.0
+fig7_birth_years,input,MAPS MUS | 1700-1749 | composers,results/table5_birth_years.csv,65,composers,1,1.0
+fig7_birth_years,input,MAPS MUS | 1750-1799 | composers,results/table5_birth_years.csv,66,composers,3,3.0
+fig7_birth_years,input,MAPS MUS | 1800-1849 | composers,results/table5_birth_years.csv,67,composers,12,12.0
+fig7_birth_years,input,MAPS MUS | 1850-1899 | composers,results/table5_birth_years.csv,68,composers,4,4.0
+fig7_birth_years,input,MAPS MUS | 1900-1949 | composers,results/table5_birth_years.csv,69,composers,0,0.0
+fig7_birth_years,input,MAPS MUS | 1950-1999 | composers,results/table5_birth_years.csv,70,composers,0,0.0
+fig7_birth_years,input,MAPS MUS | 2000 or later | composers,results/table5_birth_years.csv,71,composers,0,0.0
+fig7_birth_years,text,MAPS MUS | n with a birth year,computed,,sum of composers,,21.0
+fig7_birth_years,label,MAPS MUS | 1800-1849,computed,,100*composers/sum of composers,,57.14285714285714
+fig7_birth_years,bar,IMSLP piano list | before 1600,results/table5_birth_years.csv,2,percent_of_composers_with_birth_year,0.14,0.14
+fig7_birth_years,bar,IMSLP piano list | 1600-1649,results/table5_birth_years.csv,3,percent_of_composers_with_birth_year,0.07,0.07
+fig7_birth_years,bar,IMSLP piano list | 1650-1699,results/table5_birth_years.csv,4,percent_of_composers_with_birth_year,0.38,0.38
+fig7_birth_years,bar,IMSLP piano list | 1700-1749,results/table5_birth_years.csv,5,percent_of_composers_with_birth_year,3.41,3.41
+fig7_birth_years,bar,IMSLP piano list | 1750-1799,results/table5_birth_years.csv,6,percent_of_composers_with_birth_year,9.07,9.07
+fig7_birth_years,bar,IMSLP piano list | 1800-1849,results/table5_birth_years.csv,7,percent_of_composers_with_birth_year,26.61,26.61
+fig7_birth_years,bar,IMSLP piano list | 1850-1899,results/table5_birth_years.csv,8,percent_of_composers_with_birth_year,50.60,50.6
+fig7_birth_years,bar,IMSLP piano list | 1900-1949,results/table5_birth_years.csv,9,percent_of_composers_with_birth_year,6.20,6.2
+fig7_birth_years,bar,IMSLP piano list | 1950-1999,results/table5_birth_years.csv,10,percent_of_composers_with_birth_year,3.38,3.38
+fig7_birth_years,bar,IMSLP piano list | 2000 or later,results/table5_birth_years.csv,11,percent_of_composers_with_birth_year,0.14,0.14
+fig7_birth_years,input,IMSLP piano list | before 1600 | composers,results/table5_birth_years.csv,2,composers,4,4.0
+fig7_birth_years,input,IMSLP piano list | 1600-1649 | composers,results/table5_birth_years.csv,3,composers,2,2.0
+fig7_birth_years,input,IMSLP piano list | 1650-1699 | composers,results/table5_birth_years.csv,4,composers,11,11.0
+fig7_birth_years,input,IMSLP piano list | 1700-1749 | composers,results/table5_birth_years.csv,5,composers,99,99.0
+fig7_birth_years,input,IMSLP piano list | 1750-1799 | composers,results/table5_birth_years.csv,6,composers,263,263.0
+fig7_birth_years,input,IMSLP piano list | 1800-1849 | composers,results/table5_birth_years.csv,7,composers,772,772.0
+fig7_birth_years,input,IMSLP piano list | 1850-1899 | composers,results/table5_birth_years.csv,8,composers,1468,1468.0
+fig7_birth_years,input,IMSLP piano list | 1900-1949 | composers,results/table5_birth_years.csv,9,composers,180,180.0
+fig7_birth_years,input,IMSLP piano list | 1950-1999 | composers,results/table5_birth_years.csv,10,composers,98,98.0
+fig7_birth_years,input,IMSLP piano list | 2000 or later | composers,results/table5_birth_years.csv,11,composers,4,4.0
+fig7_birth_years,text,IMSLP piano list | n with a birth year,computed,,sum of composers,,2901.0
+fig7_birth_years,label,IMSLP piano list | 1850-1899,computed,,100*composers/sum of composers,,50.603240261978634

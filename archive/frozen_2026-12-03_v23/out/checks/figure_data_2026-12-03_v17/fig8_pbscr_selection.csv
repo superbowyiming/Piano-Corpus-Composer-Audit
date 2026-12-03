@@ -1,0 +1,92 @@
+figure,element,label,source_table,source_line,source_column,source_value,value
+fig8_pbscr_selection,text,all composers,results/table6_pbscr_selection.csv,31,selection_percent,2.68,2.68
+fig8_pbscr_selection,bar,Hungarian people,results/table6_pbscr_selection.csv,17,selection_percent,9.30,9.3
+fig8_pbscr_selection,bar,Russian people,results/table6_pbscr_selection.csv,8,selection_percent,8.84,8.84
+fig8_pbscr_selection,bar,Austrian people,results/table6_pbscr_selection.csv,7,selection_percent,7.33,7.33
+fig8_pbscr_selection,bar,Danish people,results/table6_pbscr_selection.csv,12,selection_percent,6.15,6.15
+fig8_pbscr_selection,bar,Polish people,results/table6_pbscr_selection.csv,9,selection_percent,5.88,5.88
+fig8_pbscr_selection,bar,Norwegian people,results/table6_pbscr_selection.csv,14,selection_percent,5.45,5.45
+fig8_pbscr_selection,bar,Swiss people,results/table6_pbscr_selection.csv,19,selection_percent,5.26,5.26
+fig8_pbscr_selection,bar,Catalan people,results/table6_pbscr_selection.csv,24,selection_percent,4.76,4.76
+fig8_pbscr_selection,bar,German people,results/table6_pbscr_selection.csv,2,selection_percent,4.59,4.59
+fig8_pbscr_selection,bar,Irish people,results/table6_pbscr_selection.csv,22,selection_percent,3.85,3.85
+fig8_pbscr_selection,bar,French people,results/table6_pbscr_selection.csv,3,selection_percent,3.70,3.7
+fig8_pbscr_selection,bar,Ukrainian people,results/table6_pbscr_selection.csv,20,selection_percent,3.12,3.12
+fig8_pbscr_selection,bar,Czech people,results/table6_pbscr_selection.csv,11,selection_percent,2.41,2.41
+fig8_pbscr_selection,bar,British people,results/table6_pbscr_selection.csv,16,selection_percent,2.33,2.33
+fig8_pbscr_selection,bar,Swedish people,results/table6_pbscr_selection.csv,18,selection_percent,2.33,2.33
+fig8_pbscr_selection,bar,English people,results/table6_pbscr_selection.csv,5,selection_percent,2.23,2.23
+fig8_pbscr_selection,bar,Spanish people,results/table6_pbscr_selection.csv,10,selection_percent,2.11,2.11
+fig8_pbscr_selection,bar,Italian people,results/table6_pbscr_selection.csv,6,selection_percent,2.00,2.0
+fig8_pbscr_selection,bar,Dutch people,results/table6_pbscr_selection.csv,15,selection_percent,1.89,1.89
+fig8_pbscr_selection,bar,American people,results/table6_pbscr_selection.csv,4,selection_percent,0.93,0.93
+fig8_pbscr_selection,bar,Argentinian people,results/table6_pbscr_selection.csv,29,selection_percent,0.00,0.0
+fig8_pbscr_selection,bar,Australian people,results/table6_pbscr_selection.csv,26,selection_percent,0.00,0.0
+fig8_pbscr_selection,bar,Belgian people,results/table6_pbscr_selection.csv,13,selection_percent,0.00,0.0
+fig8_pbscr_selection,bar,Brazilian people,results/table6_pbscr_selection.csv,27,selection_percent,0.00,0.0
+fig8_pbscr_selection,bar,Canadian people,results/table6_pbscr_selection.csv,23,selection_percent,0.00,0.0
+fig8_pbscr_selection,bar,Finnish people,results/table6_pbscr_selection.csv,28,selection_percent,0.00,0.0
+fig8_pbscr_selection,bar,Portuguese people,results/table6_pbscr_selection.csv,30,selection_percent,0.00,0.0
+fig8_pbscr_selection,bar,Scottish people,results/table6_pbscr_selection.csv,25,selection_percent,0.00,0.0
+fig8_pbscr_selection,bar,Soviet people,results/table6_pbscr_selection.csv,21,selection_percent,0.00,0.0
+fig8_pbscr_selection,text,Hungarian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,17,composers_in_pbscr_100,4,4.0
+fig8_pbscr_selection,text,Hungarian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,17,composers_in_pbscr_metadata,43,43.0
+fig8_pbscr_selection,text,Russian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,8,composers_in_pbscr_100,13,13.0
+fig8_pbscr_selection,text,Russian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,8,composers_in_pbscr_metadata,147,147.0
+fig8_pbscr_selection,text,Austrian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,7,composers_in_pbscr_100,11,11.0
+fig8_pbscr_selection,text,Austrian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,7,composers_in_pbscr_metadata,150,150.0
+fig8_pbscr_selection,text,Danish people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,12,composers_in_pbscr_100,4,4.0
+fig8_pbscr_selection,text,Danish people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,12,composers_in_pbscr_metadata,65,65.0
+fig8_pbscr_selection,text,Polish people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,9,composers_in_pbscr_100,8,8.0
+fig8_pbscr_selection,text,Polish people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,9,composers_in_pbscr_metadata,136,136.0
+fig8_pbscr_selection,text,Norwegian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,14,composers_in_pbscr_100,3,3.0
+fig8_pbscr_selection,text,Norwegian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,14,composers_in_pbscr_metadata,55,55.0
+fig8_pbscr_selection,text,Swiss people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,19,composers_in_pbscr_100,2,2.0
+fig8_pbscr_selection,text,Swiss people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,19,composers_in_pbscr_metadata,38,38.0
+fig8_pbscr_selection,text,Catalan people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,24,composers_in_pbscr_100,1,1.0
+fig8_pbscr_selection,text,Catalan people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,24,composers_in_pbscr_metadata,21,21.0
+fig8_pbscr_selection,text,German people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,2,composers_in_pbscr_100,37,37.0
+fig8_pbscr_selection,text,German people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,2,composers_in_pbscr_metadata,806,806.0
+fig8_pbscr_selection,text,Irish people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,22,composers_in_pbscr_100,1,1.0
+fig8_pbscr_selection,text,Irish people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,22,composers_in_pbscr_metadata,26,26.0
+fig8_pbscr_selection,text,French people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,3,composers_in_pbscr_100,20,20.0
+fig8_pbscr_selection,text,French people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,3,composers_in_pbscr_metadata,541,541.0
+fig8_pbscr_selection,text,Ukrainian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,20,composers_in_pbscr_100,1,1.0
+fig8_pbscr_selection,text,Ukrainian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,20,composers_in_pbscr_metadata,32,32.0
+fig8_pbscr_selection,text,Czech people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,11,composers_in_pbscr_100,2,2.0
+fig8_pbscr_selection,text,Czech people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,11,composers_in_pbscr_metadata,83,83.0
+fig8_pbscr_selection,text,British people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,16,composers_in_pbscr_100,1,1.0
+fig8_pbscr_selection,text,British people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,16,composers_in_pbscr_metadata,43,43.0
+fig8_pbscr_selection,text,Swedish people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,18,composers_in_pbscr_100,1,1.0
+fig8_pbscr_selection,text,Swedish people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,18,composers_in_pbscr_metadata,43,43.0
+fig8_pbscr_selection,text,English people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,5,composers_in_pbscr_100,6,6.0
+fig8_pbscr_selection,text,English people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,5,composers_in_pbscr_metadata,269,269.0
+fig8_pbscr_selection,text,Spanish people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,10,composers_in_pbscr_100,2,2.0
+fig8_pbscr_selection,text,Spanish people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,10,composers_in_pbscr_metadata,95,95.0
+fig8_pbscr_selection,text,Italian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,6,composers_in_pbscr_100,4,4.0
+fig8_pbscr_selection,text,Italian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,6,composers_in_pbscr_metadata,200,200.0
+fig8_pbscr_selection,text,Dutch people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,15,composers_in_pbscr_100,1,1.0
+fig8_pbscr_selection,text,Dutch people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,15,composers_in_pbscr_metadata,53,53.0
+fig8_pbscr_selection,text,American people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,4,composers_in_pbscr_100,5,5.0
+fig8_pbscr_selection,text,American people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,4,composers_in_pbscr_metadata,536,536.0
+fig8_pbscr_selection,text,Argentinian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,29,composers_in_pbscr_100,0,0.0
+fig8_pbscr_selection,text,Argentinian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,29,composers_in_pbscr_metadata,11,11.0
+fig8_pbscr_selection,text,Australian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,26,composers_in_pbscr_100,0,0.0
+fig8_pbscr_selection,text,Australian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,26,composers_in_pbscr_metadata,19,19.0
+fig8_pbscr_selection,text,Belgian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,13,composers_in_pbscr_100,0,0.0
+fig8_pbscr_selection,text,Belgian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,13,composers_in_pbscr_metadata,63,63.0
+fig8_pbscr_selection,text,Brazilian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,27,composers_in_pbscr_100,0,0.0
+fig8_pbscr_selection,text,Brazilian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,27,composers_in_pbscr_metadata,14,14.0
+fig8_pbscr_selection,text,Canadian people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,23,composers_in_pbscr_100,0,0.0
+fig8_pbscr_selection,text,Canadian people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,23,composers_in_pbscr_metadata,22,22.0
+fig8_pbscr_selection,text,Finnish people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,28,composers_in_pbscr_100,0,0.0
+fig8_pbscr_selection,text,Finnish people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,28,composers_in_pbscr_metadata,12,12.0
+fig8_pbscr_selection,text,Portuguese people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,30,composers_in_pbscr_100,0,0.0
+fig8_pbscr_selection,text,Portuguese people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,30,composers_in_pbscr_metadata,11,11.0
+fig8_pbscr_selection,text,Scottish people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,25,composers_in_pbscr_100,0,0.0
+fig8_pbscr_selection,text,Scottish people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,25,composers_in_pbscr_metadata,21,21.0
+fig8_pbscr_selection,text,Soviet people | composers_in_pbscr_100,results/table6_pbscr_selection.csv,21,composers_in_pbscr_100,0,0.0
+fig8_pbscr_selection,text,Soviet people | composers_in_pbscr_metadata,results/table6_pbscr_selection.csv,21,composers_in_pbscr_metadata,28,28.0
+fig8_pbscr_selection,label,Hungarian people,computed,,100*composers_in_pbscr_100/composers_in_pbscr_metadata,,9.30232558139535
+fig8_pbscr_selection,label,Russian people,computed,,100*composers_in_pbscr_100/composers_in_pbscr_metadata,,8.843537414965986
+fig8_pbscr_selection,label,Austrian people,computed,,100*composers_in_pbscr_100/composers_in_pbscr_metadata,,7.333333333333333

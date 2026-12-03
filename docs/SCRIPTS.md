@@ -2,9 +2,9 @@
 
 The scripts are kept in place because reports, frozen sets and fingerprint checks refer to them by path.
 
-Index of the 98 Python files of the repository (without archive/ and the backups in out/checks/backup_*), made on 2026-12-03 (round v19) and regrouped by rule on the same day (round v20); updated in round v21 (2026-12-03): the scripts that used to overwrite reviewed files write new files now, and those that cannot be changed are marked **Do not run**. No script was moved, renamed or deleted. MusicBrainz is the local copy of the database. The column 'Why in this group' gives the file and line that calls the script, reads its product or cites its report (the first ones found). 'Runs as it is' is from a run on 2026-12-03 where it says so ('in a copy' = in a copy of the repository outside the project, without network), otherwise from the code; 'not tried' is kept where a run would need the network or the git history.
+Index of the 99 Python files of the repository (without archive/ and the backups in out/checks/backup_*), made on 2026-12-03 (round v19) and regrouped by rule on the same day (round v20); updated in round v21 (2026-12-03): the scripts that used to overwrite reviewed files write new files now, and those that cannot be changed are marked **Do not run**. No script was moved, renamed or deleted. MusicBrainz is the local copy of the database. The column 'Why in this group' gives the file and line that calls the script, reads its product or cites its report (the first ones found). 'Runs as it is' is from a run on 2026-12-03 where it says so ('in a copy' = in a copy of the repository outside the project, without network), otherwise from the code; 'not tried' is kept where a run would need the network or the git history.
 
-## Current pipeline (71)
+## Current pipeline (72)
 
 Called by make_results_tables.py, make_results_figures.py, make_release.py or the check scripts (directly, or through an imported script), or the writer of a file that these scripts read. A report that is read need not be written again; the column 'Runs as it is' says whether it can be.
 
@@ -81,6 +81,7 @@ Called by make_results_tables.py, make_results_figures.py, make_release.py or th
 | `out/checks/table7_round6_2026-12-03.py` | Sixth round of the table 7 sources: Morgan and Lazare | saved pages of external/sources_2026-12-03_table7b/ and the manifest of table7/ | rows of validation/en/table7_classification_sources.csv, out/checks/table7_sourcing_v6_2026-12-03.md | `table7_classification_sources.csv` is read by `make_results_figures.py`:128 | part report: yes (run on 2026-12-03); part append: no, it expects the table of round v20 and is done |
 | `external/sources_2026-12-03_table7b/scripts/fetch.py` | Saves pages for the sixth round | web | external/sources_2026-12-03_table7b/ and manifest.csv | its manifest is read by `make_release.py`:296 | not tried again (needs the network; run on 2026-12-03) |
 | `external/sources_2026-12-03_wikisource/scripts/fetch.py` | Saves the title page of the book A Woman of the Century on Wikisource | web | external/sources_2026-12-03_wikisource/ and manifest.csv | its manifest is read by `make_release.py`:296 | not tried again (needs the network; run on 2026-12-03) |
+| `external/sources_2026-12-03_wikisource_page/scripts/fetch.py` | Saves the scan page of the entry Maud Morgan on Wikisource | web | external/sources_2026-12-03_wikisource_page/ and manifest.csv | its manifest is read by `make_release.py`:296 | not tried again (needs the network; run on 2026-12-03) |
 
 ## Produces reports still cited (11)
 
