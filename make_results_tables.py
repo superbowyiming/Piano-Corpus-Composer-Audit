@@ -59,6 +59,7 @@ ERA = BC / "era_comparison.md"
 N22 = BC / "imslp_nationality_2022.md"
 PD = BC / "imslp_page_dates.md"
 NCR3 = BC / "nationality_comparison_r3.md"
+NCR3_CLASSES = BASE / "out" / "checks" / "nationality_comparison_r3_2026-12-04_v25.md"  # the same report with the current classification (v25; row of Martín Lazare); used for section 6.1 only
 FULL = BC / "imslp_nationality_full.md"
 EN_CLASS = BASE / "validation" / "en" / "manual_checked_vs_mb_review_r3.csv"
 AUTHOR_CORR = BASE / "validation" / "en" / "table7_author_corrections.csv"  # the author's corrections of reasons (2026-11-30)
@@ -66,8 +67,8 @@ SOURCES_SHA = {NM: "d6008749",  # 2026-11-30 Wesly reversal (ca916237 before); 2
                PERSONS: "3af7e094",  # 2026-11-30 Wesly reversal (5d208200 before); 2026-11-29 data change (894afda6, b06ba8c3 on 2026-11-27; ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
                NC: "5465ee2b", S2: "2d4ef46a", ERA: "6cb0cce1",  # 2026-11-30 Wesly reversal (f9c58e86 before); 2026-11-30 (4103fbae on 2026-11-29)
                 # ERA 81199dc0 before 2026-11-29
-               N22: "deb35b66", PD: "6d809fc4", NCR3: "18d59edb",  # 2026-11-30 Wesly reversal (3e5eea5c before); 2026-11-30 (2455d441 on 2026-11-29)
-               EN_CLASS: "fb87d53c",  # 2026-12-03 v20: note of Viëtor, Alba Rosa (dd343660 before); 2026-12-01 v11: drafting labels replaced by sources (9a77fcd6 before); 2026-12-01 judge-naming phrases reworded by basis (93b3a0d1 before); 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
+               N22: "deb35b66", PD: "6d809fc4", NCR3: "18d59edb", NCR3_CLASSES: "aecd2352",  # 2026-11-30 Wesly reversal (3e5eea5c before); 2026-11-30 (2455d441 on 2026-11-29)
+               EN_CLASS: "a2582b12",  # 2026-12-04 v25: row 12 (Martín Lazare) changed to error by the author (fb87d53c before); 2026-12-03 v20: note of Viëtor, Alba Rosa (dd343660 before); 2026-12-01 v11: drafting labels replaced by sources (9a77fcd6 before); 2026-12-01 judge-naming phrases reworded by basis (93b3a0d1 before); 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
                FULL: "fb65ef95"}
 CATMAP = BASE / "validation" / "imslp_category_map.csv"
 REGIONMAP = BASE / "validation" / "region_map.csv"
@@ -89,7 +90,7 @@ PBSCR_JUDG = BASE / "validation" / "pbscr_new_only_judgments.csv"
 WD_REPORT = BASE / "out" / "bias_chapter" / "wikidata_birthcheck.md"
 # 2026-11-27: inputs of the new table 11 rows and of table 12
 # 2026-11-30 source audit (label columns only): region map db5bf4e1, accuracy judgements 40397286, PBSCR judgements e14b3a8c before
-SOURCES_SHA.update({ERROR_SIDE: "7c73c2d0", PBSCR_JUDG: "6023f849", WD_REPORT: "1f3521da"})
+SOURCES_SHA.update({ERROR_SIDE: "e8682c60", PBSCR_JUDG: "6023f849", WD_REPORT: "1f3521da"})
 SIDES = ["MusicBrainz matched the wrong person", "MusicBrainz match right, MusicBrainz nationality wrong",
          "GiantMIDI-Piano composer list label wrong", "cannot tell"]
 ERA_PERIODS = BASE / "out" / "bias_chapter" / "era_periods_persons.csv"
@@ -647,7 +648,7 @@ def main() -> None:
     with open(EN_CLASS, encoding="utf-8-sig", newline="") as f:
         cls = list(csv.DictReader(f))
     check(len(cls) == 130, "table7: classification rows")
-    rep = {r[0]: r[2] for r in table(ncr3, "### 6.1 按 category 计数")}
+    rep = {r[0]: r[2] for r in table(NCR3_CLASSES.read_text(encoding="utf-8"), "### 6.1 按 category 计数")}
     zh = {"error": "错误", "emigration or birthplace": "移民或出生地", "historical territory": "历史疆域",
           "possibly a different person": "可能不是同一个人", "uncertain": "存疑"}
     cat_n = Counter(r["category"] for r in cls)
@@ -655,15 +656,15 @@ def main() -> None:
     check(set(cat_n) == set(zh), "table7: categories")
     t7 = []
     for en_c, zh_c in zh.items():
-        check(str(cat_n[en_c]) == rep[zh_c], f"table7 {en_c}: count differs from nationality_comparison_r3.md 6.1")
+        check(str(cat_n[en_c]) == rep[zh_c], f"table7 {en_c}: count differs from nationality_comparison_r3_2026-12-04_v25.md 6.1")
         t7.append(["count", en_c, "", "", "", "", cat_n[en_c], 130, pct(cat_n[en_c], 130), ""])
         if en_c == "error":
-            for c_en, c_zh in (("high", "高"), ("medium", "中")):
+            for c_en, c_zh in (("high", "高"), ("medium", "中"), ("low", "低")):
                 check(str(err_conf[c_en]) == rep[f"其中 confidence {c_zh}"], f"table7 error {c_en}")
                 t7.append(["count", "error", c_en, "", "", "", err_conf[c_en], 130, pct(err_conf[c_en], 130), ""])
-    order = {"high": 0, "medium": 1}
+    order = {"high": 0, "medium": 1, "low": 2}
     errs = sorted((r for r in cls if r["category"] == "error"), key=lambda r: (order[r["confidence"]], r["composer_name"]))
-    check(len(errs) == 16, "table7: error rows")
+    check(len(errs) == 17, "table7: error rows")  # 2026-12-04 (v25): Lazare (16 before)
     # The English copy of the classification table says "Checked by the author" in the note of Charles Collin since 2026-12-01
     # (it said "Checked by the user" before, and table 7 replaced the words; the table 7 note is the same either way).
     # The author's corrections of 2026-11-30 (validation/en/table7_author_corrections.csv): the reason of an error row,
@@ -833,14 +834,14 @@ def main() -> None:
         add11("nationality accuracy sample (IMSLP solo piano list)", label, n_exp, c["符合"], c["错"], c["判断不了"], c["标准不同"],
               "validation/nationality_accuracy_judgments.csv",
               f"other = 'different standard' {c['标准不同']} (a true but different fact, e.g. birthplace); seed 20261124; based on the evidence collected by script in out/bias_chapter/nationality_accuracy_sample.md")
-    # The 16 "error" rows were assigned a side in out/bias_chapter/giantmidi_error_side.csv (2026-11-27). The row of table 11 for all
+    # The 16 "error" rows were assigned a side in out/bias_chapter/giantmidi_error_side.csv (2026-11-27); a 17th row (Martín Lazare) was added on 2026-12-04 (v25). The row of table 11 for all
     # comparable composers was removed on 2026-12-03 (v19, author's decision): it is not an error rate. The checks are kept.
     v74 = {r[0]: r[2] for r in table(ncr3, "### 7.4 人工核对表和 MB 的国籍比较")}
     disagree = int(cell(v74["不一致"])[0])
     with open(ERROR_SIDE, encoding="utf-8-sig", newline="") as f:
         side = list(csv.DictReader(f))
-    check(len(side) == cat_n["error"] == 16 and {r["composer_name"] for r in side} == {r["composer_name"] for r in errs},
-          "table11: error-side file does not list the 16 error rows")
+    check(len(side) == cat_n["error"] == 17 and {r["composer_name"] for r in side} == {r["composer_name"] for r in errs},
+          "table11: error-side file does not list the 17 error rows")
     sides = Counter(r["side"] for r in side)
     check(set(sides) <= set(SIDES), f"table11: unknown side values {set(sides)}")
     check(sum(cat_n.values()) == disagree == 130, "table11: classification count differs from section 7.4")

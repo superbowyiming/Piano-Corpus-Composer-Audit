@@ -52,7 +52,7 @@ REPORT = BASE_DIR / "out" / "bias_chapter" / "authority_probe.md"
 FROZEN = full.FROZEN
 # bias_imslp_page_dates.py was 9f9fc13e until 2026-12-03 (v20): since then it has its own list of input fingerprints and writes
 # its report to out/checks/; the functions imported here are unchanged.
-PREVIOUS = {"bias_imslp_page_dates.py": "061a7195", "out/bias_chapter/imslp_page_dates.md": "6d809fc4",
+PREVIOUS = {"bias_imslp_page_dates.py": "70c2e589", "out/bias_chapter/imslp_page_dates.md": "6d809fc4",
             "out/bias_chapter/imslp_nationality_probe/responses.json": "a3f498a6",
             "out/bias_chapter/imslp_period_probe/responses.json": "73c5f137",
             "out/bias_chapter/wikidata_probe/main.json": "e8f72d8c"}

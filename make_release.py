@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime
+import importlib.util
 import hashlib
 import re
 import shutil
@@ -34,7 +35,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-04_v24/"
+FROZEN_SET = "archive/frozen_2026-12-04_v25/"
 DATA_COMMIT = "0aaca5d"
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
 CURRENT_FROZEN = [
@@ -54,7 +55,7 @@ TABLES = {
     "table4_brazilian_composers.csv": "Brazilian people: shares, selection rates and IMSLP page creation dates",
     "table5_birth_years.csv": "MusicBrainz birth years in 50-year groups",
     "table6_pbscr_selection.csv": "selection rate of PBSCR 100 by IMSLP nationality category",
-    "table7_giantmidi_errors.csv": "classification of the 130 nationality disagreements between the GiantMIDI-Piano composer table and MusicBrainz, and the 16 errors",
+    "table7_giantmidi_errors.csv": "classification of the 130 nationality disagreements between the GiantMIDI-Piano composer table and MusicBrainz, and the 17 errors",
     "table8_regions.csv": "composers by world region under three nationality sources",
     "table9_pbscr100.csv": "PBSCR 100: coverage and nationalities",
     "table10_representation.csv": "regional shares of the five corpora against the IMSLP piano list (merged nationality; supplement)",
@@ -92,7 +93,7 @@ VALIDATION_NOT_COPIED = {"maps_br_bk_identification_log.md": "process record of 
 SOURCES_NOT_INCLUDED = {"external/sources_2026-12-02_talk", "external/sources_2026-12-03_brazil_creators",
                         "external/sources_2026-12-03_brazil_creators_v21", "external/sources_2026-12-03_manual"}
 SOURCES_COLUMNS = ["url", "archived_file", "sha256", "fetched_at", "http_status", "manifest"]
-SINCE = ("the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the "
+SINCE = ("the sources of the classification behind table 7 and the author's corrections of its reasons; the class of Martín Lazare in table 7 (2026-12-04); the reversal of the "
          "Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as "
          "a supplement; the period shares of table 18; this folder; judgements described by their basis; and the names of the "
          "lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD")
@@ -269,7 +270,7 @@ def readme() -> str:
         "",
         f"The data (matches, nationalities and tables 1 to 14) were first frozen at commit 8688f7e and last changed at commit "
         f"{DATA_COMMIT} (the author's reversal of the Émile Wesly rejects). Since 8688f7e: " + SINCE + ". Tables 15 to 18, this "
-        f"folder and the wording by basis were added after {DATA_COMMIT} without changing any data. The current frozen set is "
+        f"folder and the wording by basis were added after {DATA_COMMIT} without changing any data; the class of one row of table 7 (Martín Lazare) was changed by the author on 2026-12-04. The current frozen set is "
         f"`{FROZEN_SET}`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file "
         "of the repository with its SHA-256.",
         "",
@@ -317,11 +318,16 @@ def sources_index() -> tuple[list[list[str]], list[str]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-04_v24")
+    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-04_v25")
     name = ap.parse_args().frozen_set
     if FROZEN_SET != f"archive/{name}/":
         stop(f"FROZEN_SET in this script is {FROZEN_SET!r}, --frozen-set is {name!r}")
     frozen_rows = check_frozen_set(name, {f for f, _, _ in CURRENT_FROZEN if f != "release/README.md"})
+    num_errors, num_lines = outward_numbers()
+    if num_errors:
+        for e in num_errors:
+            print("  ", e)
+        stop("numbers in the files for outside readers differ from the current tables (out/checks/check_outward_numbers.py)")
     res = sorted(p.name for p in (BASE / "results").glob("*.csv"))
     if set(res) != set(TABLES):
         stop(f"results/ tables differ from the list in this script: {set(res) ^ set(TABLES)}")
@@ -364,10 +370,19 @@ def main() -> None:
         print("   ", p)
     frozen_rows += check_frozen_set(name, {"release/README.md"})
     print(f"current frozen set {name}: {len(frozen_rows)} places agree")
-    check_report(problems, name, frozen_rows)
+    print(f"outward numbers: {len(num_lines)} statements agree with the current tables")
+    check_report(problems, name, frozen_rows, num_lines)
 
 
-def check_report(problems: list[str], frozen_name: str, frozen_rows: list[str]) -> None:
+def outward_numbers() -> tuple[list[str], list[tuple]]:
+    """Numbers of the files for outside readers against the current tables (2026-12-04, v25)."""
+    spec = importlib.util.spec_from_file_location("check_outward_numbers", BASE / "out" / "checks" / "check_outward_numbers.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.run(BASE)
+
+
+def check_report(problems: list[str], frozen_name: str, frozen_rows: list[str], num_lines: list[tuple]) -> None:
     """Chinese characters and named judges in release/ (listed only)."""
     cjk = re.compile(r"[　-〿㐀-䶿一-鿿＀-￯]")
     judge_col = re.compile(r"_by$|^author_check$", re.I)
@@ -441,6 +456,8 @@ def check_report(problems: list[str], frozen_name: str, frozen_rows: list[str]) 
     out += ["", "## 6. Archived files named in the manifests of external/", ""]
     out += [f"- {p}" for p in problems] or ["Every archived file named in a manifest exists and has the SHA-256 given there."]
     out += ["", f"## 7. Places that name the current frozen set (all must be {frozen_name}; the script stops otherwise)", "", "| File | Line | Name |", "|---|---|---|", *frozen_rows]
+    out += ["", "## 8. Numbers in the files for outside readers against the current tables (out/checks/check_outward_numbers.py; the script stops otherwise)", "",
+            "| File | Line | What | Text | Current value | Result |", "|---|---|---|---|---|---|", *(f"| {' | '.join(str(x) for x in r)} |" for r in num_lines)]
     CHECK_OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"wrote {rel(CHECK_OUT)}")
 

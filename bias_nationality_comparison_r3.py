@@ -15,7 +15,7 @@ Classification: the new table validation/manual_checked_vs_mb_review_r3.csv (use
 validation/manual_checked_vs_mb_review.csv minus 2 rows plus 4 rows) gives the categories; both tables are read only.
 The old table's rows are still matched against the old version to explain the difference (sections 6.3 and 6.4).
 Sections 2, 3, 4, 5 and 7 must be identical to the report before the new table (archive/nationality_r3_pre/).
-Writes exactly one file: out/bias_chapter/nationality_comparison_r3.md (--out writes elsewhere for a test).
+Writes exactly one file: out/checks/nationality_comparison_r3_<date>.md (--out writes elsewhere; the frozen report out/bias_chapter/nationality_comparison_r3.md and other existing files are refused, since 2026-12-04, v25).
 """
 from __future__ import annotations
 
@@ -45,15 +45,15 @@ NEW_MASTER = BASE_DIR / "out" / "stage3_composer_r3" / "composer_master.csv"
 RAW_MANUAL = BASE_DIR / "raw" / "composers_manually_checked.csv"
 OLD_REPORT = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison.md"
 REVIEW = old_nc.REVIEW
-OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison_r3.md"
+OUT_FILE = BASE_DIR / "out" / "checks" / f"nationality_comparison_r3_{datetime.now().date().isoformat()}.md"  # v25: the report out/bias_chapter/nationality_comparison_r3.md (18d59edb) is kept as the one of 2026-11-30
 REVIEW_R3 = BASE_DIR / "validation" / "manual_checked_vs_mb_review_r3.csv"  # new classification table (user 2026-11-19)
-REVIEW_R3_SHA = "1f8acdb3"  # 2026-12-03 (v21): note of Alba Rosa Viëtor (5730c937 before); 2026-11-30: row 38 (Wesly, Emile) uncertain -> emigration or birthplace by the author (84913f4c before); 2026-11-25: 12 rows changed after the web check (72a9d82d before; 4893f239 before 2026-11-20)
-EXPECTED_CATEGORY_R3 = {"错误": 16, "移民或出生地": 74, "历史疆域": 31, "可能不是同一个人": 2, "存疑": 7}  # 2026-11-30: Wesly row (before: 16, 73, 31, 2, 8); 2026-11-25 (2026-11-20: 19, 70, 31, 2, 8; before: 18, 70, 31, 4, 8)
-EXPECTED_ERROR_CONFIDENCE_R3 = {"高": 13, "中": 3}  # 2026-11-25 (2026-11-20: 10, 9; before: 9, 9)
+REVIEW_R3_SHA = "36f4d981"  # 2026-12-04 (v25): row 12 (Martín Lazare) emigration or birthplace -> error by the author (1f8acdb3 before); 2026-12-03 (v21): note of Alba Rosa Viëtor (5730c937 before); 2026-11-30: row 38 (Wesly, Emile) uncertain -> emigration or birthplace by the author (84913f4c before); 2026-11-25: 12 rows changed after the web check (72a9d82d before; 4893f239 before 2026-11-20)
+EXPECTED_CATEGORY_R3 = {"错误": 17, "移民或出生地": 73, "历史疆域": 31, "可能不是同一个人": 2, "存疑": 7}  # 2026-12-04: Lazare row (before: 16, 74, 31, 2, 7); 2026-11-30: Wesly row (before: 16, 73, 31, 2, 8); 2026-11-25 (2026-11-20: 19, 70, 31, 2, 8; before: 18, 70, 31, 4, 8)
+EXPECTED_ERROR_CONFIDENCE_R3 = {"高": 13, "中": 3, "低": 1}  # 2026-11-25 (2026-11-20: 10, 9; before: 9, 9)
 # rows in both tables whose cells the user changed (Gerald Tyrwhitt 2026-11-20; all 11 again 2026-11-25 after the web check)
 CHANGED_IN_R3_TABLE = {"Alberto Williams", "Eduardo Souto", "Enrique Soro", "Eugène Lacroix", "Vinzenz Lachner", "Ede Poldini",
                        "Ata Ghavidel", "Jāzeps Vītols", "Ernest Bucalossi", "Gerald Tyrwhitt", "Gustav Saenger"}
-CHANGED_IN_R3_TABLE = CHANGED_IN_R3_TABLE | {"Émile Wesly"}  # 2026-11-30: row 38 changed by the author (class and reason)
+CHANGED_IN_R3_TABLE = CHANGED_IN_R3_TABLE | {"Émile Wesly", "Martín Lazare"}  # 2026-11-30: row 38; 2026-12-04: row 12; both changed by the author (class and reason)
 EXPECTED_MANUAL_R3 = {"nat": 1557, "agree": 1329, "disagree": 130}  # 2026-11-20, user estimate
 # report before the 10 rejects of 2026-11-21 (the round before, with 70 rejects, compared against archive/review_r5_pre/,
 # 736bf401). These rounds have no reject of the manually checked table, so the sections that use only that table must
@@ -90,8 +90,8 @@ MAESTRO_DROP_2026_11_29 = {"IMSLP": 0, "MAESTRO": 1, "repro": 0, "manual": 0}  #
 FROZEN_REPORT_V7 = BASE_DIR / "archive" / "frozen_2026-11-30_v7" / "out" / "bias_chapter" / "nationality_comparison_r3.md"
 FROZEN_REPORT_V7_SHA = "3e5eea5c"
 WESLY_DIFF_2026_11_30 = {"## 0. 自检（对不上脚本会停）": 5, "## 2. 主表：按作曲家数": 11, "## 3. 副表：按行数（只作参考）": 2,
-                         "## 5. 重叠（按 MB 作曲家 mb_gid）": 11, "## 6. 人工核对表和 MB 不一致的分类（附录 A 的 130 位）": 4,
-                         "## 7. 和旧版比": 9, "## 附录 A. 人工核对表和 MB 不一致的完整名单（130 位）": 1}  # first run of 2026-11-30; every line read and found to follow from Wesly
+                         "## 5. 重叠（按 MB 作曲家 mb_gid）": 11, "## 6. 人工核对表和 MB 不一致的分类（附录 A 的 130 位）": 6,
+                         "## 7. 和旧版比": 9, "## 附录 A. 人工核对表和 MB 不一致的完整名单（130 位）": 2}  # first run of 2026-11-30; every line read and found to follow from Wesly; 2026-12-04 (v25): section 6 4 -> 6 and appendix A 1 -> 2, Lazare
 OLD_REPORT_SHA = "6ed4db4c"
 NEW_MASTER_SHA = "1c9c6b27"  # 2026-11-30 after the Wesly reversal (324742b5 before); 2026-11-30 after the RDA change (62bf6292 on 2026-11-29); 2026-11-29 after the MAESTRO change (acaf0568 before); 2026-11-21 (0940acdb before the 10 rejects; 2a690e30 before the 70; 8b82291d before the 36)
 EXPECTED_NEW_NAT_DEN = {"IMSLP": 2831, "MAESTRO": 43, "repro": 7455}  # 2026-11-30: Wesly reversal (before: 2830, 43, 7454); 2026-11-29: MAESTRO 44 -> 43;  # out/stage3_composer_r3/composer_master_report.md section 6 (before: 2833, 44, 7459; then 2852, 44, 7505; first: 2865, 44, 7527)
@@ -226,6 +226,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=OUT_FILE)
     args = ap.parse_args()
+    if args.out.exists():
+        raise SystemExit(f"refused: {args.out} exists")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     script_sha = sha8(Path(__file__))
@@ -268,7 +270,7 @@ def main() -> None:
     # 2026-11-29: the old version's MAESTRO column is recomputed from the current MAESTRO map, which has 43 composers
     check(old_nat_den == {**old_nc.EXPECTED_NAT_DEN, "MAESTRO": 43}, f"旧版只算有国籍的分母 {old_nat_den}")
     review = old_nc.load_review(old_disagree)  # all checks of the old script on the classification table
-    check(sha8(REVIEW) == "a467898e", "旧分类表的指纹变了")  # 2026-12-03 (v21): note of Alba Rosa Viëtor, the same text as in the new table (c0074352 before)
+    check(sha8(REVIEW) == "18fb56a6", "旧分类表的指纹变了")  # 2026-12-04 (v25): note of Martín Lazare points to the new table (a467898e before); 2026-12-03 (v21): note of Alba Rosa Viëtor, the same text as in the new table (c0074352 before)
     old_by_name = old_man_all.set_index("composer_name")
 
     # ======== new version
@@ -625,9 +627,9 @@ def main() -> None:
     w(f"## 6. 人工核对表和 MB 不一致的分类（附录 A 的 {len(disagree)} 位）")
     w("")
     w(f"**分类的来历：** 新分类表 validation/manual_checked_vs_mb_review_r3.csv（SHA-256 前 8 位 {sha8(REVIEW_R3)}）。"
-      f"它是旧分类表 validation/manual_checked_vs_mb_review.csv（SHA-256 前 8 位 {sha8(REVIEW)}，只有 Alba Rosa Viëtor 一格说明 2026-12-03 按来源更新）去掉 {len(rev_only_old)} 行、加上 {len(rev_only_new)} 行，"
+      f"它是旧分类表 validation/manual_checked_vs_mb_review.csv（SHA-256 前 8 位 {sha8(REVIEW)}，只有 Alba Rosa Viëtor 一格说明 2026-12-03 按来源更新、Martín Lazare 一格说明 2026-12-04 改成指向新分类表）去掉 {len(rev_only_old)} 行、加上 {len(rev_only_new)} 行，"
       f"两表都有的 {len(rev_common)} 行里，{len(rev_changed)} 行按用户 2026-11-20 的决定，以及 2026-11-25 聊天里的 Claude 上网查证的结果（用户同意）改了（第 6.5 节），其余和旧分类表逐格相同。旧分类表的来历：{old_nc.REVIEW_ORIGIN}新加的 {len(rev_only_new)} 行也是聊天里的 Claude 判断，没有逐个查证。"
-      "2026-11-25 聊天里的 Claude 上网查证了 12 行，按查证结果改了 category、confidence、note（用户同意）（note 写\"已上网查证\"）：两表都有的 11 行见第 6.5 节，新加的 Nodar Gabunia 见第 6.4 节。")
+      "其中 Émile Wesly（2026-11-30）和 Martín Lazare（2026-12-04，移民或出生地改为错误，来源 Parent 1907）两行由作者改。2026-11-25 聊天里的 Claude 上网查证了 12 行，按查证结果改了 category、confidence、note（用户同意）（note 写\"已上网查证\"）：两表都有的 11 行见第 6.5 节，新加的 Nodar Gabunia 见第 6.4 节。")
     w("")
     w(f"**新旧分类表为什么不同：** 旧分类表对应旧版（借作者候选表的桥）的 {n_rev} 位不一致。这一版人工核对表直接对齐 MB 后，"
       f"其中 {len(rev_only_old)} 位不再是不一致（6.3 写明原因），另有 {len(rev_only_new)} 位新出现的不一致（6.4）；其余 {len(rev_common)} 位仍配到同一位 MB 作曲家、国籍仍不一致，分类照旧。"
@@ -646,6 +648,7 @@ def main() -> None:
         table.append([cat, n_old, cat_now.get(cat, 0), pct(cat_now.get(cat, 0), len(disagree))])
         if cat == "错误":
             table += [[f"其中 confidence {c}", v, conf_now.get(c, 0), pct(conf_now.get(c, 0), len(disagree))] for c, v in old_nc.EXPECTED_ERROR_CONFIDENCE.items()]
+            table += [[f"其中 confidence {c}", 0, n, pct(n, len(disagree))] for c, n in conf_now.items() if c not in old_nc.EXPECTED_ERROR_CONFIDENCE]
     table.append([UNCLASSIFIED, "", cat_now.get(UNCLASSIFIED, 0), pct(cat_now.get(UNCLASSIFIED, 0), len(disagree))])
     table.append(["合计", n_rev, len(disagree), "100.00%"])
     check(sum(cat_now.values()) == len(disagree), "6.1 的合计不对")

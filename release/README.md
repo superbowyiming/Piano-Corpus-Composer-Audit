@@ -45,7 +45,7 @@ Part of a PhD project on selection bias in classical piano corpora. The composer
 | `results/table4_brazilian_composers.csv` | Brazilian people: shares, selection rates and IMSLP page creation dates |
 | `results/table5_birth_years.csv` | MusicBrainz birth years in 50-year groups |
 | `results/table6_pbscr_selection.csv` | selection rate of PBSCR 100 by IMSLP nationality category |
-| `results/table7_giantmidi_errors.csv` | classification of the 130 nationality disagreements between the GiantMIDI-Piano composer table and MusicBrainz, and the 16 errors |
+| `results/table7_giantmidi_errors.csv` | classification of the 130 nationality disagreements between the GiantMIDI-Piano composer table and MusicBrainz, and the 17 errors |
 | `results/table8_regions.csv` | composers by world region under three nationality sources |
 | `results/table9_pbscr100.csv` | PBSCR 100: coverage and nationalities |
 | `results/table10_representation.csv` | regional shares of the five corpora against the IMSLP piano list (merged nationality; supplement) |
@@ -80,7 +80,7 @@ Every number in the summary and in the methods is taken from the tables in `resu
 
 ## Frozen data
 
-The data (matches, nationalities and tables 1 to 14) were first frozen at commit 8688f7e and last changed at commit 0aaca5d (the author's reversal of the Émile Wesly rejects). Since 8688f7e: the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as a supplement; the period shares of table 18; this folder; judgements described by their basis; and the names of the lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD. Tables 15 to 18, this folder and the wording by basis were added after 0aaca5d without changing any data. The current frozen set is `archive/frozen_2026-12-04_v24/`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.
+The data (matches, nationalities and tables 1 to 14) were first frozen at commit 8688f7e and last changed at commit 0aaca5d (the author's reversal of the Émile Wesly rejects). Since 8688f7e: the sources of the classification behind table 7 and the author's corrections of its reasons; the class of Martín Lazare in table 7 (2026-12-04); the reversal of the Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as a supplement; the period shares of table 18; this folder; judgements described by their basis; and the names of the lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD. Tables 15 to 18, this folder and the wording by basis were added after 0aaca5d without changing any data; the class of one row of table 7 (Martín Lazare) was changed by the author on 2026-12-04. The current frozen set is `archive/frozen_2026-12-04_v25/`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file of the repository with its SHA-256.
 
 ## Not in this folder
 

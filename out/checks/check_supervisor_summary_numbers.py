@@ -226,8 +226,8 @@ def t7_status(tab):
 CL, SD = t7_status("validation/manual_checked_vs_mb_review_r3.csv"), t7_status("out/bias_chapter/giantmidi_error_side.csv")
 TB = "**Table 7 checked against saved sources**"
 add("130", TB, f"{T7S}: distinct rows of validation/manual_checked_vs_mb_review_r3.csv", str(len(CL)))
-for n, st, ex in (("81", "supported", None), ("48", "partly supported", None), ("1", "unsourced", None), ("none", "contradicted", "0")):
-    add(n, TB, f"{T7S}: classification rows with status {st}, seventh round (rechecks, the author's corrections and places by today's country applied)",
+for n, st, ex in (("82", "supported", None), ("48", "partly supported", None), ("none unsourced", "unsourced", "0"), ("none contradicted", "contradicted", "0")):
+    add(n, TB, f"{T7S}: classification rows with status {st}, eighth round (rechecks, the author's corrections and places by today's country applied)",
         str(sum(v == st for v in CL.values())), ex)
 corr7 = list(csv.DictReader(open("validation/en/table7_author_corrections.csv", encoding="utf-8-sig", newline="")))
 add("ten", TB, "validation/en/table7_author_corrections.csv: rows of validation/manual_checked_vs_mb_review_r3.csv",
@@ -245,16 +245,16 @@ add("1", "**Counts without archived sources**", f"{AUD} line {ln} (section A.2, 
 n_tally = sum(r["source"] == "validation/review_tallies.csv" for r in table("table11_error_checks"))
 add("three", "**Counts without archived sources**", "results/table11_error_checks.csv, rows whose source is validation/review_tallies.csv",
     {3: "three"}.get(n_tally, str(n_tally)))
-add("16", "**The 16 GiantMIDI-side", "results/table7_giantmidi_errors.csv, row_type = count, category = error, confidence empty, column composers",
+add("17", "**The 17 GiantMIDI-side", "results/table7_giantmidi_errors.csv, row_type = count, category = error, confidence empty, column composers",
     cell("table7_giantmidi_errors", "composers", row_type="count", category="error", confidence=""))
-for n, st in (("6", "supported"), ("10", "partly supported")):
-    add(n, "**The 16 GiantMIDI-side", f"{T7S}: rows of out/bias_chapter/giantmidi_error_side.csv with status {st}, second round", str(sum(v == st for v in SD.values())))
+for n, st in (("7", "supported"), ("10", "partly supported")):
+    add(n, "**The 17 GiantMIDI-side", f"{T7S}: rows of out/bias_chapter/giantmidi_error_side.csv with status {st}, eighth round", str(sum(v == st for v in SD.values())))
 REP7 = Path("out/checks/table7_sourcing_v2_2026-11-30.md").read_text(encoding="utf-8").split(chr(10))
 n_cat = re.search(r"Errors whose 2020 snapshot has a category containing the label word: (\d+)\.", chr(10).join(REP7)).group(1)
-add("8", "**The 16 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, count of errors whose 2020 snapshot has a category with the label word", n_cat)
+add("8", "**The 17 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, count of errors whose 2020 snapshot has a category with the label word", n_cat)
 yrs = sorted({ln.split("|")[4].strip()[:4] for ln in REP7 if ln.startswith("| ") and ln.split("|")[1].strip().isdigit() and ln.split("|")[5].strip() not in ("", "none")})
-add("2019", "**The 16 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, years of the snapshots with the label word", "2019" if "2019" in yrs else ";".join(yrs))
-add("2020", "**The 16 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, years of the snapshots with the label word", "2020" if "2020" in yrs and set(yrs) <= {"2019", "2020"} else ";".join(yrs))
+add("2019", "**The 17 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, years of the snapshots with the label word", "2019" if "2019" in yrs else ";".join(yrs))
+add("2020", "**The 17 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, years of the snapshots with the label word", "2020" if "2020" in yrs and set(yrs) <= {"2019", "2020"} else ";".join(yrs))
 add("8688f7e", "Data first frozen at commit", f"docs/METHODS.md line {doc_line('docs/METHODS.md', 'were first frozen at commit 8688f7e (2026-11-30): copies')} (section 9.5)", "8688f7e")
 # author checks (dates from CLAUDE.md, section 0)
 ln = doc_line("CLAUDE.md", "The author checked all 44 MAESTRO composer assignments of the time (stated by the author in chat, 2026-11-26)")
@@ -304,9 +304,10 @@ checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*PBSCR 100 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
     "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-04_v24": "folder names",
+    "frozen_2026-11-30, frozen_2026-12-04_v25": "folder names",
     "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
+    "changed by the author on 2026-12-04 (first paragraph)": "date of the author's decision on Martín Lazare",
     "knowledge_labels_2026-11-30": "file name",
     "updated on 2026-11-30 (first paragraph)": "date of this round of updates (document date)",
     "2026 re-run": "name of a list", "re-created 2026": "name of a list", "2022 candidate list": "name of a list", "100-composer": "name of a list",
@@ -326,7 +327,7 @@ for i, l in enumerate(lines, 1):
     s = re.sub(r"\b[Tt]ables? \d+(?!\.\d)(?:(?:, | and )\d+)*", " ", s)     # table references
     s = re.sub(r"METHODS \d+\.\d+|section [345]\b", " ", s)
     s = re.sub(r"1/\(n×m\)|1/[nm]", " ", s)
-    s = re.sub(r"knowledge_labels_2026-11-30|updated on 2026-11-30|author's decision of 2026-11-30|added on 2026-12-01", " ", s)
+    s = re.sub(r"knowledge_labels_2026-11-30|updated on 2026-11-30|author's decision of 2026-11-30|added on 2026-12-01|changed by the author on 2026-12-04", " ", s)
     s = re.sub(r"PBSCR 100(?!-)|candidate list \(2026\)|MAESTRO v3\.0\.0", " ", s)    # list names (short names since v15)
     s = re.sub(r"100-composer|2026 re-run|re-created 2026|authors' 2022 release|2022 candidate list|Early 20th century|M49|2 December 2026", " ", s)
     s = re.sub(r"\b[0-9a-f]{7}\b(?=[ );.,])", lambda m: " " if m.group(0) in ("8688f7e", "0aaca5d") and tokens.append((m.group(0), i)) is None else m.group(0), s)

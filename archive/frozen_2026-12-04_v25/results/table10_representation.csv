@@ -1,0 +1,36 @@
+list,region,corpus_percent,imslp_piano_list_percent,ratio,composers,composers_with_nationality,expected_if_like_imslp
+GiantMIDI-Piano composer table,Europe,78.93,65.75,1.20,1979.58,2508,1649.1
+GiantMIDI-Piano composer table,Northern America,14.36,16.86,0.85,360.25,2508,422.8
+GiantMIDI-Piano composer table,Latin America and the Caribbean,3.65,14.18,0.26,91.50,2508,355.6
+GiantMIDI-Piano composer table,Asia,1.97,2.33,0.84,49.33,2508,58.5
+GiantMIDI-Piano composer table,Africa,0.06,0.07,0.91,1.50,2508,1.7
+GiantMIDI-Piano composer table,Oceania,1.03,0.81,1.26,25.83,2508,20.4
+GiantMIDI-Piano composer table,outside Europe,21.07,34.25,0.62,528.42,2508,858.9
+PBSCR 100-composer labelled set,Europe,97.00,65.75,1.48,97,100,65.8
+PBSCR 100-composer labelled set,Northern America,2.50,16.86,0.15,2.50,100,16.9
+PBSCR 100-composer labelled set,Latin America and the Caribbean,0.50,14.18,0.04,0.50,100,14.2
+PBSCR 100-composer labelled set,Asia,0.00,2.33,0.00,0,100,2.3
+PBSCR 100-composer labelled set,Africa,0.00,0.07,0.00,0,100,0.1
+PBSCR 100-composer labelled set,Oceania,0.00,0.81,0.00,0,100,0.8
+PBSCR 100-composer labelled set,outside Europe,3.00,34.25,0.09,3,100,34.2
+MAESTRO v3.0.0,Europe,95.35,65.75,1.45,41,43,28.3
+MAESTRO v3.0.0,Northern America,4.65,16.86,0.28,2,43,7.2
+MAESTRO v3.0.0,Latin America and the Caribbean,0.00,14.18,0.00,0,43,6.1
+MAESTRO v3.0.0,Asia,0.00,2.33,0.00,0,43,1.0
+MAESTRO v3.0.0,Africa,0.00,0.07,0.00,0,43,0.0
+MAESTRO v3.0.0,Oceania,0.00,0.81,0.00,0,43,0.4
+MAESTRO v3.0.0,outside Europe,4.65,34.25,0.14,2,43,14.7
+SMD,Europe,100.00,65.75,1.52,11,11,7.2
+SMD,Northern America,0.00,16.86,0.00,0,11,1.9
+SMD,Latin America and the Caribbean,0.00,14.18,0.00,0,11,1.6
+SMD,Asia,0.00,2.33,0.00,0,11,0.3
+SMD,Africa,0.00,0.07,0.00,0,11,0.0
+SMD,Oceania,0.00,0.81,0.00,0,11,0.1
+SMD,outside Europe,0.00,34.25,0.00,0,11,3.8
+MAPS MUS part,Europe,100.00,65.75,1.52,23,23,15.1
+MAPS MUS part,Northern America,0.00,16.86,0.00,0,23,3.9
+MAPS MUS part,Latin America and the Caribbean,0.00,14.18,0.00,0,23,3.3
+MAPS MUS part,Asia,0.00,2.33,0.00,0,23,0.5
+MAPS MUS part,Africa,0.00,0.07,0.00,0,23,0.0
+MAPS MUS part,Oceania,0.00,0.81,0.00,0,23,0.2
+MAPS MUS part,outside Europe,0.00,34.25,0.00,0,23,7.9

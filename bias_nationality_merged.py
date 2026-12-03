@@ -82,7 +82,8 @@ FROZEN_2026_11_30 = {
 }
 assert set(FROZEN_2026_11_30) <= set(full.FROZEN)
 # 2026-12-03 (v21): only the note of Alba Rosa Viëtor in the classification table and its fingerprint in the script changed
-FROZEN_2026_12_03 = {"validation/manual_checked_vs_mb_review_r3.csv": "1f8acdb3", "bias_nationality_comparison_r3.py": "93acf88e"}
+# 2026-12-04 (v25): row 12 (Martín Lazare) of the classification table (1f8acdb3 before) and the fingerprints in the script (93acf88e before); no nationality changed
+FROZEN_2026_12_03 = {"validation/manual_checked_vs_mb_review_r3.csv": "36f4d981", "bias_nationality_comparison_r3.py": "e43b0122"}
 assert set(FROZEN_2026_12_03) <= set(full.FROZEN)
 FROZEN = {**full.FROZEN, **FROZEN_2026_11_25, **FROZEN_2026_11_29, **FROZEN_2026_11_30, **FROZEN_2026_12_03}
 LISTS = ["IMSLP 钢琴曲表", "GiantMIDI 候选表（2026 年复现）", "GiantMIDI 作者作曲家表", "MAESTRO", "SMD", "MAPS（MUS 子集）", "PBSCR 元数据全集"]
