@@ -62,7 +62,7 @@ ERA = BC / "era_comparison.md"
 N22 = CHK / "imslp_nationality_2022_2026-12-04_v26.md"
 PD = CHK / "imslp_page_dates_2026-12-04_v26.md"
 NCR3 = BC / "nationality_comparison_r3.md"
-NCR3_CLASSES = BASE / "out" / "checks" / "nationality_comparison_r3_2026-12-04_v26.md"  # the same report with the current classification (v25, v26; row of Martín Lazare); used for section 6.1 only
+NCR3_CLASSES = BASE / "out" / "checks" / "nationality_comparison_r3_2026-12-04_v27.md"  # the same report with the current classification (v25 to v27; row of Martín Lazare); used for section 6.1 only
 FULL = BC / "imslp_nationality_full.md"
 EN_CLASS = BASE / "validation" / "en" / "manual_checked_vs_mb_review_r3.csv"
 AUTHOR_CORR = BASE / "validation" / "en" / "table7_author_corrections.csv"  # the author's corrections of reasons (2026-11-30)
@@ -70,8 +70,8 @@ SOURCES_SHA = {NM: "df0fbafb",  # 2026-11-30 Wesly reversal (ca916237 before); 2
                PERSONS: "3af7e094",  # 2026-11-30 Wesly reversal (5d208200 before); 2026-11-29 data change (894afda6, b06ba8c3 on 2026-11-27; ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
                NC: "5465ee2b", S2: "2d4ef46a", ERA: "6cb0cce1",  # 2026-11-30 Wesly reversal (f9c58e86 before); 2026-11-30 (4103fbae on 2026-11-29)
                 # ERA 81199dc0 before 2026-11-29
-               N22: "7e979bf6", PD: "48a088d9", NCR3: "18d59edb", NCR3_CLASSES: "95cf43ad",  # 2026-11-30 Wesly reversal (3e5eea5c before); 2026-11-30 (2455d441 on 2026-11-29)
-               EN_CLASS: "a6d15a86",  # 2026-12-04 v25: row 12 (Martín Lazare) changed to error by the author (fb87d53c before); 2026-12-03 v20: note of Viëtor, Alba Rosa (dd343660 before); 2026-12-01 v11: drafting labels replaced by sources (9a77fcd6 before); 2026-12-01 judge-naming phrases reworded by basis (93b3a0d1 before); 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
+               N22: "7e979bf6", PD: "48a088d9", NCR3: "18d59edb", NCR3_CLASSES: "ee3e57f9",  # 2026-11-30 Wesly reversal (3e5eea5c before); 2026-11-30 (2455d441 on 2026-11-29)
+               EN_CLASS: "170a1022",  # 2026-12-04 v25: row 12 (Martín Lazare) changed to error by the author (fb87d53c before); 2026-12-03 v20: note of Viëtor, Alba Rosa (dd343660 before); 2026-12-01 v11: drafting labels replaced by sources (9a77fcd6 before); 2026-12-01 judge-naming phrases reworded by basis (93b3a0d1 before); 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
                FULL: "fb65ef95"}
 CATMAP = BASE / "validation" / "imslp_category_map.csv"
 REGIONMAP = BASE / "validation" / "region_map.csv"
@@ -93,7 +93,7 @@ PBSCR_JUDG = BASE / "validation" / "pbscr_new_only_judgments.csv"
 WD_REPORT = BASE / "out" / "bias_chapter" / "wikidata_birthcheck.md"
 # 2026-11-27: inputs of the new table 11 rows and of table 12
 # 2026-11-30 source audit (label columns only): region map db5bf4e1, accuracy judgements 40397286, PBSCR judgements e14b3a8c before
-SOURCES_SHA.update({ERROR_SIDE: "51301369", PBSCR_JUDG: "6023f849", WD_REPORT: "1f3521da"})
+SOURCES_SHA.update({ERROR_SIDE: "a7bedc5c", PBSCR_JUDG: "6023f849", WD_REPORT: "1f3521da"})
 SIDES = ["MusicBrainz matched the wrong person", "MusicBrainz match right, MusicBrainz nationality wrong",
          "GiantMIDI-Piano composer list label wrong", "cannot tell"]
 ERA_PERIODS = BASE / "out" / "bias_chapter" / "era_periods_persons.csv"
@@ -659,11 +659,11 @@ def main() -> None:
     check(set(cat_n) == set(zh), "table7: categories")
     t7 = []
     for en_c, zh_c in zh.items():
-        check(str(cat_n[en_c]) == rep[zh_c], f"table7 {en_c}: count differs from nationality_comparison_r3_2026-12-04_v26.md 6.1")
+        check(str(cat_n[en_c]) == rep[zh_c], f"table7 {en_c}: count differs from nationality_comparison_r3_2026-12-04_v27.md 6.1")
         t7.append(["count", en_c, "", "", "", "", cat_n[en_c], 130, pct(cat_n[en_c], 130), ""])
         if en_c == "error":
             for c_en, c_zh in (("high", "高"), ("medium", "中"), ("low", "低")):
-                check(str(err_conf[c_en]) == rep[f"其中 confidence {c_zh}"], f"table7 error {c_en}")
+                check(str(err_conf[c_en]) == rep.get(f"其中 confidence {c_zh}", "0"), f"table7 error {c_en}")  # a confidence with no row is not in the report
                 t7.append(["count", "error", c_en, "", "", "", err_conf[c_en], 130, pct(err_conf[c_en], 130), ""])
     order = {"high": 0, "medium": 1, "low": 2}
     errs = sorted((r for r in cls if r["category"] == "error"), key=lambda r: (order[r["confidence"]], r["composer_name"]))

@@ -46,7 +46,7 @@ PREV_IMSLP = BASE_DIR / "out" / "bias_chapter" / "authority_probe" / "imslp.json
 
 FROZEN = merged.FROZEN  # 2026-12-04 (v26): the current fingerprints of the same files (full.FROZEN has those of 2026-11-21)
 # bias_authority_probe.py was 626412dc until 2026-12-03 (v20): only its fingerprint of bias_imslp_page_dates.py was changed.
-PREVIOUS = {"bias_authority_probe.py": "f80547b6", "out/bias_chapter/authority_probe.md": "7ce6e0c1",
+PREVIOUS = {"bias_authority_probe.py": "b6cb8bce", "out/bias_chapter/authority_probe.md": "7ce6e0c1",
             "out/bias_chapter/authority_probe/imslp.json": "8dd7bb76"}
 EXPECTED_PEOPLE = 18
 EXPECTED_LINKS = {"viaf.org": 17, "id.loc.gov": 5, "rism": 5, "isni.org": 1}

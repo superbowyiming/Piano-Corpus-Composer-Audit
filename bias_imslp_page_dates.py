@@ -53,7 +53,7 @@ EXPECTED_INPUTS = {
     "validation/stage1_r3_review.csv": "0873bc2d",  # 076255a0 before 0aaca5d (2026-12-01, Wesly reversal; the keys of the map do not change)
     "stage1_r3_review.py": "8ee53f4b",  # 36a2b040 before 0aaca5d
     "out/stage1_composer/composer_map_giantmidi_r3.csv": "f7c38c42",
-    "bias_nationality_comparison_r3.py": "75c73588",  # e43b0122 in v25; 93acf88e until 2026-12-04 (v25: class of one row of the classification table); 971a0289 until 2026-12-03 (v21: fingerprint of the classification table); 2cb75fbd before 1f2fe7b, 00224e5, 8688f7e and 0aaca5d; read is imported
+    "bias_nationality_comparison_r3.py": "89caa3e4",  # 75c73588 in v26; e43b0122 in v25; 93acf88e until 2026-12-04 (v25: class of one row of the classification table); 971a0289 until 2026-12-03 (v21: fingerprint of the classification table); 2cb75fbd before 1f2fe7b, 00224e5, 8688f7e and 0aaca5d; read is imported
     # read before without a fingerprint check
     "out/stage1_composer/composer_map_giantmidi_r2.csv": "d3ab8d0c",
     "out/stage1_composer/composer_map_giantmidi_authors2022.csv": "44105a4f",
@@ -68,7 +68,7 @@ EXPECTED_INPUTS = {
     "bias_wikidata_probe.py": "ac8d2847",
 }
 FROZEN = full.FROZEN
-PREVIOUS = {"bias_imslp_nationality_2022.py": "509c78d9",  # 2026-12-03: b5d27e56 before v18, 54ca475f in v18, f76e679b in v19 (own list of inputs, MAESTRO 43; v20: default output)
+PREVIOUS = {"bias_imslp_nationality_2022.py": "5a34d359",  # 2026-12-03: b5d27e56 before v18, 54ca475f in v18, f76e679b in v19 (own list of inputs, MAESTRO 43; v20: default output)
             "out/bias_chapter/imslp_nationality_2022.md": "deb35b66",
             "out/bias_chapter/imslp_nationality_probe/responses.json": "a3f498a6",
             "out/bias_chapter/imslp_period_probe/responses.json": "73c5f137"}

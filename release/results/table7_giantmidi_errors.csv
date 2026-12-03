@@ -1,8 +1,8 @@
 row_type,category,confidence,composer_name,nationality_in_giantmidi_piano_composer_table,musicbrainz_nationality,composers,denominator,percent,note
 count,error,,,,,17,130,13.08,
-count,error,high,,,,13,130,10.00,
+count,error,high,,,,14,130,10.77,
 count,error,medium,,,,3,130,2.31,
-count,error,low,,,,1,130,0.77,
+count,error,low,,,,0,130,0.00,
 count,emigration or birthplace,,,,,73,130,56.15,
 count,historical territory,,,,,31,130,23.85,
 count,possibly a different person,,,,,2,130,1.54,
@@ -18,9 +18,9 @@ error row,error,high,Francis Poulenc,British,France,,,,French composer
 error row,error,high,Gerald Tyrwhitt,Indian,United Kingdom,,,,"Tyrwhitt, Gerald on IMSLP is the British composer Lord Berners (1883-1950); the piano piece Le poisson d'or was written in 1915 (checked online); both 1767-1848 and Indian in the GiantMIDI-Piano composer table are wrong"
 error row,error,high,Gustav Saenger,Spanish,United States,,,,"American violinist and editor, born in New York in 1865, died in New York in 1935, long an editor at Carl Fischer (checked online); no connection with Spain found"
 error row,error,high,Johannes Brahms,British,Germany,,,,German composer
+error row,error,high,Martín Lazare,French,Belgium,,,,"Born and died in Brussels. Studied in The Hague and at the Paris Conservatoire, toured England and Germany, spent a long period in the United States and Canada, then settled in Brussels as a teacher (Parent 1907, vol. 2, p. 170; the book's index lists him as ""Belge"")."
 error row,error,high,Nikolay Rimsky-Korsakov,American,Russia,,,,Russian composer
 error row,error,high,Vinzenz Lachner,American,Germany,,,,"German composer and conductor, born in Rain am Lech, long Kapellmeister in Mannheim, died in Karlsruhe (checked online); no connection with the United States found"
 error row,error,medium,Eduardo Souto,Portuguese,Brazil,,,,"Brazilian composer, born in 1882 in São Vicente, São Paulo state (some sources say Santos), died in 1942 in Rio de Janeiro (checked online; IMSLP also gives 1882-1942); the death year 1934 in the GiantMIDI-Piano composer table is wrong; the source of Portuguese was not found"
 error row,error,medium,Enrique Soro,Italian,Chile,,,,"Born in 1884 in Concepción, Chile; his father was the Italian composer José Soro Sforza, who had settled there; studied in Milan, then returned to Chile and worked mainly in Chile (checked online); Italian matches his father's nationality"
 error row,error,medium,Ernest Bucalossi,Italian,United Kingdom,,,,Born in London in 1863; his father Procida Bucalossi was born in Florence; worked in London theatres throughout (checked online); Italian matches his father's nationality
-error row,error,low,Martín Lazare,French,Belgium,,,,"Born and died in Brussels. Studied in The Hague and at the Paris Conservatoire, toured England and Germany, spent a long period in the United States and Canada, then settled in Brussels as a teacher (Parent 1907, vol. 2, p. 170; the book's index lists him as ""Belge"")."

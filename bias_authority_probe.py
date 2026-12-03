@@ -53,7 +53,7 @@ REPORT = BASE_DIR / "out" / "checks" / f"authority_probe_{datetime.now():%Y-%m-%
 FROZEN = merged.FROZEN  # 2026-12-04 (v26): the current fingerprints of the same files (full.FROZEN has those of 2026-11-21)
 # bias_imslp_page_dates.py was 9f9fc13e until 2026-12-03 (v20): since then it has its own list of input fingerprints and writes
 # its report to out/checks/; the functions imported here are unchanged.
-PREVIOUS = {"bias_imslp_page_dates.py": "f45e4bc8", "out/bias_chapter/imslp_page_dates.md": "6d809fc4",
+PREVIOUS = {"bias_imslp_page_dates.py": "ae62c1a3", "out/bias_chapter/imslp_page_dates.md": "6d809fc4",
             "out/bias_chapter/imslp_nationality_probe/responses.json": "a3f498a6",
             "out/bias_chapter/imslp_period_probe/responses.json": "73c5f137",
             "out/bias_chapter/wikidata_probe/main.json": "e8f72d8c"}

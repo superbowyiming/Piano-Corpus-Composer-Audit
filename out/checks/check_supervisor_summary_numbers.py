@@ -227,7 +227,7 @@ CL, SD = t7_status("validation/manual_checked_vs_mb_review_r3.csv"), t7_status("
 TB = "**Table 7 checked against saved sources**"
 add("130", TB, f"{T7S}: distinct rows of validation/manual_checked_vs_mb_review_r3.csv", str(len(CL)))
 for n, st, ex in (("82", "supported", None), ("48", "partly supported", None), ("none unsourced", "unsourced", "0"), ("none contradicted", "contradicted", "0")):
-    add(n, TB, f"{T7S}: classification rows with status {st}, ninth round (rechecks, the author's corrections and places by today's country applied)",
+    add(n, TB, f"{T7S}: classification rows with status {st}, tenth round (rechecks, the author's corrections and places by today's country applied)",
         str(sum(v == st for v in CL.values())), ex)
 corr7 = list(csv.DictReader(open("validation/en/table7_author_corrections.csv", encoding="utf-8-sig", newline="")))
 add("ten", TB, "validation/en/table7_author_corrections.csv: rows of validation/manual_checked_vs_mb_review_r3.csv",
@@ -248,7 +248,7 @@ add("three", "**Counts without archived sources**", "results/table11_error_check
 add("17", "**The 17 GiantMIDI-side", "results/table7_giantmidi_errors.csv, row_type = count, category = error, confidence empty, column composers",
     cell("table7_giantmidi_errors", "composers", row_type="count", category="error", confidence=""))
 for n, st in (("7", "supported"), ("10", "partly supported")):
-    add(n, "**The 17 GiantMIDI-side", f"{T7S}: rows of out/bias_chapter/giantmidi_error_side.csv with status {st}, ninth round", str(sum(v == st for v in SD.values())))
+    add(n, "**The 17 GiantMIDI-side", f"{T7S}: rows of out/bias_chapter/giantmidi_error_side.csv with status {st}, tenth round", str(sum(v == st for v in SD.values())))
 REP7 = Path("out/checks/table7_sourcing_v2_2026-11-30.md").read_text(encoding="utf-8").split(chr(10))
 n_cat = re.search(r"Errors whose 2020 snapshot has a category containing the label word: (\d+)\.", chr(10).join(REP7)).group(1)
 add("8", "**The 17 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, count of errors whose 2020 snapshot has a category with the label word", n_cat)
@@ -304,7 +304,7 @@ checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*PBSCR 100 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
     "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-04_v26": "folder names",
+    "frozen_2026-11-30, frozen_2026-12-04_v27": "folder names",
     "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
     "changed by the author on 2026-12-04 (first paragraph)": "date of the author's decision on Martín Lazare",

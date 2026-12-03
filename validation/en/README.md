@@ -27,7 +27,7 @@ Each copy has the same number of rows, the same row order and the same column or
 
 | English copy | Original | SHA-256 of the original when translated (first 8 hex digits) | SHA-256 of the English copy | Rows |
 |---|---|---|---|---|
-| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 15d13127 (36f4d981 earlier on 2026-12-04; 1f8acdb3 before 2026-12-04; 5730c937 before 2026-12-03; 84913f4c before 2026-11-30) | a6d15a86 (a2582b12 earlier on 2026-12-04; fb87d53c before 2026-12-04; dd343660 before 2026-12-03; 9a77fcd6 and 93b3a0d1 earlier on 2026-12-01; 0d64463f before 2026-11-30) | 130 |
+| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | f3538764 (15d13127, 36f4d981 earlier on 2026-12-04; 1f8acdb3 before 2026-12-04; 5730c937 before 2026-12-03; 84913f4c before 2026-11-30) | 170a1022 (a6d15a86, a2582b12 earlier on 2026-12-04; fb87d53c before 2026-12-04; dd343660 before 2026-12-03; 9a77fcd6 and 93b3a0d1 earlier on 2026-12-01; 0d64463f before 2026-11-30) | 130 |
 | `manual_checked_vs_mb_review.csv` | `validation/manual_checked_vs_mb_review.csv` | 18fb56a6 (a467898e before 2026-12-04; c0074352 before 2026-12-03) | f6e1678d (15cf0e4f before 2026-12-04; f0701d2f before 2026-12-03; 4b72e5cd earlier on 2026-12-01; 611eefed before 2026-12-01) | 129 |
 | `nationality_accuracy_judgments.csv` | `validation/nationality_accuracy_judgments.csv` | e374c915 (40397286 before 2026-11-30) | 36268c32 (b3a37cb1 before 2026-11-30) | 60 |
 | `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 0873bc2d (076255a0 before 2026-11-30) | 0d53586e (4f4f87fd earlier on 2026-12-01; b142a8e1 before 2026-12-01; 455ef480 before 2026-11-30) | 119 |
@@ -78,6 +78,8 @@ Values that fill a whole cell:
 | yes / very likely / possibly / cannot judge | `judgment` of `unmatched_audit_judgments.csv` |
 | to be checked | `status` of `smd_composers.csv` (the author's confirmation is in the extra column `author_check`) |
 | not assigned | `confidence` of `maps_prefixes.csv`, for the prefixes bk and br (assigned later, on 2026-11-29; see `author_check`) |
+
+`confidence` of the two classification tables: The confidence column (high, medium, low) records how certain the classification was judged to be when the row was classified, and was revised where later checks of sources bore on it. It is a judgement and is separate from the source-support column, which records what the archived sources show.
 
 The copies keep the list names in use when they were made, for example "the GiantMIDI-Piano composer list" and "GiantMIDI candidate list (our 2026 re-run)"; since 2026-12-02 the documents call these lists the GiantMIDI-Piano composer table and the GiantMIDI-Piano candidate list (re-created 2026) (see `results/README.md`).
 
@@ -151,3 +153,7 @@ By the author's decision of 2026-12-04, row 12 of the classification (Martín La
 ### Ninth round (2026-12-04)
 
 By the author's instruction of 2026-12-04 the last sentence of the reason of row 12 (Martín Lazare) was deleted from the original in `validation/` and the English copy. In `table7_classification_sources.csv` its two rows (lines 876 and 885) are kept and marked as deleted; the rows of Parent 1907 (lines 870 to 876 and 879 to 885) say that the title page is undated and where the year comes from; the rows of the index line (875 and 884) name the scan page (n25, printed page XVIII; `external/sources_2026-12-04_lazare/pages/007_BSG_8QSUP1226_2_n25.jpg`), where the line was read on the image and is the same as in the OCR text. The counts are unchanged: 82 rows supported, 48 partly supported, none unsourced and none contradicted; of the 17 errors, 7 are supported and 10 partly supported (`out/checks/table7_sourcing_v9_2026-12-04.md`).
+
+### Tenth round (2026-12-04)
+
+The confidence of row 12 (Martín Lazare) was changed from low to high by the author on 2026-12-04, after the printed source Parent 1907 had been checked against the scan images, in the original, the English copy and `out/bias_chapter/giantmidi_error_side.csv`; in `table7_classification_sources.csv` the class column of his current rows (lines 870 to 886) says "error, high" and the notes of lines 870 and 879 name the change. The other counts are unchanged: 82 rows supported, 48 partly supported, none unsourced and none contradicted; of the 17 errors, 7 are supported and 10 partly supported (`out/checks/table7_sourcing_v10_2026-12-04.md`).

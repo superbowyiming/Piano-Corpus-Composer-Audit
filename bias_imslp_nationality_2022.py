@@ -59,7 +59,7 @@ EXPECTED_INPUTS = {
     "out/stage1_composer/composer_map_giantmidi_r3.csv": "f7c38c42",
     "out/stage1_composer/composer_map_manual_checked_r3.csv": "2506ccd9",
     "out/stage3_composer_r3/composer_master.csv": "1c9c6b27",  # acaf0568 before 00224e5, 8688f7e and 0aaca5d; only nationality_approx of the MAESTRO composers is read, and it is not used in the report
-    "bias_nationality_comparison_r3.py": "75c73588",  # e43b0122 in v25; 93acf88e until 2026-12-04 (v25: class of one row of the classification table); 971a0289 until 2026-12-03 (v21: fingerprint of the classification table); 2cb75fbd before 1f2fe7b, 00224e5, 8688f7e and 0aaca5d; NEW_MASTER, NEW_MASTER_SHA and read are imported
+    "bias_nationality_comparison_r3.py": "89caa3e4",  # 75c73588 in v26; e43b0122 in v25; 93acf88e until 2026-12-04 (v25: class of one row of the classification table); 971a0289 until 2026-12-03 (v21: fingerprint of the classification table); 2cb75fbd before 1f2fe7b, 00224e5, 8688f7e and 0aaca5d; NEW_MASTER, NEW_MASTER_SHA and read are imported
     # read before without a fingerprint check
     "out/stage1_composer/composer_map_maestro.csv": "fc7ae104",  # changed in 00224e5 and 8688f7e
     "out/stage1_composer/composer_map_giantmidi_authors2022.csv": "44105a4f",
