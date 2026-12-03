@@ -16,8 +16,8 @@ record of each person's first VIAF candidate, Wikidata wbsearchentities and wbge
 requests. A source is stopped (the others go on) on a non-JSON response, a login or API-key demand, HTTP 403 or 429, or
 two errors in a row; all sources stop at 500 requests in total. Candidates are only listed, never judged.
 
-Writes only out/bias_chapter/authority_probe/ (raw responses, metadata) and out/bias_chapter/authority_probe.md.
-Usage: python bias_authority_probe.py [--offline] [--test SOURCE]
+Writes only out/bias_chapter/authority_probe/ (raw responses, metadata) and a new dated report in out/checks/ (--out; existing files are refused).
+Usage: python bias_authority_probe.py [--offline] [--test SOURCE] [--out FILE]
 """
 from __future__ import annotations
 
@@ -37,6 +37,7 @@ from pathlib import Path
 import requests
 
 import bias_imslp_nationality_full as full
+import bias_nationality_merged as merged
 import bias_imslp_nationality_probe as nprobe
 from bias_data_provenance import sha8
 from bias_nationality_comparison_r3 import NEW_MASTER, frame_from, read
@@ -47,12 +48,12 @@ from stage1_r3_review import load_reviewed_map
 
 BASE_DIR = Path(__file__).resolve().parent
 RAW_DIR = BASE_DIR / "out" / "bias_chapter" / "authority_probe"
-REPORT = BASE_DIR / "out" / "bias_chapter" / "authority_probe.md"
+REPORT = BASE_DIR / "out" / "checks" / f"authority_probe_{datetime.now():%Y-%m-%d}.md"  # v26: the report out/bias_chapter/authority_probe.md is kept; the default is a new file, existing files are refused
 
-FROZEN = full.FROZEN
+FROZEN = merged.FROZEN  # 2026-12-04 (v26): the current fingerprints of the same files (full.FROZEN has those of 2026-11-21)
 # bias_imslp_page_dates.py was 9f9fc13e until 2026-12-03 (v20): since then it has its own list of input fingerprints and writes
 # its report to out/checks/; the functions imported here are unchanged.
-PREVIOUS = {"bias_imslp_page_dates.py": "70c2e589", "out/bias_chapter/imslp_page_dates.md": "6d809fc4",
+PREVIOUS = {"bias_imslp_page_dates.py": "f45e4bc8", "out/bias_chapter/imslp_page_dates.md": "6d809fc4",
             "out/bias_chapter/imslp_nationality_probe/responses.json": "a3f498a6",
             "out/bias_chapter/imslp_period_probe/responses.json": "73c5f137",
             "out/bias_chapter/wikidata_probe/main.json": "e8f72d8c"}
@@ -392,12 +393,17 @@ def wd_time(v) -> str:
 
 
 def main() -> None:
+    global REPORT
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--out", type=Path, default=REPORT)
     ap.add_argument("--test", choices=["imslp", "lobid", "viaf", "viaf_record", "wikidata"])
     args = ap.parse_args()
+    REPORT = args.out
+    if REPORT.exists():
+        raise SystemExit(f"refused: {REPORT} exists")
     script_sha = sha8(Path(__file__))
     run_at = datetime.now()
 

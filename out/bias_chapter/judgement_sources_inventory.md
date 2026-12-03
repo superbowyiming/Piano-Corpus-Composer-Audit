@@ -1,3 +1,5 @@
+Note (2026-12-04): the reason 'active in France' for Martín Lazare in this file was withdrawn; see table7.
+
 # Inventory of the sources behind manual judgements
 
 Purpose A (conference presentation and thesis corpus chapter). Read only: no data, frozen file, table, figure or document was changed; no network; the local MusicBrainz database was not used.

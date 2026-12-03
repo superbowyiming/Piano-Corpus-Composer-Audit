@@ -7,11 +7,12 @@ Wikidata 不并进来。
 只读：冻结的 r3 对照表（经复核修正表）、MAESTRO 对照表、composer_master.csv、raw/ 里的 SMD、MAPS、PBSCR 文件、
 前几轮存盘的 IMSLP 分类成员名单，以及本地 MB 库（只读连接，只做 SELECT；查 MB 作曲家的 IMSLP 链接，
 并照 bias_nationality_comparison_r3.py 用 build_mb_part 取 GiantMIDI 作者作曲家表的 MB 国籍）。不联网。
-输出：out/bias_chapter/nationality_merged_persons.csv、out/bias_chapter/nationality_merged.md。
+输出：默认 out/checks/nationality_merged_persons_<日期>.csv、out/checks/nationality_merged_<日期>.md（--out-persons、--out-report；拒绝已有文件）；out/bias_chapter/ 的两份是冻结的。
 """
 from __future__ import annotations
 
 import contextlib
+import argparse
 import csv
 import hashlib
 import io
@@ -42,8 +43,9 @@ from stage3_composer_master_r3 import build_mb_part
 BASE = Path(__file__).resolve().parent
 MAP = BASE / "validation" / "imslp_category_map.csv"
 MAP_SHA = "76201c4a"  # 2026-11-25: notes in English, Basque people note rewritten (a3459690 before)
-OUT_PERSONS = BASE / "out" / "bias_chapter" / "nationality_merged_persons.csv"
-OUT_REPORT = BASE / "out" / "bias_chapter" / "nationality_merged.md"
+# The frozen outputs (read by make_results_tables.py and others) are kept; since 2026-12-04 (v26) the default is new dated files and existing files are refused.
+OUT_PERSONS = BASE / "out" / "checks" / f"nationality_merged_persons_{datetime.now():%Y-%m-%d}.csv"
+OUT_REPORT = BASE / "out" / "checks" / f"nationality_merged_{datetime.now():%Y-%m-%d}.md"
 NATCOMP = BASE / "out" / "bias_chapter" / "nationality_comparison_r3.md"
 STEP2 = BASE / "out" / "bias_chapter" / "new_corpora_step2.md"
 MASTER = BASE / "out" / "stage3_composer_r3" / "composer_master.csv"
@@ -82,8 +84,8 @@ FROZEN_2026_11_30 = {
 }
 assert set(FROZEN_2026_11_30) <= set(full.FROZEN)
 # 2026-12-03 (v21): only the note of Alba Rosa Viëtor in the classification table and its fingerprint in the script changed
-# 2026-12-04 (v25): row 12 (Martín Lazare) of the classification table (1f8acdb3 before) and the fingerprints in the script (93acf88e before); no nationality changed
-FROZEN_2026_12_03 = {"validation/manual_checked_vs_mb_review_r3.csv": "36f4d981", "bias_nationality_comparison_r3.py": "e43b0122"}
+# 2026-12-04 (v25, v26): row 12 (Martín Lazare) of the classification table (1f8acdb3, 36f4d981 before) and the fingerprints in the script (93acf88e before); no nationality changed
+FROZEN_2026_12_03 = {"validation/manual_checked_vs_mb_review_r3.csv": "15d13127", "bias_nationality_comparison_r3.py": "75c73588"}
 assert set(FROZEN_2026_12_03) <= set(full.FROZEN)
 FROZEN = {**full.FROZEN, **FROZEN_2026_11_25, **FROZEN_2026_11_29, **FROZEN_2026_11_30, **FROZEN_2026_12_03}
 LISTS = ["IMSLP 钢琴曲表", "GiantMIDI 候选表（2026 年复现）", "GiantMIDI 作者作曲家表", "MAESTRO", "SMD", "MAPS（MUS 子集）", "PBSCR 元数据全集"]
@@ -144,6 +146,15 @@ def cell(s: str) -> tuple[int, str]:
 
 
 def main() -> None:
+    global OUT_PERSONS, OUT_REPORT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-persons", type=Path, default=OUT_PERSONS)
+    ap.add_argument("--out-report", type=Path, default=OUT_REPORT)
+    args = ap.parse_args()
+    OUT_PERSONS, OUT_REPORT = args.out_persons, args.out_report
+    for p in (OUT_PERSONS, OUT_REPORT):
+        if p.exists():
+            raise SystemExit(f"refused: {p} exists")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     run_at = datetime.now()

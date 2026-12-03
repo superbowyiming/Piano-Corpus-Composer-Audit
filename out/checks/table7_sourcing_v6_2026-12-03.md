@@ -1,3 +1,5 @@
+Note (2026-12-04): the reason 'active in France' for Martín Lazare in this file was withdrawn; see table7.
+
 # Sources for the classification behind table 7, sixth round (2026-12-03)
 
 Purpose A. Written by `out/checks/table7_round6_2026-12-03.py report`; computed only. Two rows were appended to `validation/en/table7_classification_sources.csv` (lines 866 and 867). No class was changed. Pages: `external/sources_2026-12-03_table7b/` (manifest.csv). Fifth round: 80 supported, 49 partly supported, 0 contradicted, 1 unsourced.

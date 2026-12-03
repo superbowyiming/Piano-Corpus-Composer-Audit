@@ -147,7 +147,7 @@ def run(base):
         ("comparable", r"(?:Of the|the) ([\d,]+) composers (?:with a comparable|comparable with)", [f"{comparable:,}"]),
     ]
     catch = re.compile(r"\b(?:\d+|none)\s+(?:rows\s+)?(?:are\s+|is\s+)?(?:partly\s+)?(?:supported|unsourced|contradicted)\b|\berror \d+,|emigration or birthplace \d+")
-    old44 = ("as written", "before 2026-11-29", "instead of 44", "at the time", "that report still has", "MAESTRO 44. The reports are the versions of")
+    old44 = ("as written", "before 2026-11-29", "instead of 44", "at the time", "the report of 2026-11-22 had 44", "MAESTRO 44. The reports are the versions of")
     for name in FILES:
         text = (base / name).read_text(encoding="utf-8-sig")
         hist = history(text, name)

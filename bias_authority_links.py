@@ -16,7 +16,7 @@ errors in a row; an errored request is never re-sent automatically. Exception, a
 address, up to 3 forms are each tried once, and a 404 or non-JSON answer only moves on to the next form. All sources
 stop at 60 requests in total. Records are only listed, never judged to be the same person or not.
 
-Writes only out/bias_chapter/authority_links/ (raw responses, metadata) and out/bias_chapter/authority_links.md.
+Writes only out/bias_chapter/authority_links/ (raw responses, metadata) and a new dated report in out/checks/ (--out; existing files are refused).
 Usage: python bias_authority_links.py [--offline] [--test viaf|loc|rism|wikidata]
 """
 from __future__ import annotations
@@ -35,17 +35,18 @@ import requests
 
 import bias_authority_probe as prev
 import bias_imslp_nationality_full as full
+import bias_nationality_merged as merged
 from bias_data_provenance import sha8
 from bias_unmatched_check import md_table
 
 BASE_DIR = Path(__file__).resolve().parent
 RAW_DIR = BASE_DIR / "out" / "bias_chapter" / "authority_links"
-REPORT = BASE_DIR / "out" / "bias_chapter" / "authority_links.md"
+REPORT = BASE_DIR / "out" / "checks" / f"authority_links_{datetime.now():%Y-%m-%d}.md"  # v26: the report out/bias_chapter/authority_links.md is kept; the default is a new file, existing files are refused
 PREV_IMSLP = BASE_DIR / "out" / "bias_chapter" / "authority_probe" / "imslp.json"
 
-FROZEN = full.FROZEN
+FROZEN = merged.FROZEN  # 2026-12-04 (v26): the current fingerprints of the same files (full.FROZEN has those of 2026-11-21)
 # bias_authority_probe.py was 626412dc until 2026-12-03 (v20): only its fingerprint of bias_imslp_page_dates.py was changed.
-PREVIOUS = {"bias_authority_probe.py": "10a4aced", "out/bias_chapter/authority_probe.md": "7ce6e0c1",
+PREVIOUS = {"bias_authority_probe.py": "f80547b6", "out/bias_chapter/authority_probe.md": "7ce6e0c1",
             "out/bias_chapter/authority_probe/imslp.json": "8dd7bb76"}
 EXPECTED_PEOPLE = 18
 EXPECTED_LINKS = {"viaf.org": 17, "id.loc.gov": 5, "rism": 5, "isni.org": 1}
@@ -723,13 +724,18 @@ def viaf_form(store: Store) -> tuple | None:
 
 
 def main() -> None:
+    global REPORT
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--out", type=Path, default=REPORT)
     ap.add_argument("--test", choices=list(SOURCES))
     ap.add_argument("--fetch-only", action="store_true")
     args = ap.parse_args()
+    REPORT = args.out
+    if REPORT.exists():
+        raise SystemExit(f"refused: {REPORT} exists")
     run_at = datetime.now()
 
     before = fp(FROZEN)

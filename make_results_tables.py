@@ -7,6 +7,7 @@ out/checks/nationality_by_source_2026-12-01.md; table 18, added 2026-12-01, give
 IMSLP period category and is checked against table 13).
 
 Sources (all in this repository):
+  (since 2026-12-04, v26, the reruns in out/checks/ of nationality_merged, nationality_merged_persons, imslp_nationality_2022 and imslp_page_dates)
   out/bias_chapter/nationality_merged.md          summary table; per-list section 2/3 tables; section "图用的分组"
   out/bias_chapter/nationality_merged_persons.csv one row per composer and list (merged labels and source),
                                                   used only to rebuild the grouped distribution and its Other row;
@@ -51,24 +52,26 @@ from stage1_composer_alignment_pbscr import OUT as PBSCR_MAP, REVIEW as PBSCR_RE
 BASE = Path(__file__).resolve().parent
 OUT_DIR = BASE / "results"
 BC = BASE / "out" / "bias_chapter"
-NM = BC / "nationality_merged.md"
-PERSONS = BC / "nationality_merged_persons.csv"
+CHK = BASE / "out" / "checks"
+# 2026-12-04 (v26): the reruns of these four reports; the earlier ones in out/bias_chapter/ (d6008749, 3af7e094, deb35b66, 6d809fc4) are kept
+NM = CHK / "nationality_merged_2026-12-04_v26.md"
+PERSONS = CHK / "nationality_merged_persons_2026-12-04_v26.csv"  # byte-identical to out/bias_chapter/nationality_merged_persons.csv
 NC = BC / "new_corpora.md"
 S2 = BC / "new_corpora_step2.md"
 ERA = BC / "era_comparison.md"
-N22 = BC / "imslp_nationality_2022.md"
-PD = BC / "imslp_page_dates.md"
+N22 = CHK / "imslp_nationality_2022_2026-12-04_v26.md"
+PD = CHK / "imslp_page_dates_2026-12-04_v26.md"
 NCR3 = BC / "nationality_comparison_r3.md"
-NCR3_CLASSES = BASE / "out" / "checks" / "nationality_comparison_r3_2026-12-04_v25.md"  # the same report with the current classification (v25; row of Martín Lazare); used for section 6.1 only
+NCR3_CLASSES = BASE / "out" / "checks" / "nationality_comparison_r3_2026-12-04_v26.md"  # the same report with the current classification (v25, v26; row of Martín Lazare); used for section 6.1 only
 FULL = BC / "imslp_nationality_full.md"
 EN_CLASS = BASE / "validation" / "en" / "manual_checked_vs_mb_review_r3.csv"
 AUTHOR_CORR = BASE / "validation" / "en" / "table7_author_corrections.csv"  # the author's corrections of reasons (2026-11-30)
-SOURCES_SHA = {NM: "d6008749",  # 2026-11-30 Wesly reversal (ca916237 before); 2026-11-30 (c98a20e8 on 2026-11-29)
+SOURCES_SHA = {NM: "df0fbafb",  # 2026-11-30 Wesly reversal (ca916237 before); 2026-11-30 (c98a20e8 on 2026-11-29)
                PERSONS: "3af7e094",  # 2026-11-30 Wesly reversal (5d208200 before); 2026-11-29 data change (894afda6, b06ba8c3 on 2026-11-27; ad923bcc, eea1f984 on 2026-11-26; eb7502e3, 3b50fc19 before)
                NC: "5465ee2b", S2: "2d4ef46a", ERA: "6cb0cce1",  # 2026-11-30 Wesly reversal (f9c58e86 before); 2026-11-30 (4103fbae on 2026-11-29)
                 # ERA 81199dc0 before 2026-11-29
-               N22: "deb35b66", PD: "6d809fc4", NCR3: "18d59edb", NCR3_CLASSES: "aecd2352",  # 2026-11-30 Wesly reversal (3e5eea5c before); 2026-11-30 (2455d441 on 2026-11-29)
-               EN_CLASS: "a2582b12",  # 2026-12-04 v25: row 12 (Martín Lazare) changed to error by the author (fb87d53c before); 2026-12-03 v20: note of Viëtor, Alba Rosa (dd343660 before); 2026-12-01 v11: drafting labels replaced by sources (9a77fcd6 before); 2026-12-01 judge-naming phrases reworded by basis (93b3a0d1 before); 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
+               N22: "7e979bf6", PD: "48a088d9", NCR3: "18d59edb", NCR3_CLASSES: "95cf43ad",  # 2026-11-30 Wesly reversal (3e5eea5c before); 2026-11-30 (2455d441 on 2026-11-29)
+               EN_CLASS: "a6d15a86",  # 2026-12-04 v25: row 12 (Martín Lazare) changed to error by the author (fb87d53c before); 2026-12-03 v20: note of Viëtor, Alba Rosa (dd343660 before); 2026-12-01 v11: drafting labels replaced by sources (9a77fcd6 before); 2026-12-01 judge-naming phrases reworded by basis (93b3a0d1 before); 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
                FULL: "fb65ef95"}
 CATMAP = BASE / "validation" / "imslp_category_map.csv"
 REGIONMAP = BASE / "validation" / "region_map.csv"
@@ -90,7 +93,7 @@ PBSCR_JUDG = BASE / "validation" / "pbscr_new_only_judgments.csv"
 WD_REPORT = BASE / "out" / "bias_chapter" / "wikidata_birthcheck.md"
 # 2026-11-27: inputs of the new table 11 rows and of table 12
 # 2026-11-30 source audit (label columns only): region map db5bf4e1, accuracy judgements 40397286, PBSCR judgements e14b3a8c before
-SOURCES_SHA.update({ERROR_SIDE: "e8682c60", PBSCR_JUDG: "6023f849", WD_REPORT: "1f3521da"})
+SOURCES_SHA.update({ERROR_SIDE: "51301369", PBSCR_JUDG: "6023f849", WD_REPORT: "1f3521da"})
 SIDES = ["MusicBrainz matched the wrong person", "MusicBrainz match right, MusicBrainz nationality wrong",
          "GiantMIDI-Piano composer list label wrong", "cannot tell"]
 ERA_PERIODS = BASE / "out" / "bias_chapter" / "era_periods_persons.csv"
@@ -656,7 +659,7 @@ def main() -> None:
     check(set(cat_n) == set(zh), "table7: categories")
     t7 = []
     for en_c, zh_c in zh.items():
-        check(str(cat_n[en_c]) == rep[zh_c], f"table7 {en_c}: count differs from nationality_comparison_r3_2026-12-04_v25.md 6.1")
+        check(str(cat_n[en_c]) == rep[zh_c], f"table7 {en_c}: count differs from nationality_comparison_r3_2026-12-04_v26.md 6.1")
         t7.append(["count", en_c, "", "", "", "", cat_n[en_c], 130, pct(cat_n[en_c], 130), ""])
         if en_c == "error":
             for c_en, c_zh in (("high", "高"), ("medium", "中"), ("low", "低")):
