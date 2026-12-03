@@ -2,10 +2,13 @@
 
 Part append adds nine rows to validation/en/table7_classification_sources.csv ("Recheck of line N", as in the second round); the
 earlier lines are kept byte for byte. Every quotation is looked up in the saved page (external/sources_2026-12-03_table7/) first.
-Part report writes out/checks/table7_sourcing_v5_2026-12-03.md (status by row and table 7 counts; computed only). No class is changed.
+Part append was run on 2026-12-03 and is refused since round v21 (it writes to an existing table).
+Part report writes out/checks/table7_sourcing_v5_rerun_<date>.md (status by row and table 7 counts; computed only; since round v21 the
+report of the fifth round, out/checks/table7_sourcing_v5_2026-12-03.md, is not overwritten). No class is changed.
 
 Usage (from the project root): python out/checks/table7_round5_2026-12-03.py append|report"""
 import csv
+import datetime
 import hashlib
 import html
 import importlib.util
@@ -101,9 +104,11 @@ def report():
         rs = [i for i, r in cls.items() if r["category"] == c]
         L.append(f"| {c} | {len(rs)} | {sum(cl[i] == 'supported' for i in rs)} | {sum(cl[i] in ('supported', 'partly supported') for i in rs)} |")
     L.append(f"| total | 130 | {c1['supported']} | {c1['supported'] + c1['partly supported']} |")
-    Path("out/checks/table7_sourcing_v5_2026-12-03.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+    Path(f"out/checks/table7_sourcing_v5_rerun_{datetime.date.today().isoformat()}.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print(dict(c1), dict(c2))
 
 
 if __name__ == "__main__":
-    {"append": append, "report": report}[sys.argv[1]]()
+    if sys.argv[1] == "append":
+        raise SystemExit("refused: part append was run on 2026-12-03 and writes to an existing table")
+    {"report": report}[sys.argv[1]]()

@@ -1,0 +1,1923 @@
+{
+ "purpose": "Purpose A. Table 7 sources, third round (2026-11-30): place names to countries through the MusicBrainz area hierarchy of the local mirror (snapshot of 2026-11-04 00:22 UTC).",
+ "queried_at": "2026-11-30T08:40:37Z",
+ "queries": {
+  "find": "SELECT DISTINCT a.id, a.gid::text, a.name, t.name AS type, a.ended\nFROM musicbrainz.area a LEFT JOIN musicbrainz.area_type t ON t.id = a.type\nLEFT JOIN musicbrainz.area_alias al ON al.area = a.id\nWHERE lower(a.name) = lower(%s) OR lower(al.name) = lower(%s)\nORDER BY a.id",
+  "chain": "WITH RECURSIVE chain(id, depth) AS (\n  SELECT %s::int, 0\n  UNION ALL\n  SELECT laa.entity0, chain.depth + 1\n  FROM chain JOIN musicbrainz.l_area_area laa ON laa.entity1 = chain.id\n  JOIN musicbrainz.link l ON l.id = laa.link JOIN musicbrainz.link_type lt ON lt.id = l.link_type\n  WHERE lt.name = 'part of' AND chain.depth < 10\n)\nSELECT chain.depth, ar.gid::text, ar.name, aty.name AS type, ar.ended\nFROM chain JOIN musicbrainz.area ar ON ar.id = chain.id LEFT JOIN musicbrainz.area_type aty ON aty.id = ar.type\nORDER BY chain.depth",
+  "alias": "SELECT al.name, al.locale, aat.name FROM musicbrainz.area_alias al\nLEFT JOIN musicbrainz.area_alias_type aat ON aat.id = al.type WHERE al.area = %s AND lower(al.name) = lower(%s)"
+ },
+ "places": [
+  {
+   "name_as_written": "Krásná Lípa",
+   "areas": []
+  },
+  {
+   "name_as_written": "Schönlinde",
+   "areas": []
+  },
+  {
+   "name_as_written": "Brno",
+   "areas": [
+    {
+     "gid": "6e997717-e806-4ee9-aa9e-9cd8b11f7e9b",
+     "name": "Brno",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "6e997717-e806-4ee9-aa9e-9cd8b11f7e9b",
+       "name": "Brno",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "e64ebd04-03cc-49c6-b64e-767bbc65e7b2",
+       "name": "Jihomoravský kraj",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "51d34c28-61bf-3d21-849f-7492672a9d44",
+       "name": "Czechia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Czechia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Brünn",
+   "areas": [
+    {
+     "gid": "6e997717-e806-4ee9-aa9e-9cd8b11f7e9b",
+     "name": "Brno",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Brünn",
+       "locale": null,
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "6e997717-e806-4ee9-aa9e-9cd8b11f7e9b",
+       "name": "Brno",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "e64ebd04-03cc-49c6-b64e-767bbc65e7b2",
+       "name": "Jihomoravský kraj",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "51d34c28-61bf-3d21-849f-7492672a9d44",
+       "name": "Czechia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Czechia"
+    },
+    {
+     "gid": "dc18daec-0b5c-46d4-bf97-de1dd6442fc7",
+     "name": "Brünn",
+     "type": "Municipality",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Brünn",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "dc18daec-0b5c-46d4-bf97-de1dd6442fc7",
+       "name": "Brünn",
+       "type": "Municipality",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "ff2ee1ad-febe-4b48-8999-e77870b62744",
+       "name": "Thüringen",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+       "name": "Germany",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Germany"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Graz",
+   "areas": [
+    {
+     "gid": "e8ad73e9-9e7f-41c4-a395-6e29260ff1df",
+     "name": "Graz",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Graz",
+       "locale": "de",
+       "type": "Area name"
+      },
+      {
+       "name": "Graz",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "e8ad73e9-9e7f-41c4-a395-6e29260ff1df",
+       "name": "Graz",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "7500e764-604e-4576-b51c-5504f0db66a8",
+       "name": "Steiermark",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "caac77d1-a5c8-3e6e-8e27-90b44dcc1446",
+       "name": "Austria",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Austria"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Litomyšl",
+   "areas": []
+  },
+  {
+   "name_as_written": "Skuteč",
+   "areas": []
+  },
+  {
+   "name_as_written": "Brugge",
+   "areas": [
+    {
+     "gid": "5751a645-3c3b-4efa-8f4c-f4ea4a437815",
+     "name": "Brugge",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "5751a645-3c3b-4efa-8f4c-f4ea4a437815",
+       "name": "Brugge",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "69b9ee64-44ca-4fc1-9f53-d52b9cf55dd8",
+       "name": "West-Vlaanderen",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "2ea52ae1-00ee-406e-a8f1-50fb88554d24",
+       "name": "Flanders",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "5b8a5ee5-0bb3-34cf-9a75-c27c44e341fc",
+       "name": "Belgium",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Belgium"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Bruges",
+   "areas": [
+    {
+     "gid": "701bc1f7-9623-4f78-96c0-4ca3922499a6",
+     "name": "Bruges",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "701bc1f7-9623-4f78-96c0-4ca3922499a6",
+       "name": "Bruges",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "885d9c28-55f8-4d3c-9b89-f7b92ec74f84",
+       "name": "Gironde",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "08850fc4-a609-46fb-8857-5a457bf798cc",
+       "name": "Nouvelle-Aquitaine",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "08310658-51eb-3801-80de-5a0739207115",
+       "name": "France",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "France"
+    },
+    {
+     "gid": "5751a645-3c3b-4efa-8f4c-f4ea4a437815",
+     "name": "Brugge",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Bruges",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "5751a645-3c3b-4efa-8f4c-f4ea4a437815",
+       "name": "Brugge",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "69b9ee64-44ca-4fc1-9f53-d52b9cf55dd8",
+       "name": "West-Vlaanderen",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "2ea52ae1-00ee-406e-a8f1-50fb88554d24",
+       "name": "Flanders",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "5b8a5ee5-0bb3-34cf-9a75-c27c44e341fc",
+       "name": "Belgium",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Belgium"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Głubczyce",
+   "areas": [
+    {
+     "gid": "4a3d1e79-bd06-4f67-be0d-3016278d62ce",
+     "name": "Głubczyce",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Głubczyce",
+       "locale": "pl",
+       "type": "Area name"
+      },
+      {
+       "name": "Głubczyce",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "4a3d1e79-bd06-4f67-be0d-3016278d62ce",
+       "name": "Głubczyce",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "5bd44f46-e60c-4cc3-9fa7-e45e5fd1bfb7",
+       "name": "Opolskie",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "dd7f80c8-f017-3d01-8608-2a8c9c32b954",
+       "name": "Poland",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Poland"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Leobschütz",
+   "areas": []
+  },
+  {
+   "name_as_written": "Kaliningrad",
+   "areas": [
+    {
+     "gid": "859d0728-69cb-49b7-839c-6a969f38765c",
+     "name": "Kaliningrad",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "859d0728-69cb-49b7-839c-6a969f38765c",
+       "name": "Kaliningrad",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "e030d5d7-2d03-456f-91b8-a3fadfd6050d",
+       "name": "Kaliningradskaya oblast'",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Königsberg",
+   "areas": [
+    {
+     "gid": "7730f01b-8249-44a8-8b57-71c832fa1030",
+     "name": "Königsberg",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "7730f01b-8249-44a8-8b57-71c832fa1030",
+       "name": "Königsberg",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "946dee46-7eeb-490d-8b94-1ca5286769e9",
+       "name": "Bayern",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+       "name": "Germany",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Germany"
+    },
+    {
+     "gid": "859d0728-69cb-49b7-839c-6a969f38765c",
+     "name": "Kaliningrad",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Königsberg",
+       "locale": "de",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "859d0728-69cb-49b7-839c-6a969f38765c",
+       "name": "Kaliningrad",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "e030d5d7-2d03-456f-91b8-a3fadfd6050d",
+       "name": "Kaliningradskaya oblast'",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Leipzig",
+   "areas": [
+    {
+     "gid": "20619e36-fca8-4499-bcc8-be01a3ea3e41",
+     "name": "Leipzig",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Leipzig",
+       "locale": "de",
+       "type": "Area name"
+      },
+      {
+       "name": "Leipzig",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "20619e36-fca8-4499-bcc8-be01a3ea3e41",
+       "name": "Leipzig",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "2b568f1a-0bbc-4416-86ad-ced6ef6d56f4",
+       "name": "Sachsen",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+       "name": "Germany",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Germany"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Stuttgart",
+   "areas": [
+    {
+     "gid": "8fe055d7-2c10-48a5-929a-1d1c50b648c1",
+     "name": "Stuttgart",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Stuttgart",
+       "locale": "en",
+       "type": "Area name"
+      },
+      {
+       "name": "Stuttgart",
+       "locale": "de",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "8fe055d7-2c10-48a5-929a-1d1c50b648c1",
+       "name": "Stuttgart",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "4b8c47dd-0fe2-450e-8a21-d4d739ee0e0c",
+       "name": "Baden-Württemberg",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+       "name": "Germany",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Germany"
+    },
+    {
+     "gid": "f3f67292-8a98-4e7e-a369-e5338353916c",
+     "name": "Stuttgart",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "f3f67292-8a98-4e7e-a369-e5338353916c",
+       "name": "Stuttgart",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "4bf0de09-2c69-4cde-b9e2-f3a03493a5ab",
+       "name": "Arkansas County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "8788d6c2-c779-4be5-ad47-cf0a95e0f2a0",
+       "name": "Arkansas",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Rīga",
+   "areas": [
+    {
+     "gid": "9c612199-d66f-4109-aedc-67ab26e0a43b",
+     "name": "Rīga",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Rīga",
+       "locale": "lv",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "9c612199-d66f-4109-aedc-67ab26e0a43b",
+       "name": "Rīga",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "66eb3e73-d69e-3581-9a23-a73b4c64c8dd",
+       "name": "Latvia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Latvia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Riga",
+   "areas": [
+    {
+     "gid": "9c612199-d66f-4109-aedc-67ab26e0a43b",
+     "name": "Rīga",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Riga",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "9c612199-d66f-4109-aedc-67ab26e0a43b",
+       "name": "Rīga",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "66eb3e73-d69e-3581-9a23-a73b4c64c8dd",
+       "name": "Latvia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Latvia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Witzhelden",
+   "areas": []
+  },
+  {
+   "name_as_written": "Soposzyn",
+   "areas": []
+  },
+  {
+   "name_as_written": "Soposhyn",
+   "areas": []
+  },
+  {
+   "name_as_written": "Zhovkva",
+   "areas": [
+    {
+     "gid": "286d3b10-693c-490b-99a5-2eb9723904c5",
+     "name": "Zhovkva",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "286d3b10-693c-490b-99a5-2eb9723904c5",
+       "name": "Zhovkva",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "997a775f-fd0d-4371-884a-6260d4df1cfa",
+       "name": "L'vivs'ka Oblast'",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "904768d0-61ca-3c40-93ac-93adc36fef4b",
+       "name": "Ukraine",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Ukraine"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Bydgoszcz",
+   "areas": [
+    {
+     "gid": "0247962e-83d6-4008-9f50-6da87d7ccc6a",
+     "name": "Bydgoszcz",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Bydgoszcz",
+       "locale": "pl",
+       "type": "Area name"
+      },
+      {
+       "name": "Bydgoszcz",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "0247962e-83d6-4008-9f50-6da87d7ccc6a",
+       "name": "Bydgoszcz",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "114ed91f-900e-4329-9031-896b183d8e1c",
+       "name": "Kujawsko-pomorskie",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "dd7f80c8-f017-3d01-8608-2a8c9c32b954",
+       "name": "Poland",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Poland"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Bromberg",
+   "areas": [
+    {
+     "gid": "93127343-d739-43b7-9228-882b0d088714",
+     "name": "Bromberg",
+     "type": "Municipality",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Bromberg",
+       "locale": "de",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "93127343-d739-43b7-9228-882b0d088714",
+       "name": "Bromberg",
+       "type": "Municipality",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "3daad85f-1712-476d-8c44-7a76969231ca",
+       "name": "Niederösterreich",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "caac77d1-a5c8-3e6e-8e27-90b44dcc1446",
+       "name": "Austria",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Austria"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Kyïv",
+   "areas": [
+    {
+     "gid": "51c526a4-ed34-4eaf-94cf-0b96cd019d47",
+     "name": "Kyïv",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "51c526a4-ed34-4eaf-94cf-0b96cd019d47",
+       "name": "Kyïv",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "904768d0-61ca-3c40-93ac-93adc36fef4b",
+       "name": "Ukraine",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Ukraine"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Kyiv",
+   "areas": []
+  },
+  {
+   "name_as_written": "Kiev",
+   "areas": [
+    {
+     "gid": "51c526a4-ed34-4eaf-94cf-0b96cd019d47",
+     "name": "Kyïv",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Kiev",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "51c526a4-ed34-4eaf-94cf-0b96cd019d47",
+       "name": "Kyïv",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "904768d0-61ca-3c40-93ac-93adc36fef4b",
+       "name": "Ukraine",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Ukraine"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Saratov",
+   "areas": [
+    {
+     "gid": "9a1332a4-81ba-466a-8bbc-650f2072f19f",
+     "name": "Saratov",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Saratov",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "9a1332a4-81ba-466a-8bbc-650f2072f19f",
+       "name": "Saratov",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "a72b86b4-732b-411e-be92-11de8821e70f",
+       "name": "Saratovskaya oblast'",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Sankt-Peterburg",
+   "areas": [
+    {
+     "gid": "808e1ef8-5390-4300-a615-c4df977cc349",
+     "name": "Sankt-Peterburg",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "808e1ef8-5390-4300-a615-c4df977cc349",
+       "name": "Sankt-Peterburg",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Saint Petersburg",
+   "areas": [
+    {
+     "gid": "808e1ef8-5390-4300-a615-c4df977cc349",
+     "name": "Sankt-Peterburg",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Saint Petersburg",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "808e1ef8-5390-4300-a615-c4df977cc349",
+       "name": "Sankt-Peterburg",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    },
+    {
+     "gid": "6170a824-ce9d-48d7-b28f-9e493e220436",
+     "name": "St. Petersburg",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Saint Petersburg",
+       "locale": null,
+       "type": null
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "6170a824-ce9d-48d7-b28f-9e493e220436",
+       "name": "St. Petersburg",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "6c340103-4dee-4a7c-8dc2-af07c57055f7",
+       "name": "Pinellas County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "d2918f1a-c51e-4a4a-ad7f-cdd88877b25f",
+       "name": "Florida",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Leningrad",
+   "areas": [
+    {
+     "gid": "808e1ef8-5390-4300-a615-c4df977cc349",
+     "name": "Sankt-Peterburg",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Leningrad",
+       "locale": "en",
+       "type": "Area name"
+      },
+      {
+       "name": "Leningrad",
+       "locale": "et",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "808e1ef8-5390-4300-a615-c4df977cc349",
+       "name": "Sankt-Peterburg",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Moscow",
+   "areas": [
+    {
+     "gid": "f310740c-ad62-48c0-839b-e86581b9f464",
+     "name": "Moscow",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Moscow",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "f310740c-ad62-48c0-839b-e86581b9f464",
+       "name": "Moscow",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    },
+    {
+     "gid": "df306f93-32de-4c52-9585-5bc77f2e1750",
+     "name": "Moscow",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "df306f93-32de-4c52-9585-5bc77f2e1750",
+       "name": "Moscow",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "75e8879a-8007-4300-8492-fd04659bb183",
+       "name": "Latah County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "f2532a8e-276c-457a-b3d9-0a7706535178",
+       "name": "Idaho",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    },
+    {
+     "gid": "6076baef-9ded-40cf-a5e7-a8aa3cdb6e10",
+     "name": "Moscow",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "6076baef-9ded-40cf-a5e7-a8aa3cdb6e10",
+       "name": "Moscow",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "c747e5a9-3ac7-4dfb-888f-193ff598c62f",
+       "name": "Kansas",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    },
+    {
+     "gid": "bf58b754-9c62-441a-8306-3bf4e844ed3c",
+     "name": "Moscow",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "bf58b754-9c62-441a-8306-3bf4e844ed3c",
+       "name": "Moscow",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "0f0cbb0f-b0d5-4080-a504-11760ffbbbec",
+       "name": "Somerset County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "c45232cf-5848-45d7-84ae-94755f8fe37e",
+       "name": "Maine",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    },
+    {
+     "gid": "b49cdb97-325c-4391-9b47-759a44f87e5f",
+     "name": "Moscow",
+     "type": "Municipality",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "b49cdb97-325c-4391-9b47-759a44f87e5f",
+       "name": "Moscow",
+       "type": "Municipality",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "bd6ef937-2cdd-49b7-8e5f-2865e2b977c8",
+       "name": "Iowa County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "10cb2ebd-1bc7-4c11-b10d-54f60c421d20",
+       "name": "Wisconsin",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    },
+    {
+     "gid": "23617a8a-1989-49a3-9e22-8ea1082883ee",
+     "name": "Moscow",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "23617a8a-1989-49a3-9e22-8ea1082883ee",
+       "name": "Moscow",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "ba0de828-4072-4b70-8af8-b0228c1b088f",
+       "name": "Fayette County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "f9caf2d8-9638-4b96-bc49-8462339d4b2e",
+       "name": "Tennessee",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    },
+    {
+     "gid": "167abef7-01bf-4653-b75a-52fe9d022b3c",
+     "name": "Moscow",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "167abef7-01bf-4653-b75a-52fe9d022b3c",
+       "name": "Moscow",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "c8d9bfb5-a29c-43fe-9814-952974ee9ed3",
+       "name": "East Ayrshire",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "6fa1c7da-6689-4cec-85f9-680f853e8a08",
+       "name": "Scotland",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+       "name": "United Kingdom",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United Kingdom"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Peredelkino",
+   "areas": []
+  },
+  {
+   "name_as_written": "Kurgan",
+   "areas": [
+    {
+     "gid": "59a353ce-498e-40a6-bf97-01880499f6ba",
+     "name": "Kurgan",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "59a353ce-498e-40a6-bf97-01880499f6ba",
+       "name": "Kurgan",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "c770c24b-a616-44ec-a0a6-037cf768f37f",
+       "name": "Kurganskaya oblast'",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Hlukhiv",
+   "areas": []
+  },
+  {
+   "name_as_written": "Glukhov",
+   "areas": []
+  },
+  {
+   "name_as_written": "Warsaw",
+   "areas": [
+    {
+     "gid": "93c6bcf5-5336-48b5-a16b-39454458eb66",
+     "name": "Warsaw",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Warsaw",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "93c6bcf5-5336-48b5-a16b-39454458eb66",
+       "name": "Warsaw",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "52a0fd3a-8730-45d8-a3af-286f377d91b5",
+       "name": "Mazowieckie",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "dd7f80c8-f017-3d01-8608-2a8c9c32b954",
+       "name": "Poland",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Poland"
+    },
+    {
+     "gid": "c0db72a4-fad9-40a6-8f64-7a6b10352137",
+     "name": "Warsaw",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "c0db72a4-fad9-40a6-8f64-7a6b10352137",
+       "name": "Warsaw",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "9d979eaf-cc8b-4f5f-a83a-98dfe0a837fe",
+       "name": "Gallatin County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "85255cb8-edb9-4a66-b23a-a5261d42c116",
+       "name": "Kentucky",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    },
+    {
+     "gid": "7e9922f8-d828-4ed9-bde6-2032ef188864",
+     "name": "Warsaw",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "7e9922f8-d828-4ed9-bde6-2032ef188864",
+       "name": "Warsaw",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "33f23804-2cb4-4d31-afc8-01da52aee076",
+       "name": "Benton County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "1462269e-911b-4db3-be41-434393484e34",
+       "name": "Missouri",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    },
+    {
+     "gid": "d7d65238-6a8e-484e-a2be-c5f7c3c2af10",
+     "name": "Warsaw",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "d7d65238-6a8e-484e-a2be-c5f7c3c2af10",
+       "name": "Warsaw",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "8b4f7c26-d553-4f01-babb-3bfc83b94302",
+       "name": "Kosciusko County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "cc55c78b-15c9-45dd-8ff4-4a212c54eff3",
+       "name": "Indiana",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    },
+    {
+     "gid": "dd4d8b40-8983-4e06-9114-9db123fecbc7",
+     "name": "Warsaw",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "dd4d8b40-8983-4e06-9114-9db123fecbc7",
+       "name": "Warsaw",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "ee80ff2e-1b3a-41d7-905f-7405f8a62f45",
+       "name": "Hancock County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "8c2196d9-b7be-4051-90d1-ac81895355f1",
+       "name": "Illinois",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    },
+    {
+     "gid": "281b4181-682f-4618-9bad-5bc735c9b981",
+     "name": "Warsaw",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "281b4181-682f-4618-9bad-5bc735c9b981",
+       "name": "Warsaw",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "f3765ddf-cbeb-4e99-8cb5-271a4dd68e33",
+       "name": "Wyoming County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "75e398a3-5f3f-4224-9cd8-0fe44715bc95",
+       "name": "New York",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Omsk",
+   "areas": [
+    {
+     "gid": "071830ed-b7ba-4c03-a805-c2d97dce6603",
+     "name": "Omsk",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Omsk",
+       "locale": "en",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "071830ed-b7ba-4c03-a805-c2d97dce6603",
+       "name": "Omsk",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "33dd0294-b926-4953-ba40-3362f787ee70",
+       "name": "Omskaya oblast'",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Novocherkassk",
+   "areas": [
+    {
+     "gid": "6f66f88f-515e-4b90-b072-4653103d9f75",
+     "name": "Novocherkassk",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "6f66f88f-515e-4b90-b072-4653103d9f75",
+       "name": "Novocherkassk",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "4f9df1a3-8b21-40cd-bf2c-7dd230938286",
+       "name": "Rostovskaya oblast'",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Balta",
+   "areas": [
+    {
+     "gid": "202be4a6-9e34-44b6-828c-8fc6d3bb8289",
+     "name": "Balta",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "202be4a6-9e34-44b6-828c-8fc6d3bb8289",
+       "name": "Balta",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "3d044c30-214a-430e-8c3d-312cad042035",
+       "name": "Pierce County",
+       "type": "County",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "af4758fa-92d7-4f49-ac74-f58d3113c7c5",
+       "name": "North Dakota",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "489ce91b-6658-3307-9877-795b68554c98",
+       "name": "United States",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "United States"
+    },
+    {
+     "gid": "f1cfbc77-1c47-4499-b4c2-5cb98c682859",
+     "name": "Balta",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "f1cfbc77-1c47-4499-b4c2-5cb98c682859",
+       "name": "Balta",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "2982896a-1d3d-4e10-87f0-e69ed42ff485",
+       "name": "Odes'ka Oblast'",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "904768d0-61ca-3c40-93ac-93adc36fef4b",
+       "name": "Ukraine",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Ukraine"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Киев",
+   "areas": [
+    {
+     "gid": "51c526a4-ed34-4eaf-94cf-0b96cd019d47",
+     "name": "Kyïv",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Киев",
+       "locale": "ru",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "51c526a4-ed34-4eaf-94cf-0b96cd019d47",
+       "name": "Kyïv",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "904768d0-61ca-3c40-93ac-93adc36fef4b",
+       "name": "Ukraine",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Ukraine"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Саратов",
+   "areas": [
+    {
+     "gid": "9a1332a4-81ba-466a-8bbc-650f2072f19f",
+     "name": "Saratov",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Саратов",
+       "locale": "ru",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "9a1332a4-81ba-466a-8bbc-650f2072f19f",
+       "name": "Saratov",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "a72b86b4-732b-411e-be92-11de8821e70f",
+       "name": "Saratovskaya oblast'",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Ленинград",
+   "areas": [
+    {
+     "gid": "808e1ef8-5390-4300-a615-c4df977cc349",
+     "name": "Sankt-Peterburg",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Ленинград",
+       "locale": "ru",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "808e1ef8-5390-4300-a615-c4df977cc349",
+       "name": "Sankt-Peterburg",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Курган",
+   "areas": []
+  },
+  {
+   "name_as_written": "Москва",
+   "areas": [
+    {
+     "gid": "f310740c-ad62-48c0-839b-e86581b9f464",
+     "name": "Moscow",
+     "type": "City",
+     "ended": false,
+     "matched_alias": [
+      {
+       "name": "Москва",
+       "locale": "ru",
+       "type": "Area name"
+      }
+     ],
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "f310740c-ad62-48c0-839b-e86581b9f464",
+       "name": "Moscow",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+       "name": "Russia",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Russia"
+    }
+   ]
+  },
+  {
+   "name_as_written": "Новочеркасск",
+   "areas": []
+  },
+  {
+   "name_as_written": "Riia",
+   "areas": []
+  }
+ ]
+}

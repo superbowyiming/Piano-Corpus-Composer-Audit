@@ -5,22 +5,26 @@ each spelling of an old list name found in the files of release/validation/. The
 "(our 2026 re-run)"; it is looked up without "our ".
 
 Usage (from the project root): python out/checks/validation_names_2026-12-03_v18.py --write   (writes the section)
-       python out/checks/validation_names_2026-12-03_v18.py           (checks it; writes out/checks/validation_names_2026-12-03_v18.md)
+       python out/checks/validation_names_2026-12-03_v18.py           (checks it; writes out/checks/validation_names_<date>.md)
+
+Since 2026-12-03 (v21) the report of v18 is not overwritten, and release/validation/ is compared with the current files of
+validation/en/ (before: with the files of commit e2ae519).
 """
 import ast
+import datetime
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
 SRC, REL = Path("validation/en/README.md"), Path("release/validation")
-OUT = Path("out/checks/validation_names_2026-12-03_v18.md")
-BEFORE = Path("out/checks/backup_2026-12-03_v18/release/validation")  # release/validation/ of commit e2ae519
+OUT = Path(f"out/checks/validation_names_{datetime.date.today().isoformat()}.md")
+assert OUT.name != "validation_names_2026-12-03_v18.md"
 HEAD, END = "## Names used in these files", "<!-- end of the generated section -->"
 body = ast.parse(Path("make_results_tables.py").read_text(encoding="utf-8")).body
 LIST_RENAME, TEXT_RENAME = (next(ast.literal_eval(n.value) for n in body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == k)
                             for k in ("LIST_RENAME", "TEXT_RENAME"))
-# fragments of old names that round v17 searched for (306 occurrences in release/validation/)
+# fragments of old names that round v17 searched for
 V17 = ["IMSLP solo piano list", "solo piano list", "GiantMIDI candidate list", "GiantMIDI authors' candidate list", "candidate list (2022)",
        "2026 re-run", "GiantMIDI-Piano composer list", "PBSCR 100-composer list", "100-composer list", "100_composer_list",
        "PBSCR (full metadata)", "full metadata", "full_metadata", "MAPS (MUS subset)", "MUS subset", "2022 list",
@@ -82,11 +86,10 @@ lists = [l.split(" | ")[0].lstrip("| ") for l in Path("release/README.md").read_
 for o, (n, _) in m.items():
     if n not in lists:
         problems.append(f"{n!r} is not in 'The lists' of release/README.md")
-# every occurrence that v17 counted lies inside a name of the table
+# every occurrence of a fragment in the current files (without the generated section) lies inside a name of the table
 cover, total = Counter(), 0
-for p in sorted(BEFORE.iterdir()):
-    t = p.read_text(encoding="utf-8-sig")
-    for l in t.split("\n"):
+for p in sorted(REL.iterdir()):
+    for l in files[p.name].split("\n"):
         spans, seen = [x.span() for o in m for x in re.finditer(re.escape(o), l)], []
         for k in V17:
             for x in re.finditer(re.escape(k), l, re.I):
@@ -98,18 +101,18 @@ for p in sorted(BEFORE.iterdir()):
                     cover[p.name] += 1
                 else:
                     problems.append(f"{p.name}: {k!r} not inside a name of the table: {l[max(0, x.start() - 30):x.end() + 30]}")
-other = [p.name for p in sorted(REL.iterdir()) if p.name != "README.md" and p.read_bytes() != (BEFORE / p.name).read_bytes()]
+other = [p.name for p in sorted(REL.iterdir()) if p.name != "README.md" and p.read_bytes() != (SRC.parent / p.name).read_bytes()]
 if other:
-    problems.append(f"other files changed: {other}")
-if without_section(SRC.read_text(encoding="utf-8")).replace("\n", "") != (BEFORE / "README.md").read_text(encoding="utf-8").replace("\n", ""):
-    problems.append("README.md changed outside the generated section")
-L = ["# Old list names in release/validation/ (round v18, part B, 2026-12-03)", "",
+    problems.append(f"files of release/validation/ that differ from validation/en/: {other}")
+if without_section(SRC.read_text(encoding="utf-8")) != without_section((REL / "README.md").read_text(encoding="utf-8")):
+    problems.append("README.md of release/validation/ differs from validation/en/README.md outside the generated section")
+L = [f"# Old list names in release/validation/ ({datetime.date.today().isoformat()})", "",
      "Purpose A. Written by `out/checks/validation_names_2026-12-03_v18.py`. Source of `release/validation/README.md`: `validation/en/README.md`, "
      "copied by `make_release.py` (the loop over `VALIDATION`).", "", f"**Problems: {len(problems)}.**", ""] + [f"- {x}" for x in problems] + ["",
      "| Name in the files | Name now | In 'The lists' of release/README.md | Occurrences by file |", "|---|---|---|---|"]
 L += [f"| {o} | {n} | {'yes' if n in lists else 'NO'} | " + ", ".join(f"{f} {k}" for f, k in h.items()) + " |" for o, (n, h) in m.items()]
-L += ["", f"Occurrences counted in round v17 (fragments of old names): {total}; inside a name of the table: {sum(cover.values())} ("
+L += ["", f"Occurrences of the fragments searched for since round v17: {total}; inside a name of the table: {sum(cover.values())} ("
       + ", ".join(f"{f} {k}" for f, k in cover.items()) + ").", "",
-      f"Other files of release/validation/ against commit e2ae519: {'identical' if not other else other}. README.md: only the generated section is new.", ""]
+      f"Other files of release/validation/ against validation/en/: {'identical' if not other else other}.", ""]
 OUT.write_text("\n".join(L), encoding="utf-8", newline="\n")
 print("problems:", problems, "total", total, "covered", sum(cover.values()))

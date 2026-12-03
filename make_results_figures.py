@@ -566,7 +566,7 @@ def main() -> None:
         computed("fig9_giantmidi_disagreements", "text", f"rows {k}", "table7_sourcing: validation/en/table7_classification_sources.csv", float(v))
     header(fig, f"Nationality disagreements: {SHORT[TABLE]} vs MusicBrainz",
            f"The {cats[0]['denominator']} composers whose nationality differs between the two, by class. "
-           f"Facts of the reasons checked against saved IMSLP and Wikipedia pages (places by today's country): {st['supported']} rows "
+           f"Facts of the reasons checked against saved IMSLP, Wikipedia and Wikisource pages (places by today's country): {st['supported']} rows "
            f"supported, {st['partly supported']} partly supported, {st['unsourced']} unsourced, {st['contradicted']} contradicted.",
            "results/table7_giantmidi_errors.csv")
     save(fig, "fig9_giantmidi_disagreements")

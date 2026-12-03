@@ -9,7 +9,7 @@ Rule 2: same, for written variants of the source name (drop middle names, first 
 
 Reads: out/stage1_composer/composer_map_{imslp,giantmidi,giantmidi_authors2022}.csv, raw/, validation/unmatched_audit_judgments.csv,
        the local MusicBrainz database, and the authors' key list (only to rebuild the old manual-table bridge for comparison).
-Writes (only in OUT_DIR): composer_map_imslp_r2.csv, composer_map_giantmidi_r2.csv, composer_map_manual_checked.csv, stage1_r2_report.md.
+Writes (only in the folder --out-dir, by default out/checks/stage1_r2_<date>/, 2026-12-03): composer_map_imslp_r2.csv, composer_map_giantmidi_r2.csv, composer_map_manual_checked.csv, stage1_r2_report.md. The accepted files in OUT_DIR and other existing files are refused.
 The old maps, stage 3 and out/bias_chapter/nationality_comparison.md are not changed. The new maps have not been accepted yet.
 """
 from __future__ import annotations
@@ -50,7 +50,9 @@ from stage1_composer_alignment import (
 )
 
 BASE_DIR = Path(__file__).resolve().parent
-OUT_DIR = BASE_DIR / "out" / "stage1_composer"
+OUT_DIR = BASE_DIR / "out" / "stage1_composer"  # input folder; its accepted maps and report are not overwritten (2026-12-03, v21)
+DEFAULT_OUT_DIR = BASE_DIR / "out" / "checks" / f"stage1_r2_{datetime.now():%Y-%m-%d}"
+OUT_NAMES = ["composer_map_imslp_r2.csv", "composer_map_giantmidi_r2.csv", "composer_map_manual_checked.csv", "stage1_r2_report.md"]
 RAW_MANUAL = BASE_DIR / "raw" / "composers_manually_checked.csv"
 JUDGMENTS = BASE_DIR / "validation" / "unmatched_audit_judgments.csv"
 AUTHORS_MAP = OUT_DIR / "composer_map_giantmidi_authors2022.csv"
@@ -467,8 +469,10 @@ def sensitivity(source: str, src: dict[str, Any], artist_birth: int, artist_deat
 # ============================================================================ main
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     args = ap.parse_args()
+    check(args.out_dir.resolve() != OUT_DIR.resolve() and (args.out_dir.resolve() == DEFAULT_OUT_DIR.resolve()
+          or not any((args.out_dir / n).exists() for n in OUT_NAMES)), "不覆盖已有的对照表和报告，请用别的 --out-dir")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     script_sha = sha8(Path(__file__))

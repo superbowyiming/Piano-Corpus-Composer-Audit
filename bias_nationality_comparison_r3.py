@@ -47,7 +47,7 @@ OLD_REPORT = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison.md"
 REVIEW = old_nc.REVIEW
 OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison_r3.md"
 REVIEW_R3 = BASE_DIR / "validation" / "manual_checked_vs_mb_review_r3.csv"  # new classification table (user 2026-11-19)
-REVIEW_R3_SHA = "5730c937"  # 2026-11-30: row 38 (Wesly, Emile) uncertain -> emigration or birthplace by the author (84913f4c before); 2026-11-25: 12 rows changed after the web check (72a9d82d before; 4893f239 before 2026-11-20)
+REVIEW_R3_SHA = "1f8acdb3"  # 2026-12-03 (v21): note of Alba Rosa Viëtor (5730c937 before); 2026-11-30: row 38 (Wesly, Emile) uncertain -> emigration or birthplace by the author (84913f4c before); 2026-11-25: 12 rows changed after the web check (72a9d82d before; 4893f239 before 2026-11-20)
 EXPECTED_CATEGORY_R3 = {"错误": 16, "移民或出生地": 74, "历史疆域": 31, "可能不是同一个人": 2, "存疑": 7}  # 2026-11-30: Wesly row (before: 16, 73, 31, 2, 8); 2026-11-25 (2026-11-20: 19, 70, 31, 2, 8; before: 18, 70, 31, 4, 8)
 EXPECTED_ERROR_CONFIDENCE_R3 = {"高": 13, "中": 3}  # 2026-11-25 (2026-11-20: 10, 9; before: 9, 9)
 # rows in both tables whose cells the user changed (Gerald Tyrwhitt 2026-11-20; all 11 again 2026-11-25 after the web check)
@@ -268,7 +268,7 @@ def main() -> None:
     # 2026-11-29: the old version's MAESTRO column is recomputed from the current MAESTRO map, which has 43 composers
     check(old_nat_den == {**old_nc.EXPECTED_NAT_DEN, "MAESTRO": 43}, f"旧版只算有国籍的分母 {old_nat_den}")
     review = old_nc.load_review(old_disagree)  # all checks of the old script on the classification table
-    check(sha8(REVIEW) == "c0074352", "旧分类表的指纹变了")
+    check(sha8(REVIEW) == "a467898e", "旧分类表的指纹变了")  # 2026-12-03 (v21): note of Alba Rosa Viëtor, the same text as in the new table (c0074352 before)
     old_by_name = old_man_all.set_index("composer_name")
 
     # ======== new version
@@ -625,7 +625,7 @@ def main() -> None:
     w(f"## 6. 人工核对表和 MB 不一致的分类（附录 A 的 {len(disagree)} 位）")
     w("")
     w(f"**分类的来历：** 新分类表 validation/manual_checked_vs_mb_review_r3.csv（SHA-256 前 8 位 {sha8(REVIEW_R3)}）。"
-      f"它是旧分类表 validation/manual_checked_vs_mb_review.csv（SHA-256 前 8 位 {sha8(REVIEW)}，没有改动）去掉 {len(rev_only_old)} 行、加上 {len(rev_only_new)} 行，"
+      f"它是旧分类表 validation/manual_checked_vs_mb_review.csv（SHA-256 前 8 位 {sha8(REVIEW)}，只有 Alba Rosa Viëtor 一格说明 2026-12-03 按来源更新）去掉 {len(rev_only_old)} 行、加上 {len(rev_only_new)} 行，"
       f"两表都有的 {len(rev_common)} 行里，{len(rev_changed)} 行按用户 2026-11-20 的决定，以及 2026-11-25 聊天里的 Claude 上网查证的结果（用户同意）改了（第 6.5 节），其余和旧分类表逐格相同。旧分类表的来历：{old_nc.REVIEW_ORIGIN}新加的 {len(rev_only_new)} 行也是聊天里的 Claude 判断，没有逐个查证。"
       "2026-11-25 聊天里的 Claude 上网查证了 12 行，按查证结果改了 category、confidence、note（用户同意）（note 写\"已上网查证\"）：两表都有的 11 行见第 6.5 节，新加的 Nodar Gabunia 见第 6.4 节。")
     w("")

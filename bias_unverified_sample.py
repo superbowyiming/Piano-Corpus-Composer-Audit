@@ -9,7 +9,7 @@ Scope: usable_for_corpus = yes, method is neither imslp_url nor r3_review_accept
 (1) counts by source and method; (2) a simple random sample of 30 per source (all when fewer), seed 20261121.
 Read only: the maps, raw/imslp_piano_solo.csv, raw/full_music_pieces.tsv, raw/composers_manually_checked.csv and the local
 MusicBrainz database (read-only session, SELECT only, closed). Writes exactly one file:
-out/bias_chapter/unverified_matches_sample.md (--out writes elsewhere for a test).
+out/checks/unverified_matches_sample_<date>.md (--out writes elsewhere; the reviewed report out/bias_chapter/unverified_matches_sample.md and other existing files are refused).
 """
 from __future__ import annotations
 
@@ -37,7 +37,8 @@ STAGE1 = BASE_DIR / "out" / "stage1_composer"
 RAW_IMSLP = BASE_DIR / "raw" / "imslp_piano_solo.csv"
 RAW_REPRO = BASE_DIR / "raw" / "full_music_pieces.tsv"
 RAW_MANUAL = BASE_DIR / "raw" / "composers_manually_checked.csv"
-OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "unverified_matches_sample.md"
+OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "unverified_matches_sample.md"  # the reviewed report; not overwritten (2026-12-03, v21)
+DEFAULT_OUT = BASE_DIR / "out" / "checks" / f"unverified_matches_sample_{datetime.now():%Y-%m-%d}.md"
 
 SEED = 20261121
 SAMPLE_SIZE = 30
@@ -63,8 +64,10 @@ def read(path: Path) -> pd.DataFrame:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=OUT_FILE)
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)  # v21: the default is a new file in out/checks/
     args = ap.parse_args()
+    check(args.out.resolve() != OUT_FILE.resolve() and (args.out.resolve() == DEFAULT_OUT.resolve() or not args.out.exists()),
+          "不覆盖已有的报告，请用别的 --out")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     script_sha = sha8(Path(__file__))

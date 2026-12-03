@@ -45,7 +45,7 @@ PREV_IMSLP = BASE_DIR / "out" / "bias_chapter" / "authority_probe" / "imslp.json
 
 FROZEN = full.FROZEN
 # bias_authority_probe.py was 626412dc until 2026-12-03 (v20): only its fingerprint of bias_imslp_page_dates.py was changed.
-PREVIOUS = {"bias_authority_probe.py": "ed24c1e7", "out/bias_chapter/authority_probe.md": "7ce6e0c1",
+PREVIOUS = {"bias_authority_probe.py": "b97b4602", "out/bias_chapter/authority_probe.md": "7ce6e0c1",
             "out/bias_chapter/authority_probe/imslp.json": "8dd7bb76"}
 EXPECTED_PEOPLE = 18
 EXPECTED_LINKS = {"viaf.org": 17, "id.loc.gov": 5, "rism": 5, "isni.org": 1}

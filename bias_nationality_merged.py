@@ -81,7 +81,10 @@ FROZEN_2026_11_30 = {
     "bias_era_comparison.py": "bfe989fe",
 }
 assert set(FROZEN_2026_11_30) <= set(full.FROZEN)
-FROZEN = {**full.FROZEN, **FROZEN_2026_11_25, **FROZEN_2026_11_29, **FROZEN_2026_11_30}
+# 2026-12-03 (v21): only the note of Alba Rosa Viëtor in the classification table and its fingerprint in the script changed
+FROZEN_2026_12_03 = {"validation/manual_checked_vs_mb_review_r3.csv": "1f8acdb3", "bias_nationality_comparison_r3.py": "93acf88e"}
+assert set(FROZEN_2026_12_03) <= set(full.FROZEN)
+FROZEN = {**full.FROZEN, **FROZEN_2026_11_25, **FROZEN_2026_11_29, **FROZEN_2026_11_30, **FROZEN_2026_12_03}
 LISTS = ["IMSLP 钢琴曲表", "GiantMIDI 候选表（2026 年复现）", "GiantMIDI 作者作曲家表", "MAESTRO", "SMD", "MAPS（MUS 子集）", "PBSCR 元数据全集"]
 EXPECTED = {"IMSLP 钢琴曲表": (10485, 2831, 5506, 2148), "GiantMIDI 候选表（2026 年复现）": (27386, 7455, 14280, 5651),
             "GiantMIDI 作者作曲家表": (2783, 1557, 952, 274), "MAESTRO": (43, 43, 0, 0), "SMD": (11, 11, 0, 0),

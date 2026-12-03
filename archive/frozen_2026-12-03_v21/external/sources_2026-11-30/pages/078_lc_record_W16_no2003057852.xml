@@ -1,0 +1,63 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>00928cz  a2200205n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">no2003057852</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250805034733.2</marcxml:controlfield>
+  <marcxml:controlfield tag="008">030611n| azannaabn          |a aaa     c</marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">no2003057852</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">VtMiM-Mu</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">VtMiM-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Soirées de Vienne.</marcxml:subfield>
+    <marcxml:subfield code="n">No 6</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="383" ind1=" " ind2=" ">
+    <marcxml:subfield code="c">S. 427/6</marcxml:subfield>
+    <marcxml:subfield code="d">Searle</marcxml:subfield>
+    <marcxml:subfield code="2">mlati</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="384" ind1="0" ind2=" ">
+    <marcxml:subfield code="a">A minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Valses-caprices d'après F. Schubert.</marcxml:subfield>
+    <marcxml:subfield code="n">No 6</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="500" ind1="1" ind2=" ">
+    <marcxml:subfield code="w">r</marcxml:subfield>
+    <marcxml:subfield code="i">Based on (work):</marcxml:subfield>
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Valses nobles</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="500" ind1="1" ind2=" ">
+    <marcxml:subfield code="w">r</marcxml:subfield>
+    <marcxml:subfield code="i">Based on (work):</marcxml:subfield>
+    <marcxml:subfield code="a">Schubert, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1797-1828.</marcxml:subfield>
+    <marcxml:subfield code="t">Valses sentimentales</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Ying, T. Tian Ying, piano [SR] 199-?:</marcxml:subfield>
+    <marcxml:subfield code="b">label (Soirees de Vienne)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">His Freie Bearbeitungen. X, c2002:</marcxml:subfield>
+    <marcxml:subfield code="b">index (Soirées de Vienne. 6. (a-Moll))</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Grove music online, December 19, 2018</marcxml:subfield>
+    <marcxml:subfield code="b">(S. 427; Soirées de Vienna; based on Schubert dances for pf; no.6: D969, 779)</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

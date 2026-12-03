@@ -1,0 +1,13 @@
+name	url	notes
+giantmidi_tismir_doi	https://doi.org/10.5334/tismir.80	GiantMIDI-Piano, published version (TISMIR)
+giantmidi_arxiv_v3_abs	https://arxiv.org/abs/2010.07061v3	GiantMIDI-Piano, arXiv v3 abstract page
+giantmidi_arxiv_v3_pdf	https://arxiv.org/pdf/2010.07061v3	GiantMIDI-Piano, arXiv v3 PDF
+maestro_magenta	https://magenta.tensorflow.org/datasets/maestro	MAESTRO dataset page
+maestro_zenodo_4734828	https://zenodo.org/records/4734828	MAESTRO record on Zenodo
+maestro_openreview	https://openreview.net/forum?id=r1lYRjC9F7	Hawthorne et al. 2019, OpenReview
+maestro_arxiv_abs	https://arxiv.org/abs/1810.12247	Hawthorne et al. 2019, arXiv abstract page
+maestro_arxiv_pdf	https://arxiv.org/pdf/1810.12247	Hawthorne et al. 2019, arXiv PDF
+smd_mpi_index	https://resources.mpi-inf.mpg.de/SMD/index.html	SMD page at MPI
+smd_audiolabs_midi	https://www.audiolabs-erlangen.de/resources/MIR/SMD/midi	SMD MIDI page at AudioLabs
+smd_zenodo_13753319	https://zenodo.org/records/13753319	SMD record on Zenodo
+smd_paper_pdf	https://www.audiolabs-erlangen.com/content/05_fau/professor/00_mueller/03_publications/2011_MuellerKonzBoglerArifi_SaarlandMusicData_ISMIR-LateBreaking.pdf	Mueller et al. 2011, SMD paper (ISMIR late-breaking)

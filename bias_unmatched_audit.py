@@ -6,7 +6,7 @@ and it adopts no match.
 
 Read-only. Reads out/stage1_composer/composer_map_{imslp,giantmidi}.csv, out/bias_chapter/nationality_comparison.md,
 raw/full_music_pieces.tsv and the local MusicBrainz database (read-only session, closed explicitly).
-Writes exactly one file: out/bias_chapter/unmatched_audit.md (--out writes elsewhere for a test).
+Writes exactly one file: out/checks/unmatched_audit_<date>.md (--out writes elsewhere; the judged report out/bias_chapter/unmatched_audit.md and other existing files are refused).
 All checks run before the file is written.
 """
 from __future__ import annotations
@@ -33,7 +33,8 @@ BASE_DIR = Path(__file__).resolve().parent
 STAGE1 = BASE_DIR / "out" / "stage1_composer"
 COMPARISON = BASE_DIR / "out" / "bias_chapter" / "nationality_comparison.md"
 RAW_REPRO = BASE_DIR / "raw" / "full_music_pieces.tsv"
-OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "unmatched_audit.md"
+OUT_FILE = BASE_DIR / "out" / "bias_chapter" / "unmatched_audit.md"  # the reviewed report; not overwritten (2026-12-03, v21)
+DEFAULT_OUT = BASE_DIR / "out" / "checks" / f"unmatched_audit_{datetime.now():%Y-%m-%d}.md"
 
 SEED = 20261118
 SAMPLE_SIZE = 100
@@ -306,12 +307,14 @@ def candidate_text(c: dict, no: int) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=OUT_FILE)
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)  # v21: the default is a new file in out/checks/
     ap.add_argument("--max-mb-rows", type=int, default=None, help="test only: scan the first N rows of each MB table")
     args = ap.parse_args()
+    check(args.out.resolve() != OUT_FILE.resolve() and (args.out.resolve() == DEFAULT_OUT.resolve() or not args.out.exists()),
+          "不覆盖已有的报告，请用别的 --out")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    check(args.max_mb_rows is None or args.out.resolve() != OUT_FILE.resolve(), "--max-mb-rows 只能和 --out 一起用来测试")
+    check(args.max_mb_rows is None or args.out.resolve() != DEFAULT_OUT.resolve(), "--max-mb-rows 只能和 --out 一起用来测试")
     script_sha = sha8(Path(__file__))
     n_tests = search_tests()
 

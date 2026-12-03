@@ -226,8 +226,8 @@ def t7_status(tab):
 CL, SD = t7_status("validation/manual_checked_vs_mb_review_r3.csv"), t7_status("out/bias_chapter/giantmidi_error_side.csv")
 TB = "**Table 7 checked against saved sources**"
 add("130", TB, f"{T7S}: distinct rows of validation/manual_checked_vs_mb_review_r3.csv", str(len(CL)))
-for n, st, ex in (("80", "supported", None), ("49", "partly supported", None), ("1", "unsourced", None), ("none", "contradicted", "0")):
-    add(n, TB, f"{T7S}: classification rows with status {st}, fifth round (rechecks, the author's corrections and places by today's country applied)",
+for n, st, ex in (("81", "supported", None), ("48", "partly supported", None), ("1", "unsourced", None), ("none", "contradicted", "0")):
+    add(n, TB, f"{T7S}: classification rows with status {st}, sixth round (rechecks, the author's corrections and places by today's country applied)",
         str(sum(v == st for v in CL.values())), ex)
 corr7 = list(csv.DictReader(open("validation/en/table7_author_corrections.csv", encoding="utf-8-sig", newline="")))
 add("ten", TB, "validation/en/table7_author_corrections.csv: rows of validation/manual_checked_vs_mb_review_r3.csv",
@@ -304,7 +304,7 @@ checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*PBSCR 100 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
     "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-03_v20": "folder names",
+    "frozen_2026-11-30, frozen_2026-12-03_v21": "folder names",
     "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
     "knowledge_labels_2026-11-30": "file name",

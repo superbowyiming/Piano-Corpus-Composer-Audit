@@ -6,10 +6,13 @@ validation/en/table7_classification_sources.csv. Part B38 appends the facts of r
 byte for byte (checked against their fingerprints). Notes follow the earlier rounds: "Author correction, <file> line K;
 replaces line N" (or "added fact"). No network; the MusicBrainz facts come from saved query files.
 
-Part report writes out/checks/table7_sourcing_v4_2026-11-30.md (status by row and table 7 counts; computed only).
+Parts A and B38 were run on 2026-11-30 and are refused since 2026-12-03 (they write to existing tables).
+Part report writes out/checks/table7_sourcing_v4_rerun_<date>.md (status by row and table 7 counts; computed only; since 2026-12-03 the
+report of the fourth round, out/checks/table7_sourcing_v4_2026-11-30.md, is not overwritten).
 
 Usage (from the project root): python out/checks/table7_round4_2026-11-30.py A|B38|report"""
 import csv
+import datetime
 import hashlib
 import io
 import json
@@ -236,9 +239,11 @@ def report():
         rs = [i for i, r in cls.items() if r["category"] == c]
         L.append(f"| {c} | {len(rs)} | {sum(cl[i] == 'supported' for i in rs)} | {sum(cl[i] in ('supported', 'partly supported') for i in rs)} |")
     L.append(f"| total | 130 | {sum(v == 'supported' for v in cl.values())} | {sum(v in ('supported', 'partly supported') for v in cl.values())} |")
-    Path("out/checks/table7_sourcing_v4_2026-11-30.md").write_text(chr(10).join(L) + chr(10), encoding="utf-8")
+    Path(f"out/checks/table7_sourcing_v4_rerun_{datetime.date.today().isoformat()}.md").write_text(chr(10).join(L) + chr(10), encoding="utf-8")
     print(dict(c1), dict(c2))
 
 
 if __name__ == "__main__":
-    {"A": part_a, "B38": part_b38, "report": report}[sys.argv[1]]()
+    if sys.argv[1] in ("A", "B38"):
+        raise SystemExit("refused: parts A and B38 were run on 2026-11-30 and write to existing tables")
+    {"report": report}[sys.argv[1]]()

@@ -27,8 +27,8 @@ Each copy has the same number of rows, the same row order and the same column or
 
 | English copy | Original | SHA-256 of the original when translated (first 8 hex digits) | SHA-256 of the English copy | Rows |
 |---|---|---|---|---|
-| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 5730c937 (84913f4c before 2026-11-30) | fb87d53c (dd343660 before 2026-12-03; 9a77fcd6 and 93b3a0d1 earlier on 2026-12-01; 0d64463f before 2026-11-30) | 130 |
-| `manual_checked_vs_mb_review.csv` | `validation/manual_checked_vs_mb_review.csv` | c0074352 | 15cf0e4f (f0701d2f before 2026-12-03; 4b72e5cd earlier on 2026-12-01; 611eefed before 2026-12-01) | 129 |
+| `manual_checked_vs_mb_review_r3.csv` | `validation/manual_checked_vs_mb_review_r3.csv` | 1f8acdb3 (5730c937 before 2026-12-03; 84913f4c before 2026-11-30) | fb87d53c (dd343660 before 2026-12-03; 9a77fcd6 and 93b3a0d1 earlier on 2026-12-01; 0d64463f before 2026-11-30) | 130 |
+| `manual_checked_vs_mb_review.csv` | `validation/manual_checked_vs_mb_review.csv` | a467898e (c0074352 before 2026-12-03) | 15cf0e4f (f0701d2f before 2026-12-03; 4b72e5cd earlier on 2026-12-01; 611eefed before 2026-12-01) | 129 |
 | `nationality_accuracy_judgments.csv` | `validation/nationality_accuracy_judgments.csv` | e374c915 (40397286 before 2026-11-30) | 36268c32 (b3a37cb1 before 2026-11-30) | 60 |
 | `stage1_r3_review.csv` | `validation/stage1_r3_review.csv` | 0873bc2d (076255a0 before 2026-11-30) | 0d53586e (4f4f87fd earlier on 2026-12-01; b142a8e1 before 2026-12-01; 455ef480 before 2026-11-30) | 119 |
 | `unmatched_audit_judgments.csv` | `validation/unmatched_audit_judgments.csv` | c0ecf5a2 | 6783cc05 | 34 |
@@ -135,3 +135,7 @@ Five rows were appended to `table7_author_corrections.csv` (lines 9 to 13; 12 ro
 ### Fifth round (2026-12-03)
 
 Nine rows were appended to `table7_classification_sources.csv` (lines 857 to 865; 864 rows in all; the earlier lines are unchanged) for the five rows of the classification that lacked a source for a key fact: Martín Lazare, Julius Benedict, Juan Morel Campos, George Washbourne Morgan and Alba Rosa Viëtor. They say in notes which line they recheck, as in the second round. Pages: `external/sources_2026-12-03_table7/` (manifest.csv). Now 80 rows are supported, 49 partly supported, 1 unsourced (Lazare, active in France: no citable source yet; the note of line 865 lists the pages consulted) and none contradicted (`out/checks/table7_sourcing_v5_2026-12-03.md`). `table7_classification_sources.csv` has no original in `validation/`; the note of Viëtor in the two English copies of the classification now points to lines 562 to 565 and 863 to 864.
+
+### Sixth round (2026-12-03)
+
+Two rows were appended to `table7_classification_sources.csv` (lines 866 and 867; 866 rows in all; the earlier lines are unchanged). Line 866 rechecks the birthplace of George Washbourne Morgan (line 539) with the Wikisource text of *Woman of the Century*, article Maud Morgan (source_type Wikisource page (en); accepted for this row by the author's instruction of 2026-12-03). Line 867 rechecks line 52 (Martín Lazare, active in France): no citable source yet; its note lists every address tried with the result. Pages: `external/sources_2026-12-03_table7b/` (manifest.csv). Now 81 rows are supported, 48 partly supported, 1 unsourced and none contradicted (`out/checks/table7_sourcing_v6_2026-12-03.md`). The note of Viëtor in the two originals in `validation/` now says the same as the English copies (both originals have the same text).

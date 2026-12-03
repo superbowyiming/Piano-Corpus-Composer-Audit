@@ -3,13 +3,15 @@
 Reads: validation/maestro_work_acceptance_run4.csv (the user's judgments, never written by any script) and the
 fourth-run work map (archive/pre_reorg_2026-11-14/out/work_map_maestro.csv) for the stratum sizes among the
 auto-accepted combinations.
-Writes (fixed name): out/stage2_work/acceptance_report_maestro.md.
+Writes out/checks/acceptance_report_maestro_<date>.md (--out writes elsewhere; the accepted report
+out/stage2_work/acceptance_report_maestro.md and other existing files are refused, 2026-12-03).
 
 Rule (set by the user, 2026-11-15): yes = correct; unsure and no = not correct. The question judged is
 "is it the same piece".
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import io
@@ -22,7 +24,8 @@ BASE_DIR = Path(__file__).resolve().parent
 VALIDATION_FILE = BASE_DIR / "validation" / "maestro_work_acceptance_run4.csv"
 RUN4_MAP = BASE_DIR / "archive" / "pre_reorg_2026-11-14" / "out" / "work_map_maestro.csv"
 OUT_DIR = BASE_DIR / "out" / "stage2_work"
-OUT_FILE = OUT_DIR / "acceptance_report_maestro.md"
+OUT_FILE = OUT_DIR / "acceptance_report_maestro.md"  # the accepted report; not overwritten (2026-12-03, v21)
+DEFAULT_OUT = BASE_DIR / "out" / "checks" / f"acceptance_report_maestro_{datetime.now():%Y-%m-%d}.md"
 Z = 1.959963984540054  # two-sided 95 %
 VALID = {"yes", "no", "unsure"}
 
@@ -60,6 +63,11 @@ def md_table(header: list[str], rows: list[list[object]]) -> list[str]:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    args = ap.parse_args()
+    if args.out.resolve() == OUT_FILE.resolve() or (args.out.resolve() != DEFAULT_OUT.resolve() and args.out.exists()):
+        raise SystemExit("不覆盖已有的报告，请用别的 --out")
     sample = read(VALIDATION_FILE)
     run4 = read(RUN4_MAP)
     judgments = Counter(r["correct_yes_no"].strip() for r in sample)
@@ -156,11 +164,11 @@ def main() -> None:
         *md_table(columns, [row_out(s) for s in noted]),
         "",
     ]
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"combos {k}/{n} = {pct(k / n)} | Wilson {pct(lo)} to {pct(hi)} | rows {rows_correct}/{rows_total} = "
           f"{pct(rows_correct / rows_total)} | stratified {pct(stratified)} ({stratified:.6f}) | strata {dict(strata_population)}")
-    print("wrote", OUT_FILE)
+    print("wrote", args.out)
 
 
 if __name__ == "__main__":
