@@ -32,13 +32,36 @@ from stage1_r3_review import load_reviewed_map
 
 BASE = Path(__file__).resolve().parent
 OUT_DIR = BASE / "out" / "bias_chapter" / "new_corpora"
-REPORT = BASE / "out" / "bias_chapter" / "new_corpora.md"
+REPORT = BASE / "out" / "bias_chapter" / "new_corpora.md"  # the report of 2026-11-23, read by make_results_tables.py; not overwritten (2026-12-03, v20)
+DEFAULT_OUT = BASE / "out" / "checks" / f"new_corpora_{datetime.now():%Y-%m-%d}.md"
+DEFAULT_DIR = BASE / "out" / "checks" / f"new_corpora_{datetime.now():%Y-%m-%d}"
 MASTER = BASE / "out" / "stage3_composer_r3" / "composer_master.csv"
 MAESTRO_MAP = BASE / "out" / "stage1_composer" / "composer_map_maestro.csv"
 RAW = {"SMD": "raw/SMD_files.csv", "MAPS": "raw/maps_mus_pieces.csv", "PBSCR": "raw/PBSCR_all_metadata.json"}
 RAW_SHA = {"SMD": "86aba93c", "MAPS": "7dd0d6a8", "PBSCR": "cc32a24d"}
 REF = {"SMD": "50 行", "MAPS": "270 行、piece_code 160 个、piano_code 9 个", "PBSCR": "3,729 个作曲家 key、17,785 首作品"}
 FROZEN = full.FROZEN
+# 2026-12-03 (v20): this script's own list of the files it reads, with the fingerprints it expects (raw/: RAW_SHA). The 14 files of
+# bias_imslp_nationality_full.FROZEN (2026-11-21) are only checked not to change during the run.
+EXPECTED_INPUTS = {
+    "validation/stage1_r3_review.csv": "0873bc2d",  # 076255a0 before 0aaca5d (2026-12-01, Wesly reversal)
+    "stage1_r3_review.py": "8ee53f4b",  # 36a2b040 before 0aaca5d
+    "out/stage3_composer_r3/composer_master.csv": "1c9c6b27",  # acaf0568 before 00224e5, 8688f7e and 0aaca5d
+    "out/stage1_composer/composer_map_imslp_r3.csv": "9156533d",
+    "out/stage1_composer/composer_map_giantmidi_r3.csv": "f7c38c42",
+    # read before without a fingerprint check
+    "out/stage1_composer/composer_map_maestro.csv": "fc7ae104",
+    "out/stage1_composer/composer_map_imslp_r2.csv": "ba54bb29",
+    "out/stage1_composer/composer_map_giantmidi_r2.csv": "d3ab8d0c",
+    "out/bias_chapter/imslp_nationality_probe/responses.json": "a3f498a6",
+    "out/bias_chapter/imslp_period_probe/responses.json": "73c5f137",
+    "bias_imslp_nationality_full.py": "d7a106e1",
+    "bias_imslp_nationality_probe.py": "bc4f8c6d",
+    "bias_unmatched_check.py": "98b2a895",
+    "bias_wikidata_probe.py": "ac8d2847",
+    "stage1_composer_alignment.py": "d466e8b8",
+}
+MB_REPLICATION_SEQUENCE = 190240  # the local MusicBrainz database (2026-11-04)
 
 NAME = {"SMD": "SMD", "MAPS": "MAPS（MUS 子集）", "PBSCR": "PBSCR 元数据全集"}
 UNIT = {"SMD": "演奏文件", "MAPS": "录音", "PBSCR": "作品"}
@@ -71,8 +94,8 @@ SMD_SUGGEST = {
 # mb_gid (full MusicBrainz id, or "" if there is none) and imslp_key (the IMSLP category key from the archived IMSLP page,
 # used for IMSLP categories when the MusicBrainz entry has no IMSLP link, or "" if there is none). The other prefixes keep
 # one mb_name_latin and give the same results as before. Sources: validation/en/maps_prefixes_sources.csv; reasoning
-# record: validation/en/maps_br_bk_identification_log.md. bias_new_corpora.py and bias_new_corpora_step2.py were not
-# rerun after this change and expect one mb_name_latin per prefix.
+# record: validation/en/maps_br_bk_identification_log.md. Since 2026-12-03 (v20) bias_new_corpora.py and
+# bias_new_corpora_step2.py read both forms (maps_by_code); their reports of 2026-11-23 and 2026-11-24 are not overwritten.
 MAPS_PREFIX = {
     "alb": ("Isaac Albéniz", "推测：alb 像 Albéniz；alb_esp、alb_se 像《西班牙》Op.165、《西班牙组曲》", "中"),
     "appass": ("Ludwig van Beethoven", "推测：appass 像 Appassionata（Beethoven Op.57）", "中"),
@@ -153,6 +176,32 @@ def maps_prefix(code: str) -> str:
     return m.group(0) if m else ""
 
 
+def maps_label(p: str) -> str:
+    v = MAPS_PREFIX[p][0]
+    return "；".join(e["key"] for e in v) if isinstance(v, list) else (v or "")
+
+
+def maps_by_code(maps: list[dict], gid_of) -> dict[str, dict | None]:
+    """piece_code -> composer (pid: the MB id, or the person key if there is none; gid; name; imslp_key), None if not assigned.
+    A list of one composer takes every code of the prefix; a longer list has one composer per code, in the order of the codes."""
+    codes: dict[str, set] = defaultdict(set)
+    for r in maps:
+        codes[maps_prefix(r["piece_code"])].add(r["piece_code"])
+    out: dict[str, dict | None] = {}
+    for p, cs in codes.items():
+        v, _, conf = MAPS_PREFIX[p]
+        if isinstance(v, list):
+            check(len(v) in (1, len(cs)), f"前缀 {p} 有 {len(cs)} 个 piece_code，但列了 {len(v)} 位")
+            for i, c in enumerate(sorted(cs)):
+                e = v[0] if len(v) == 1 else v[i]
+                out[c] = dict(pid=e["mb_gid"] or e["key"], gid=e["mb_gid"], name=e["key"], imslp_key=e["imslp_key"])
+        elif conf == WAIT or v is None:
+            out.update({c: None for c in cs})
+        else:
+            out.update({c: dict(pid=gid_of(v), gid=gid_of(v), name=v, imslp_key="") for c in cs})
+    return out
+
+
 def write_csv(path: Path, header: list[str], rows: list[list]) -> None:
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
@@ -164,15 +213,17 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(REPORT))
-    ap.add_argument("--out-dir", default=str(OUT_DIR))
+    ap.add_argument("--out", default=str(DEFAULT_OUT))
+    ap.add_argument("--out-dir", default=str(DEFAULT_DIR))
     args = ap.parse_args()
+    check(Path(args.out).resolve() != REPORT.resolve() and Path(args.out_dir).resolve() != OUT_DIR.resolve(), "不覆盖原报告和原 CSV，请用别的 --out、--out-dir")
     out_dir = Path(args.out_dir)
     run_at = datetime.now()
 
     # ---- A
     before = {p: sha8(BASE / p) for p in FROZEN}
-    check(before == FROZEN, f"冻结文件的指纹和 CLAUDE.md 第 0 节不同：{ {p: v for p, v in before.items() if v != FROZEN[p]} }")
+    inputs = {p: sha8(BASE / p) for p in EXPECTED_INPUTS}
+    check(inputs == EXPECTED_INPUTS, f"输入文件的指纹不对：{ {p: v for p, v in inputs.items() if v != EXPECTED_INPUTS[p]} }")
     raw_sha = {s: sha8(BASE / p) for s, p in RAW.items()}
     check(raw_sha == RAW_SHA, f"三个原始文件的指纹变了：{raw_sha}")
 
@@ -260,23 +311,29 @@ def main() -> None:
             dups.append((a, b, why))
     maps_people: dict[str, dict] = {}
     maps_wait_rows = []
-    for p in sorted(pfx_codes):
-        name, why, conf = MAPS_PREFIX[p]
-        if conf == WAIT or name is None:
-            maps_wait_rows.append(p)
+    code_rows = Counter(r["piece_code"] for r in maps)
+    by_code = maps_by_code(maps, gid_of)
+    for c in sorted(by_code):
+        p, who = maps_prefix(c), by_code[c]
+        if who is None:
+            if p not in maps_wait_rows:
+                maps_wait_rows.append(p)
             continue
-        g = gid_of(name)
-        e = maps_people.setdefault(g, {"prefixes": [], "codes": set(), "rows": 0})
-        e["prefixes"].append(p)
-        e["codes"] |= pfx_codes[p]
-        e["rows"] += pfx_rows[p]
+        e = maps_people.setdefault(who["pid"], {"prefixes": [], "codes": set(), "rows": 0, "gid": who["gid"], "name": who["name"], "imslp_key": ""})
+        e["imslp_key"] = e["imslp_key"] or who["imslp_key"]
+        if p not in e["prefixes"]:
+            e["prefixes"].append(p)
+        e["codes"].add(c)
+        e["rows"] += code_rows[c]
 
     # ---- links MB -> IMSLP key, for SMD and MAPS
-    need = sorted(set(smd_people) | set(maps_people))
+    need = sorted(set(smd_people) | {e["gid"] for e in maps_people.values() if e["gid"]})
     conn = psycopg2.connect(**DB_CONFIG)
     try:
         conn.set_session(readonly=True, autocommit=True)
         cur = conn.cursor()
+        cur.execute("SELECT current_replication_sequence FROM musicbrainz.replication_control")
+        check(cur.fetchall() == [(MB_REPLICATION_SEQUENCE,)], "本地 MB 库不是 2026-11-04 的快照")
         cur.execute("SELECT id FROM musicbrainz.link_type WHERE name = 'IMSLP' AND entity_type0 = 'artist' AND entity_type1 = 'url'")
         lt = cur.fetchall()
         check(len(lt) == 1, f"link_type IMSLP（artist→url）不是正好一个：{lt}")
@@ -300,9 +357,13 @@ def main() -> None:
         return next(iter(ks)) if len(ks) == 1 else ""
 
     def person(g: str) -> dict:
+        e = maps_people.get(g, {"gid": g, "imslp_key": ""})
+        if not e["gid"]:  # a MAPS composer without an MB entry (2026-11-29)
+            k = e["imslp_key"]
+            return dict(pid=g, gid="", name=e["name"], birth="", death="", nat="", key=k, cats=sorted(key_cats.get(k, ())) if k else [], n_links=0)
         r = mrow.loc[g]
-        k = link_key(g)
-        return dict(gid=g, name=r["mb_name_latin"], birth=r["mb_birth_year"], death=r["mb_death_year"],
+        k = link_key(g) or e["imslp_key"]
+        return dict(pid=g, gid=g, name=r["mb_name_latin"], birth=r["mb_birth_year"], death=r["mb_death_year"],
                     nat=r["nationality_approx"], key=k, cats=sorted(key_cats.get(k, ())) if k else [],
                     n_links=len(gid_keys.get(g, ())))
 
@@ -390,7 +451,7 @@ def main() -> None:
                 f"{mrow.at[gid_of(SMD_SUGGEST[sp][0]), 'mb_birth_year']}-{mrow.at[gid_of(SMD_SUGGEST[sp][0]), 'mb_death_year']}",
                 SMD_SUGGEST[sp][1], WAIT] for sp in sorted(smd_comp)])
     write_csv(out_dir / "maps_prefixes.csv", ["前缀", "piece_code 数", "录音行数", "建议的作曲家", "依据", "把握程度", "piece_code"],
-              [[p, len(pfx_codes[p]), pfx_rows[p], MAPS_PREFIX[p][0] or "", MAPS_PREFIX[p][1], MAPS_PREFIX[p][2],
+              [[p, len(pfx_codes[p]), pfx_rows[p], maps_label(p), MAPS_PREFIX[p][1], MAPS_PREFIX[p][2],
                 ";".join(sorted(pfx_codes[p]))] for p in sorted(pfx_codes)])
     write_csv(out_dir / "pbscr_composers.csv",
               ["key_原样", "key_解码", "作品数", "非人名", "在 IMSLP 钢琴曲表", "在 GiantMIDI 候选表（2026 年复现）", "mb_gid", "MB 配对来源",
@@ -408,14 +469,14 @@ def main() -> None:
       "out/bias_chapter/new_corpora/。SMD、MAPS 的 MB 作曲家都是建议，**全部待核对**；MAPS 前缀对照是推测。")
     w("")
     w(f"- 脚本：bias_new_corpora.py（SHA-256 前 8 位 {sha8(Path(__file__))}），运行时间 {run_at:%Y-%m-%d %H:%M}（本机时间）。")
-    w("- 冻结文件：开始时 14 个和 CLAUDE.md 第 0 节相同；结束时再算一次（见 G 节）。")
+    w(f"- 输入文件：{len(EXPECTED_INPUTS)} 个和脚本里的 EXPECTED_INPUTS 相同；14 个冻结文件开始和结束各算一次（见 G 节）。")
     w("")
     w("## 数据来源说明")
     w("")
     w(f"- **{NAME['SMD']}**：{RAW['SMD']}（{raw_sha['SMD']}），用户手工从 SMD 数据集文件夹整理的文件清单，每行一个演奏文件。")
     w(f"- **{NAME['MAPS']}**：{RAW['MAPS']}（{raw_sha['MAPS']}），用户手工从 MAPS 数据集文件夹整理，每行一个录音（一首曲子在一种钢琴设置下）。")
     w(f"- **{NAME['PBSCR']}**：{RAW['PBSCR']}（{raw_sha['PBSCR']}），作者发布的原文件，按作曲家 key 分组，路径前缀 imslp_bootleg_dir-v1.1。")
-    w(f"- **{SRC_MB}、{SRC_BY}**：out/stage3_composer_r3/composer_master.csv（冻结，{FROZEN['out/stage3_composer_r3/composer_master.csv']}）。")
+    w(f"- **{SRC_MB}、{SRC_BY}**：out/stage3_composer_r3/composer_master.csv（{inputs['out/stage3_composer_r3/composer_master.csv']}）。")
     w(f"- **{SRC_IM}**：前几轮存盘的分类成员名单 out/bias_chapter/imslp_nationality_probe/responses.json（130 个国籍分类），不联网。")
     w(f"- **{SRC_PER}**：存盘的 out/bias_chapter/imslp_period_probe/responses.json（8 个时期分类）。")
     w("- 配对方式：SMD、MAPS 按作曲家写法或前缀由 Claude 给出建议的 MB 作曲家（待核对）；IMSLP 分类经这位 MB 作曲家的 IMSLP 链接"
@@ -463,7 +524,7 @@ def main() -> None:
     w("前缀对照建议表（前缀 = piece_code 开头的字母；全部是推测，raw/ 里没有 MAPS 说明文件，没有读 MAPS 文件夹）：")
     w("")
     w(md_table(["前缀", "piece_code 数", "录音行数", "建议的作曲家", "依据", "把握程度"],
-               [[p, len(pfx_codes[p]), pfx_rows[p], MAPS_PREFIX[p][0] or "（不填）", MAPS_PREFIX[p][1], MAPS_PREFIX[p][2]]
+               [[p, len(pfx_codes[p]), pfx_rows[p], maps_label(p) or "（不填）", MAPS_PREFIX[p][1], MAPS_PREFIX[p][2]]
                 for p in sorted(pfx_codes)]))
     w("")
     w("可能是同一首曲子的重复 piece_code：")
@@ -472,7 +533,7 @@ def main() -> None:
     w("")
     w("按建议的作曲家（把握\"待核对\"的前缀单列，不算进去）：")
     w("")
-    rows_c2 = sorted(([mrow.at[g, "mb_name_latin"], "、".join(e["prefixes"]), len(e["codes"]), e["rows"]] for g, e in maps_people.items()),
+    rows_c2 = sorted(([mrow.at[g, "mb_name_latin"] if e["gid"] else e["name"], "、".join(e["prefixes"]), len(e["codes"]), e["rows"]] for g, e in maps_people.items()),
                      key=lambda r: (-r[2], r[0]))
     w(md_table(["建议的作曲家", "前缀", "不重复的 piece_code", "录音行数"], rows_c2))
     w("")
@@ -525,8 +586,8 @@ def main() -> None:
                 basis = "；".join(f"{sp}：{SMD_SUGGEST[sp][1]}" for sp in sorted(smd_people[p["gid"]]))
                 src = "、".join(sorted(smd_people[p["gid"]]))
             else:
-                basis = "前缀 " + "、".join(maps_people[p["gid"]]["prefixes"]) + " 的推测（见 C.2）"
-                src = "、".join(maps_people[p["gid"]]["prefixes"])
+                basis = "前缀 " + "、".join(maps_people[p["pid"]]["prefixes"]) + " 的推测（见 C.2）"
+                src = "、".join(maps_people[p["pid"]]["prefixes"])
             basis += "；" + ("MAESTRO 对照表有这一位" if p["gid"] in maestro_gids and "MAESTRO" not in basis else "")
             basis = basis.rstrip("；")
             rows_d.append([src, p["name"], p["gid"], f"{p['birth']}-{p['death']}", basis, WAIT])

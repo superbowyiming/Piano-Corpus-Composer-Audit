@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Oxford Music Online</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <script>
+        var is_bootstrap = true;
+    </script>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noarchive"/>
+<!-- favicon.twig -->
+<link rel="apple-touch-icon" sizes="180x180" href="//d1qywhc7l90rsa.cloudfront.net/apps/common/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="//d1qywhc7l90rsa.cloudfront.net/apps/common/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="//d1qywhc7l90rsa.cloudfront.net/apps/common/favicon/favicon-16x16.png">
+<link rel="manifest" href="//d1qywhc7l90rsa.cloudfront.net/apps/common/favicon/site.webmanifest">
+<link rel="mask-icon" href="//d1qywhc7l90rsa.cloudfront.net/apps/common/favicon/safari-pinned-tab.svg" color="#5bbad5">
+<link rel="shortcut icon" href="//d1qywhc7l90rsa.cloudfront.net/apps/common/favicon/favicon.ico">
+<meta name="msapplication-TileColor" content="#ffc40d">
+<meta name="msapplication-config" content="//d1qywhc7l90rsa.cloudfront.net/apps/common/favicon/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+<!-- !favicon.twig -->
+
+
+<link rel="stylesheet" href="https://static-assets-ca.libguides.com/web/jquery/css/jquery-ui.min.css?2691"/>
+
+<link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"/>
+
+    <link rel="stylesheet" href="https://static-assets-ca.libguides.com/web/css3.31.6/lg-public-bs5.min.css"/>
+
+    <script type="text/javascript" src="https://static-assets-ca.libguides.com/web/jquery/js/jquery-3.7.0.min.js"></script>
+
+<!-- js_include_fallback_lg.twig -->
+<script src="//code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script>jQuery.ui || document.write('<script src="https://static-assets-ca.libguides.com/web/jquery/js/jquery-ui.min.js?2691">\x3C/script>');</script>
+<!-- !js_include_fallback_lg.twig -->
+
+    <script type="text/javascript" src="https://static-assets-ca.libguides.com/web/js3.31.6/lg-public-bs5.min.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"/>
+
+    <script src="https://static-assets-ca.libguides.com/web/select2/current/js/select2.min.js"></script>
+    <script src="https://static-assets-ca.libguides.com/web/js3.31.6/springshare.select2.min.js"></script>
+    <link rel="stylesheet" href="https://static-assets-ca.libguides.com/web/select2/current/css/select2.min.css"/>
+
+
+    <script>
+    var springStats = springStats || {};
+    springStats.saConfig = springStats.saConfig || {
+        site_id: 277,
+        tracking_parameters: {"_st_content_id":10092493,"_st_site_id":277},
+        tracking_server_host: "guides.library.ubc.ca"
+    };
+</script>
+<script  src="https://static-assets-ca.libguides.com/web/js/sa.min.js?3116"></script>
+
+<script type="text/javascript">
+    springSpace.publicObj = new springSpace.public.Public({
+        constant: {
+            PROCESSING: {},
+            CONTENT: {}
+        }
+    });
+
+    jQuery(document).ready(function () {
+        localStorage.historyBackToList = true;
+        jQuery('.az-landing-info a, .breadcrumb a').on('click', function(event) {
+            localStorage.historyBackToList = false;
+            event.preventDefault();
+            var href = jQuery(this).attr('href');
+                        window.location = href;
+            return false;
+        });
+
+        jQuery('a.az-landing-back-link').on('click', function(event) {
+            event.preventDefault();
+            var urlQs = '';
+            if (typeof (Storage) !== "undefined" && localStorage.loadAzListConfig) {
+                springSpace.azList = {az_preview: ''};
+                urlQs = encodeURI(springSpace.publicObj.buildAzQs(JSON.parse(localStorage.loadAzListConfig)));
+            }
+
+            window.location = jQuery(this).attr('href') + urlQs;
+            return false;
+        });
+    });
+
+    jQuery(function () {
+        
+        jQuery(document).ready(function () {
+            springSpace.springTrack.trackPage({_st_type_id: '28'});
+        });
+    });
+
+    
+</script>
+
+
+
+    
+                <link rel="stylesheet" href="/lookfeel.css">
+                <style>
+
+/***********************************************************************************
+Last updated: Nov 16, 2026
+*********************************************************************************/
+
+* {
+    scrollbar-width: auto;
+}
+
+:root {
+  --container-max: 1170px;
+  --container-default: 940px;
+  --container-full: 100%;
+  --azAlertFontbg: #fff8dd;
+
+}
+
+.container {
+  width: var(--container-default);
+  box-sizing: content-box!important;
+}
+
+div#s-lib-public-header {
+    background-color:#fff;
+    box-sizing: content-box;
+    padding: 5px 15px;
+    margin-top:0px;
+    margin-bottom:0px;
+}
+
+div#s-lib-public-main {
+    background-color:#fff;
+    box-sizing: content-box;
+    padding: 0px 15px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+/**This main div should just apply to the System Default landing page********/
+main#s-lib-public-main {
+    background-color: #fff;
+    padding: 0px 15px;
+}
+
+div#s-lib-footer-public {
+    box-sizing: content-box;
+    padding: 0px 15px;
+}
+
+div#s-lib-public-header {
+    padding-bottom: 10px !important;
+}
+
+body.s-lib-public-body {
+    background-color: #ccc;
+}
+
+#s-lib-bc-list {
+    margin-top: 0px!important;
+    padding-top: 5px!important;
+}
+
+div#s-lg-az-search-bar {
+    margin-top: 0px;
+    padding-top: 10px;
+}
+
+.az-alert-message span {
+    background-color: var(--azAlertFontbg);
+}
+.az-alert-title span {
+    background-color:var(--azAlertFontbg);
+}
+
+#s-lib-footer-public div {
+    padding-top: 5px;
+}
+
+/*clf header-footer tweak*/
+footer#ubc7-footer {
+    width: 100%;
+}
+
+/*Search box tweaks*/
+#az-search-form input::placeholder {
+    font-size: 1.2em;
+}
+
+#az-search-form textarea::placeholder {
+    font-size: 1.2em;
+}
+
+#az-search-form .select2-selection {
+    padding-left: .5rem;
+    padding-right: .5rem;
+}
+
+#az-search-form i.fa.fa-angle-down {
+    padding-left: 5px;
+}
+
+/* Large devices (large desktops) */
+@media (min-width: 1200px) {
+    .container {
+     width:var( --container-max)!important;
+     max-width:var( --container-max)!important;
+   }
+}
+
+@media (min-width: 979px) and (max-width: 1200px) { 
+     .container {
+     width:var(--container-default)!important;
+     max-width:var(--container-default)!important;
+ }
+   body.az-landing #s-lib-public-main{
+     padding:5px 15px;!important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 979px) { 
+   .container {
+      width:var(--container-full)!important;
+      max-width:var(--container-full)!important;
+      padding: 0px 20px!important;
+  }
+
+   .clf .clf-container, .clf div.clf-container { 
+       width:100%!important;
+  }
+
+  footer#ubc7-footer {
+    width: 100%;
+  }
+
+}
+
+/*clf header-footer tweak*/
+@media (max-width: 979px) {
+
+    #ubc7-unit .clf-btn, #ubc7-unit .clf-navbar .clf-btn-navbar {
+      margin-right:5px!important;
+   }
+
+
+
+}
+
+
+@media (max-width: 768px) {
+    .container, .container-sm {
+       width:var(--container-full)!important;
+       max-width:var(--container-full)!important;
+       box-sizing:border-box!important;
+       padding: 0px 5px 0px 5px !important;
+    }
+  footer#ubc7-footer {
+    width: auto;
+  }
+}
+</style>
+
+<style>
+/********************************************************************************************
+A-Z Databases styles
+*********************************************************************************************/
+div#s-lib-footer-public {
+    background-color: #fff;
+    text-align:left;
+}
+
+#s-lg-az-search-bar .select2-search__field {
+    color: #000!important;
+}
+
+.s-lg-az-search {
+    color: #000;
+}
+
+#s-lg-az-search-bar span.select2-selection.select2-selection--multiple {
+    min-height: calc(1.5em + 1.5em)!important;
+    font-size: 0.9rem!important;
+    padding-top: .75rem!important;
+}
+
+#s-lg-az-filters .select2-selection__choice, .az-public-mobile-filters .select2-selection__choice{
+    font-size:1rem!important;
+}
+
+#s-lg-az-search-bar button.btn.btn-primary.flex-grow-1 {
+    border: 1px solid #fff;
+}
+
+#s-lg-az-search-bar ul.select2-results__option,ul.select2-results__options {
+    font-size: 0.9rem!important
+}
+
+.az-item {
+    padding-bottom: 1rem;
+    margin-top: 1rem;
+    align-items: center;
+}
+
+.s-lg-az-result-badge-trial {
+    background-color: #0055b7;
+}
+#s-lg-az-filter-cols div.row {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: .9rem!important;
+}
+
+#s-lg-az-search-bar #col-search input, .col-subjects input, .col-types input, .col-vendors input {
+    font-size: 1rem!important;
+    padding: .375rem .75rem;
+}
+
+#az-search-col-1>nav {
+    background-color: #002145;
+}
+
+#s-lg-az-search-bar input.s-lg-az-search.form-control::placeholder {
+    color: #000;
+    font-weight:400!important;
+    font-size:1rem!important;
+}
+
+
+#s-lg-az-search-bar textarea.select2-search__field::placeholder {
+    color: #000!important;
+    font-size:1rem!important;
+}
+
+ .select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected {
+    color: #002145;
+}
+
+.select2-container--bootstrap5 .select2-dropdown .select2-results__option {
+    color: #000;
+}
+
+ .select2-selection__choice, .az-public-mobile-filters .select2-selection__choice {
+    font-size: 1rem;
+}
+
+ .select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--highlighted {
+    color: #002145;
+}
+
+h1#s-lib-public-header-title {
+    padding-top: 2rem;
+    margin-bottom: 0rem;
+    font-size: 2.2rem;
+}
+
+.az-landing h1#s-lib-public-header-title {
+    padding-top: 0px;
+}
+
+div#s-lg-az-filters {
+    padding-bottom: 1.5rem!important;
+}
+
+#s-lg-az-trials .accordion-item, #s-lg-az-trials h2.accordion-header>button {
+    background-color: #fff!important;
+}
+
+div#s-lib-footer-brand {
+    display: none;
+}
+
+div#s-lib-footer-rights {
+    display: none;
+}
+
+div#s-lib-footer-public {
+    font-size: 0.8rem;
+    padding: 5px 15px;
+} 
+
+#s-lg-az-cols .mt-3 {
+    margin-top:0px!important;
+}
+
+.az-item .d-flex .flex-fill {
+    display: flex;
+    align-items: center;
+}
+
+h2#s-lg-az-result-count {
+    font-size: 1.4rem;
+}
+
+#s-lg-az-cols button.accordion-button {
+    padding-bottom: 0px;
+}
+
+#s-lg-az-cols .accordion-body {
+    padding-top: 7px;
+}
+
+/*Alert or Notice elements*/
+.az-landing-page-alert, .az-page-alert, .az-alert-message {
+    background-color: #b7c9d3;
+    color:#000!important;
+    border:none;
+    font-size:0.9rem;
+    margin-top: 1rem;
+}
+
+.az-alert-title .text-danger-active{
+    color:#fff!important;
+    background-color:#002145;
+    padding:5px 10px;
+    font-size:0.9rem;
+}
+
+.mb-1.az-alert-title p  {
+    color:#002145!important;    
+    padding-top:10px;
+     font-size:1.1rem;
+}
+
+/********************AskUS feedback embed styles****************/
+
+button#s-la-widget-activator-3917 {
+    background-image: none;
+}
+div#s-la-widget-modal.feedback .modal-footer {
+  display: none;
+}
+.feedback .s-la-faq-listing-meta {
+    display:none;
+}
+/*hides the 'make a suggestion' radio option*/
+.feedback .form-check:has(input[id*="idea"]) {
+    display: none;
+}
+
+div#s-la-widget-modal {
+    background-color: rgba(0, 0, 0, 0.5); 
+    border: none;
+    box-shadow: none;
+    width: 100%!important;
+    margin: 0px;
+}
+
+.modal-dialog {
+    margin: 0px;
+}
+
+.s-la-widget-f .modal-body {
+    max-height: none;
+}
+
+.s-la-widget-f .form-control {
+    border-radius: 3px;
+    line-height: 3rem;
+    height: 2.5rem;
+}
+.s-la-widget-f textarea.form-control {
+    height: 5rem;
+}
+
+/********************************************************************************************
+A-Z Individual landing page styles
+*********************************************************************************************/
+
+body.az-landing nav#s-lib-bc {
+    display: none;
+}
+
+.az-landing .btn.btn-primary {
+    border-radius: 3px;
+    margin: 20px 0px 10px 0px;
+    background-color: #97d4e9;
+    color: #000;
+    font-weight: 400;
+}
+.az-landing .btn.btn-primary:hover {
+    background-color:#002145;
+    color:#fff;
+    cursor:pointer;
+}
+
+.az-landing .w-100.mb-5 {
+    margin-bottom: 2em!important;
+}
+
+.az-landing h1#s-lib-public-header-title {
+    margin-top: 1rem;
+}
+.az-landing-info dl {
+    padding-bottom: 0px;
+    margin-bottom: 0px!important;
+}
+
+.az-landing-info>dl dt {
+    /* font-size: 1rem; */
+    margin-bottom: 0px;
+}
+
+.az-landing-info>dl dd {
+    margin-bottom: 10px;
+}
+
+.az-landing-info > dl dd:last-child {
+    margin-bottom: 0px;
+}
+
+
+.az-landing .s-lg-icon {
+    max-height: 2.25rem;
+    max-width: 2.25rem;
+}
+
+.az-landing-info.row {
+    background-color: #fff!important;
+}
+
+@media (max-width: 991.98px) {
+  .az-landing .btn.btn-primary {
+    margin: 0px;
+  }
+  /*A-Z DB landing page - access button tweak*/
+  .mt-5.mb-5.d-lg-none 
+    {
+        margin: 10px 0px 3em 0px!important;
+    }
+  }
+
+
+</style>
+
+<style>
+/********************************************************************************
+LibGuides Bootstrap 5 migration updates 
+saved Sept 11 from new libguide style section as backup while screenshots are taken
+July 2026 - last updated Aug 10 2026
+*********************************************************************************/
+
+body.s-lg-guide-body {
+    background: #ccc;
+}
+
+.s-lg-guide-body .container {
+   background: #fff;
+   padding-left: 15px;
+   padding-right: 15px;
+}
+
+.s-lg-guide-body div#s-lg-guide-header {
+    margin-top: 0px;
+    margin-bottom: -1px;
+}
+
+.s-lg-guide-body h1#s-lg-guide-name {
+    margin-top: 0px;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+.s-lg-guide-body #s-lib-bc-list {
+    padding-top: 10px!important;
+}
+div#s-lg-guide-desc-container {
+    padding-bottom: 1rem;
+}
+.row {
+    --bs-gutter-x: 0.5rem!important;
+}
+
+/*fix mysterious grey border below heading on smaller screen sizes*/
+div#grid-container-search {
+    /*margin-top: -1px;*/
+}
+
+#s-lg-guide-header-info h1, .s-lib-header h1{
+    margin-bottom: 0px;
+}
+
+@media (width < 769px) {
+  .s-lg-guide-body div#s-lg-side-nav-content {
+    padding: 0px 15px!important;
+ }
+ .s-lg-guide-body div#s-lg-guide-header-info{
+   margin:0px;
+ }
+}
+
+
+
+/***********************************************************************************
+Existing LibGuides Sitewide style rules to be copied over
+Heading Overrides (March 2025)
+*********************************************************************************/
+
+h1 {
+    font-size: 2.2rem!important;
+}
+
+h2 {
+    font-size: 1.5rem!important;
+}
+
+h3 {
+    font-size: 1.5rem!important;
+    
+}
+
+h4 {
+    font-size: 1.3rem!important;
+}
+
+h5 {
+    font-size: 1.2rem!important;
+}
+
+h6 {
+    font-size: 1rem!important;
+}
+
+.clf footer h3 {
+ font-size: 1rem!important;
+ font-family:Arial;
+}
+
+.clf footer h4 {
+ font-size: 1rem!important;
+}  
+
+
+.s-lib-box .s-lib-box-title {
+    font-size: 1.2rem !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+
+/*********************
+**Side Nav Updates
+*********************/
+
+#s-lg-guide-tabs .nav li a {
+    font-size: 1.2em;
+    line-height: 1.3em;
+    font-weight: 400 !important;
+    border-radius: 4px!important;
+    padding: 8px 15px;
+}
+
+#s-lg-guide-tabs > .nav > li > a {
+  color: #002145;
+  background-color:  #C3D0DB;
+}
+
+#s-lg-tabs-container  .nav-pills > li > ul > li > a { 
+    background-color: #f1f1f1;
+    color:#001245;
+}
+.s-lg-tabs-side .s-lg-boxnav .list-group-item {
+    background-color: #f1f1f1;
+    margin-bottom:0px!important;
+}
+#s-lg-guide-tabs .nav-pills .list-group-item a {
+    padding: 0px;
+}
+
+#s-lg-tabs-container .nav-pills > li > a:hover {
+    background-color: #0680a6!important;
+    color: #ffffff;
+}
+
+#s-lg-tabs-container .nav-pills > .active > a {
+    color: #fff!important;
+}
+
+
+#s-lg-guide-tabs .dropdown-menu li>a:hover {
+    background-image:none;
+}
+
+.nav-pills .dropdown-menu.show   a {
+   background-color: unset!important;
+}
+
+/*****************************
+Profile box fixes June 2025
+*******************************/
+
+.s-lib-profile-name {
+    text-align:left!important;
+    font-size: 1.2em;
+    padding-bottom: 5px;
+    margin-bottom: 5px!important;
+}
+
+.s-lib-profile-widget {
+    text-align:left;
+}
+
+.s-lib-profile-pronouns {
+    text-align: left;
+    border-bottom: 1px solid #0680a6;
+    margin-bottom: 10px !important;
+}
+
+.s-lib-profile-email a {
+    background-color: #fff!important;
+    color:#2f5d7c!important;
+    font-size:1em;
+    font-weight:400!important;
+    padding:0px!important;
+}
+
+.s-lib-profile-email a {
+  visibility:hidden;
+}
+
+.s-lib-profile-email a::before {
+  visibility:visible;
+  content: attr(title);
+}
+
+.s-lib-profile-widget-other {
+    grid-row: 9;
+}
+
+.s-lib-profile-contact strong:first-of-type {
+    display:none;
+}
+
+.s-lib-profile-email .label-info:focus, .s-lib-profile-email .label-info:hover {
+ 
+  border:0px;
+}
+
+.s-lib-profile-container {
+   display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    max-width: 450px;
+    margin-top:10px;
+   padding-left:0px;
+}
+
+.s-lib-profile-container-noImage {
+    padding: 20px;
+  max-width: 400px;
+}
+
+.s-lib-profile-div img {
+    max-width: 150px!important;
+    min-width: 100px;
+    display: block;
+    margin: 0px auto 20px auto;
+    width:100%;
+   grid-column:1;
+  grid-row: span 100;
+}
+
+
+.s-lib-profile-image {
+    grid-row: 1 / span 100;
+    display:contents;
+}
+
+.s-lib-profile-div {
+    margin-bottom: 0px;
+    text-align: left;
+}
+
+.s-lib-profile-contact{
+     text-align: left;
+}
+
+
+.s-lib-profile-image {
+  margin-right: 10px;
+  padding-right: 15px;   
+}
+ 
+.s-lib-profile-widget-other {
+    display:contents;
+}
+
+.s-lib-profile-widget-other > .s-lib-profile-widget {
+    display:contents;
+}
+
+.s-lib-profile-widget-other > .s-lib-profile-widget > #introProfile {
+  display:none;
+}
+
+.s-lib-profile-widget > button {
+    background: #fff!important;
+}
+
+/******************************************
+fixes for profile image links
+***********************************/
+.s-lib-profile-container > a {
+    grid-column: 1!important;
+
+    grid-row: 1 / -1; /* Span all rows */
+    align-self: start; /* Align to top */
+    display: contents;
+}
+
+.s-lib-profile-container > .s-lib-profile-image {
+    grid-row: 1 / span 100!important;
+    grid-column:1!important;
+}
+
+/****************************
+profile fixes for Mobile
+*****************************/
+@media only screen and (max-width: 768px) {
+    .s-lib-profile-contact {
+        margin: 0px;
+    }
+   .s-lib-profile-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-left: 0px!important;
+  }
+  .s-lib-profile-image {
+     border-right:none;
+     margin: 10px 0px 20px 0px;
+   }
+}
+
+.s-lib-profile-container button {
+    border: none!important;
+    padding: 0px!important;
+    color: #2f527c!important;
+    text-decoration: underline;
+    font-weight: 400!important;
+    width: fit-content;
+}
+</style>
+    </head>
+                    
+    
+    
+            <body class="s-lib-public-body az-landing">
+            <a id="s-lg-public-skiplink" class="alert-info" href="#s-lib-public-main">
+    Skip to Main Content
+</a>    
+            
+    <header>
+         <div id="clf-header-container"></div>   
+ <script type="text/javascript" src="https://lit-clf.library.ubc.ca/clf7-min/js/ubc-clf-min.js"></script>
+
+    <script>
+        fetch('https://lit-clf.library.ubc.ca/clf7-min/library-header-only.php')
+        .then(response => response.text())
+        .then(html => {
+            // Insert the HTML into your page
+            document.getElementById('clf-header-container').innerHTML = html;
+        }).then(() => {
+            window.clfInit();
+        })
+        .catch(error => console.error('Error:', error));
+    </script>
+    </header>
+
+    
+    <div id="s-lib-public-header" class="s-lib-header container s-lib-side-borders">
+                 <nav id="s-lib-bc" aria-label="breadcrumb"><ol id="s-lib-bc-list" class="breadcrumb"><li id="s-lib-bc-customer" class="breadcrumb-item"><a href="https://www.library.ubc.ca/">Library Home</a></li><li id="s-lib-bc-site" class="breadcrumb-item"><a href="https://guides.library.ubc.ca/">Research Guides</a></li><li id="s-lib-bc-index" class="breadcrumb-item"><a href="/az/databases">A-Z Databases</a></li><li id="s-lib-bc-page" class="active breadcrumb-item">Oxford Music Online</li></ol></nav>
+    
+                <div class="d-flex mt-4">
+            <div class="flex-fill">
+                <h1 id="s-lib-public-header-title">
+                    <a href="https://go.openathens.net/redirector/ubc.ca?url=https://www.oxfordmusiconline.com/" onclick="return springSpace.springTrack.trackLink({_st_content_id: '10092493',_st_inc_return: this,link: this,_st_type_id: '16'});" class="d-lg-none" target="">
+                        Oxford Music Online
+
+                                            </a>
+
+                    <div class="d-lg-none">
+                        <div class="s-lib-public-header-attributes-and-flags align-text-top">
+                            
+
+                        </div>
+
+                        <div class="az-icons">
+                            <ul class=""><li><a href="https://guides.library.ubc.ca/connect/" target="_blank"><img loading="lazy" alt="UBC Login Required for Access" class="s-lg-icon" src="//d1qywhc7l90rsa.cloudfront.net/sites/277/icons/193/ubc-logo-2018-crest-blue-rgb72.png"/><i class="fa fa-fw fa-external-link " 
+    aria-hidden="true"
+           title="This link opens in a new window"
+   ></i><span class="sr-only">This link opens in a new window</span></a> </li></ul>
+                        </div>
+                    </div>
+
+                    <span class="d-none d-lg-block">
+                        <!-- This must be all on one line to avoid an ugly blank link line -->
+                        <a href="/az/databases" class="az-landing-back-link" aria-label="Back to Databases"><i class="fa fa-arrow-left fs-5 align-middle me-2 text-body" aria-hidden="true"></i></a>
+                        
+                        
+                        Oxford Music Online
+
+                        <div class=" s-lib-public-header-attributes-and-flags align-text-top ms-3">
+                            
+
+                        </div>
+
+                        <div class="az-icons">
+                            <ul class=""><li><a href="https://guides.library.ubc.ca/connect/" target="_blank"><img loading="lazy" alt="UBC Login Required for Access" class="s-lg-icon" src="//d1qywhc7l90rsa.cloudfront.net/sites/277/icons/193/ubc-logo-2018-crest-blue-rgb72.png"/><i class="fa fa-fw fa-external-link " 
+    aria-hidden="true"
+           title="This link opens in a new window"
+   ></i><span class="sr-only">This link opens in a new window</span></a> </li></ul>
+                        </div>
+                    </span>
+                </h1>
+            </div>
+        </div>
+    
+                                    <div class="d-none d-lg-block">
+                <a href="https://go.openathens.net/redirector/ubc.ca?url=https://www.oxfordmusiconline.com/" onclick="return springSpace.springTrack.trackLink({_st_content_id: '10092493',_st_inc_return: this,link: this,_st_type_id: '16'});" target="">
+                    <button class="btn btn-primary">
+                        Access Database
+                    </button>
+                </a>
+            </div>
+            
+    </div>
+    <div id="s-lib-public-main" class="s-lib-main container s-lib-side-borders" tabindex="-1">
+        <section>
+            <div id="s-lg-az-cols" class="row">
+                <div id="col1" class="col-md-12 center">
+                                        <div class="w-100 mb-5">
+                <div class="az-landing-info row">
+                    <dl>
+                                                    <dt>Alternate Name(s):</dt>
+                            <dd>Grove Music Online</dd>
+                        
+
+                        
+                                                    <dt>Content Types:</dt>
+                            <dd><div><a href="/az/databases?t=27831">Books</a></div></dd>
+                        
+                                                    <dt>Vendor / Provider :</dt>
+                            <dd><div><a href="/az/databases?v=74653">Oxford University Press</a></div></dd>
+                        
+                                                    <dt>Access Modes:</dt>
+                            <dd><div>UBC Login Required</div></dd>
+                        
+                                                    <dt>How can I use this?:</dt>
+                            <dd><div>View details: <a href="https://licenses.library.ubc.ca/OxfordUniversityPress_MultipleELNDatabases">Oxford Univeristy Press (OUP) Databases via BC ELN</a></div></dd>
+                        
+                                                        <dt>Full text:</dt>
+    <dd>
+                            Yes
+            </dd>
+
+                                            </dl>
+                </div>
+            </div>
+        
+                    <h2 class="mb-3 description-header">
+                Description
+            </h2>
+            <div class="mt-2 mb-4 pb-2 az-landing-bottom">
+                <p>Grove Music Online comprises the full text of The New Grove Dictionary of Music and Musicians, second edition, edited by Stanley Sadie and John Tyrrell (London, 2001)</p>
+            </div>
+        
+                    <h2 class="mb-3 landing-more-info-header">
+                More Info
+            </h2>
+
+            <div class="mt-2 mb-4 pb-2 az-landing-bottom border-bottom-0">
+                <p>From the site:</p><p>"Grove Music Online comprises the full text of The New Grove Dictionary of Music and Musicians, second edition, edited by Stanley Sadie and John Tyrrell (London, 2001), The New Grove Dictionary of Opera, edited by Stanley Sadie (London, 1992), and The New Grove Dictionary of Jazz, second edition, edited by Barry Kernfeld (London, 2002). Articles that have been updated since their appearance in print are date-stamped in the upper right corner of the screen.</p>
+            </div>
+        
+        
+                    <div class="mt-5 mb-5 d-lg-none">
+                <a href="https://go.openathens.net/redirector/ubc.ca?url=https://www.oxfordmusiconline.com/" onclick="return springSpace.springTrack.trackLink({_st_content_id: '10092493',_st_inc_return: this,link: this,_st_type_id: '16'});" target="">
+                    <button class="btn btn-primary">
+                        Access Database
+                    </button>
+                </a>
+            </div>
+            
+                </div>
+            </div>
+        </section>
+    </div>
+            
+<div id="s-lib-footer-public" class="container s-lib-footer footer s-lib-side-borders">
+    <div>
+        <div id="s-lib-footer-brand">
+            Powered by Springshare.
+        </div>
+        <div id="s-lib-footer-rights">
+            All rights reserved.
+        </div>
+        <div id="s-lib-footer-login-link">
+            <a href="https://library-ubc-ca.libapps.com/libapps/login.php?site_id=277">LibApps Login</a>
+        </div>
+    </div>
+    <div>
+        <div id="s-lib-footer-support-link">
+            <a href="https://ask.library.ubc.ca/">Report a problem.</a>
+        </div>
+    </div>
+</div><div id="s-lib-alert" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title" id="s-lib-alert-title" aria-label="Alert Title"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div id="s-lib-alert-loading">
+                    <style>.loader-container{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}.loader{height:1rem;line-height:1rem}.loader__dot{-webkit-animation:load 501ms alternate infinite;animation:load 501ms alternate infinite;background-color:#f7941d;border-radius:50%;display:inline-block;font-size:0;height:.5rem;margin:0 .25rem;width:.5rem}.loader__dot:nth-of-type(2){-webkit-animation-delay:.2s;animation-delay:.2s}.loader__dot:nth-of-type(3){-webkit-animation-delay:.4s;animation-delay:.4s}.loader__dot:nth-of-type(4){-webkit-animation-delay:.6s;animation-delay:.6s}.loader__dot:nth-of-type(5){-webkit-animation-delay:.8s;animation-delay:.8s}.loader__dot:nth-of-type(6){-webkit-animation-delay:1s;animation-delay:1s}.loader__dot:nth-of-type(7){-webkit-animation-delay:1.2s;animation-delay:1.2s}.loader__dot:nth-of-type(8){-webkit-animation-delay:1.4s;animation-delay:1.4s}.loader__dot:nth-of-type(9){-webkit-animation-delay:1.6s;animation-delay:1.6s}.loader__dot:nth-of-type(10){-webkit-animation-delay:1.8s;animation-delay:1.8s}@-webkit-keyframes load{0%{-webkit-transform:scale(0,0);transform:scale(0,0)}100%{-webkit-transform:scale(1,1);transform:scale(1,1)}}@keyframes load{0%{-webkit-transform:scale(0,0);transform:scale(0,0)}100%{-webkit-transform:scale(1,1);transform:scale(1,1)}}</style>
+<div class="loader-container">
+  <div aria-live="polite" class="loader" role="status">
+    <span class="loader__text sr-only">Loading ... </span>
+    <div class="loader__dot"></div>
+    <div class="loader__dot"></div>
+    <div class="loader__dot"></div>
+    <div class="loader__dot"></div>
+    <div class="loader__dot"></div>
+    <div class="loader__dot"></div>
+    <div class="loader__dot"></div>
+    <div class="loader__dot"></div>
+    <div class="loader__dot"></div>
+    <div class="loader__dot"></div>
+  </div>
+</div>
+                </div>
+
+                <div id="s-lib-alert-content"></div>
+            </div>
+
+            <div class="modal-footer ui-dialog-buttonset">
+                <div id="s-lib-alert-buttons"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- popover.twig -->
+<div id="s-lib-popover-title" class="hide">
+    <span class="text-info">
+        <strong>title</strong>
+    </span>
+
+    <button type="button" id="popclose" class="close" onclick="jQuery('.s-lib-popover').popover('hide')">
+        &times;
+    </button>
+</div>
+
+<div id="s-lib-popover-content" class="hide">
+    <i class="fa fa-refresh fa-spin"></i> Loading...
+    <button class="btn btn-default btn-sm popclose" type="button">Close</button>
+</div>
+<!-- !popover.twig -->
+
+
+
+ <div id="clf-footer-container" class="clf"></div>   
+    <script>
+        fetch('https://lit-clf.library.ubc.ca/clf7-min/library-footer.php')
+        .then(response => response.text())
+        .then(html => {
+            // Insert the HTML into your page
+            document.getElementById('clf-footer-container').innerHTML = html;
+        })
+        .catch(error => console.error('Error:', error));
+    </script>
+
+<!--SAL Mar 16, 2023: GA4-->
+
+<!--SL GA4 tracker-->
+<script src="https://cdn.library.ubc.ca/ga4/js/trackers.js"
+        data-id="lib-ga4-trackers"
+        tracker_ga4_1="G-CH28RE4DNT",
+   tracker_ga4_2="G-YXYYM9JHH0"
+        data-tracker2domain="https://guides.library.ubc.ca/">
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YXYYM9JHH0"></script>
+<!-- scroll_top.twig -->
+<div id="s-lib-scroll-top">
+    <a href="javascript:void(0);" onclick="jQuery('body').focus();" title="Back to Top"
+       aria-label="Back to Top">
+        <span class="fa-stack fa-lg" aria-hidden="true">
+            <i class="fa fa-square-o fa-stack-2x"></i>
+            <i class="fa fa-angle-double-up fa-stack-1x" style="position:relative; bottom:2px;"></i>
+        </span>
+    </a>
+</div>
+<!-- !scroll_top.twig -->
+
+    
+</body>    </html>

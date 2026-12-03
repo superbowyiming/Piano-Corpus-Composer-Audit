@@ -150,6 +150,8 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--out-dir", type=Path, default=DEFAULT_DIR)
     sub = ap.add_subparsers(dest="cmd")
     f = sub.add_parser("fetch")
     f.add_argument("kind", choices=sorted(LIMITS))
@@ -160,14 +162,18 @@ def main() -> None:
         b = body(rec)
         print(rec.get("status"), rec.get("content_type"), len(b))
         return
-    analyse()
+    check(args.out.resolve() != REPORT.resolve() and args.out_dir.resolve() != OUT_DIR.resolve(), "不覆盖原报告和原 CSV，请用别的 --out、--out-dir")
+    analyse(args.out, args.out_dir)
 
 
 # ---------------------------------------------------------------- analysis (offline)
-PREV = {"bias_new_corpora.py": "8f151532", "out/bias_chapter/new_corpora.md": "5465ee2b"}
+PREV = {"bias_new_corpora.py": "944759dd", "out/bias_chapter/new_corpora.md": "5465ee2b"}  # bias_new_corpora.py: 8f151532 on 2026-11-24, f9454930 from 2026-11-29 to 2026-12-03
 LIST100 = BASE / "raw" / "pbscr" / "100_class_list.txt"
 LIST100_SHA = "600c61ff"
-REPORT = BASE / "out" / "bias_chapter" / "new_corpora_step2.md"
+STORE_SHA = {"gh": "dc7221b0", "pmd": "24920daa"}  # saved answers, read before without a check; the other inputs: bias_new_corpora.EXPECTED_INPUTS
+REPORT = BASE / "out" / "bias_chapter" / "new_corpora_step2.md"  # the report of 2026-11-24, read by make_results_tables.py; not overwritten (2026-12-03, v20)
+DEFAULT_OUT = BASE / "out" / "checks" / f"new_corpora_step2_{datetime.now():%Y-%m-%d}.md"
+DEFAULT_DIR = BASE / "out" / "checks" / f"new_corpora_step2_{datetime.now():%Y-%m-%d}"
 NINE = ["Bach", "Beethoven", "Chopin", "Haydn", "Liszt", "Mozart", "Schubert", "Schumann", "Scriabin"]
 NINE_KEY = {"Bach": "Bach, Johann Sebastian", "Beethoven": "Beethoven, Ludwig van", "Chopin": "Chopin, Frédéric",
             "Haydn": "Haydn, Joseph", "Liszt": "Liszt, Franz", "Mozart": "Mozart, Wolfgang Amadeus",
@@ -204,7 +210,7 @@ def read_txt_notes(z, name: str) -> list[tuple[float, float, int]]:
     return sorted(out, key=lambda x: (x[0], x[2]))
 
 
-def analyse() -> None:
+def analyse(out: Path, out_dir: Path) -> None:
     import csv
     import re
     import zipfile
@@ -225,7 +231,10 @@ def analyse() -> None:
 
     # ---- A
     before = {p: sha8(BASE / p) for p in nc.FROZEN}
-    check(before == nc.FROZEN, f"冻结文件的指纹不对：{ {p: v for p, v in before.items() if v != nc.FROZEN[p]} }")
+    inputs = {p: sha8(BASE / p) for p in nc.EXPECTED_INPUTS}
+    check(inputs == nc.EXPECTED_INPUTS, f"输入文件的指纹不对：{ {p: v for p, v in inputs.items() if v != nc.EXPECTED_INPUTS[p]} }")
+    store_sha = {k: sha8(store_path(k)) for k in STORE_SHA}
+    check(store_sha == STORE_SHA, f"存盘的回应变了：{store_sha}")
     prev = {p: sha8(BASE / p) for p in PREV}
     check(prev == PREV, f"上一轮文件的指纹不对：{prev}")
     raw_sha = {s: sha8(BASE / p) for s, p in nc.RAW.items()}
@@ -293,18 +302,20 @@ def analyse() -> None:
         check(len(gs) == 1, f"mb_name_latin = {name} 不是正好一位")
         return gs[0]
 
+    by_code = nc.maps_by_code(maps, gid_of)
     people: dict[str, dict] = {}
     wait = {"codes": set(), "rows": 0, "prefixes": set()}
     for r in maps:
         p = nc.maps_prefix(r["piece_code"])
-        name, _, conf = prefix[p]
+        who = by_code[r["piece_code"]]
         piece = canon.get(r["piece_code"], r["piece_code"])
-        if conf == nc.WAIT or not name:
+        if who is None:
             wait["codes"].add(piece)
             wait["rows"] += 1
             wait["prefixes"].add(p)
             continue
-        e = people.setdefault(gid_of(name), {"prefixes": set(), "pieces": set(), "rows": 0, "rec": set()})
+        e = people.setdefault(who["pid"], {"prefixes": set(), "pieces": set(), "rows": 0, "rec": set(), "gid": who["gid"], "name": who["name"], "imslp_key": ""})
+        e["imslp_key"] = e["imslp_key"] or who["imslp_key"]
         e["prefixes"].add(p)
         e["pieces"].add(piece)
         e["rows"] += 1
@@ -356,10 +367,10 @@ def analyse() -> None:
             if m.get("ns") == 14:
                 key_periods[normalize_p839(t)].add(full.short_cat(c))
 
-    links = imslp_link_keys(sorted(people))
+    links = imslp_link_keys(sorted(e["gid"] for e in people.values() if e["gid"]))
     for g, e in people.items():
         ks = links.get(g, set())
-        e["key"] = next(iter(ks)) if len(ks) == 1 else ""
+        e["key"] = next(iter(ks)) if len(ks) == 1 else e["imslp_key"]
         e["cats"] = sorted(key_cats.get(e["key"], ())) if e["key"] else []
     maps_den = len(people)
     maps_pieces = sum(len(e["pieces"]) for e in people.values())
@@ -502,12 +513,12 @@ def analyse() -> None:
         pcodes[p].add(canon.get(r["piece_code"], r["piece_code"]))
         prows[p] += 1
     w(md_table(["前缀", "不重复的曲子（去重后）", "录音行", "建议的作曲家", "把握（上一轮 → 这一轮）", "依据"],
-               [[p, len(pcodes[p]), prows[p], prefix[p][0] or "（不填）", f"{nc.MAPS_PREFIX[p][2]} → {prefix[p][2]}",
+               [[p, len(pcodes[p]), prows[p], nc.maps_label(p) or "（不填）", f"{nc.MAPS_PREFIX[p][2]} → {prefix[p][2]}",
                  nc.MAPS_PREFIX[p][1] + (f"；核对：{RAISED_NOTE[p]}" if p in RAISED_NOTE else "")] for p in sorted(pcodes)]))
     w("")
     w(f"### C.2 作曲家清单（{maps_den} 人；不算待核对的 " + "、".join(sorted(wait["prefixes"])) + f"：{len(wait['codes'])} 首、{wait['rows']} 行录音）")
     w("")
-    rows_c = sorted(([mrow.at[g, "mb_name_latin"], "、".join(sorted(e["prefixes"])), len(e["pieces"]), len(e["rec"]), e["rows"]]
+    rows_c = sorted(([mrow.at[g, "mb_name_latin"] if e["gid"] else e["name"], "、".join(sorted(e["prefixes"])), len(e["pieces"]), len(e["rec"]), e["rows"]]
                      for g, e in people.items()), key=lambda r: (-r[2], r[0]))
     w(md_table(["建议的作曲家（MB）", "前缀", "不重复的曲子", "不重复的（曲子, 钢琴）", "录音行"], rows_c))
     w("")
@@ -525,7 +536,7 @@ def analyse() -> None:
         return c
     w(f"### C.3 MB 国籍（nationality_approx），配对：建议的 MB 作曲家（待核对，已经聊天里的 Claude 核对）")
     w("")
-    c = maps_tab(lambda g: mrow.at[g, "nationality_approx"] or "MB 没有国籍")
+    c = maps_tab(lambda g: (mrow.at[g, "nationality_approx"] or "MB 没有国籍") if people[g]["gid"] else "没配 MB")
     w(md_table(["MB 国籍", "人数", "占人数", "曲子", "占曲子", "录音行", "占录音"],
                [[k, v[0], pct(v[0], maps_den), v[1], pct(v[1], maps_pieces), v[2], pct(v[2], maps_rows)]
                 for k, v in sorted(c.items(), key=lambda x: (-x[1][0], -x[1][1], x[0]))]))
@@ -547,8 +558,8 @@ def analyse() -> None:
     w("")
     w("### C.5 MB 出生年，50 年一组")
     w("")
-    c = maps_tab(lambda g: group_of(mrow.at[g, "mb_birth_year"]) or "MB 没有出生年")
-    order = {gname: i for i, gname in enumerate(nc.GROUPS + ["MB 没有出生年"])}
+    c = maps_tab(lambda g: (group_of(mrow.at[g, "mb_birth_year"]) or "MB 没有出生年") if people[g]["gid"] else "没配 MB")
+    order = {gname: i for i, gname in enumerate(nc.GROUPS + ["MB 没有出生年", "没配 MB"])}
     w(md_table(["出生年组", "人数", "占人数", "曲子", "占曲子", "录音行", "占录音"],
                [[k, v[0], pct(v[0], maps_den), v[1], pct(v[1], maps_pieces), v[2], pct(v[2], maps_rows)]
                 for k, v in sorted(c.items(), key=lambda x: order[x[0]])]))
@@ -694,15 +705,15 @@ def analyse() -> None:
     w("")
 
     # ---- CSVs and checks
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    with open(OUT_DIR / "pbscr_layers.csv", "w", encoding="utf-8-sig", newline="") as f:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / "pbscr_layers.csv", "w", encoding="utf-8-sig", newline="") as f:
         cw = csv.writer(f)
         cw.writerow(["key_解码", "作品数", "非人名", "在 100 位", "在 9 位", "在 IMSLP 钢琴曲表", "mb_gid", "MB 国籍（nationality_approx）",
                      "MB 出生年", "IMSLP 国籍分类", "IMSLP 时期分类"])
         for k, r in sorted(pbr.items(), key=lambda x: (-x[1]["n"], x[0])):
             cw.writerow([k, r["n"], "是" if r["excluded"] else "", "是" if k in keys100 else "", "是" if k in keys9 else "",
                          "是" if r["in_im"] else "", r["gid"], r["nat"], r["birth"], ";".join(r["cats"]), ";".join(r["periods"])])
-    with open(OUT_DIR / "maps_midi_check.csv", "w", encoding="utf-8-sig", newline="") as f:
+    with open(out_dir / "maps_midi_check.csv", "w", encoding="utf-8-sig", newline="") as f:
         cw = csv.writer(f)
         cw.writerow(["压缩包", "piece_code", "包内 .mid", "MIDI 格式", "轨道数", "文字 meta 事件", "其他 meta 事件", "note-on 数", ".txt 音符数"])
         for m in midi_rows:
@@ -716,7 +727,7 @@ def analyse() -> None:
       f"三个原始文件和 100_class_list.txt（{LIST100_SHA}）相同。")
     w(f"- 联网次数：GitHub {len(gh)}、piano-midi.de {len(pmd)}（分析时只读存盘）。")
     w("")
-    REPORT.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+    out.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print("ok", maps_den, maps_pieces, maps_rows, maps_rec, lden, dict(hm), dup_same)
 
 

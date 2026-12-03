@@ -34,7 +34,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-03_v19/"
+FROZEN_SET = "archive/frozen_2026-12-03_v20/"
 DATA_COMMIT = "0aaca5d"
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
 CURRENT_FROZEN = [
@@ -87,7 +87,8 @@ VALIDATION = {
 # files of validation/en/ kept in the repository but not copied (author's decision of 2026-12-01)
 VALIDATION_NOT_COPIED = {"maps_br_bk_identification_log.md": "process record of how the composers of the MAPS prefixes br and bk were identified"}
 # external/sources_2026-12-02_talk/ is left out of sources_index.csv: it holds references for the talk, not sources of data or judgements (author's decision of 2026-12-03).
-SOURCES_NOT_INCLUDED = {"external/sources_2026-12-02_talk"}
+# external/sources_2026-12-03_brazil_creators/ is left out too: it belongs to a read-only analysis that is not part of results/ or release/ (round v20).
+SOURCES_NOT_INCLUDED = {"external/sources_2026-12-02_talk", "external/sources_2026-12-03_brazil_creators"}
 SOURCES_COLUMNS = ["url", "archived_file", "sha256", "fetched_at", "http_status", "manifest"]
 SINCE = ("the sources of the classification behind table 7 and the author's corrections of its reasons; the reversal of the "
          "Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as "
@@ -314,7 +315,7 @@ def sources_index() -> tuple[list[list[str]], list[str]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-03_v19")
+    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-03_v20")
     name = ap.parse_args().frozen_set
     if FROZEN_SET != f"archive/{name}/":
         stop(f"FROZEN_SET in this script is {FROZEN_SET!r}, --frozen-set is {name!r}")

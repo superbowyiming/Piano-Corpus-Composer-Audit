@@ -1,0 +1,21 @@
+corpus,region,composers_with_nationality_and_period,actual,expected_overall,expected_era_adjusted,ratio_overall,ratio_era_adjusted,note
+GiantMIDI-Piano composer table,outside Europe,2495,525.42,854.5,761.3,0.61,0.69,
+GiantMIDI-Piano composer table,Latin America and the Caribbean,2495,90.50,354.5,312.4,0.26,0.29,
+GiantMIDI-Piano composer table,Northern America,2495,359.25,419.7,378.4,0.86,0.95,
+GiantMIDI-Piano composer table,Asia,2495,48.33,58.3,50.8,0.83,0.95,
+PBSCR 100-composer labelled set,outside Europe,100,3,34.2,22.1,0.09,0.14,
+PBSCR 100-composer labelled set,Latin America and the Caribbean,100,0.50,14.2,9.5,0.04,0.05,
+PBSCR 100-composer labelled set,Northern America,100,2.50,16.8,11.6,0.15,0.22,
+PBSCR 100-composer labelled set,Asia,100,0,2.3,0.5,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+MAESTRO v3.0.0,outside Europe,42,1,14.4,8.6,0.07,0.12,
+MAESTRO v3.0.0,Latin America and the Caribbean,42,0,6.0,3.8,0.00,,too few (era-adjusted expected count below 5)
+MAESTRO v3.0.0,Northern America,42,1,7.1,4.4,0.14,,too few (era-adjusted expected count below 5)
+MAESTRO v3.0.0,Asia,42,0,1.0,0.2,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+SMD,outside Europe,11,0,3.8,2.4,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+SMD,Latin America and the Caribbean,11,0,1.6,1.1,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+SMD,Northern America,11,0,1.9,1.2,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+SMD,Asia,11,0,0.3,0.1,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+MAPS MUS part,outside Europe,23,0,7.9,4.5,0.00,,too few (era-adjusted expected count below 5)
+MAPS MUS part,Latin America and the Caribbean,23,0,3.3,1.9,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+MAPS MUS part,Northern America,23,0,3.9,2.4,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+MAPS MUS part,Asia,23,0,0.5,0.1,,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)

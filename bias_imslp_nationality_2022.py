@@ -14,7 +14,8 @@ composer; only a link to exactly one IMSLP composer category page counts). The c
 IMSLP nationality categories: saved out/bias_chapter/imslp_nationality_probe/responses.json; IMSLP time-period
 categories: saved out/bias_chapter/imslp_period_probe/responses.json. MB: read-only SELECTs, connection closed.
 
-Writes only out/bias_chapter/imslp_nationality_2022.md (--out writes elsewhere).
+Writes only out/checks/imslp_nationality_2022_<date>.md (--out writes elsewhere; the report of 2026-11-22 in
+out/bias_chapter/ is never overwritten since 2026-12-03).
 """
 from __future__ import annotations
 
@@ -41,7 +42,8 @@ from stage1_composer_alignment import DB_CONFIG
 from stage1_r3_review import load_reviewed_map
 
 BASE_DIR = Path(__file__).resolve().parent
-REPORT = BASE_DIR / "out" / "bias_chapter" / "imslp_nationality_2022.md"
+REPORT = BASE_DIR / "out" / "bias_chapter" / "imslp_nationality_2022.md"  # the reviewed report of 2026-11-22, read by make_results_tables.py; not overwritten (2026-12-03, v20)
+DEFAULT_OUT = BASE_DIR / "out" / "checks" / f"imslp_nationality_2022_{datetime.now():%Y-%m-%d}.md"
 MAP_2022 = BASE_DIR / "out" / "stage1_composer" / "composer_map_giantmidi_authors2022.csv"
 CHECK_2022 = BASE_DIR / "out" / "stage1_composer" / "composer_map_giantmidi_authors2022_check.md"
 JUDGMENTS = BASE_DIR / "validation" / "nationality_accuracy_judgments.csv"
@@ -123,8 +125,9 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     script_sha = sha8(Path(__file__))
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=REPORT)  # 2026-12-03 (v19): write elsewhere without overwriting the report
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)  # 2026-12-03: v19 --out; v20 the default is a new file in out/checks/
     args = ap.parse_args()
+    check(args.out.resolve() != REPORT.resolve(), "不覆盖已审的报告，请用别的 --out")
     run_at = datetime.now()
     before = fp(FROZEN)
     inputs = fp(EXPECTED_INPUTS)

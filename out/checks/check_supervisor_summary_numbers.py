@@ -226,14 +226,16 @@ def t7_status(tab):
 CL, SD = t7_status("validation/manual_checked_vs_mb_review_r3.csv"), t7_status("out/bias_chapter/giantmidi_error_side.csv")
 TB = "**Table 7 checked against saved sources**"
 add("130", TB, f"{T7S}: distinct rows of validation/manual_checked_vs_mb_review_r3.csv", str(len(CL)))
-for n, st, ex in (("77", "supported", None), ("48", "partly supported", None), ("5", "unsourced", None), ("none", "contradicted", "0")):
-    add(n, TB, f"{T7S}: classification rows with status {st}, fourth round (rechecks, the author's corrections and places by today's country applied)",
+for n, st, ex in (("80", "supported", None), ("49", "partly supported", None), ("1", "unsourced", None), ("none", "contradicted", "0")):
+    add(n, TB, f"{T7S}: classification rows with status {st}, fifth round (rechecks, the author's corrections and places by today's country applied)",
         str(sum(v == st for v in CL.values())), ex)
 corr7 = list(csv.DictReader(open("validation/en/table7_author_corrections.csv", encoding="utf-8-sig", newline="")))
 add("ten", TB, "validation/en/table7_author_corrections.csv: rows of validation/manual_checked_vs_mb_review_r3.csv",
     {10: "ten"}.get(sum(c["source_table"] == "validation/manual_checked_vs_mb_review_r3.csv" for c in corr7), "?"))
 dates7 = {r["fetched_at"][:10] for r in csv.DictReader(open("external/sources_2026-11-30_table7/manifest.csv", encoding="utf-8", newline="")) if r["saved_file"]}
 add("2026-11-30", TB, "external/sources_2026-11-30_table7/manifest.csv, column fetched_at of every saved page", ";".join(sorted(dates7)))
+dates20 = {r["fetched_at"][:10] for r in csv.DictReader(open("external/sources_2026-12-03_table7/manifest.csv", encoding="utf-8", newline="")) if r["saved_file"]}
+add("2026-12-03", TB, "external/sources_2026-12-03_table7/manifest.csv, column fetched_at of every saved page", ";".join(sorted(dates20)))
 ln = doc_line(AUD, "| validation/unmatched_audit_judgments.csv | Claude (in chat) | 34")
 row = Path(AUD).read_text(encoding="utf-8").split("\n")[ln - 1].split("|")
 add("7", "**Counts without archived sources**", f"{AUD} line {ln} (section A.2, unmatched audit, column 'Class (3) or (4)')", row[5].strip())
@@ -302,7 +304,7 @@ checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*PBSCR 100 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
     "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-03_v19": "folder names",
+    "frozen_2026-11-30, frozen_2026-12-03_v20": "folder names",
     "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
     "knowledge_labels_2026-11-30": "file name",

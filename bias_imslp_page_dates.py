@@ -14,10 +14,12 @@ Network (only when the saved result is missing): IMSLP MediaWiki API, the earlie
 composers; the fetcher of bias_imslp_nationality_probe.py is imported (interval, User-Agent, error rules), only its
 partial-save path is redirected here. Saved in out/bias_chapter/imslp_page_dates/; when saved, the API is not contacted.
 
-Writes only out/bias_chapter/imslp_page_dates/ and out/bias_chapter/imslp_page_dates.md.
+Writes only out/bias_chapter/imslp_page_dates/ (when nothing is saved there) and out/checks/imslp_page_dates_<date>.md (--out writes
+elsewhere; the report of 2026-11-22 in out/bias_chapter/ is never overwritten since 2026-12-03).
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import random
@@ -39,11 +41,34 @@ RAW_DIR = BASE_DIR / "out" / "bias_chapter" / "imslp_page_dates"
 RESPONSES = RAW_DIR / "responses.json"
 META = RAW_DIR / "meta.json"
 PARTIAL = RAW_DIR / "responses_partial.json"
-REPORT = BASE_DIR / "out" / "bias_chapter" / "imslp_page_dates.md"
+REPORT = BASE_DIR / "out" / "bias_chapter" / "imslp_page_dates.md"  # the report of 2026-11-22, read by make_results_tables.py; not overwritten (2026-12-03, v20)
+DEFAULT_OUT = BASE_DIR / "out" / "checks" / f"imslp_page_dates_{datetime.now():%Y-%m-%d}.md"
 MAP_2022 = BASE_DIR / "out" / "stage1_composer" / "composer_map_giantmidi_authors2022.csv"
 
+# 2026-12-03 (v20): this script's own list of the files it reads, with the fingerprints it expects. bias_imslp_nationality_full.FROZEN (the 14
+# files frozen on 2026-11-21) is only checked not to change during the run: eleven of them were changed on purpose in 1f2fe7b, 00224e5, 8688f7e
+# and 0aaca5d. Of these this script reads the review table (through load_reviewed_map); a full run on 2026-12-03 from the saved answers of
+# 2026-11-22 gave the report of that day again, apart from fingerprints and times. The other saved answers are in PREVIOUS.
+EXPECTED_INPUTS = {
+    "validation/stage1_r3_review.csv": "0873bc2d",  # 076255a0 before 0aaca5d (2026-12-01, Wesly reversal; the keys of the map do not change)
+    "stage1_r3_review.py": "8ee53f4b",  # 36a2b040 before 0aaca5d
+    "out/stage1_composer/composer_map_giantmidi_r3.csv": "f7c38c42",
+    "bias_nationality_comparison_r3.py": "971a0289",  # 2cb75fbd before 1f2fe7b, 00224e5, 8688f7e and 0aaca5d; read is imported
+    # read before without a fingerprint check
+    "out/stage1_composer/composer_map_giantmidi_r2.csv": "d3ab8d0c",
+    "out/stage1_composer/composer_map_giantmidi_authors2022.csv": "44105a4f",
+    "out/bias_chapter/imslp_page_dates/responses.json": "39064d04",
+    "out/bias_chapter/imslp_page_dates/meta.json": "4c9f9c4c",
+    "out/bias_chapter/imslp_nationality_probe/meta.json": "58a84449",
+    "out/bias_chapter/imslp_period_probe/meta.json": "0ae1001b",
+    "bias_imslp_nationality_full.py": "d7a106e1",
+    "bias_imslp_nationality_probe.py": "bc4f8c6d",
+    "bias_data_provenance.py": "a1d1aa9c",
+    "bias_unmatched_check.py": "98b2a895",
+    "bias_wikidata_probe.py": "ac8d2847",
+}
 FROZEN = full.FROZEN
-PREVIOUS = {"bias_imslp_nationality_2022.py": "f76e679b",  # 2026-12-03: b5d27e56 before v18, 54ca475f in v18 (own list of inputs, MAESTRO 43)
+PREVIOUS = {"bias_imslp_nationality_2022.py": "363ef9b1",  # 2026-12-03: b5d27e56 before v18, 54ca475f in v18, f76e679b in v19 (own list of inputs, MAESTRO 43; v20: default output)
             "out/bias_chapter/imslp_nationality_2022.md": "deb35b66",
             "out/bias_chapter/imslp_nationality_probe/responses.json": "a3f498a6",
             "out/bias_chapter/imslp_period_probe/responses.json": "73c5f137"}
@@ -107,9 +132,14 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     script_sha = sha8(Path(__file__))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    args = ap.parse_args()
+    check(args.out.resolve() != REPORT.resolve(), "不覆盖原报告，请用别的 --out")
     run_at = datetime.now()
     before = fp(FROZEN)
-    check(before == FROZEN, "冻结文件的指纹不对")
+    inputs = fp(EXPECTED_INPUTS)
+    check(inputs == EXPECTED_INPUTS, f"输入文件的指纹不对：{ {p: v for p, v in inputs.items() if v != EXPECTED_INPUTS[p]} }")
     prev = fp(PREVIOUS)
     check(prev == PREVIOUS, f"上一轮文件的指纹不对：{ {p: v for p, v in prev.items() if v != PREVIOUS[p]} }")
 
@@ -213,6 +243,7 @@ def main() -> None:
 
     after = fp(FROZEN)
     check(after == before, "冻结文件的指纹在运行中变了")
+    check(fp(EXPECTED_INPUTS) == EXPECTED_INPUTS, "输入文件的指纹在运行中变了")
 
     # ---- report
     L: list[str] = []
@@ -241,6 +272,8 @@ def main() -> None:
     w(md_table(["文件", "预期", "运行开始", "运行结束"], [[p, FROZEN[p], before[p], after[p]] for p in FROZEN]))
     w("")
     w(md_table(["上一轮和存盘文件", "预期", "运行时"], [[p, PREVIOUS[p], prev[p]] for p in PREVIOUS]))
+    w("")
+    w(md_table(["这个脚本读的文件（EXPECTED_INPUTS）", "预期", "运行时"], [[p, EXPECTED_INPUTS[p], inputs[p]] for p in EXPECTED_INPUTS]))
     w("")
     w(f"## B. {REPRO}里不在{A2022}里的作曲家（逐字对 key，不联网）")
     w("")
@@ -297,8 +330,8 @@ def main() -> None:
     w("- \"创建时间\"是现在这个页面名最早一个版本的时间。页面改过名的，历史一般跟着移动，最早版本仍是最初创建；页面删过再重建的，看到的是重建时间。没有逐个核对。")
     w("- 页面创建早于阈值日，不等于作者抓取时这个作曲家已经在 Category:For_piano 里、或已经有钢琴作品；创建晚于阈值日的，作者那次一定抓不到这一页。")
     w("- 抽样各 40 人，只是试探；key 只按名字逐字比较，没有核对是不是同一个人。")
-    REPORT.write_text("\n".join(L) + "\n", encoding="utf-8")
-    check(fp(FROZEN) == FROZEN, "写报告之后冻结文件的指纹变了")
+    args.out.write_text("\n".join(L) + "\n", encoding="utf-8")
+    check(fp(FROZEN) == before, "写报告之后冻结文件的指纹变了")
     print(json.dumps(dict(B=b_summary, years=yt, split=sp, status=Counter(status.values()), n_requests=meta["n_requests"]),
                      ensure_ascii=False, indent=1, default=dict))
 

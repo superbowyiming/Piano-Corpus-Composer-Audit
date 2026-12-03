@@ -1,0 +1,16 @@
+corpus,version,composers_with_nationality_and_period,reference_composers_with_nationality_and_period,actual_outside_europe,expected_overall,ratio_overall,expected_era_adjusted,ratio_era_adjusted,note
+GiantMIDI-Piano composer table,mb,1545,2824,254,335.9,0.76,292.0,0.87,
+GiantMIDI-Piano composer table,imslp,2487,8282,518.58,845.5,0.61,753.1,0.69,
+GiantMIDI-Piano composer table,merged,2495,8313,525.42,854.5,0.61,761.3,0.69,
+PBSCR 100-composer labelled set,mb,93,2824,2,20.2,0.10,12.8,0.16,
+PBSCR 100-composer labelled set,imslp,100,8282,3.75,34.0,0.11,21.7,0.17,
+PBSCR 100-composer labelled set,merged,100,8313,3,34.2,0.09,22.1,0.14,
+MAESTRO v3.0.0,mb,42,2824,1,9.1,0.11,5.5,0.18,
+MAESTRO v3.0.0,imslp,42,8282,2,14.3,0.14,8.4,0.24,
+MAESTRO v3.0.0,merged,42,8313,1,14.4,0.07,8.6,0.12,
+SMD,mb,11,2824,0,2.4,,1.6,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+SMD,imslp,11,8282,0.50,3.7,,2.3,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+SMD,merged,11,8313,0,3.8,,2.4,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+MAPS MUS part,mb,21,2824,0,4.6,,2.6,,too few (overall expected count below 5); too few (era-adjusted expected count below 5)
+MAPS MUS part,imslp,23,8282,0,7.8,0.00,4.4,,too few (era-adjusted expected count below 5)
+MAPS MUS part,merged,23,8313,0,7.9,0.00,4.5,,too few (era-adjusted expected count below 5)

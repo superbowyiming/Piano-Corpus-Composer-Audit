@@ -1,0 +1,35 @@
+﻿source,seq,key,stage1_reason,judgment,mb_candidate,mb_gid,cause,note
+IMSLP,3,"Thomas, Eugène",artist_without_works,无法判断,Eugène Thomas（1906-1983，France）和 Eugene Thomas 等,,,MB 有多位同名，IMSLP 没有年份
+IMSLP,5,"Girtain IV, Edgar",no_artist,很可能,Edgar Girtain,bba9367d-b4d2-49f7-8d3d-c31a854648af,后缀 IV,名字少见
+IMSLP,7,"Bainton, Edgar Leslie",no_artist,是,Edgar Bainton（1880-1956，United Kingdom）,15970f86-b7ba-498a-9958-70f1b3d735bf,中间名,英国作曲家，MB 名下 56 首作品
+IMSLP,19,"Proksch, Josef",artist_without_works,是,Josef Proksch（1794-1864，Czechia）,74df2bfc-bb0a-4346-839b-116bff01d7ca,MB 名下没有作品,波希米亚音乐教育家
+IMSLP,21,"Adams, George",ambiguous_unresolved,无法判断,多位 George Adams,,,MB 有多位同名
+IMSLP,26,"Aerts, Felix",artist_without_works,是,Félix Aerts（1827-1888，Belgium）,8f645967-1856-47b5-803f-cedbb9bc546d,MB 名下没有作品,比利时小提琴家、作曲家
+IMSLP,28,"Díaz, Alejandro",artist_without_works,无法判断,多位 Alejandro Díaz,,,MB 有多位同名
+IMSLP,32,"Merz, Carl",artist_without_works,无法判断,Carl Merz（1906-1971）,3f42ecf4-3e18-49ec-8ddf-a25ab5e9ea88,,IMSLP 这位可能是 Karl Merz（1836-1890），和 MB 这位年代不同；没有核对
+IMSLP,42,"Lautenschläger, Willy",no_artist,很可能,Wilhelm August Lautenschläger（1880-1945，Germany），alias Willi,ee7897ea-1bbe-4072-a9b9-6be7a01cbbed,拼写 Willy/Willi,
+IMSLP,47,"Witte, George Hendrik",no_artist,可能,Georg Witte（没有年份）,c1704b30-00da-4b1b-9d40-412eada8de8c,名字写法 George Hendrik/Georg,MB 条目没有任何信息
+IMSLP,52,"Diaz, Rafael",artist_without_works,无法判断,多位 Rafael Diaz,,,MB 有多位同名
+IMSLP,62,"Barron, Ted S.",no_artist,可能,Ted Barron（没有年份）,fb37d2b3-6442-47bd-9b73-a201dd541747,中间名首字母,MB 条目没有任何信息
+IMSLP,64,"Rose, Fabian",artist_without_works,无法判断,Fabian Röse,55fc377e-8495-4c17-9a40-fd520bcd1554,,两边都没有信息
+IMSLP,68,"Muirhead, Ed",artist_without_works,可能,Ed Muirhead（1976-，United Kingdom）,3ac67e16-57c1-484b-bb5b-81678534d81f,MB 名下没有作品,MB 只有这一位同名
+GiantMIDI 候选表（2026 年复现）,1,"Gastinel, Léon",artist_without_works,是,Léon Gastinel（1823-1906，France）,2e2744b2-06b0-4145-b196-ab847ac13a11,MB 名下没有作品,生卒年一致
+GiantMIDI 候选表（2026 年复现）,4,"Bendix, Julius",artist_without_works,很可能,Julius Bendix（1818-1871）,f1533b2c-8043-4796-8840-8e0e6f45abb4,MB 名下没有作品,MB 只有这一位同名；复现表没有年份
+GiantMIDI 候选表（2026 年复现）,7,"Myers, Richard",alias_unverified,无法判断,多位 Richard Myers,,,MB 有多位同名
+GiantMIDI 候选表（2026 年复现）,23,"Welsman, Frank Squire",no_artist,是,Frank Welsman（1873-1952，Canada）,d853f6bf-60b3-464f-8797-36797786a25c,中间名,生卒年一致
+GiantMIDI 候选表（2026 年复现）,29,"Wood, Henry Joseph",no_artist,是,Sir Henry Wood（1869-1944，United Kingdom），alias Sir Henry Joseph Wood,9c1a1171-1c95-472e-bb1f-9da89d19ea4a,中间名、Sir,生卒年一致
+GiantMIDI 候选表（2026 年复现）,34,"Goltermann, Julius",artist_without_works,是,Julius Goltermann（1825-1876，Germany）,83bb4e6e-1d4a-4c43-9d23-60b51cf658db,MB 名下没有 composer 作品,生卒年一致
+GiantMIDI 候选表（2026 年复现）,38,"Wade, Herman Avery",no_artist,可能,Herman Wade（United States）,62f3813b-fbbc-4325-aa03-2f3a452ab31a,中间名,MB 条目没有年份
+GiantMIDI 候选表（2026 年复现）,40,"Dix, Joshua Airlie",no_artist,是,J. Airlie Dix（1862-1911，United Kingdom）,a4f8ff7b-36c9-4676-8f2a-da633e5190c9,名写成首字母,英国歌曲作曲家
+GiantMIDI 候选表（2026 年复现）,41,"Ottenheimer, Paul",no_artist,可能,Paul Ottengheime,cd0a5293-db71-4ec7-9b4d-5b683dd10f53,MB 那边像是拼错,MB 条目没有任何信息
+GiantMIDI 候选表（2026 年复现）,42,"Morris, Reginald Owen",artist_without_works,是,Reginald Owen Morris（1886-1948）,111e6569-ffc2-47b8-a66c-7972feee2db0,MB 名下没有 composer 作品,生卒年一致
+GiantMIDI 候选表（2026 年复现）,57,"Quaw, Gene",artist_without_works,很可能,Gene Quaw（Baton Rouge）,74d5590e-bf66-4f6b-9de7-42a1262d6be4,MB 名下没有 composer 作品,MB 只有这一位同名
+GiantMIDI 候选表（2026 年复现）,58,"Santos, Miguel",artist_without_works,无法判断,多位 Miguel Santos,,,MB 有多位同名
+GiantMIDI 候选表（2026 年复现）,60,"Wagner, Fritz",artist_without_works,无法判断,Fritz（alias Fritz Wagner）,,,信息不足
+GiantMIDI 候选表（2026 年复现）,71,"Carosio, Ermenegildo",artist_without_works,很可能,Ermenegildo Carosio,7b52167b-d3f4-49e2-be88-3b27e5fbb6e2,MB 名下没有作品,MB 只有这一位同名；两边都没有年份
+GiantMIDI 候选表（2026 年复现）,77,"Chautagne, Marc",no_artist,可能,Jean-Marc Chautagne（France）,370beba8-8a48-47a9-a2e8-59a4395dc582,名 Marc/Jean-Marc,
+GiantMIDI 候选表（2026 年复现）,78,"Sarto, Johannes de",artist_without_works,是,Johannes de Sarto（Flanders）,2f0ee1cc-05d2-4619-8798-e400226cf26b,MB 名下没有作品,15 世纪作曲家
+GiantMIDI 候选表（2026 年复现）,84,"Casentini, Marsilio",artist_without_works,是,Marsilio Casentini（Italy）,fc662fde-5939-4c52-9bad-8e30431c739f,MB 名下没有作品,意大利牧歌作曲家
+GiantMIDI 候选表（2026 年复现）,90,"Schmidt, Christian",artist_without_works,无法判断,多位 Christian Schmidt,,,MB 有多位同名
+GiantMIDI 候选表（2026 年复现）,94,"Fauchet, Paul",artist_without_works,是,Paul Fauchet（1881-1937，France）,26ddd7c3-fec9-49ae-8d8d-2feefec514ea,MB 名下没有 composer 作品,生卒年一致
+GiantMIDI 候选表（2026 年复现）,95,"Robinson, Rick",artist_without_works,无法判断,多位 Rick Robinson,,,MB 有多位同名

@@ -67,7 +67,7 @@ SOURCES_SHA = {NM: "d6008749",  # 2026-11-30 Wesly reversal (ca916237 before); 2
                NC: "5465ee2b", S2: "2d4ef46a", ERA: "6cb0cce1",  # 2026-11-30 Wesly reversal (f9c58e86 before); 2026-11-30 (4103fbae on 2026-11-29)
                 # ERA 81199dc0 before 2026-11-29
                N22: "deb35b66", PD: "6d809fc4", NCR3: "18d59edb",  # 2026-11-30 Wesly reversal (3e5eea5c before); 2026-11-30 (2455d441 on 2026-11-29)
-               EN_CLASS: "dd343660",  # 2026-12-01 v11: drafting labels replaced by sources (9a77fcd6 before); 2026-12-01 judge-naming phrases reworded by basis (93b3a0d1 before); 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
+               EN_CLASS: "fb87d53c",  # 2026-12-03 v20: note of Viëtor, Alba Rosa (dd343660 before); 2026-12-01 v11: drafting labels replaced by sources (9a77fcd6 before); 2026-12-01 judge-naming phrases reworded by basis (93b3a0d1 before); 2026-11-30 row 38 (Wesly) changed by the author (0d64463f before); NCR3 00b345ac before 2026-11-29
                FULL: "fb65ef95"}
 CATMAP = BASE / "validation" / "imslp_category_map.csv"
 REGIONMAP = BASE / "validation" / "region_map.csv"
