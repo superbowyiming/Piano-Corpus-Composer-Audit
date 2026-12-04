@@ -1,0 +1,250 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>404: File Not FoundError :: Montana State University Library</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="shortcut icon" href="/meta/img/msu_favicon.ico" />
+<script src="/meta/scripts/ChartNew.js"></script>
+<style type="text/css">
+@import url("/meta/styles/master.css");
+@import url("/meta/styles/header.css");
+
+.fullWidth div#main {margin-top: 5.5em;}
+
+input,select {vertical-align:middle;border-width:0;}
+fieldset {border:0 none;}
+form#searchBox {position:relative;width:100%;height:60px;background-color:#fff;border:1px solid #ddd;border-radius:3px;-moz-border-radius:3px;-webkit-border-radius:3px;}
+#searchBox label {display:none;}
+#searchBox input {position:absolute;top:0;left:0;padding:.5%;width:87.5%;font-size:1.6em;border:0;-webkit-appearance:none; color:#666;background-color: #fff; height: 90%;}
+#searchBox button {position:absolute;top:0;right:0;cursor:pointer;margin:0;padding:0;width:60px;height:60px;float:left;background: url('/search/meta/img/search.gif') no-repeat 50% 50%;text-indent:-999em;border:1px solid #ddd;border-radius:3px;-moz-border-radius:3px;-webkit-border-radius:3px;}
+
+h3.mainHeading {
+	font-size: 3.5em;
+}
+
+
+.error-register {
+	width: 100%;
+	margin: 35px 0;
+	background: hsla(218,52%,27%,.1);
+}
+
+
+.canvas-box {
+	width:40%;
+	display: inline-block;
+	position: relative;		
+	left:15%;
+	background-color: hsla(218,52%,27%,.1);
+	border-radius: .2em;
+	margin:4em 0;
+	top: -1em;
+	}
+	
+#canvas-holder {
+	max-width:100%; 
+	margin-left: -3em;
+	margin-top: -2em;
+	}
+		
+#chart-area {
+	display: inline-block;
+	}
+			
+	
+.contact-box {
+	display: inline-block;
+	position: relative;
+	float: left;
+	top: 2em;
+	left:7%;
+	width:16em;
+	height: 20em;
+	bottom:7em;
+	border-radius: .2em;
+	font:150% Arial,Helvetica,sans-serif;
+	background: hsla(218,52%,27%,.1);
+	padding: 30px 30px;
+	margin-bottom: 3em;
+}	
+
+.contact-box p {
+	padding: 4px 0;
+}
+
+.contact-box p.search-description {
+	font-weight:bold;
+	text-align:center;
+	border-bottom: 1px dotted #333;
+	color:#444;
+	font-size: 1.4em;
+	margin-top: -.3em;
+}
+
+
+.legend {
+	font: 1.8em Arial,Helvetica,sans-serif;
+	color: #444;
+	text-align: center;
+	font-weight: bold;
+	position: relative;
+	width: 70%;
+	left: 15%;
+	font-family: sans-serif;
+	border-bottom: 1px dotted #333;
+	-o-animation:fadein 2s ease 1; 
+	-webkit-animation:fadein 2s ease 1; 
+	-moz-animation:fadein 2s ease 1; 
+		    animation:fadein 2s ease 1;
+	
+}
+
+	
+	
+@-webkit-keyframes fadein /* Safari and Chrome */
+{
+from {opacity:0;}
+to {opacity:1;}
+}
+
+@-moz-keyframes fadein /* Safari and Chrome */
+{
+from {opacity:0;}
+to {opacity:1;}
+}
+
+@-o-keyframes fadein /* Safari and Chrome */
+{
+from {opacity:0;}
+to {opacity:1;}
+}
+	
+	
+@keyframes fadein
+{
+from {opacity:0;}
+to {opacity:1;}
+}
+
+
+@media (max-width:1000px) {
+	.canvas-box {width:75%;}
+	.contact-box {left:15%; width:20em;}
+}
+
+
+
+</style>
+
+<script type="text/javascript">
+	window.onload = function () {
+		var chart = new CanvasJS.Chart("canvas-holder",
+		{
+			title:{
+				verticalAlign: 'top',
+				horizontalAlign: 'center'
+			},
+			data: [
+			{        
+				type: "doughnut",
+				startAngle:20,
+				dataPoints: [
+				{  y: 67, label: "Broken Link" },
+				{  y: 28, label: "Misspelling" },
+				{  y: 17, label: "Deleted Page" },
+				{  y: 4,  label: "CMS Migration"}
+
+				]
+			}
+			]
+		});
+
+		chart.render();
+	}
+	</script>
+	<script type="text/javascript" src="/meta/scripts/canvasjs.js"></script>
+
+
+
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-2733436-2']);
+  _gaq.push(['_setDomainName', 'lib.montana.edu']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+</head> 
+
+<body class="fullWidth">
+   <header>
+	 <div id="logo">
+		 <img src="/meta/img/msu-library-header.png"/ height="50" width="300" alt="Montana State University - Bozeman" usemap="#Map" title="Montana State University - Bozeman">
+	 </div>
+	 	<map name="Map" id="Map">
+	 		<area shape="rect" coords="0,0,188,60" href="http://www.montana.edu/" alt="Montana State University - Home" />
+ 			<area shape="rect" coords="0,0,320,60" href="/" alt="Montana State University Library - Home" />
+ 		</map>
+	  <nav>
+		<a href="#" id="menu-icon"></a>
+		  <ul>
+			<li><a class="header" href="/find/" title="link to find">Find</a></li>
+			<li><a class="header" href="/request/" title="link to request">Request</a></li>
+			<li><a class="header" href="/services/" title="link to services">Services</a></li>
+			<li><a class="header" href="/spaces/" title="link to spaces">Spaces</a></li>
+			<li><a class="header" href="/about/" title="link to about">About</a></li>
+		 </ul>
+		</nav>
+    		<a class="ask" href="/ask/">Ask the Library<span class="fa fa-lg fa-comments"></span></a>
+</header><div id="main">
+<div class="container">
+	<div class="error-register">
+			<h3 style="text-align:center" class="mainHeading">Oops! There's been an error. </h3>
+			<section class="contact-box">
+			<p class="search-description"> The page you're looking for can't be found</p>
+			<p>Visit the <a href="/">Library Homepage</a> or <a href="/sitemap.html">A-Z 
+			Index</a> to find your way again.</p>
+			<p><a href="/contact/">Contact Us</a> to report a broken link.</p>
+			<br>
+			<p class="search-description"> Or use our site search</p>
+			<form id="searchBox" method="get" action="/search/index.html?view=search">
+		<fieldset>
+			<label for="q">Search</label>
+			<input type="text" maxlength="200" name="q" id="q" tabindex="1" value="Search MSU Library Webpages" onclick="if (this.value == 'Search MSU Library Webpages') { this.value = ''; }" onblur="if (this.value == '') { this.value = 'Search MSU Library Webpages'; }" />
+			<button type="submit" class="button">Search</button>
+		</fieldset>
+		</form>
+	</section>
+
+	<section class="canvas-box">
+		<p class="legend">Possible Reasons You're Here</p>
+		<div id="canvas-holder" style="height: 400px; width: 100%;">
+		</div>
+	</section>		
+
+	
+		
+	  </div><!-- end error-register div -->
+	</div><!-- end container div -->
+</div><!-- end main div -->
+
+<div id="footer">
+  <div id="footerhr"></div>
+    &copy; <a href="http://www.montana.edu/" class="linkspacingmsu">MSU</a>
+    <a class="linkspacing" href="/about/">About MSU Library</a>
+    <img src="/meta/img/ada2.png" alt="Accessibility" width="9px" height="12px" id="ada" />
+    <a class="linkspacing" href="/help/ada.php">Accessibility</a>
+    <a class="linkspacing" href="/contact/">Contact Us</a>
+    <a class="linkspacing" href="/privacy-policy/">Privacy Policy</a>
+    <a class="linkspacing" href="/help/">Help</a>
+    <a class="linkspacing" href="/sitemap.html">Site Index &amp; Site Search</a>
+</div>
+

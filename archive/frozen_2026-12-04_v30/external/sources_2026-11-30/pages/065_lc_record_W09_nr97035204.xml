@@ -1,0 +1,159 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>02546cz  a2200337n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">nr97035204</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250804215028.9</marcxml:controlfield>
+  <marcxml:controlfield tag="008">971002n| azannaabn          |a aaa     c</marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">nr 97035204 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">CtY-Mus</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">CtY-Mus</marcxml:subfield>
+    <marcxml:subfield code="d">MoSW-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">InU-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">NIC-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">MdU-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">CSt-Mus</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Sonaten und Partiten,</marcxml:subfield>
+    <marcxml:subfield code="m">violin,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1001-1006.</marcxml:subfield>
+    <marcxml:subfield code="p">Partita,</marcxml:subfield>
+    <marcxml:subfield code="n">no. 2.</marcxml:subfield>
+    <marcxml:subfield code="p">Chaconne;</marcxml:subfield>
+    <marcxml:subfield code="o">arranged</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="381" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">arranged</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">clarinet,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">C minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">double bass,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">guitar,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">lute,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">orchestra,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">organ,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">piano, 1 hand,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">piano,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">piano, violin, guitar,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">string orchestra,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">viola,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Bach, Johann Sebastian,</marcxml:subfield>
+    <marcxml:subfield code="d">1685-1750.</marcxml:subfield>
+    <marcxml:subfield code="t">Chaconne,</marcxml:subfield>
+    <marcxml:subfield code="m">violins (2), viola, cello,</marcxml:subfield>
+    <marcxml:subfield code="n">BWV 1004, no. 5,</marcxml:subfield>
+    <marcxml:subfield code="r">D minor</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Bach, J.S. Chacona de la Partita IV para violin solo, c1968:</marcxml:subfield>
+    <marcxml:subfield code="b">cover (Chacona de la Partita IV para violin solo) caption (versión para guitarra)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">LC in RLIN, Oct. 2, 1997</marcxml:subfield>
+    <marcxml:subfield code="b">(hdg.: Bach, Johann Sebastian, 1685-1750. Sonaten und Partiten, violin, BWV 1001-1006. Partita, no. 2. Chaconne; arr.)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Azarkhin, R. Incredible virtuoso performances on the double bass, 1975:</marcxml:subfield>
+    <marcxml:subfield code="b">container (Chaconne, BWV 1004)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Vardi, E. The virtuoso viola [SR] p2008:</marcxml:subfield>
+    <marcxml:subfield code="b">container (Chaconne from the Partita in D minor, BWV 1004)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Lockwood, R. RoundaboutBach [SR] 2011, p2010:</marcxml:subfield>
+    <marcxml:subfield code="b">container (Chaconne BWV 1004; piano, violin, guitar)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Chollet, A. Anne Chollet à l'orgue de St-François, Lausanne [SR] p2010:</marcxml:subfield>
+    <marcxml:subfield code="b">container (Chaconne (version originale : violin solo); transcription for organ)</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

@@ -1,0 +1,16 @@
+figure,element,label,source_table,source_line,source_column,source_value,value
+fig5_brazil,bar,Authors' 2022 candidate list,results/table4_brazilian_composers.csv,4,percent,1.25,1.25
+fig5_brazil,bar,GiantMIDI-Piano composer table,results/table4_brazilian_composers.csv,5,percent,1.31,1.31
+fig5_brazil,bar,GiantMIDI-Piano candidate list (2026),results/table4_brazilian_composers.csv,3,percent,5.01,5.01
+fig5_brazil,bar,IMSLP piano list,results/table4_brazilian_composers.csv,2,percent,10.51,10.51
+fig5_brazil,bar,MAESTRO,results/table4_brazilian_composers.csv,6,percent,0.00,0.0
+fig5_brazil,text,Authors' 2022 candidate list | composers_count,results/table4_brazilian_composers.csv,4,composers_count,190,190.0
+fig5_brazil,text,Authors' 2022 candidate list | denominator,results/table4_brazilian_composers.csv,4,denominator,14836,14836.0
+fig5_brazil,text,GiantMIDI-Piano composer table | composers_count,results/table4_brazilian_composers.csv,5,composers_count,33,33.0
+fig5_brazil,text,GiantMIDI-Piano composer table | denominator,results/table4_brazilian_composers.csv,5,denominator,2489,2489.0
+fig5_brazil,text,GiantMIDI-Piano candidate list (2026) | composers_count,results/table4_brazilian_composers.csv,3,composers_count,1095,1095.0
+fig5_brazil,text,GiantMIDI-Piano candidate list (2026) | denominator,results/table4_brazilian_composers.csv,3,denominator,21554,21554.0
+fig5_brazil,text,IMSLP piano list | composers_count,results/table4_brazilian_composers.csv,2,composers_count,882,882.0
+fig5_brazil,text,IMSLP piano list | denominator,results/table4_brazilian_composers.csv,2,denominator,8300,8300.0
+fig5_brazil,text,MAESTRO | composers_count,results/table4_brazilian_composers.csv,6,composers_count,0,0.0
+fig5_brazil,text,MAESTRO | denominator,results/table4_brazilian_composers.csv,6,denominator,43,43.0

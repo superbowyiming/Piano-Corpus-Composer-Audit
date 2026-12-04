@@ -35,7 +35,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-04_v29/"
+FROZEN_SET = "archive/frozen_2026-12-04_v30/"
 DATA_COMMIT = "0aaca5d"
 TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v28: every number of the outward texts traced to its source
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
@@ -281,7 +281,7 @@ def readme(n_outward: int) -> str:
         f"{DATA_COMMIT} (the author's reversal of the Émile Wesly rejects). Since 8688f7e: " + SINCE + ". Tables 15 to 18, this "
         f"folder and the wording by basis were added after {DATA_COMMIT} without changing any data; the class and the confidence of one row of table 7 (Martín Lazare) were changed by the author on 2026-12-04. The current frozen set is "
         f"`{FROZEN_SET}`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file "
-        "of the repository with its SHA-256.",
+        f"of the repository with its SHA-256, and also {removed_rows_text()}.",
         "",
         "## Not in this folder",
         "",
@@ -299,6 +299,26 @@ def readme(n_outward: int) -> str:
         "assignment is in `validation/maps_prefixes_sources.csv`.",
         "",
     ])
+
+
+REMOVED_EXPECTED = {"release/validation/maps_br_bk_identification_log.md"}  # removed from release/ on 2026-12-01 (v10); carried in each MANIFEST since
+
+
+def removed_rows_text() -> str:
+    """The rows without a SHA-256 ('removed') in the MANIFEST.csv of the latest frozen set, which the next freeze carries over
+    (2026-12-04, v30); stops unless they are the expected ones."""
+    sets = sorted(p for p in (BASE / "archive").glob("frozen_2026-12-0*_v*/MANIFEST.csv"))
+    latest = max(sets, key=lambda p: int(p.parent.name.rsplit("_v", 1)[1]))
+    with open(latest, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    sha_col = next(c for c in rows[0] if c == "sha256")
+    removed = {r["path"] for r in rows if not r[sha_col]}
+    if removed != REMOVED_EXPECTED:
+        stop(f"{rel(latest)}: rows without SHA-256 {sorted(removed)}, expected {sorted(REMOVED_EXPECTED)}")
+    n = len(removed)
+    word = {1: "one row", 2: "two rows"}.get(n, f"{n} rows")
+    return (f"{word} without a SHA-256 for {'a file' if n == 1 else 'files'} that {'was' if n == 1 else 'were'} removed from `release/` "
+            f"({', '.join(f'`{x}`' for x in sorted(removed))}, marked \"removed\")")
 
 
 def summary_check() -> tuple[int, str]:
@@ -339,7 +359,7 @@ def sources_index() -> tuple[list[list[str]], list[str]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-04_v29")
+    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-04_v30")
     name = ap.parse_args().frozen_set
     if FROZEN_SET != f"archive/{name}/":
         stop(f"FROZEN_SET in this script is {FROZEN_SET!r}, --frozen-set is {name!r}")
