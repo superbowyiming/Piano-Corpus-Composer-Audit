@@ -35,8 +35,9 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-04_v28/"
+FROZEN_SET = "archive/frozen_2026-12-04_v29/"
 DATA_COMMIT = "0aaca5d"
+TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v28: every number of the outward texts traced to its source
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
 CURRENT_FROZEN = [
     ("README.md", "The current frozen set is `archive/{}/`", 1),
@@ -93,10 +94,11 @@ VALIDATION_NOT_COPIED = {"maps_br_bk_identification_log.md": "process record of 
 SOURCES_NOT_INCLUDED = {"external/sources_2026-12-02_talk", "external/sources_2026-12-03_brazil_creators",
                         "external/sources_2026-12-03_brazil_creators_v21", "external/sources_2026-12-03_manual"}
 SOURCES_COLUMNS = ["url", "archived_file", "sha256", "fetched_at", "http_status", "manifest"]
-SINCE = ("the sources of the classification behind table 7 and the author's corrections of its reasons; the class of Martín Lazare in table 7 (2026-12-04); the reversal of the "
+SINCE = ("the sources of the classification behind table 7 and the author's corrections of its reasons; the class and the confidence of Martín Lazare in table 7 (2026-12-04); the reversal of the "
          "Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as "
-         "a supplement; the period shares of table 18; this folder; judgements described by their basis; and the names of the "
-         "lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD")
+         "a supplement; the period shares of table 18; this folder; judgements described by their basis; the names of the "
+         "lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD; and the numbers of these files traced "
+         "to their sources and checked against the current tables (2026-12-04)")
 
 
 def stop(msg: str) -> None:
@@ -207,7 +209,8 @@ def list_counts() -> dict:
     return out
 
 
-def readme() -> str:
+def readme(n_outward: int) -> str:
+    n_summary, summary_report = summary_check()
     t = [f"| `results/{n}` | {d} |" for n, d in TABLES.items()]
     counts = list_counts()
     lists = [f"| {n} | {d} | {f} | {counts[n]} | {s} |" for n, d, f, _, s in LISTS]
@@ -261,16 +264,22 @@ def readme() -> str:
         "",
         "## Where the numbers come from",
         "",
-        "Every number in the summary and in the methods is taken from the tables in `results/` or from a named report in the "
-        "repository. The tables are written by `make_results_tables.py`, which reads the per-composer tables and reports in "
-        "`out/bias_chapter/` and stops if any copied or computed number differs from its source. The numbers of the summary "
-        "are checked one by one against their sources in `out/checks/supervisor_summary_numbers_2026-12-02.md`.",
+        "Every number in the summary, the methods and the READMEs that is computed from the data was traced to its source on "
+        "2026-12-04 (a results table, a report, a validation table, a raw file or an archived page); the list, with the "
+        f"recomputed value and the status of each number, is `{TRACE}` (three numbers quoted from the MAPS documentation, which "
+        "is not in the repository, have no source there). The tables are written by `make_results_tables.py`, which reads the "
+        "per-composer tables and reports in `out/bias_chapter/` and stops if any copied or computed number differs from its "
+        "source. Before this folder was written, `make_release.py` ran `out/checks/check_outward_numbers.py`, which compared "
+        f"{n_outward:,} numbers and statements of the summary, the methods and the READMEs with the current tables and with "
+        "values recomputed from the data; all agreed (it stops on a difference). The "
+        f"{n_summary} numbers of the summary are checked one by one against their sources by "
+        f"`out/checks/check_supervisor_summary_numbers.py` (latest report: `{summary_report}`).",
         "",
         "## Frozen data",
         "",
         f"The data (matches, nationalities and tables 1 to 14) were first frozen at commit 8688f7e and last changed at commit "
         f"{DATA_COMMIT} (the author's reversal of the Émile Wesly rejects). Since 8688f7e: " + SINCE + ". Tables 15 to 18, this "
-        f"folder and the wording by basis were added after {DATA_COMMIT} without changing any data; the class of one row of table 7 (Martín Lazare) was changed by the author on 2026-12-04. The current frozen set is "
+        f"folder and the wording by basis were added after {DATA_COMMIT} without changing any data; the class and the confidence of one row of table 7 (Martín Lazare) were changed by the author on 2026-12-04. The current frozen set is "
         f"`{FROZEN_SET}`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file "
         "of the repository with its SHA-256.",
         "",
@@ -290,6 +299,18 @@ def readme() -> str:
         "assignment is in `validation/maps_prefixes_sources.csv`.",
         "",
     ])
+
+
+def summary_check() -> tuple[int, str]:
+    """Count of the latest report of out/checks/check_supervisor_summary_numbers.py (2026-12-04, v29); stops unless all agree."""
+    reps = sorted((BASE / "out" / "checks").glob("supervisor_summary_numbers_*.md"))
+    if not reps:
+        stop("no report of out/checks/check_supervisor_summary_numbers.py")
+    m = re.search(r"Checked numbers: (\d+); agree: (\d+); disagree: 0\. Number tokens of the summary not covered by a check: 0\.",
+                  reps[-1].read_text(encoding="utf-8"))
+    if not m or m.group(1) != m.group(2):
+        stop(f"{rel(reps[-1])}: not every number of the summary agrees")
+    return int(m.group(1)), rel(reps[-1])
 
 
 def sources_index() -> tuple[list[list[str]], list[str]]:
@@ -318,7 +339,7 @@ def sources_index() -> tuple[list[list[str]], list[str]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-04_v28")
+    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-04_v29")
     name = ap.parse_args().frozen_set
     if FROZEN_SET != f"archive/{name}/":
         stop(f"FROZEN_SET in this script is {FROZEN_SET!r}, --frozen-set is {name!r}")
@@ -355,7 +376,7 @@ def main() -> None:
         w.writerow(SOURCES_COLUMNS)
         w.writerows(rows)
     manifest.append(["sources/sources_index.csv", "generated by make_release.py from the manifests of external/ named in its column manifest", sha(REL / "sources" / "sources_index.csv")])
-    (REL / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
+    (REL / "README.md").write_text(readme(len(num_lines)), encoding="utf-8", newline="\n")
     if "—" in (REL / "README.md").read_text(encoding="utf-8"):
         stop("em dash in release/README.md")
     manifest.append(["README.md", "generated by make_release.py", sha(REL / "README.md")])

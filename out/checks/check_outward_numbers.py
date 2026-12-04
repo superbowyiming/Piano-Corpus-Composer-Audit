@@ -17,6 +17,9 @@ files; out/checks/check_figures.py recomputes them from the tables. The name of 
 Since v28 (2026-12-04) also: every number listed in out/checks/outward_number_anchors_2026-12-04_v28.csv (the numbers of the trace
 out/checks/number_trace_2026-12-04_v28.csv that could be tied to a results-table cell or to a value recomputed here, see computed()) is
 compared with its source; an anchor whose sentence is gone is an error, so a reworded sentence needs its anchor row updated.
+Since v29 (2026-12-04) also the numbers that describe the size of the checks (check_scale): the number of results tables, of traced
+numbers, of statements of this check (counted in this run, these statements included), of numbers of the summary check (its latest
+report), of frozen files checked by the probe scripts and of files in three early frozen sets.
 
 Usage (from the project root): python out/checks/check_outward_numbers.py [--base DIR] [--data DIR]"""
 import argparse
@@ -301,6 +304,55 @@ def check_anchors(base, data, hist_of):
     return errors, lines_out
 
 
+def check_scale(base, data, n_before, hist_of):
+    """Numbers that describe the size of the checks (2026-12-04, v29): results tables, traced numbers, statements of this check,
+    numbers of the summary check, frozen files of the probe scripts and of three early frozen sets. Each is counted from a file
+    or from this run, not written down. The number of statements of this check counts these statements too."""
+    data = Path(data)
+    tr = rows_of(data / ANCHORS.replace("outward_number_anchors", "number_trace"))
+    reps = sorted((data / "out/checks").glob("supervisor_summary_numbers_*.md"))
+    m = re.search(r"Checked numbers: (\d+); agree: (\d+); disagree: 0\.", reps[-1].read_text(encoding="utf-8")) if reps else None
+    probe = ast.literal_eval(re.search(r"^FROZEN\s*=\s*(\{.*?\n\})", (data / "bias_imslp_nationality_probe.py").read_text(encoding="utf-8"), re.S | re.M).group(1))
+    man = lambda d: len(rows_of(data / d / "MANIFEST.csv"))
+    S = [  # name, pattern, value (None: the number of statements of this check, known at the end)
+        ("results tables", r"\b(\d+) (?:English )?results tables", len(list((data / "results").glob("table*.csv")))),
+        ("traced numbers", r"number_trace_2026-12-04_v28\.csv` \(([\d,]+) numbers", len(tr)),
+        ("statements of this check", r"compares ([\d,]+) numbers and statements", None),
+        ("numbers of the summary check", r"checks the (\d+) numbers of the summary", int(m.group(1)) if m and m.group(1) == m.group(2) else "no complete report"),
+        ("frozen files of the probe scripts", r"check the (\d+) frozen files", len(probe)),
+        ("files of a frozen set", r"copies of the (\d+) files frozen then", man("archive/frozen_2026-11-30")),
+        ("files of a frozen set", r"`archive/frozen_2026-11-27/` \((\d+) files", sum(1 for x in (data / "archive/frozen_2026-11-27").iterdir() if x.is_file())),
+        ("files of a frozen set", r"`archive/frozen_2026-11-29/` \((\d+) files", man("archive/frozen_2026-11-29")),
+    ]
+    found = []
+    for name in FILES:
+        text = (base / name).read_text(encoding="utf-8-sig")
+        for sname, pat, want in S:
+            for mm in re.finditer(pat, text):
+                if not any(a <= mm.start() < b for a, b in hist_of(name, text)):
+                    found.append((name, text.count("\n", 0, mm.start()) + 1, sname, mm, want))
+    total = n_before + len(found)
+    errors, lines_out, seen = [], [], Counter()
+    for name, ln, sname, mm, want in found:
+        want = total if want is None else want
+        got = mm.group(1).replace(",", "")
+        ok = got == str(want)
+        seen[(name, sname)] += 1
+        lines_out.append((name, ln, sname + " (v29)", mm.group(0)[-100:].replace("|", "/"), str(want), "agree" if ok else "DIFFERENT"))
+        if not ok:
+            errors.append(f"{name} line {ln}: '{mm.group(0)[:100]}' ({sname}), the current files give {want}")
+    for (name, sname), n in SCALE_MIN.items():
+        if seen[(name, sname)] < n:
+            errors.append(f"{name}: {seen[(name, sname)]} statements of '{sname}' found, at least {n} expected (a sentence was removed or reworded)")
+    return errors, lines_out
+
+
+# statements of check_scale each file must hold at least (2026-12-04, v29)
+SCALE_MIN = {("README.md", "results tables"): 3, ("docs/METHODS.md", "traced numbers"): 1, ("docs/METHODS.md", "statements of this check"): 1,
+             ("docs/METHODS.md", "numbers of the summary check"): 1, ("docs/METHODS.md", "frozen files of the probe scripts"): 1,
+             ("docs/METHODS.md", "files of a frozen set"): 3}
+
+
 def run(base, data=None):
     base = Path(base)
     data = Path(data) if data else base
@@ -426,8 +478,10 @@ def run(base, data=None):
             if seen[k] < n:
                 errors.append(f"{name}: {seen[k]} statements of '{k}' found, at least {n} expected (a sentence was removed or reworded)")
     spans = {}
-    a_err, a_lines = check_anchors(base, data, lambda name, text: spans.setdefault(name, history(text, name)))
-    return errors + a_err, lines_out + a_lines
+    hist_of = lambda name, text: spans.setdefault(name, history(text, name))
+    a_err, a_lines = check_anchors(base, data, hist_of)
+    s_err, s_lines = check_scale(base, data, len(lines_out) + len(a_lines), hist_of)
+    return errors + a_err + s_err, lines_out + a_lines + s_lines
 
 
 def main():

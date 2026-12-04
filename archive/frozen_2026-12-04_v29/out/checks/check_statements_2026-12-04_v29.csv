@@ -1,0 +1,40 @@
+﻿file,line,what it says,current situation,status,change in v29
+README.md,5,index of all scripts in docs/SCRIPTS.md (no count),docs/SCRIPTS.md lists 111 Python files,current,
+README.md,75,current frozen set archive/frozen_2026-12-04_v28/ with a MANIFEST.csv,archive/frozen_2026-12-04_v29/ (made in this round; MANIFEST.csv),outdated,v28 -> v29
+README.md,75,earlier frozen sets archive/frozen_2026-11-20/ to archive/frozen_2026-12-04_v27/,earlier sets now run to v28,outdated,v27 -> v28
+README.md,76,changes since commit 8688f7e (no mention of the number trace or the outward check),"v25 added the outward check, v28 traced every number",outdated,added: the numbers of the files for outside readers traced and checked (2026-12-04)
+README.md,78,the checks of the matching (tables 11 and 12),tables 11 and 12 exist with these checks,current,
+README.md,84,census of judgements and their sources (2026-11-30),out/checks/knowledge_labels_2026-11-30.md,explicitly historical (dated),
+README.md,86,(new bullet) every number computed from the data traced; make_release.py stops on a difference (check_outward_numbers.py),"number_trace_2026-12-04_v28.csv; make_release.py runs check_outward_numbers.py (612 statements, all agree)",added (A4),new bullet
+README.md,79,18 results tables in all,18 files results/table*.csv (now checked by check_scale),current,
+README.md,125,The 18 English results tables,18,current,
+README.md,158,The 18 English results tables,18,current,
+README.md,176,data frozen in archive/frozen_2026-12-04_v28/,archive/frozen_2026-12-04_v29/ (made in this round; MANIFEST.csv),outdated,v28 -> v29
+README.md,233,fingerprints recorded as the first 8 hex digits of SHA-256,"true of CLAUDE.md, the reports and MANIFEST.csv (MANIFEST has the full SHA-256)",current,
+README.md,234,check frozen files against the MANIFEST.csv in the current frozen set archive/frozen_2026-12-04_v28/,archive/frozen_2026-12-04_v29/ (made in this round; MANIFEST.csv),outdated,v28 -> v29
+make_release.py (source of release/README.md),release/README.md 3,MANIFEST.csv gives the source path and SHA-256 of each file,"release/MANIFEST.csv has release path, source path, SHA-256",current,
+make_release.py (source of release/README.md),release/README.md 79,every number in the summary and the methods is taken from results/ or from a named report,"v28 trace: sources also include validation tables, raw files and archived pages; 3 numbers (MAPS documentation) have no source in the repository",outdated,"rewritten: traced to its source (list number_trace_2026-12-04_v28.csv), the 3 without a source named"
+make_release.py (source of release/README.md),release/README.md 79,summary numbers checked in out/checks/supervisor_summary_numbers_2026-12-02.md,"latest report out/checks/supervisor_summary_numbers_2026-12-04_v29.md (123 numbers, all agree)",outdated,the latest report and its count are now filled in by make_release.py (function summary_check)
+make_release.py (source of release/README.md),release/README.md 79,(added) check_outward_numbers.py compared N numbers and statements,612 in this run; filled in by make_release.py from the run,added (A4),new sentence
+make_release.py (source of release/README.md),release/README.md 83,current frozen set archive/frozen_2026-12-04_v28/,archive/frozen_2026-12-04_v29/ (made in this round; MANIFEST.csv),outdated,v28 -> v29 (FROZEN_SET)
+make_release.py (source of release/README.md),release/README.md 89,frozen sets for checking that nothing changed,true,current,
+docs/METHODS.md,5,the current frozen set is archive/frozen_2026-12-04_v28/,archive/frozen_2026-12-04_v29/ (made in this round; MANIFEST.csv),outdated,v28 -> v29
+docs/METHODS.md,33,row and key counts of section 2 counted read-only and checked against the expected values,v28 recomputed them from raw/ (computed() in check_outward_numbers.py),current,
+docs/METHODS.md,664,expected counts written into the scripts; scripts stop,true,current,
+docs/METHODS.md,665,probe scripts check the 14 frozen files at start and end,FROZEN of bias_imslp_nationality_probe.py has 14 entries (now checked by check_scale); those scripts still pin the fingerprints of 2026-11-21,current,
+docs/METHODS.md,666,make_results_tables.py checks every copied number,true (it stops on a difference; rerun this round),current,
+docs/METHODS.md,667,"(new bullet) numbers written in the documents: 1,336 traced, 3 without a source; check_outward_numbers.py 612; summary check 123; check_figures.py","1,336 rows in number_trace_2026-12-04_v28.csv; 612 statements in this run; 123 numbers in the latest summary report",added (A4),new bullet; numbers hooked into check_outward_numbers.py (check_scale)
+docs/METHODS.md,676,186 files of archive/frozen_2026-11-30/,186 rows in its MANIFEST.csv,explicitly historical,now checked by check_scale
+docs/METHODS.md,676,current frozen set archive/frozen_2026-12-04_v28/,archive/frozen_2026-12-04_v29/ (made in this round; MANIFEST.csv),outdated,v28 -> v29
+docs/METHODS.md,676,"archive/frozen_2026-11-27/ (23 files), archive/frozen_2026-11-29/ (72 files)","23 files, 72 MANIFEST rows",explicitly historical,now checked by check_scale
+docs/METHODS.md,685,"section 10: judgements recorded with reason and source; without one, listed in knowledge_labels",true,current,
+docs/supervisor_summary_2026-12-02.md,3,frozen set archive/frozen_2026-12-04_v28/,archive/frozen_2026-12-04_v29/ (made in this round; MANIFEST.csv),outdated,v28 -> v29
+docs/supervisor_summary_2026-12-02.md,3,"numbers come from results/, the README Key findings or METHODS",the summary check (123 numbers) names a source of these kinds for each,current,
+docs/supervisor_summary_2026-12-02.md,55,counts without archived sources (knowledge_labels_2026-11-30.md),unchanged since,current,
+results/README.md,5,make_results_tables.py writes all eighteen tables and checks every copied number,18 tables; it stops on a difference; 'eighteen' is a word and is not hooked,current,sentence added at the end of the paragraph (A4)
+results/README.md,38,the 15 rebuilt shares per list checked against the report,make_results_tables.py assertion,current,
+results/README.md,78,"counts checked against nationality_comparison_r3_2026-12-04_v27.md, section 6.1",make_results_tables.py reads that report,current,
+results/README.md,91,checks: regions add up; equals table 1,make_results_tables.py assertion,current,
+results/README.md,97,check: matched count equals the PBSCR map,make_results_tables.py assertion,current,
+validation/en/README.md,20,"the scripts read the original tables, not the copies",true,current,
+validation/en/README.md,40,frozen in archive/frozen_2026-11-27/,the two tables are in that set,explicitly historical,
