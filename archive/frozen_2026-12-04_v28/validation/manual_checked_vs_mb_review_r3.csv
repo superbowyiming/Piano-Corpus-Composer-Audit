@@ -1,0 +1,131 @@
+﻿composer_name,manual_nationality,mb_nationality_approx,category,confidence,era_entity,modern_location,follows_principle,note
+Alberto Williams,Irish,Argentina,错误,高,,,,生于布宜诺斯艾利斯、一生在阿根廷工作的阿根廷作曲家；传记作者 Pickenhayn 说他的父母生于阿根廷、父系祖父母是英格兰人，没有找到和爱尔兰的关系（已上网查证）
+Franz Bendel,Czech,Austria,历史疆域,中,普鲁士（主要在柏林），生于波希米亚,出生地今属捷克,两边都不对,生于波希米亚（今捷克），当时属奥地利帝国
+Rodolphe Berger,American,Austria,存疑,低,,,,维也纳出生、在巴黎发展；晚年是否去了美国不确定
+Arnold von Bruck,Belgian,Austria,移民或出生地,中,,,,生于布鲁日一带，在维也纳任宫廷乐长
+Henri Herz,French,Austria,移民或出生地,高,,,,生于维也纳，在巴黎发展
+Erich Wolfgang Korngold,American,Austria,移民或出生地,高,,,,奥地利出生，移居美国并入籍
+Richard Sahla,German,Austria,移民或出生地,中,,,,奥地利出生，在德国任职
+Charles Alard,French,Belgium,可能不是同一个人,中,,,,人工核对表 1815-1888 像是法国小提琴家 Delphin Alard 的生卒年；MB 是 1837 年生的人
+François Joseph Dizi,French,Belgium,移民或出生地,中,,,,生于那慕尔，在伦敦和巴黎发展；卒年两边不同
+Alphonse Hasselmans,French,Belgium,移民或出生地,高,,,,生于列日，后入法国籍
+Martín Lazare,French,Belgium,错误,高,,,,生于布鲁塞尔，卒于布鲁塞尔。在海牙和巴黎音乐学院学习，在英国、德国巡演，在美国和加拿大长住，之后定居布鲁塞尔教书（Parent 1907，第 2 卷第 170 页；书的索引写 Belge）。
+Louis Charles Ragué,French,Belgium,存疑,低,,,,两边生卒年不同，出生地不确定
+Eduardo Souto,Portuguese,Brazil,错误,中,,,,巴西作曲家，1882 年生于圣保罗州圣维森特（一说桑托斯），1942 年卒于里约热内卢（已上网查证，IMSLP 也写 1882-1942）；人工核对表的卒年 1934 不对；Portuguese 的来由没有查到
+Glauco Velásquez,Italian,Brazil,移民或出生地,中,,,,生于那不勒斯，在巴西长大和发展
+Enrique Soro,Italian,Chile,错误,中,,,,1884 年生于智利康塞普西翁，父亲是定居当地的意大利作曲家 José Soro Sforza；在米兰学习后回智利，主要在智利工作（已上网查证）；Italian 对应的是父亲的国籍
+Joseph White,French,Cuba,移民或出生地,高,,,,古巴小提琴家 José White，长期在巴黎
+Vladislav Aloiz,Russian,Czechia,移民或出生地,中,,,,捷克出生，在俄国工作
+František Xaver Dušek,German,Czechia,历史疆域,中,波希米亚（哈布斯堡君主国），在布拉格,捷克,MB,捷克作曲家；波希米亚当时属神圣罗马帝国
+Franz Krommer,Austrian,Czechia,移民或出生地,高,,,,摩拉维亚出生，在维也纳任宫廷作曲家
+Bedřich Smetana,Austrian,Czechia,历史疆域,高,波希米亚（奥地利帝国）,捷克,两边都行,捷克民族乐派代表；波希米亚当时属奥地利帝国
+Václav Jan Tomášek,Austrian,Czechia,历史疆域,高,波希米亚（奥地利帝国）,捷克,两边都行,在布拉格工作；波希米亚当时属奥地利帝国
+Hanns Eisler,Austrian,East Germany,移民或出生地,高,,,,莱比锡出生、维也纳长大，奥地利籍，晚年在东德
+Muzio Clementi,Italian,England,移民或出生地,高,,,,生于罗马，在英国发展
+Loyset Compère,French,Flanders,历史疆域,中,法国宫廷，生于法兰德斯一带,出生地今属法国北部或比利时,人工核对表,法兰德斯乐派，在法国宫廷工作
+Lupus Hellinck,French,Flanders,历史疆域,中,佛兰德伯国（哈布斯堡尼德兰），在布鲁日,比利时,MB,法兰德斯乐派，在布鲁日工作
+Johannes Martini,French,Flanders,历史疆域,中,费拉拉公国，生于法兰德斯一带,意大利,两边都不对,法兰德斯乐派，在费拉拉工作
+Michele Carafa,Italian,France,移民或出生地,高,,,,生于那不勒斯，后入法国籍
+Charles Collin,British,France,错误,高,,,,用户查证：有两位 Charles Collin。GiantMIDI 收的是 1827-1911 的法国管风琴家；人工核对表套用了 1874-1923 那位（只写声乐，没写过钢琴曲）的生卒年和国籍。这个错误只出现在人工核对表
+César Franck,Belgian,France,移民或出生地,高,,,,生于列日，后入法国籍
+Eugène Lacroix,British,France,移民或出生地,中,,,,法国管风琴家、作曲家，1858 年生于英格兰萨里郡 Esher，在巴黎工作，1950 年卒于巴黎（Presto Music、musicanet 的资料，已上网查证）；British 对应出生地；两边生卒年相同
+Charles-Ferdinand Lenepveu,British,France,错误,高,,,,法国作曲家，罗马大奖得主
+André Messager,British,France,错误,高,,,,法国作曲家；1901-1907 在伦敦考文特花园任职，但一直是法国人
+Ignaz Pleyel,Austrian,France,移民或出生地,高,,,,奥地利出生，在法国开钢琴厂
+Francis Poulenc,British,France,错误,高,,,,法国作曲家
+Louis Sauter,American,France,存疑,低,,,,不认识这位
+Théophile Stern,Russian,France,存疑,低,,,,不认识这位
+Émile Wesly,Dutch,France,移民或出生地,低,,,,Born in Maastricht (Netherlands); lived in Brussels and Paris; naturalised French in 1925 (German Wikipedia); IMSLP category Belgian people; the MusicBrainz life dates 1887 to 1939 are not supported by the archived sources
+Eugen d' Albert,British,Germany,移民或出生地,高,,,,生于格拉斯哥，后在德国发展并入籍
+Julius Benedict,British,Germany,移民或出生地,高,,,,德国出生，入英国籍，受封爵士
+Johannes Brahms,British,Germany,错误,高,,,,德国作曲家
+Dietrich Buxtehude,Danish,Germany,移民或出生地,高,,,,生于当时丹麦治下，在吕贝克工作
+Julius Eichberg,American,Germany,移民或出生地,高,,,,德国出生，移居波士顿
+Walter Gieseking,French,Germany,移民或出生地,高,,,,德国父母，生于里昂
+Eugen Haile,American,Germany,移民或出生地,中,,,,德国出生，移居美国
+Johann Adolph Hasse,Italian,Germany,移民或出生地,高,,,,德国人，长期在意大利和德累斯顿写意大利歌剧
+Victor Hollaender,Polish,Germany,历史疆域,高,德意志帝国（主要在柏林）,出生地今属波兰,MB,人工核对表的 Polish 是按今天的国界
+Vinzenz Lachner,American,Germany,错误,高,,,,德国作曲家、指挥，生于 Rain am Lech，长期在曼海姆任乐长，卒于卡尔斯鲁厄（已上网查证）；没有找到和美国的关系
+Paul Pabst,Russian,Germany,移民或出生地,高,,,,德国出生，在莫斯科音乐学院任教
+Ferdinand Praeger,British,Germany,移民或出生地,高,,,,德国出生，长居伦敦
+Constantin von Sternberg,Russian,Germany,移民或出生地,中,,,,生于圣彼得堡，在德国学习，后移居美国
+Sylvius Leopold Weiss,Austrian,Germany,历史疆域,中,萨克森（德累斯顿，神圣罗马帝国），生于西里西亚,德国；出生地今属波兰,MB,生于西里西亚（当时属哈布斯堡），在德累斯顿工作
+Charles Zeuner,American,Germany,移民或出生地,高,,,,德国出生，移居波士顿
+Árpád Doppler,Austrian,Hungary,历史疆域,低,德意志帝国（在斯图加特任教），生于佩斯,德国,两边都不对,奥匈帝国时期
+Béla Kéler,German,Hungary,移民或出生地,中,,,,匈牙利人，在德国工作
+Johann Kaspar Mertz,Austrian,Hungary,历史疆域,中,奥地利帝国（主要在维也纳），生于普雷斯堡（当时属匈牙利王国）,出生地今属斯洛伐克,人工核对表,生于普雷斯堡（今布拉迪斯拉发），在维也纳工作
+Ede Poldini,Belgian,Hungary,错误,高,,,,匈牙利作曲家，1869 年生于佩斯，1908 年起住瑞士沃韦一带（已上网查证）；没有找到和比利时的关系；人工核对表的生卒年也不对
+Ata Ghavidel,Italian,Iran,错误,高,,,,人工核对表写 1320-1360；IMSLP 把他列在 Iranian people，作品写于 2017-2018 年（已上网查证）；MB 是 1988 年生的当代作曲家
+Victor Herbert,American,Ireland,移民或出生地,高,,,,生于都柏林，移居美国
+Joel Engel,Russian,Israel,移民或出生地,高,,,,生于俄罗斯帝国，晚年在特拉维夫
+Tommaso Giordani,Irish,Italy,移民或出生地,高,,,,意大利人，长居都柏林
+Jāzeps Vītols,German,Latvia,移民或出生地,中,,,,拉脱维亚作曲家，生于瓦尔米耶拉（俄罗斯帝国），1886-1918 年在圣彼得堡音乐学院任教，之后在里加，1944 年去德国，1948 年卒于吕贝克（已上网查证）；German 可能对应晚年在德国（推测）
+August Heinrich von Weyrauch,German,Latvia,历史疆域,低,利沃尼亚（俄罗斯帝国），波罗的海德意志人,拉脱维亚,人工核对表,MB 的 Latvia 是按今天的国界；他的生平我不熟
+Josef Gabriel Rheinberger,German,Liechtenstein,移民或出生地,高,,,,生于瓦杜兹，在慕尼黑工作
+Jan Brandts Buys,Austrian,Netherlands,移民或出生地,中,,,,荷兰人，长居奥地利
+Gerard Bunk,German,Netherlands,移民或出生地,中,,,,荷兰出生，在多特蒙德工作
+Bernard van Dieren,British,Netherlands,移民或出生地,高,,,,荷兰出生，长居伦敦
+Daniel Van Goens,French,Netherlands,移民或出生地,中,,,,荷兰大提琴家，在巴黎活动
+Julius Röntgen,German,Netherlands,移民或出生地,高,,,,生于莱比锡，移居阿姆斯特丹并入荷兰籍
+Johann Wilhelm Wilms,German,Netherlands,移民或出生地,高,,,,德国出生，移居阿姆斯特丹
+Ignaz Friedman,Australian,Poland,移民或出生地,高,,,,波兰钢琴家，晚年定居悉尼
+Leopold Godowsky,American,Poland,移民或出生地,高,,,,生于维尔纽斯附近，入美国籍
+Stanisław Niewiadomski,Ukrainian,Poland,历史疆域,中,加利西亚（奥匈帝国），1918 年后的波兰，主要在利沃夫,乌克兰,MB,人工核对表的 Ukrainian 是按今天的国界
+Wilhelm Posse,German,Poland,历史疆域,中,德意志帝国（主要在柏林），生于布龙贝格（当时属普鲁士）,出生地今属波兰,人工核对表,MB 的 Poland 是按今天的国界
+Jadwiga Sarnecka,Russian,Poland,历史疆域,中,加利西亚（奥匈帝国）的波兰文化圈，在克拉科夫,波兰；出生地今属乌克兰,MB,波兰作曲家，生于俄罗斯帝国治下
+Juan Morel Campos,American,Puerto Rico,历史疆域,高,波多黎各（西班牙殖民地）,波多黎各（美国属地）,MB,1896 年去世，美国 1898 年才占领波多黎各；人工核对表的 American 是后来的统治者
+Joseph Achron,American,Russia,移民或出生地,高,,,,生于立陶宛（俄罗斯帝国），移居美国
+Ossip Gabrilowitsch,American,Russia,移民或出生地,高,,,,移居美国
+Reinhold Glière,Ukrainian,Russia,历史疆域,中,俄罗斯帝国、苏联（主要在莫斯科）,出生地基辅今属乌克兰,MB,生于基辅
+Ivan Kryzhanovsky,Ukrainian,Russia,历史疆域,中,俄罗斯帝国（主要在圣彼得堡）,出生地基辅今属乌克兰,MB,生于基辅
+Nikolay Rimsky-Korsakov,American,Russia,错误,高,,,,俄国作曲家
+Felix Blumenfeld,Russian,Soviet Union,历史疆域,中,俄罗斯帝国（主要创作在 1917 年前）,出生地今属乌克兰,人工核对表,MB 记苏联，人工核对表写俄国
+Yury Kochurov,Russian,Soviet Union,历史疆域,中,苏联,俄罗斯,两边都行,MB 记苏联，人工核对表写俄国
+Boris Pasternak,Russian,Soviet Union,历史疆域,中,俄罗斯帝国（他的音乐作品写于 1910 年前）,俄罗斯,人工核对表,MB 记苏联，人工核对表写俄国
+Leonid Polovinkin,Russian,Soviet Union,历史疆域,中,苏联,俄罗斯,两边都行,MB 记苏联，人工核对表写俄国
+Sergey Protopopov,Russian,Soviet Union,历史疆域,中,苏联,俄罗斯,两边都行,MB 记苏联，人工核对表写俄国
+Yury Shaporin,Russian,Soviet Union,历史疆域,中,苏联,俄罗斯,两边都行,MB 记苏联，人工核对表写俄国
+Vladimir Shcherbachyov,Russian,Soviet Union,历史疆域,中,苏联,俄罗斯,两边都行,MB 记苏联，人工核对表写俄国
+Vissarion Shebalin,Russian,Soviet Union,历史疆域,中,苏联,俄罗斯,两边都行,MB 记苏联，人工核对表写俄国
+Ivan Shishov,Russian,Soviet Union,历史疆域,中,苏联,俄罗斯,两边都行,MB 记苏联，人工核对表写俄国
+Aleksandr Veprik,Russian,Soviet Union,历史疆域,中,苏联,俄罗斯,两边都行,MB 记苏联，人工核对表写俄国
+Arthur Lourié,American,Soviet Union,移民或出生地,高,,,,1922 年离开苏联，后到美国
+Ernest Bloch,American,Switzerland,移民或出生地,高,,,,瑞士出生，入美国籍
+Arthur Honegger,French,Switzerland,移民或出生地,高,,,,瑞士籍，生于勒阿弗尔，在法国发展
+Joachim Raff,German,Switzerland,移民或出生地,高,,,,瑞士出生，在德国工作
+Sergei Bortkiewicz,Russian,Ukraine,历史疆域,中,主要在柏林和维也纳（1925 年入奥地利籍），生于哈尔科夫（俄罗斯帝国）,出生地今属乌克兰,两边都不对,MB 的 Ukraine 是按今天的国界；人工核对表写的是出生时的国家
+Karol Rathaus,German,Ukraine,移民或出生地,中,,,,生于捷尔诺波尔，在柏林工作，后移居美国
+Mykhaylo Verbytskyi,Polish,Ukraine,历史疆域,中,加利西亚（奥地利帝国）的乌克兰（鲁塞尼亚）文化圈,出生和工作的地方今属波兰,MB,乌克兰国歌的作曲者；当时属奥地利帝国的加利西亚，出生和工作的地方今属波兰；人工核对表的 Polish 是按今天的国界
+Charles Ancliffe,Irish,United Kingdom,历史疆域,中,大不列颠及爱尔兰联合王国（主要在英格兰）,出生地今属爱尔兰,MB,人工核对表的 Irish 是按今天的国界（爱尔兰 1922 年独立）
+Ernest Bucalossi,Italian,United Kingdom,错误,中,,,,1863 年生于伦敦，父亲 Procida Bucalossi 生于佛罗伦萨；一直在伦敦的剧院工作（已上网查证）；Italian 对应的是父亲的国籍
+Charles Hallé,German,United Kingdom,移民或出生地,高,,,,德国出生，在曼彻斯特创办哈雷乐团
+Mark Hambourg,Russian,United Kingdom,移民或出生地,高,,,,俄国出生，入英国籍
+Arthur Hervey,French,United Kingdom,可能不是同一个人,中,,,,人工核对表 1825-1892，MB 1855-1922；Hervey 生于巴黎，是英国作曲家和评论家
+James Hewitt,American,United Kingdom,移民或出生地,高,,,,英国出生，移居美国
+Charles Ingle,French,United Kingdom,存疑,低,,,,不认识这位
+Emanuel Moór,Hungarian,United Kingdom,移民或出生地,低,,,,匈牙利出生，在英国和瑞士生活过；MB 的国家可能有问题
+Charles Hubert Hastings Parry,Spanish,United Kingdom,错误,高,,,,英国作曲家
+Gerald Tyrwhitt,Indian,United Kingdom,错误,高,,,,"IMSLP 的 Tyrwhitt, Gerald 就是英国作曲家 Lord Berners（1883-1950），钢琴曲 Le poisson d'or 写于 1915 年（已上网查证）；人工核对表的 1767-1848 和 Indian 都不对"
+Amy Woodforde-Finden,Chilean,United Kingdom,移民或出生地,高,,,,英国父母，生于智利瓦尔帕莱索
+Alfredo Barili,Italian,United States,移民或出生地,高,,,,意大利出生，移居亚特兰大
+Irving Berlin,Russian,United States,移民或出生地,高,,,,俄罗斯帝国出生，移居美国
+Robert Nathaniel Dett,Canadian,United States,移民或出生地,高,,,,生于加拿大安大略，在美国发展
+Lyonel Feininger,German,United States,移民或出生地,高,,,,生于纽约，长居德国
+Horacio Fernández,Mexican,United States,存疑,低,,,,不认识这位
+Isadore Freed,Belarusian,United States,移民或出生地,高,,,,生于布列斯特，移居美国
+Rudolf Friml,Czech,United States,移民或出生地,高,,,,布拉格出生，移居美国
+Percy Grainger,Australian,United States,移民或出生地,高,,,,澳大利亚出生，入美国籍
+Helen Hopekirk,British,United States,移民或出生地,高,,,,生于爱丁堡，移居波士顿
+Mischa Levitzki,Russian,United States,移民或出生地,高,,,,俄罗斯帝国出生，移居美国
+George Washbourne Morgan,British,United States,移民或出生地,高,,,,生于格洛斯特，移居美国
+William Conrad Polla,German,United States,存疑,低,,,,不确定是否生于德国
+Moriz Rosenthal,Polish,United States,移民或出生地,高,,,,生于利沃夫，晚年在美国
+Gustav Saenger,Spanish,United States,错误,高,,,,美国小提琴家、编辑，1865 年生于纽约，1935 年卒于纽约，长期任 Carl Fischer 的编辑（已上网查证）；没有找到和西班牙的关系
+Lazare Saminsky,Russian,United States,移民或出生地,高,,,,俄国出生，移居美国
+Joseph Schillinger,Ukrainian,United States,移民或出生地,高,,,,生于哈尔科夫，移居美国
+Alba Rosa Viëtor,Italian,United States,移民或出生地,低,,,,生于意大利，移居美国；不确定；事实已对照 validation/en/table7_classification_sources.csv 第 562 到 565 行和第 863 到 864 行所列的来源核对（在意大利出生和移居美国都有来源支持）
+Pietro Yon,Italian,United States,移民或出生地,高,,,,意大利出生，纽约圣帕特里克大教堂管风琴师
+Mehmet K. Okonsar,Turkish,Belgium,移民或出生地,中,,,,土耳其出生的钢琴家、作曲家，后来住在比利时；MB 记的名字是 David Ezra Okonşar，Mehmet Okonsar 是 MB 里这位的另一个名字（聊天里的 Claude 判断，没有逐个查证）
+Nodar Gabunia,Dutch,Georgia,移民或出生地,中,,,,格鲁吉亚作曲家、钢琴家，1933 年生于第比利斯，主要在第比利斯工作，2000 年卒于阿姆斯特丹，有资料说曾在海牙皇家音乐学院客座任教（已上网查证）；Dutch 可能对应晚年在荷兰（推测）
+Edgar Leslie Bainton,Australian,United Kingdom,移民或出生地,高,,,,英国作曲家，1934 年起在澳大利亚工作，死于悉尼（聊天里的 Claude 判断，没有逐个查证）
+Ferdinand Quentin Dulcken,British,United States,移民或出生地,中,,,,生于伦敦，后来在美国工作（聊天里的 Claude 判断，没有逐个查证）
