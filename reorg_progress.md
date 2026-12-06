@@ -804,3 +804,13 @@
 - C: out/checks/make_outward_anchors_2026-12-06_v34.py wrote out/checks/outward_number_anchors_2026-12-06_v34.csv (536 = 533 from v28 + 3 new README sentences) and the not-added list (61); every v28 anchor kept with its source. check_outward_numbers.py: PROJECT_RECORD in FILES, ANCHORS v34, EXPECTED_MIN and SCALE_MIN split between README and PROJECT_RECORD, trace path as constant TRACE. 620 statements, 0 problems; METHODS 9.3 612 -> 620.
 - D: make_release.py CURRENT_FROZEN, check_supervisor_summary_numbers.py doc_line sources, docs/SCRIPTS.md references and new row.
 - E, F: summary check 123 of 123 (out/checks/supervisor_summary_numbers_2026-12-06_v34.md); make_release.py --frozen-set frozen_2026-12-06_v34: 43 files, 7 frozen-set places agree, Chinese 0, general knowledge 0, em dash 0; results/ unchanged; frozen set archive/frozen_2026-12-06_v34/.
+
+## 2026-12-06 v35: links of PROJECT_RECORD, AI sentence in README
+
+- Start: git clean at 6b59df0. Backup: out/checks/backup_2026-12-06_v35/.
+- A: 10 link targets of docs/PROJECT_RECORD.md made relative to docs/; the paragraph on root-relative paths removed; the opening sentence adjusted ("below this paragraph", links and Reproducing named). B: "(kept locally, not part of the repository)" after musicbrainz-docker/. C: AI sentence at the end of "Method in brief" in README.md, pointing to METHODS 4.7.
+- docs/SCRIPTS.md: PROJECT_RECORD line references 146, 94, 83 -> 144, 92, 81. Frozen set names v34 -> v35.
+- Checks: outward numbers 620, 0 problems; summary 123 of 123; release 43 files, 7 places agree, Chinese 0, general knowledge 0, em dash 0; release/ changed only in frozen set names, the summary report name and MANIFEST.csv; results/ unchanged.
+- G (read only): 57 of 66 commits carry Co-Authored-By (earliest 736bea6, latest 6b59df0); 0 carry Claude-Session.
+- From this round, commit messages carry no Co-Authored-By or other Claude attribution line.
+

@@ -41,7 +41,7 @@ REL = BASE / "release"
 # the check report is named by date and round (v32); the round is the part of --frozen-set after its last "_"
 def check_out(frozen_name: str) -> Path:
     return BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}_{frozen_name.rsplit('_', 1)[1]}.md"
-FROZEN_SET = "archive/frozen_2026-12-06_v34/"
+FROZEN_SET = "archive/frozen_2026-12-06_v35/"
 DATA_COMMIT = "0aaca5d"
 TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v28: every number of the outward texts traced to its source
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
