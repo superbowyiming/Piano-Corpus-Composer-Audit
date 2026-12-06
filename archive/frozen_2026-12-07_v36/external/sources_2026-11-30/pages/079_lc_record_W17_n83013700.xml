@@ -1,0 +1,89 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>03194cz  a2200277n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">n83013700</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250805003655.6</marcxml:controlfield>
+  <marcxml:controlfield tag="008">830602n| azannaabn          |a aaa      </marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">n  83013700 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">DLC</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">OOC</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">IEN-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">OOC</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="046" ind1=" " ind2=" ">
+    <marcxml:subfield code="k">1911</marcxml:subfield>
+    <marcxml:subfield code="2">edtf</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, Sergei,</marcxml:subfield>
+    <marcxml:subfield code="d">1873-1943.</marcxml:subfield>
+    <marcxml:subfield code="t">Polka de W.R.</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="382" ind1="0" ind2=" ">
+    <marcxml:subfield code="a">piano</marcxml:subfield>
+    <marcxml:subfield code="n">1</marcxml:subfield>
+    <marcxml:subfield code="s">1</marcxml:subfield>
+    <marcxml:subfield code="2">lcmpt</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="384" ind1="0" ind2=" ">
+    <marcxml:subfield code="a">A♭ major</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, Sergei,</marcxml:subfield>
+    <marcxml:subfield code="d">1873-1943.</marcxml:subfield>
+    <marcxml:subfield code="t">Polka V.R.</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, Sergei,</marcxml:subfield>
+    <marcxml:subfield code="d">1873-1943.</marcxml:subfield>
+    <marcxml:subfield code="t">Polka de V.R.</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, Sergei,</marcxml:subfield>
+    <marcxml:subfield code="d">1873-1943.</marcxml:subfield>
+    <marcxml:subfield code="t">Polka (on a theme by W.R.)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, Sergei,</marcxml:subfield>
+    <marcxml:subfield code="d">1873-1943.</marcxml:subfield>
+    <marcxml:subfield code="t">Polka for W.R.</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, Sergei,</marcxml:subfield>
+    <marcxml:subfield code="d">1873-1943.</marcxml:subfield>
+    <marcxml:subfield code="t">Polka W.R.</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, S. Horowitz plays Rachmaninoff [SR] p1989:</marcxml:subfield>
+    <marcxml:subfield code="b">label (Polka, V.R.) container (Polka V.R.)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Threlfall:</marcxml:subfield>
+    <marcxml:subfield code="b">p. 152 (Polka de W.R., for piano solo, 1911)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, Sergei. Piano concerto no. 2, ℗2017:</marcxml:subfield>
+    <marcxml:subfield code="b">label (Lachtäubchen : "Polka de W.R." / Behr ; [arr.] Rachmaninov) insert ("long considered an original composition by Rachmaninov ... only recently identified as being originally written by Franz Behr (1837-1898)"; 1911)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Europeana Collections WWW site, March 2, 2020</marcxml:subfield>
+    <marcxml:subfield code="b">(only piece by Franz Behr "that appears in the modern-day repertoire is Lachtäubchen, Scherzpolka in F major, op. 303 (also known by its French title La rieuse, polka badine), and then only in the form of a transcription as a virtuoso piano piece, Polka de W.R., by Sergei Rachmaninoff. The tune was a favourite of Rachmaninoff's father Vassily (the 'W.R.' in the title refers to his father's initials in the German transliteration, Wassily Rachmaninoff), but it is not known whether Rachmaninoff knew its true author to be Behr, or whether he believed the melody was concocted by his father. Behr was given no mention in the published edition of Polka de W.R., and it was universally believed to be an original work of Rachmaninoff's until the late 20th century, when the true author of the melody was identified. The piece is now generally listed as being by 'Behr/Rachmaninoff', or 'Behr, arr. Rachmaninoff'")</marcxml:subfield>
+    <marcxml:subfield code="u">https://www.europeana.eu/portal/en/explore/people/22669-franz-behr.html</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">allmusic.com, March 2, 2020</marcxml:subfield>
+    <marcxml:subfield code="b">(Polka de W.R., for piano in A flat major, TN ii/18 (after "Lachtäubchen" by F. Behr); "often billed as 'Polka on a theme by W.R.,' the 'W.R.' standing for Wasily (usually spelled Vasily) Rachmaninov, the composer's father. Understandably, many have thus assumed the theme in this polka was written by Wasily, but it was in fact composed by Franz Behr, and used in his once widely known Lachtäuben, op. 303. Apparently, the young Rachmaninov had heard the amateur-pianist Wasily play Behr's polka and assumed it was his father's composition.  Rachmaninov's Polka in A flat is actually an arrangement of Behr's, making little attempt to update its nineteenth century expressive language, though the composer does add his own charming touches and a measure of technical challenge")</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Rachmaninoff, S. Piano transcriptions &amp; arrangements, ℗1998:</marcxml:subfield>
+    <marcxml:subfield code="b">label (Polka W.R.)</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

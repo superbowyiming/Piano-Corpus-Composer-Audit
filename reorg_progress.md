@@ -819,3 +819,9 @@
 - Backup bundle E:/Corpus-Aligned-MusicBrainz_before_rewrite_2026-12-07.bundle (verified; SHA-256 45084dfc...). git filter-repo removed 57 "Co-Authored-By: Claude Opus 5.5" lines from 57 commits; 67 commits, all trees identical; origin added back. Map: docs/commit_map_2026-12-06.csv.
 - Checks: outward numbers 620, 0 problems; figures 0 problems; summary check 122 of 123 (0aaca5d no longer exists after the rewrite). .claude/settings.local.json: attribution hidden for commits and PRs.
 
+## 2026-12-07 v36: new commit ids in the outward files
+
+- 88 old commit ids replaced by the new ones (same length) in CLAUDE.md, docs/, make_release.py and the summary check script; the record of the rewrite in CLAUDE.md keeps its 10 old ids. The notes in CLAUDE.md and PROJECT_RECORD say which files have the new ids.
+- release/ rebuilt with frozen set frozen_2026-12-07_v36: README, methods and summary changed only in commit ids, the frozen set name and the summary report name; MANIFEST.csv only in their fingerprints.
+- Checks: outward numbers 620, 0 problems; summary 123 of 123; figures 0 problems; no old id left in release/ or the outward files.
+

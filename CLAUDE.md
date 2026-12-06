@@ -9,13 +9,13 @@
 
 ---
 
-## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 8688f7e，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/，地名归属之后是 archive/frozen_2026-11-30_v7/，第四轮和 Wesly 撤销之后是 archive/frozen_2026-12-01_v8/，分来源呈现和 release/ 之后是 archive/frozen_2026-12-01_v9/，汇报前收尾之后是 archive/frozen_2026-12-01_v10/，英文副本依据写法之后是 archive/frozen_2026-12-01_v11/，README 说明更新之后是 archive/frozen_2026-12-01_v12/，现行状态说法和 IMSLP 分类口径之后是 archive/frozen_2026-12-01_v13/，名单改名之后是 archive/frozen_2026-12-02_v14/，名单说明和出处之后是 archive/frozen_2026-12-02_v15/，图的名单名和讲稿出处之后是 archive/frozen_2026-12-02_v16/，v16 遗留问题之后是 archive/frozen_2026-12-03_v17/，v17 遗留问题之后是 archive/frozen_2026-12-03_v18/，v18 遗留问题和脚本索引之后是 archive/frozen_2026-12-03_v19/，v19 遗留问题之后是 archive/frozen_2026-12-03_v20/，v20 遗留问题之后是 archive/frozen_2026-12-03_v21/，Morgan 来源的原始出版物之后是 archive/frozen_2026-12-03_v22/，同一条的词条和页码之后是 archive/frozen_2026-12-03_v23/，Lazare 网页和 Morgan 页码的作者核对之后是 archive/frozen_2026-12-04_v24/，Lazare 改为 error 和对外数字检查之后是 archive/frozen_2026-12-04_v25/，下游重跑和 Lazare 理由末句删除之后是 archive/frozen_2026-12-04_v26/，Wesly 撤销后的漏改和 confidence 定义之后是 archive/frozen_2026-12-04_v27/，对外数字逐个追源之后是 archive/frozen_2026-12-04_v28/，核对规模和现状说法之后是 archive/frozen_2026-12-04_v29/，几处文字统一之后是 archive/frozen_2026-12-04_v30/，MAESTRO 作品层进 release/ 之后是 archive/frozen_2026-12-06_v31/，v31 新文字的措辞之后是 archive/frozen_2026-12-06_v32/，work_alignment README 的 counts 措辞之后是 archive/frozen_2026-12-06_v33/，README 改写之后是 archive/frozen_2026-12-06_v34/，PROJECT_RECORD 链接和 AI 说明之后是 archive/frozen_2026-12-06_v35/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'、'Table 7 sources, second round (v6)'、'Table 7 sources, third round: places (v7)'、'Table 7 fourth round and the Wesly reversal (v8)'、'Nationality by source and release/ (v9)'、'Final wording before the presentation (v10)'、'Basis labels in the English copies (v11)'、'README texts brought up to date (v12)'、'Current frozen state and the IMSLP category count (v13)'、'List names (v14)'、'List names and sources (v15)'、'Figures and talk references (v16)'、'Open points of v16 (v17)'、'Open points of v17 (v18)'、'Open points of v18, table 11 and the script index (v19)'、'Open points of v19 (v20)'、'Open points of v20 (v21)'、'The book behind the Wikisource page (v22)'、'Morgan entry and page number (v23)'、'Lazare page and Morgan page number checked (v24)'、'Lazare changed to error, outward numbers check (v25)'、'Downstream reruns and Lazare wording (v26)'、'Wesly leftovers and confidence (v27)'、'Number trace of the outward texts (v28)'、'Check statements and current status (v29)'、'Wording of four places (v30)'、'MAESTRO work alignment in release/ (v31)'、'Wording of the v31 additions (v32)'、'Counts in the work_alignment README (v33)'、'README rewritten for a general audience (v34)'和'Links of PROJECT_RECORD and the AI sentence (v35)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
+## 0. 冻结：论文用的最终数据（现行：2026-11-30 冻结，commit 09e9690，archive/frozen_2026-11-30/，186 个文件；2026-11-30 来源普查之后的完整冻结集是 archive/frozen_2026-11-30_full/（233 个文件，含 results/ 全部表和图、文档和 validation/en/），见本节末尾'Source audit of judgement labels'；2026-11-30 第二轮文档修改之后的冻结集是 archive/frozen_2026-11-30_v2/（333 个文件），第三轮之后是 archive/frozen_2026-11-30_v3/，第四轮之后是 archive/frozen_2026-11-30_v4/，table 7 补来源之后是 archive/frozen_2026-11-30_v5/，作者决定和第二轮核对之后是 archive/frozen_2026-11-30_v6/，地名归属之后是 archive/frozen_2026-11-30_v7/，第四轮和 Wesly 撤销之后是 archive/frozen_2026-12-01_v8/，分来源呈现和 release/ 之后是 archive/frozen_2026-12-01_v9/，汇报前收尾之后是 archive/frozen_2026-12-01_v10/，英文副本依据写法之后是 archive/frozen_2026-12-01_v11/，README 说明更新之后是 archive/frozen_2026-12-01_v12/，现行状态说法和 IMSLP 分类口径之后是 archive/frozen_2026-12-01_v13/，名单改名之后是 archive/frozen_2026-12-02_v14/，名单说明和出处之后是 archive/frozen_2026-12-02_v15/，图的名单名和讲稿出处之后是 archive/frozen_2026-12-02_v16/，v16 遗留问题之后是 archive/frozen_2026-12-03_v17/，v17 遗留问题之后是 archive/frozen_2026-12-03_v18/，v18 遗留问题和脚本索引之后是 archive/frozen_2026-12-03_v19/，v19 遗留问题之后是 archive/frozen_2026-12-03_v20/，v20 遗留问题之后是 archive/frozen_2026-12-03_v21/，Morgan 来源的原始出版物之后是 archive/frozen_2026-12-03_v22/，同一条的词条和页码之后是 archive/frozen_2026-12-03_v23/，Lazare 网页和 Morgan 页码的作者核对之后是 archive/frozen_2026-12-04_v24/，Lazare 改为 error 和对外数字检查之后是 archive/frozen_2026-12-04_v25/，下游重跑和 Lazare 理由末句删除之后是 archive/frozen_2026-12-04_v26/，Wesly 撤销后的漏改和 confidence 定义之后是 archive/frozen_2026-12-04_v27/，对外数字逐个追源之后是 archive/frozen_2026-12-04_v28/，核对规模和现状说法之后是 archive/frozen_2026-12-04_v29/，几处文字统一之后是 archive/frozen_2026-12-04_v30/，MAESTRO 作品层进 release/ 之后是 archive/frozen_2026-12-06_v31/，v31 新文字的措辞之后是 archive/frozen_2026-12-06_v32/，work_alignment README 的 counts 措辞之后是 archive/frozen_2026-12-06_v33/，README 改写之后是 archive/frozen_2026-12-06_v34/，PROJECT_RECORD 链接和 AI 说明之后是 archive/frozen_2026-12-06_v35/，对外文件换成新提交号之后是 archive/frozen_2026-12-07_v36/（现行参照），见本节末尾'Docs round v2'、'Docs round v3'、'Docs round v4'、'Table 7 sources (v5)'、'Table 7 sources, second round (v6)'、'Table 7 sources, third round: places (v7)'、'Table 7 fourth round and the Wesly reversal (v8)'、'Nationality by source and release/ (v9)'、'Final wording before the presentation (v10)'、'Basis labels in the English copies (v11)'、'README texts brought up to date (v12)'、'Current frozen state and the IMSLP category count (v13)'、'List names (v14)'、'List names and sources (v15)'、'Figures and talk references (v16)'、'Open points of v16 (v17)'、'Open points of v17 (v18)'、'Open points of v18, table 11 and the script index (v19)'、'Open points of v19 (v20)'、'Open points of v20 (v21)'、'The book behind the Wikisource page (v22)'、'Morgan entry and page number (v23)'、'Lazare page and Morgan page number checked (v24)'、'Lazare changed to error, outward numbers check (v25)'、'Downstream reruns and Lazare wording (v26)'、'Wesly leftovers and confidence (v27)'、'Number trace of the outward texts (v28)'、'Check statements and current status (v29)'、'Wording of four places (v30)'、'MAESTRO work alignment in release/ (v31)'、'Wording of the v31 additions (v32)'、'Counts in the work_alignment README (v33)'、'README rewritten for a general audience (v34)'、'Links of PROJECT_RECORD and the AI sentence (v35)'和'New commit ids in the outward files (v36)'；见本节末尾'Frozen sets of 2026-11-29 and 2026-11-30'。下面 2026-11-27 的 23 个文件表是那一次冻结的记录）
 
 **以后论文里的数字以下面这些文件为准；改其中任何一个（包括重跑写它们的脚本）都要先问用户。** 下一步是写稿。
 
 **规则（2026-11-26 加）：数字或指纹变了，要在 CLAUDE.md 全文搜旧值，讲现状的地方全部更新。**
 
-**提交号改写过（2026-12-07）：** 用 git filter-repo 删掉了提交说明里的 Claude 署名行，736bea6 及以后的 58 个提交换了新号。此前文件里（包括本文件）引用的是旧号，对照见 docs/commit_map_2026-12-06.csv（旧号、新号、日期、标题）。
+**提交号改写过（2026-12-07）：** 用 git filter-repo 删掉了提交说明里的 Claude 署名行，736bea6 及以后的 58 个提交换了新号。这些对外文件里的提交号已换成新号（2026-12-07：README.md、CLAUDE.md、docs/、make_release.py、out/checks/check_supervisor_summary_numbers.py，以及由它们生成的 release/；本文件里记改写历史的那一小节和这一句有意保留旧号）；archive/、out/ 等较早的文件仍是旧号，对照见 docs/commit_map_2026-12-06.csv（旧号、新号、日期、标题）。
 
 **给外人看的英文方法说明在 docs/METHODS.md（2026-11-26 新建，同日按用户要求改过一轮）。**
 
@@ -257,13 +257,13 @@
 
 ### Frozen sets of 2026-11-29 and 2026-11-30 (added 2026-11-30)
 
-- **Current frozen set: archive/frozen_2026-11-30/** (commit 8688f7e; 186 files at their original paths plus MANIFEST.csv, SHA-256 前 8 位 0ecd6d14; status 112 new, 26 changed, 48 unchanged since 2026-11-29). It holds the data, judgement and override tables, pipeline scripts and results tables after the RDA rule. Earlier: **archive/frozen_2026-11-29/** (commit 00224e5; 72 files plus MANIFEST.csv 542ca3d7; 20 new, 39 changed, 13 unchanged since 2026-11-27), after the MAESTRO Paganini / Liszt change and the MAPS br and bk assignment. archive/frozen_2026-11-27/ (23 files, table above) is kept unchanged. Records: out/bias_chapter/data_change_2026-11-29.md and data_change_2026-11-30.md.
+- **Current frozen set: archive/frozen_2026-11-30/** (commit 09e9690; 186 files at their original paths plus MANIFEST.csv, SHA-256 前 8 位 0ecd6d14; status 112 new, 26 changed, 48 unchanged since 2026-11-29). It holds the data, judgement and override tables, pipeline scripts and results tables after the RDA rule. Earlier: **archive/frozen_2026-11-29/** (commit 0f52e5a; 72 files plus MANIFEST.csv 542ca3d7; 20 new, 39 changed, 13 unchanged since 2026-11-27), after the MAESTRO Paganini / Liszt change and the MAPS br and bk assignment. archive/frozen_2026-11-27/ (23 files, table above) is kept unchanged. Records: out/bias_chapter/data_change_2026-11-29.md and data_change_2026-11-30.md.
 - **The 23 files of 2026-11-27, now** (2026-11-27 -> 2026-11-29 -> 2026-11-30; the other 13 are unchanged): out/stage3_composer_r3/composer_master.csv acaf0568 -> 62bf6292 -> 324742b5; composer_master_report.md 9595cdd6 -> e6d5a251 -> 22cd2727; out/bias_chapter/nationality_comparison_r3.md 00b345ac -> 2455d441 -> 3e5eea5c; out/bias_chapter/era_comparison.md 81199dc0 -> 4103fbae -> f9c58e86; stage3_composer_master_r3.py 54a06c2d -> e7f1db3c -> 43c5d694; bias_nationality_comparison_r3.py f71d5bf9 -> 6ebcbc3f -> 9b25fd39; bias_era_comparison.py 2e20a47d -> cefff475 -> 1b408cee; bias_nationality_merged.py c630e262 -> cf291eb4 -> e23749fa; out/bias_chapter/nationality_merged.md 894afda6 -> c98a20e8 -> ca916237; out/bias_chapter/nationality_merged_persons.csv b06ba8c3 -> 5d208200 (unchanged on 2026-11-30). The two SMD and MAPS CSVs (26db15fb, d14619e3) are unchanged.
 - **Other files of the current set** (2026-11-30): overrides/composer_overrides.csv 2e93c45d (30 set_roles rows); overrides/composer_overrides_sources.csv 39194339; stage1_composer_alignment.py d466e8b8; stage2_work_alignment.py 46871e57; out/stage1_composer/composer_map_maestro.csv fc7ae104; bias_new_corpora.py f9454930 (MAPS_PREFIX with br and bk); bias_era_periods.py 7216cd2b; out/bias_chapter/era_periods_persons.csv 00ecbc60; bias_era_sources.py 9668184a; out/bias_chapter/era_sources_coverage.md f1c295b2; make_results_tables.py bb8235e5; validation/en/two_person_pieces_rda.csv 64d30782; validation/en/arrangement_rule_rda.md 6e153dda. All other fingerprints: MANIFEST.csv.
 - **Current numbers:** MAESTRO 43 composers (33 by name, 10 by alias), all with an MB nationality and birth year; 2 outside Europe in table 10, 1 in table 14 (Horowitz has no IMSLP period category). MAPS 24 composers: 22 with an MB id, 21 with an MB nationality, 23 with a merged nationality (Ferd. Keller unidentified), 0 outside Europe. Master table 8,288 MB composers (unchanged).
 - **Docs round of 2026-11-30 (this round):** figures fig1, fig2, fig3, fig4, fig5, fig7, fig10 redrawn from the frozen tables (make_results_figures.py not changed; it computes every label from the tables); README.md, results/README.md, docs/METHODS.md, validation/en/README.md and this file updated; no data file, pipeline script or results table changed. New document fingerprints: README.md 65a0063e, results/README.md 3e948231, docs/METHODS.md 9075bdcf, validation/en/README.md 252d0128 (f18b596f in archive/frozen_2026-11-30/; its translation tables now name only the English terms and their columns, so validation/en/ has no Chinese; this is the only file of the frozen set that now differs from its copy). Fingerprints of these four files written elsewhere in this file are historical. docs/METHODS.md: new section 3.10 (RDA rule, sensitivity) and limitations 21 to 24; the table 11 row for the 1,459 comparable composers is no longer cited as an error rate. Still not rerun and out of date: the outputs listed in data_change_2026-11-29.md section 8 (bias_new_corpora.py and bias_new_corpora_step2.py cannot be rerun as they are: they expect one composer per MAPS prefix; since 2026-12-03 they can, see v20 below).
 
-### Source audit of judgement labels, Jack Ailau, full frozen set (2026-11-30, after commit de43b9f)
+### Source audit of judgement labels, Jack Ailau, full frozen set (2026-11-30, after commit 82b43a0)
 
 - **Purpose A.** Network only imslp.org and en.wikipedia.org (part C). No judgement value, match, nationality, region, period or composer changed; the 14 results tables are byte-identical to archive/frozen_2026-11-30/. Report: out/checks/knowledge_labels_2026-11-30.md (bc509669). Versions before the change: archive/knowledge_labels_pre_2026-11-30/ (20 files). No file named NEW_CHAT_HANDOFF exists in the project; the wording on who judged the accuracy table and the agreed use is taken from this file (section 0, 2026-11-22 and 2026-11-23 entries).
 - **Census (A):** 452 places in 32 files match the knowledge-type search (199 in judgement tables, the rest descriptions, the earlier inventory and two sources tables' check_type). Over 17 judgement tables: class (1) row-level source 696 rows, (2) rule 36, (3) knowledge label without a citable source 4, (4) no label and no source 530. No row of (3) or (4) enters nationality, region, period or composer attribution; rows counted in tables 7 and 11: classification r3 (3: lines 128, 130, 131; 4: 116 rows), accuracy judgements (3: line 38, Deppen), unmatched audit (4: 7 rows). Not in results: work_overrides 189, maestro_work_acceptance_run4 100, old classification 118. Every Chinese table in validation/ has an English copy.
@@ -280,11 +280,11 @@
 - **文档改动：** docs/METHODS.md（第 5 行、概述第 3 条、2.1 表 MAPS 一行、3.6、3.7、4.1、4.6 标题和第一条、4.7 新加 AI 段、依据说明、region_map 101 和 24（其中 20 个按今天领土所在大区的规则推定）、review_tallies、5.2、6.2、8.3、8.7、第 10 节、局限第 9 和第 23 条）；README.md 和 results/README.md 里按判断人描述的句子都改成按依据描述。Jack Ailau 一条：身份依据是存档的 Wikipedia "Mary Pitman Ailau"（导语写她 1881 年回到夏威夷后嫁给 John Keakaokalani Ailau，即 Jack Ailau；正文写婚期约 1883 年，卒于 1894-01-17，和 IMSLP 页相同）；出生年 IMSLP 1861、Kinoʻoleoliliha 条目 1860、Mary Pitman Ailau 条目 1855；规则 3 的原文取自 out/bias_chapter/nationality_merged.md（"规则 3 把历史或地区标签并进今天的国家"），对照表本身规则 3 各行的 note 是空的。
 - **没改：** 数据、results/ 表和图、管道脚本、任何表格的 judged_by 列、archive/、raw/、external/。
 
-### Docs round v2: AI paragraph, author checks, web sources saved, PBSCR 100 criterion, Polynesia (2026-11-30, after commit bd1be33)
+### Docs round v2: AI paragraph, author checks, web sources saved, PBSCR 100 criterion, Polynesia (2026-11-30, after commit f102d3e)
 
 - **Purpose A.** Network: imslp.org, en.wikipedia.org, doi.org, transactions.ismir.net (arxiv.org not needed). No judgement value, judged_by column, match, nationality, region, period or composer changed. Backups of the 22 files changed in this round (before the change): out/checks/backup_2026-11-30_v2/.
 - **作者的决定（2026-11-30 第二轮）：** (1) AI 说明换成作者给的一段，要点第 7 节和 METHODS 4.7 "Use of AI" 一字不差；(2) "不写判断人"只针对 AI，作者核对或确认的写明作者和日期；(3) 复核表和 PBSCR 判断表里只记了网址的来源补存档，注明是事后存档；(4) PBSCR 100 的选人标准写进 METHODS 和要点，引用论文原文；(5) Polynesia 只在存档支持时保留；(6) table1、11、13 注释里写判断人的地方改为按依据描述。
-- **作者核对恢复（bd1be33 删掉的）：** METHODS 3.6 MAESTRO（2026-11-26，当时 44 位；后来三处改动 2026-11-28、2026-11-30 作者决定）、SMD 2026-11-25、MAPS 18 位 2026-11-27、br 和 bk 2026-11-29；results/README.md SMD、MAPS 两条。另外 METHODS 6.2、README.md、results/README.md 写明分类表 12 行 2026-11-25 按作者当天的决定改。
+- **作者核对恢复（f102d3e 删掉的）：** METHODS 3.6 MAESTRO（2026-11-26，当时 44 位；后来三处改动 2026-11-28、2026-11-30 作者决定）、SMD 2026-11-25、MAPS 18 位 2026-11-27、br 和 bk 2026-11-29；results/README.md SMD、MAPS 两条。另外 METHODS 6.2、README.md、results/README.md 写明分类表 12 行 2026-11-25 按作者当天的决定改。
 - **网址存档：** external/sources_2026-11-30_docs/（manifest.csv 934a3e49；scripts/fetch.py e897b8b3，scripts/fetch_list.tsv；pages/ 94 个文件，全部 HTTP 200）。复核表 66 行、PBSCR 判断表 35 行的 evidence 共 109 处引用、95 个不同网址；cn.imslp.org 和 www.imslp.org 改在 imslp.org 抓（同一个 wiki）；cpdl.org、polskiekompozytorki.pl、encyclopedia.com 3 个不在允许域名里，没抓。validation/en/web_sources_archive.csv（f10b590e，109 行，UTF-8 BOM、CRLF）：supports_judgement yes 97 处、unclear 12 处（第二轮的三级口径；第三轮改为四级，见'Docs round v3'）；按行算 复核表 58/66、PBSCR 34/35 至少一处 yes；只有 unclear 的行：Larsen, Nils（第 19、28、42 行）、Sweeney, William（第 49、89 行）、Strauss, J.（59）、Massenet, J.（60）、Paoli, Francesco（104）、Speth, Johann（PBSCR 第 33 行，Wikipedia 现在写卒于 1728 年，判断表写 c.1720）。没有 no。两张判断表本身没改。
 - **PBSCR 100 的选人标准：** 论文存档 pages/001_PBSCR_paper_doi.html（doi.org 跳转到 transactions.ismir.net 的正式发表 HTML 版；TISMIR 7(1), 2024, pp. 159-178；HTML 没有页内页码），第 4.1 节原文 "We first ranked all composers by the total amount of bootleg score data they have available on IMSLP. We then manually reviewed the ordered list of composers and selected the top 100, being sure to remove those who are not primarily composers (e.g., some people on the list were primarily arrangers and editors)."，和作者给的描述一致。写进 METHODS 2.1 表、3.7、8.6，results/README.md table6 一节，README.md Key findings，要点第 3 节。
 - **Polynesia：** pages/002_wikipedia_Polynesia.html 写 Polynesia "is a subregion of Oceania"，信息框列 "Hawaii ( United States )"，正文 "the grouping includes the Hawaiian Islands"，所以 METHODS 局限第 23 条和要点那句保留，引用这份存档。
@@ -292,7 +292,7 @@
 - **文档指纹（本轮之后）：** docs/METHODS.md 33a3bcfd，README.md f7f45251，results/README.md be98bbc8，validation/en/README.md 5da40307，docs/supervisor_summary_2026-12-02.md 3fa67999，out/checks/supervisor_summary_numbers_2026-12-02.md 99a773b1（85 个数字全部一致）。
 - **新冻结集：** archive/frozen_2026-11-30_v2/（见 MANIFEST.csv，状态相对 archive/frozen_2026-11-30_full/）。这是现行的参照冻结集；11-27、11-29、11-30、11-30_full 不变。
 
-### Docs round v3: fig9 caption, four-level supports_judgement (2026-11-30, after commit a23d8a7)
+### Docs round v3: fig9 caption, four-level supports_judgement (2026-11-30, after commit 0ca6c26)
 
 - **Internal record (not for outward documents):** the supports_judgement column of validation/en/web_sources_archive.csv was filled by Claude Code on 2026-11-30 by comparing each judgement's stated reason with the archived page; the four values were introduced on 2026-11-30.
 - **四级：** yes（理由里引自该页的事实都在页上）82、partial（关键事实在页上，次要事实不全）16、unclear（关键事实看不到，或网址没抓）11、no 0；MusicBrainz 一侧的事实不算。按行：复核表 看得到全部事实 51/66、至少看得到关键事实 58/66；PBSCR 判断表 24/35、35/35。从 yes 改为 partial 15 处（上一轮 notes 里已写缺什么的 7 处：Szopski、Thuillier、Groth、Wilson Frank、Möller、Chaudoir、Schoberlechner；这一轮细查又找到 8 处：Harrison Sadie、Emmerich Robert、Adams Arthur 的 IMSLP 页、Bischoff、Carl William Crane、Raison、Roberday、Zahn），从 unclear 改为 partial 1 处（Speth, Johann：生年 1664 和奥格斯堡管风琴师在页上，卒年页面写 1728、判断表写 c.1720）。
@@ -300,7 +300,7 @@
 - **还写着判断人、没改的（作者决定这一轮只报告）：** results/figures/README.md 第 3 行（"which Claude Code wrote"）和第 15 行（fig9 说明 "classification drafted by Claude (in chat)"）；results/table7_giantmidi_errors.csv 第 12 行 Charles Collin 的 note（"Checked by the user: ..."）。
 - **文档：** docs/METHODS.md 4.7 网址存档一段、docs/supervisor_summary_2026-12-02.md 第 5 节（两种口径）和第一段的冻结集路径、validation/en/README.md 列说明。README.md、results/README.md 没有这些计数，没改。核对清单 87 个数字全部一致。备份在 out/checks/backup_2026-11-30_v3/。
 
-### Docs round v4: figures README, table7 note, source of 119 (2026-11-30, after commit b48169b)
+### Docs round v4: figures README, table7 note, source of 119 (2026-11-30, after commit 6e578fa)
 
 - **Purpose A.** No network; no data, match, nationality, judgement value, judged_by column or validation/ or overrides/ table changed. Backups: out/checks/backup_2026-11-30_v4/.
 - **results/figures/README.md:** fig9 一行改成和 fig9 图注一致（"Each row records its reason; 119 of the 130 rows have no citable source yet, so these counts are not yet checked conclusions."）；第 3 行 "which Claude Code wrote" 照作者要求保留。其他图的说明逐个对过画图脚本和 results/README.md，没有不一致（fig4 MAESTRO 仍是 13 个国家，fig8 参考线 2.68%）。
@@ -309,7 +309,7 @@
 - **要点：** 第一段的冻结集路径改为 archive/frozen_2026-11-30_v4/；核对清单 87 个数字全部一致。
 - **新冻结集：** archive/frozen_2026-11-30_v4/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v3/）。这是现行参照冻结集；以前的冻结集不变。
 
-### Table 7 sources (v5) (2026-11-30, after commit 9d8dc30)
+### Table 7 sources (v5) (2026-11-30, after commit 2e81f59)
 
 - **Internal record (not for outward documents):** the supports_judgement column of validation/en/table7_classification_sources.csv was filled by Claude Code on 2026-11-30 by comparing each stated fact with the archived source.
 - **用途 A。** 网络只用了 imslp.org 和 en.wikipedia.org。没有改任何判断值、分类、配对、国籍；validation/manual_checked_vs_mb_review_r3.csv、out/bias_chapter/giantmidi_error_side.csv 和所有判断表、judged_by 列不变；table7 不变。备份在 out/checks/backup_2026-11-30_v5/。
@@ -319,7 +319,7 @@
 - **文档：** README.md、results/README.md、docs/METHODS.md（4.7 新段、6.2、5.2 的一句、4.7 'Not changed' 一句、局限第 9 条）、results/figures/README.md、validation/en/README.md、要点（第一段改为 tables 1, 7, 11 and 13 和 v5 路径；第 5 节新加一条、改两条）。核对清单 96 个数字全部一致。
 - **新冻结集：** archive/frozen_2026-11-30_v5/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v4/）。这是现行参照冻结集；以前的冻结集不变。
 
-### Table 7 sources, second round (v6) (2026-11-30, after commit 5cd80da)
+### Table 7 sources, second round (v6) (2026-11-30, after commit 19a7e75)
 
 - **作者的决定（2026-11-30）：** (1) 4 行 contradicted（Alberto Williams、André Messager、Sergei Bortkiewicz、Amy Woodforde-Finden）和 Victor Herbert：分类全部保留，只按存档来源改正理由，写进 validation/en/table7_author_corrections.csv（decided_by 写 the author）；(2) 涉及国籍、出生地、居住或工作地、入籍的事实，MusicBrainz 不能作唯一支撑，必须另有 IMSLP 或 Wikipedia（任何语言）的存档；MusicBrainz 只能单独支撑生卒年、身份、IMSLP 链接一类；(3) 16 个错误"错在哪一边"那条补 2020 年的证据；(4) 没有英文条目的作曲家可以用 IMSLP 页给出的其他语言 Wikipedia 条目。
 - **Internal record (not for outward documents):** the rows appended to validation/en/table7_classification_sources.csv in this round (rechecks, the author's corrections as facts, wayback_2020 rows) were filled by Claude Code on 2026-11-30 from the archived pages; validation/en/table7_author_corrections.csv records the author's decisions as given.
@@ -330,7 +330,7 @@
 - **fig9 和文档：** make_results_figures.py 的 table7_sourcing 按第二轮规则算；图注改为 64、61、5、0（after the author's corrections）；只重画 fig9，其他 9 张 PNG 逐字节相同，fig9 SVG 除图注两行外 22 个文字标签不变。README.md、results/README.md、docs/METHODS.md（4.7 新加 'Second round' 段，6.2、5.2、局限第 9 条）、results/figures/README.md、validation/en/README.md、要点（第一段 v6 路径；第 5 节两条）。"等作者决定"一类的话已删。核对清单 97 个数字全部一致。备份在 out/checks/backup_2026-11-30_v6/。
 - **新冻结集：** archive/frozen_2026-11-30_v6/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v5/）。这是现行参照冻结集；以前的冻结集不变。
 
-### Table 7 sources, third round: places (v7) (2026-11-30, after commit b5d0c0e)
+### Table 7 sources, third round: places (v7) (2026-11-30, after commit 804b95f)
 
 - **地名规则（作者早先定的，这一轮落实）：** 地名保留原文，同时归属到它今天所在的国家；归属要有来源：首选本地 MB 的地区层级（area 的 part of 关系，是关于地方的数据，不算循环），查不到或到不了国家的用该地的 Wikipedia 条目（英文优先）。理由里写到的历史所属（如"当时属于普鲁士"）另作一条事实，沿用原来的判断。
 - **Internal record (not for outward documents):** the 24 rows appended to validation/en/table7_classification_sources.csv in this round ("City to country for line N") were filled by Claude Code on 2026-11-30 from the MusicBrainz area hierarchy (external/sources_2026-11-30_table7c/mb_area_queries.json) and the archived place pages.
@@ -340,7 +340,7 @@
 - **Wesly：** 结论见报告 out/checks/wesly_identity_2026-11-30.md；作者 2026-11-30 决定撤销 reject，见下一小节（v8）。
 - **新冻结集：** archive/frozen_2026-11-30_v7/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v6/）。这是现行参照冻结集；以前的冻结集不变。
 
-### Table 7 fourth round and the Wesly reversal (v8) (2026-11-30 to 2026-12-01, after commit 22a651f)
+### Table 7 fourth round and the Wesly reversal (v8) (2026-11-30 to 2026-12-01, after commit 99eb50c)
 
 - **作者的决定（2026-11-30）：** (1) Korngold、Pabst 分类不变，理由写出当时和今天的地名（"born in Brünn, Moravia, Austria-Hungary (today Brno, Czech Republic)"；"born in Königsberg, East Prussia (today Kaliningrad, Russia)"）；(2) Shaporin、Shcherbachyov、Veprik 的 "now Russia" 拆成出生地和工作地，各写今天的国家；(3) IMSLP 的 Wesly 和 MB 条目 dde230c6 是同一个人，撤销三条 reject（stage1_r3_review.csv 第 115、122 行，pbscr_review.csv 第 11 行）；(4) 分类表第 38 行（Wesly）由存疑改为移民或出生地，理由用作者给的英文句子。
 - **Internal record (not for outward documents):** the 13 rows appended to validation/en/table7_classification_sources.csv in this round were filled by Claude Code on 2026-11-30 from the archived pages and the MusicBrainz area hierarchy (out/checks/mb_area_maastricht_2026-11-30.json); validation/en/table7_author_corrections.csv lines 9 to 13 and validation/en/review_reversals.csv record the author's decisions as given.
@@ -352,17 +352,17 @@
 - **文档：** README.md、results/README.md、docs/METHODS.md（4.5 加撤销的句子和依据，4.7 加 'Fourth round' 段，6.2、表 12、5.2 等的数）、results/figures/README.md、validation/en/README.md（指纹、第四轮和 review_reversals.csv）、要点（数和 v8 路径）。
 - **新冻结集：** archive/frozen_2026-12-01_v8/（MANIFEST.csv，状态相对 archive/frozen_2026-11-30_v7/）。当时的现行参照冻结集；2026-12-01 起是 v9（见下一小节）。
 
-### Nationality by source and release/ (v9) (2026-12-01, after commit 0aaca5d)
+### Nationality by source and release/ (v9) (2026-12-01, after commit e0a9407)
 
 - **作者的决定（2026-12-01）：** (1) 国籍按作者 2026-11-23 的原则呈现：MB 国籍和 IMSLP 国籍分类是两个数据库，主结果分来源并列；2026-11-24 起的合并国籍（MB 优先，IMSLP 补）只作补充，并写明它的问题：基准和各语料的来源构成不同（IMSLP 钢琴曲表合并后有国籍的 8,329 人里 5,498 人只来自 IMSLP 分类，MAESTRO 43 人全部来自 MB），合并后等于用两把尺子比较，MAESTRO 的合并比值（总体 0.07、按时期 0.12）比任一单一来源都低；(2) 给外人看的文件集中到 release/，由脚本生成，不手改，内部工作文件留在原处；(3) make_results_figures.py 生成的现有图不进 release，等重新设计；(4) external/ 下存档的第三方网页不复制进 release，release 里只放来源清单。
 - **用途 A。** 不联网；没有改任何配对、国籍、判断值、判断表或 judged_by 一类的列；results/ 原有 14 张表逐字节不变（和 v8 MANIFEST 对过）。备份在 out/checks/backup_2026-12-01_v9/（7 个文件）。
 - **A：三张新表**（make_results_tables.py 新加一节，500196b1；新常量 NBS 指向 out/checks/nationality_by_source_2026-12-01.md，钉 66696d73）：results/table15_europe_share_by_source.csv 7eaa29d2（8 个名单 × mb、imslp、merged：有国籍人数、欧洲和欧洲以外占比、六大区人数和占比）；table16_outside_europe_by_source.csv 4191a429（5 个语料 × 3 个版本：欧洲以外实际数、总体和按时期调整的期望和比值，基准只用 IMSLP 钢琴曲表里有该来源国籍的人，期望小于 5 留空写 too few）；table17_romantic_by_source.csv e20330e1（8 个名单 × 3 个版本：Romantic 人数和欧洲以外占比）。脚本断言：每个数和 nationality_by_source 报告第 2、3、4 节逐个相同；每个版本和 table8 相同；merged 版本和 table13、table14 相同。全部通过。
-- **B：文档**（主结论改成两个单一来源的范围，合并版放补充说明）：README.md 0a123063（顶部加 'Start here: release/README.md'；Key findings 第 2 条、地区表换成分来源的表、合并版补充段、图的说明 'being redesigned'；Results 段提 tables 15 to 17）；results/README.md 02970ae5（新节 'Nationality by source: tables 15 to 17'，三张表的说明；merged 一条加补充说明；顺手修了 v8 留下的一个缺右括号和 'with place names are kept' 的语法）；docs/METHODS.md 248783dc（概述第 5、6 条，第 1 节开头，6.4 改名 '(supplement)' 并加来历段：commit 949715c，引 CLAUDE.md 第 0 节规则原文（中文原文加英文翻译），作者 2026-12-01 的决定和理由；8.3 新加 'By source' 两段；8.4 结果分成 by source 和 merged 两组；8.5 公式注明 merged 是补充）；docs/supervisor_summary_2026-12-02.md 53e720a5（第 2 节 Nationality、Expected and ratio 两条；第 3 节 1 到 3 条和 MAPS 一句；第 4 节 MAESTRO 一条和新加的合并版补充条；第一段冻结集路径改为 v9）。核对清单 out/checks/supervisor_summary_numbers_2026-12-02.md de039c1b：121 个数字全部一致、没有漏查的数字（核对脚本在草稿目录，不在项目里）。
+- **B：文档**（主结论改成两个单一来源的范围，合并版放补充说明）：README.md 0a123063（顶部加 'Start here: release/README.md'；Key findings 第 2 条、地区表换成分来源的表、合并版补充段、图的说明 'being redesigned'；Results 段提 tables 15 to 17）；results/README.md 02970ae5（新节 'Nationality by source: tables 15 to 17'，三张表的说明；merged 一条加补充说明；顺手修了 v8 留下的一个缺右括号和 'with place names are kept' 的语法）；docs/METHODS.md 248783dc（概述第 5、6 条，第 1 节开头，6.4 改名 '(supplement)' 并加来历段：commit 429bea8，引 CLAUDE.md 第 0 节规则原文（中文原文加英文翻译），作者 2026-12-01 的决定和理由；8.3 新加 'By source' 两段；8.4 结果分成 by source 和 merged 两组；8.5 公式注明 merged 是补充）；docs/supervisor_summary_2026-12-02.md 53e720a5（第 2 节 Nationality、Expected and ratio 两条；第 3 节 1 到 3 条和 MAPS 一句；第 4 节 MAESTRO 一条和新加的合并版补充条；第一段冻结集路径改为 v9）。核对清单 out/checks/supervisor_summary_numbers_2026-12-02.md de039c1b：121 个数字全部一致、没有漏查的数字（核对脚本在草稿目录，不在项目里）。
 - **C：release/**（make_release.py f118c81e，每次先清空 release/ 再生成）：39 个文件：README.md（入口，脚本里写死的英文）、MANIFEST.csv、summary/、methods/、results/（17 张表和 results/README.md，不含图）、validation/（validation/en/ 全部 16 个文件）、sources/sources_index.csv（external/ 下 9 个 manifest.csv 合并，713 行，其中 101 行没有存档文件（没抓到的请求），其余存档文件都在、SHA-256 和 manifest 一致）。检查报告 out/checks/release_check_2026-12-01.md：中文字符只有 methods/METHODS.md 第 435 行（6.4 引的规则原文，40 个字）；写判断人的列只有 decided_by（the author）和 author_check（confirmed by the author 加日期）；"Claude (in chat)" 出现在 validation/manual_checked_vs_mb_review_r3.csv note 列 3 处、validation/stage1_r3_review.csv evidence 列 19 处和 reason 列 1 处、validation/README.md 第 29、31、69、87 行 5 处；"Claude Code" 在 METHODS 第 293 行、要点第 65 行（都是 AI 说明段）、maps_br_bk_identification_log.md 6 处；那份 log 第 8 行另有 "Claude, in chat"。只列，没改。
 - **CLAUDE.md 更正：** 第 4 节 out/stage3_composer_r3/ 一条的 8,288 和"去掉 7 位"改成现行数字（8,289 位、去掉 6 位，Wesly 2026-11-30 回到总表）和现行指纹。
 - **新冻结集：** archive/frozen_2026-12-01_v9/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v8/）。当时的现行参照冻结集；之后是 v10（见下一小节）。
 
-### Final wording before the presentation (v10) (2026-12-01, after commit bbe1937)
+### Final wording before the presentation (v10) (2026-12-01, after commit 36402e7)
 
 - **作者的决定（2026-12-01）：** (1) METHODS 6.4 删去中文原文，只留英文译文，注明 translated from the internal project notes；(2) 现有的图不出现在对外文档里，README.md 和 results/README.md 去掉图的嵌入和链接，只留 'Figures are being redesigned and are not included here.'；(3) 时期分布与国籍无关，另建 table18 按所有有 IMSLP 时期分类的作曲家算，要点的时期占比改引 table18；(4) validation/en/ 的英文副本按依据描述判断，不写判断人，不改判断值、分类和理由的事实内容，原表不改；(5) validation/en/maps_br_bk_identification_log.md 留在仓库，不进 release/；(6) 要点的数字核对脚本放进项目。
 - **用途 A。** 不联网；没有改任何配对、国籍、判断值、validation/ 下的原表；results/ 原有 17 张表逐字节不变（和 v9 MANIFEST 对过，table7 也不变）。备份在 out/checks/backup_2026-12-01_v10/（13 个文件）。
@@ -373,7 +373,7 @@
 - **release/：** make_release.py（dd79963f）不复制 maps_br_bk_identification_log.md，release/README.md 写明它留在仓库；加 table18。39 个文件。检查 out/checks/release_check_2026-12-01.md：中文字符 0；写判断人的只剩 METHODS 第 293 行和要点第 65 行 AI 说明段里的 'Claude Code'；decided_by 和 author_check 两类列写的是 the author。
 - **新冻结集：** archive/frozen_2026-12-01_v10/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v9/）。当时的现行参照冻结集；之后是 v11（见下一小节）。
 
-### Basis labels in the English copies (v11) (2026-12-01, after commit 8e3cd06)
+### Basis labels in the English copies (v11) (2026-12-01, after commit 2336758)
 
 - **作者的决定（2026-12-01，按 2026-11-30 的标注规则）：** 英文副本里上一轮改出来的 "from general knowledge" 一类说法不能作依据：已有来源的写指向来源；分类是 uncertain、认不出这个人的写 "not identified; no source found"，标签事实有来源的再加指向；没有任何来源的写 "no citable source yet"；对外文字不用 "general knowledge"。早先版本的起草依据由 validation/en/README.md 'Sources and labels' 一节那句交代。
 - **用途 A。** 不联网；没有改任何判断值、分类、配对、国籍或 validation/ 下的原表；results/ 18 张表逐字节不变（和 v10 MANIFEST 对过，table7 也不变）。备份在 out/checks/backup_2026-12-01_v11/（15 个文件）。
@@ -383,26 +383,26 @@
 - **核对和 release：** check_supervisor_summary_numbers.py（3e137dc1）121 个数字全部一致；make_release.py（90e3130c）的检查报告加了 'general knowledge' 一节；release/ 39 个文件，中文 0、"general knowledge" 0，写判断人的只剩 METHODS 第 293 行和要点第 65 行的 'Claude Code'。
 - **新冻结集：** archive/frozen_2026-12-01_v11/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v10/）。当时的现行参照冻结集；之后是 v12（见下一小节）。
 
-### README texts brought up to date (v12) (2026-12-01, after commit 4d1206b)
+### README texts brought up to date (v12) (2026-12-01, after commit 5a7bec3)
 
 - **用途 A。** 只改说明文字；没有改数据、判断表、results/ 表或管道脚本（make_release.py 只改了它写进 release/README.md 的文字和冻结集路径）。备份在 out/checks/backup_2026-12-01_v12/（9 个文件）。
-- **README.md（232272f0）：** Key findings 第 1 条 29.2% 改为 29.3%（table1 3,067/10,485 = 29.25%，从原始分数舍入；Wesly 撤销后没改到）；Current status 的 Frozen data 改为"最早冻结于 8688f7e、数据最后改动于 0aaca5d、现行冻结集 v12"，新加"Changes since commit 8688f7e"一条；Completed 里国籍一条改为分来源并列、合并作补充、18 张表，文档一条改为 2026-12-01 和 release/，"a census of judgements made from knowledge" 改为 "a census of judgements and their sources"；Known issues 里"四个标签仍写 general knowledge"改为"原表四行保留起草标签，英文副本给出来源"；覆盖表下的合并国籍说明、Names 一节加"2026-12-01 起只作补充"；Folders 表加 results/、release/、external/、out/checks/ 四行，validation/en/ 一行加 English-only 文件和按依据描述；演示用文件表加 results/ 和 release/ 一行，IMSLP 分类和 nationality_merged.md 两行加补充说明；Scripts 第 6 步加 make_release.py，'not to re-run' 和 Fingerprints 改为 0aaca5d 和 v12。
+- **README.md（232272f0）：** Key findings 第 1 条 29.2% 改为 29.3%（table1 3,067/10,485 = 29.25%，从原始分数舍入；Wesly 撤销后没改到）；Current status 的 Frozen data 改为"最早冻结于 09e9690、数据最后改动于 e0a9407、现行冻结集 v12"，新加"Changes since commit 09e9690"一条；Completed 里国籍一条改为分来源并列、合并作补充、18 张表，文档一条改为 2026-12-01 和 release/，"a census of judgements made from knowledge" 改为 "a census of judgements and their sources"；Known issues 里"四个标签仍写 general knowledge"改为"原表四行保留起草标签，英文副本给出来源"；覆盖表下的合并国籍说明、Names 一节加"2026-12-01 起只作补充"；Folders 表加 results/、release/、external/、out/checks/ 四行，validation/en/ 一行加 English-only 文件和按依据描述；演示用文件表加 results/ 和 release/ 一行，IMSLP 分类和 nationality_merged.md 两行加补充说明；Scripts 第 6 步加 make_release.py，'not to re-run' 和 Fingerprints 改为 e0a9407 和 v12。
 - **results/README.md（d91729af）：** 开头一段补上 table1 的 IMSLP 钢琴曲表和复现表的配上数 2026-11-30 起从逐人表数，修了重复的 and；table1 Sources 同样补上；table2 的分组说明不再说"for figures"；table7 的来源报告改为四轮（现状看 v4）；table10、13、14 注明合并国籍是补充并指向 table16、17、18。
 - **validation/en/README.md（4029d0fc）：** 开头说明本目录还有 English-only 文件；例外里加上 2026-12-01 起按依据写的格子；新加 "Other files" 一段（maps_prefixes_sources、maps_br_bk 记录、RDA 两个文件等）；译法表 "not checked one by one" 注明只到 2026-12-01。
-- **release/README.md（由 make_release.py add80fe4 生成）：** Frozen data 一节改为最早冻结 8688f7e、最后改动 0aaca5d、8688f7e 之后的改动清单、现行冻结集 v12。
-- **要点（a4eec380）：** 第一段改为"最早冻结于 8688f7e、最后改动于 0aaca5d"并加 2026-12-01 的改动，路径 v12；第 5 节 29.2% 改为 29.3%。核对脚本（2435e89c）：29.3 改为直接对 table1 的原始分数（以前对的是 README 文字，所以没发现过时），0aaca5d 用 git log 核对，提交号后面跟逗号也能识别。122 个数字全部一致，没有漏查。
+- **release/README.md（由 make_release.py add80fe4 生成）：** Frozen data 一节改为最早冻结 09e9690、最后改动 e0a9407、09e9690 之后的改动清单、现行冻结集 v12。
+- **要点（a4eec380）：** 第一段改为"最早冻结于 09e9690、最后改动于 e0a9407"并加 2026-12-01 的改动，路径 v12；第 5 节 29.2% 改为 29.3%。核对脚本（2435e89c）：29.3 改为直接对 table1 的原始分数（以前对的是 README 文字，所以没发现过时），e0a9407 用 git log 核对，提交号后面跟逗号也能识别。122 个数字全部一致，没有漏查。
 - **release/：** 39 个文件，中文 0、"general knowledge" 和 "from knowledge" 0，写判断人的只剩 METHODS 第 293 行和要点第 65 行的 'Claude Code'。
 - **新冻结集：** archive/frozen_2026-12-01_v12/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v11/）。当时的现行参照冻结集；之后是 v13（见下一小节）。
 
-### Current frozen state and the IMSLP category count (v13) (2026-12-01, after commit 581c9f1)
+### Current frozen state and the IMSLP category count (v13) (2026-12-01, after commit 9ec795f)
 
 - **用途 A。** 只改说明文字；没有改数据、判断表、results/ 表或管道脚本（make_release.py 只改冻结集路径常量）。备份在 out/checks/backup_2026-12-01_v13/（9 个文件）。
-- **现行状态的说法：** docs/METHODS.md 开头 Status 一句和第 9.5 节改为"最早冻结于 8688f7e、数据最后改动于 0aaca5d（撤销 Wesly 的 reject）、现行冻结集 archive/frozen_2026-12-01_v13/"，9.5 保留 archive/frozen_2026-11-30/（186 个文件）作为历史并列出更早的冻结集。要点、README.md、release/README.md 已是"first frozen … last changed"的说法，只换路径。其他提到 frozen 的地方（METHODS 9.2 "For the frozen data"、9.3 的 14 个冻结文件、validation/en/README.md 的 frozen_2026-11-27 等）讲的是历史或当时状态，没改。
+- **现行状态的说法：** docs/METHODS.md 开头 Status 一句和第 9.5 节改为"最早冻结于 09e9690、数据最后改动于 e0a9407（撤销 Wesly 的 reject）、现行冻结集 archive/frozen_2026-12-01_v13/"，9.5 保留 archive/frozen_2026-11-30/（186 个文件）作为历史并列出更早的冻结集。要点、README.md、release/README.md 已是"first frozen … last changed"的说法，只换路径。其他提到 frozen 的地方（METHODS 9.2 "For the frozen data"、9.3 的 14 个冻结文件、validation/en/README.md 的 frozen_2026-11-27 等）讲的是历史或当时状态，没改。
 - **IMSLP 分类人数的口径：** README 覆盖表那一行（8,300、21,554、2,489、43）是"至少有一个 IMSLP 国籍分类"的人数（imslp_nationality_full.md，和 table4 的分母相同）；table15 的 imslp 版本（8,292、21,535、2,488、43）只算至少有一个能对应到国家的分类。差的人只有规则 4 的两个分类（validation/imslp_category_map.csv：Unaffiliated people、Other nationality people，merged_label 为空）：IMSLP 钢琴曲表 8 人（只有 Unaffiliated people 5 人，只有 Other nationality people 3 人：Bulloso, Alexander B.；Chou, Evans；Innominate；Kolland-Goldberg, Richard；Kolloff, Carl；Müller, Chr. O.；Saral, Ali Riza；Soccavo, Orlando，都没有 MB 国籍），复现表 19 人（13、6），GiantMIDI 作者作曲家表 1 人（Ali Riza Saral，Unaffiliated people），MAESTRO、SMD、MAPS、PBSCR 0。用逐人表 nationality_merged_persons.csv 算，和 table15、table4 对上。README 那一行改名 'At least one IMSLP nationality category'，表头说明写明和 table4 分母相同，表下加一段说明相差的人数和原因；results/README.md 的 table15 一节加同样的说明。
-- **核对：** 核对脚本里 8688f7e 的出处改为 METHODS 9.5 的新句子；122 个数字全部一致。release/：39 个文件，中文 0，"general knowledge"、"from knowledge" 0，写判断人的只剩两处 'Claude Code'；release/ 里的 8688f7e 都写成"first frozen"，没有写成现行状态的。
+- **核对：** 核对脚本里 09e9690 的出处改为 METHODS 9.5 的新句子；122 个数字全部一致。release/：39 个文件，中文 0，"general knowledge"、"from knowledge" 0，写判断人的只剩两处 'Claude Code'；release/ 里的 09e9690 都写成"first frozen"，没有写成现行状态的。
 - **新冻结集：** archive/frozen_2026-12-01_v13/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v12/）。当时的现行参照冻结集；之后是 v14（见下一小节）。
 
-### List names (v14) (2026-12-02, after commit c6de3ff)
+### List names (v14) (2026-12-02, after commit 0380587)
 
 - **作者指出的问题（2026-12-02）：** "IMSLP solo piano list" 名不副实（抓的是 Category:For_piano）；GiantMIDI candidate list (2026 re-run)、GiantMIDI-Piano composer list、MAPS (MUS subset)、PBSCR (full metadata) 外人看不懂。
 - **用途 A。** 不联网；没有改任何数值、配对、国籍、判断。备份在 out/checks/backup_2026-12-02_v14/（28 个文件）。
@@ -413,7 +413,7 @@
 - **release/ 检查（out/checks/release_check_2026-12-02.md）：** 中文 0；"general knowledge" 0；写判断人的只剩两处 'Claude Code'；"solo"：除文件名外，讲本项目名单的有 table11 check 列 4 格、table10 表头、validation/en/arrangement_rule_rda.md 第 3 行、maps_prefixes_sources.csv 第 37、45、62、63 行、review_reversals.csv 第 4 行（都是旧名，没改，见回复）；其余是 GiantMIDI 的 piano-solo 检测、RDA 规则 'not for solo piano'、Paganini 'Solo Violin'、网址等事实性用法。
 - **新冻结集：** archive/frozen_2026-12-02_v14/（MANIFEST.csv，状态相对 archive/frozen_2026-12-01_v13/）。当时的现行参照冻结集；之后是 v15（见下一小节）。
 
-### List names and sources (v15) (2026-12-02, after commit 43e7dbf)
+### List names and sources (v15) (2026-12-02, after commit 2ea9d35)
 
 - **用途 A。** 网络只用了作者允许的域名（doi.org、transactions.ismir.net、arxiv.org、magenta.tensorflow.org、zenodo.org、openreview.net、resources.mpi-inf.mpg.de、www.audiolabs-erlangen.de/.com、imslp.org）。没有改任何数值、配对、国籍或判断值。备份在 out/checks/backup_2026-12-02_v15/（31 个文件）。
 - **A1 旧名：** make_results_tables.py（46890298）在 LIST_COLUMNS 之后加 TEXT_RENAME，写表时对所有文字格和表头替换（IMSLP solo piano list、GiantMIDI-Piano composer list、the 2022 candidate list、in the 2026 re-run、列名 imslp_solo_piano_list_percent）；脚本内部的核对仍用旧名。和 v14 逐格比：16 格加 table10 表头变，全部等于替换后的文字；其余 14 张表逐字节不变。新指纹 table4 e42e1515、table7 dc9326ba、table10 0aeebfb8、table11 bef3cf73。validation/en/arrangement_rule_rda.md 第 3 行（5a44ab29 -> 16bdbac2）、maps_prefixes_sources.csv 第 37、45、62、63 行 5 格（ef203856 -> 0fb5dd76）、review_reversals.csv 第 4 行 1 格（1de33679 -> 0c184d8f）；BOM、CRLF、其他格不变；没有脚本读这三个文件的内容或钉它们的指纹。
@@ -423,18 +423,18 @@
 - **D：** 核对脚本 out/checks/check_supervisor_summary_numbers.py（3ca42ee0）：要点表格行改用短名，'PBSCR 100'、'candidate list (2026)'、'MAESTRO v3.0.0' 当名单名，'section 3' 当节号；122 个数字全部一致，没有漏查。release/ 39 个文件，检查报告 out/checks/release_check_2026-12-02.md：中文 0，general knowledge 和 from knowledge 0，写判断人的只剩两处 'Claude Code'（AI 说明段），'solo' 只出现在 GiantMIDI 的 piano-solo 过滤、RDA 规则、网址、曲名和 Paganini 'Solo Violin' 等，不指本项目的名单。make_results_figures.py 和 out/checks/nationality_by_source_2026-12-01.py 按旧名单名读表，v14 以后不改就跑不通，没跑。
 - **新冻结集：** archive/frozen_2026-12-02_v15/（MANIFEST.csv，状态相对 archive/frozen_2026-12-02_v14/）。当时的现行参照冻结集；之后是 v16（见下一小节）。
 
-### Figures and talk references (v16) (2026-12-02, after commit fad4008)
+### Figures and talk references (v16) (2026-12-02, after commit f299130)
 
 - **用途 A。** 没有改任何数值、配对、国籍、判断值、results/ 的表、README、METHODS、要点或 release/。备份在 out/checks/backup_2026-12-02_v16/（还有旧脚本在 v13 表上画的 10 张图 old_script_on_v13_tables/，检查脚本要读）。
-- **A1 盘点：** out/checks/figures_inventory_2026-12-02_v16.md（a164de0d，脚本同名 .py，读提交 fad4008）：484 个图片或 PDF 文件，release/ 里 0 个；README、METHODS、要点、release 里没有一行写到图的文件名，只有 results/figures/README.md 写；10 张图都有旧名。
+- **A1 盘点：** out/checks/figures_inventory_2026-12-02_v16.md（a164de0d，脚本同名 .py，读提交 f299130）：484 个图片或 PDF 文件，release/ 里 0 个；README、METHODS、要点、release 里没有一行写到图的文件名，只有 results/figures/README.md 写；10 张图都有旧名。
 - **A2、A3：** make_results_figures.py（8bdfbc6d）用 ast 从 make_results_tables.py 读 LIST_RENAME、TEXT_RENAME（miniconda 没有 psycopg2，不能 import），图上用 v15 短名（基准写 'IMSLP piano list, the reference'）；新选项 --out-dir、--data-dir（存图前把用到的值写成 CSV）、--text-svg-dir。10 张图重画，文件名不变，没有引用要改。out/checks/nationality_by_source_2026-12-01.py（bb6ecfef）其实不画图，只写一份 Markdown；查表用 LIST_RENAME，报告仍用内部旧名（make_results_tables.py 按旧名读它并钉指纹），重跑后逐字节不变（66696d73，20 项核对全部相同）。
 - **核对：** out/checks/check_figures_2026-12-02_v16.py（3acebcde）写 figures_check_2026-12-02_v16.md（fd7fcbb5）：0 个问题；figure_data_2026-12-02_v16/ 的 721 个单元格和 results/ 逐个相同，28 个图里算出来的值重算（图 9 图注 4 个计数和旧图注比）；v13 表和现在的表每一格除改名外相同；新图的非文字元素和旧脚本在 v13 表上画的逐个相同，数字文字相同；figure_text_check_v16/ 的 SVG 里旧名和 solo 都是 0。查出 results/figures/ 里图 1、图 6 的旧 SVG 是 Wesly 撤销以前画的（v8 只在 PNG 变了时才拷回；PNG 没变），这次重画后和表一致，图上印的数字不变。
-- **release：** 重跑 make_release.py（在建 sources_2026-12-02_talk/ 之前），39 个文件和 fad4008 逐字节相同；out/checks/release_check_2026-12-02_v16.md（cb72727c）。（make_release.py 会合并 external/ 下所有 manifest.csv；2026-12-03 起按文件夹名排除 external/sources_2026-12-02_talk/，见 v17。）
+- **release：** 重跑 make_release.py（在建 sources_2026-12-02_talk/ 之前），39 个文件和 f299130 逐字节相同；out/checks/release_check_2026-12-02_v16.md（cb72727c）。（make_release.py 会合并 external/ 下所有 manifest.csv；2026-12-03 起按文件夹名排除 external/sources_2026-12-02_talk/，见 v17。）
 - **B 讲稿出处：** external/sources_2026-12-02_talk/（manifest.csv 29c3a6b9，29 个请求、28 个文件；scripts/fetch.py 9039b96d，多一列 content_type，跳转只在同一网站内跟）；docs/talk_references_2026-12-02.md（不进 release、不进 web_sources_archive.csv）。没取到：第 5、8、9、10、13 条（403 人机验证）、12（404）、18（跳到 dl.acm.org，没跟）、Crossref 的 HSR DOI（404）。C1、C2 支持，C4 支持（转述），C3、C6 部分支持，C8 支持（第 18 条未取得），C9 只有摘要，C5、C7 未取得。29 条引文由 out/checks/check_talk_references_2026-12-02.py（4aa426d2）在存档和所写页码上全部找到。
 - **当时没改、等作者决定（2026-12-03 都已按作者的决定改，见 v17）：** README.md、docs/METHODS.md、要点、release/README.md 里的现行冻结集路径仍是 v15（本轮不许改这些文字）；results/figures/README.md 第 3、10、12、14、15、16 行仍有旧名；v15 写的 'the same sentences are in arXiv 2010.07061 v3'（make_release.py、release/README.md）不准确：v3 第 4.3 节是 'The nationality of 2,786 composers are initially obtained ...'，第 3 节也有大小写和拼写的小差异；图 9 'historical territory' 31/130 = 23.846%，表是 23.85，图按表再舍入印成 23.9（直接舍入是 23.8）。
 - **新冻结集：** archive/frozen_2026-12-02_v16/（MANIFEST.csv，状态相对 archive/frozen_2026-12-02_v15/）。当时的现行参照冻结集；之后是 v17（见下一小节）。
 
-### Open points of v16 (v17) (2026-12-03, after commit 4c96364)
+### Open points of v16 (v17) (2026-12-03, after commit 02cd2ed)
 
 - **用途 A。** 只处理 v16 报告里等作者决定的第 1 到 5 条；不联网；没有改任何数值、配对、国籍、判断值。备份在 out/checks/backup_2026-12-03_v17/（89 个文件）。
 - **A 讲稿出处：** make_release.py（e064a4b6）加 SOURCES_NOT_INCLUDED，按文件夹名排除 external/sources_2026-12-02_talk/；sources_index.csv 仍是 742 行、10 个 manifest，逐字节不变。release/README.md 那一行改为 'archived as evidence'，MANIFEST 里 sources_index.csv 的来源说明跟着改。
@@ -446,7 +446,7 @@
 - **查出、当时没改（2026-12-03 都已处理，见 v18）：** release/validation/ 的英文副本里仍有旧名单名（v14 决定保留）；bias_era_sources.py 按旧名单名查 table8（第 159 到 168 行），v14 改名以后那项核对会悄悄跳过。
 - **新冻结集：** archive/frozen_2026-12-03_v17/（MANIFEST.csv，状态相对 archive/frozen_2026-12-02_v16/）。当时的现行参照冻结集；之后是 v18（见下一小节）。
 
-### Open points of v17 (v18) (2026-12-03, after commit e2ae519)
+### Open points of v17 (v18) (2026-12-03, after commit 4639eec)
 
 - **用途 A。** 处理 v17 报告里没把握的第 1、3、4 条；不联网；没有改任何配对、国籍、判断值。备份在 out/checks/backup_2026-12-03_v18/（95 个文件）。
 - **A 会悄悄跳过的核对（out/checks/silent_checks_2026-12-03_v18.md，a8ea7a82）：** bias_era_sources.py（281600be）原来按自己抄的旧名单名查 table8，v14 改名后 48 格只核对了 SMD 的 6 格；现在用 ast 读 LIST_RENAME，找不到就报错，48 格全部核对并通过；输出写在 out/checks/era_sources_coverage_2026-12-03_v18.md（473ac432），和原报告只差记指纹和时间的第 5 行，原报告没覆盖。另有 4 处同类（make_results_tables.py 的 table5 第 2 节核对和 table13 的预期人数，make_results_figures.py 图 4 的 Other 行，bias_imslp_nationality_2022.py 的 EXPECTED_HAS），都改成报错；bias_imslp_nationality_2022.py b5d27e56 -> 54ca475f，bias_imslp_page_dates.py（0af51756）里钉的指纹跟着改（这两个脚本本来就停在 2026-11-21 的冻结指纹上，没法跑，只编译和单独试了条件）。
@@ -456,19 +456,19 @@
 - **当时没改、等作者决定（2026-12-03 都已处理，见 v19）：** README.md、docs/METHODS.md、要点、release/README.md 里的现行冻结集路径仍是 v17（本轮不含这一项）；METHODS 没写舍入规则；make_results_tables.py 的 write() 对不在 LIST_RENAME 里的名字照原样写。
 - **新冻结集：** archive/frozen_2026-12-03_v18/（MANIFEST.csv，状态相对 archive/frozen_2026-12-03_v17/）。当时的现行参照冻结集；之后是 v19（见下一小节）。
 
-### Open points of v18, table 11 and the script index (v19) (2026-12-03, after commit 0bd3cb1)
+### Open points of v18, table 11 and the script index (v19) (2026-12-03, after commit 4eb8007)
 
 - **用途 A。** 不联网；没有改任何配对、国籍、判断值。备份在 out/checks/backup_2026-12-03_v19/（93 个文件）。**作者的规则（2026-12-03）：每一轮都把写'现行冻结集'的地方改成本轮新建的冻结集。**
 - **A：** make_release.py（7eb4a5c6）加必填参数 --frozen-set NAME；FROZEN_SET 和 CURRENT_FROZEN 列的 7 处（README.md 3、docs/METHODS.md 2、要点 1、release/README.md 1）必须等于 NAME，找不到也报错。以后每轮改 FROZEN_SET、这几份文档和 check_supervisor_summary_numbers.py 的排除项，再跑 `python make_release.py --frozen-set <名字>`。
 - **B：** make_results_tables.py（ebde0142）的 write() 遇到既不在 LIST_RENAME、也不在 NOT_LIST_NAMES（8 个抽样或分组名）里的名单列取值就报错；table1 的备注按名单写全，名字对不上就报错。
-- **C：** bias_imslp_nationality_2022.py（f76e679b）有自己的 EXPECTED_INPUTS（20 个文件）和 MB 快照核对，MAESTRO 的两个预期数改为 43（00224e5，作者 2026-11-28 的决定），加 --out；完整跑过一次，三个巴西数字不变，原报告 deb35b66 没覆盖（不带 --out 跑会覆盖它，make_results_tables.py 会停）。bias_imslp_page_dates.py 9376e8b9。报告 out/checks/imslp_2022_rerun_2026-12-03_v19.md。bias_authority_probe.py 还钉着 bias_imslp_page_dates.py 的旧指纹 9f9fc13e（v18 起就不符；它更早就停在 2026-11-21 的冻结指纹上）。（v20 起：两个脚本默认写到 out/checks/，旧指纹已更新，见 v20 小节。）
+- **C：** bias_imslp_nationality_2022.py（f76e679b）有自己的 EXPECTED_INPUTS（20 个文件）和 MB 快照核对，MAESTRO 的两个预期数改为 43（0f52e5a，作者 2026-11-28 的决定），加 --out；完整跑过一次，三个巴西数字不变，原报告 deb35b66 没覆盖（不带 --out 跑会覆盖它，make_results_tables.py 会停）。bias_imslp_page_dates.py 9376e8b9。报告 out/checks/imslp_2022_rerun_2026-12-03_v19.md。bias_authority_probe.py 还钉着 bias_imslp_page_dates.py 的旧指纹 9f9fc13e（v18 起就不符；它更早就停在 2026-11-21 的冻结指纹上）。（v20 起：两个脚本默认写到 out/checks/，旧指纹已更新，见 v20 小节。）
 - **D：** docs/METHODS.md 8.2 加舍入规则一段（四舍五入，table 6 的 3.13 和 new_corpora_step2.md 的 3.12）。
 - **E：** table11 删掉 1,459 位那一行（作者决定，不是错误率；results/table11_error_checks.csv e02a5d07，其余 10 行和表头不变）；results/README.md、METHODS 第 5 节和 5.2 跟着改，事实保留。
 - **G：** docs/SCRIPTS.md（07af4503）：90 个 .py 的索引，Current pipeline 35、Produces reports still cited 42、Historical 13；README.md 开头有链接。没有移动、删除、改名任何脚本。以后新加脚本要补进去。
 - **核对：** 其余 17 张表逐字节不变，图没有换（10 张 PNG 重画逐字节相同）；要点 122 个数字全部一致；release/ 39 个文件，6 个不同（out/checks/release_check_2026-12-03_v19.md，48c8c63c）。out/checks/check_figures_2026-12-03_v18.py 钉着 v17 的表，这一轮起会报 table11；下次改图要新做一份。
 - **新冻结集：** archive/frozen_2026-12-03_v19/（MANIFEST.csv，状态相对 archive/frozen_2026-12-03_v18/）。当时的现行参照冻结集；之后是 v20（见下一小节）。
 
-### Open points of v19 (v20) (2026-12-03, after commit cdf35d6)
+### Open points of v19 (v20) (2026-12-03, after commit d4e7002)
 
 - **用途 A。** 联网只有 E（Wikipedia、IMSLP、web.archive.org）和 G（imslp.org API）。没有改任何配对、国籍、判断值或类别；results/ 的 18 张表逐字节不变。总报告 out/checks/open_points_2026-12-03_v20.md。备份在 out/checks/backup_2026-12-03_v20/（216 个文件）。
 - **A：** METHODS 8.2 改为 'Percentages, ratios and expected counts ...'。
@@ -482,7 +482,7 @@
 - **核对：** 要点 123 个数字全部一致（比以前多 2026-12-03 一个）；release/ 39 个文件，10 个不同（out/checks/release_check_2026-12-03_v20.md）；external/sources_2026-12-03_brazil_creators/ 不进 sources_index.csv（SOURCES_NOT_INCLUDED）。out/checks/validation_names_2026-12-03_v18.py 默认覆盖自己的 v18 报告，其中两项比较绑定 v18 的文件，以后每次都会报差异；名单名一节本身一致（v21 起已改）。
 - **新冻结集：** archive/frozen_2026-12-03_v20/（MANIFEST.csv，状态相对 archive/frozen_2026-12-03_v19/）。当时的现行参照冻结集；之后是 v21（见下一小节）。
 
-### Open points of v20 (v21) (2026-12-03, after commit cc44cc0)
+### Open points of v20 (v21) (2026-12-03, after commit 3f820f9)
 
 - **用途 A。** 联网只有 B（en.wikisource.org）、C（web.archive.org）、E（imslp.org API）。没有改任何配对、国籍、判断值或类别；results/ 的 18 张表逐字节不变。总报告 out/checks/open_points_2026-12-03_v21.md。备份在 out/checks/backup_2026-12-03_v21/。
 - **A：** 默认会覆盖已有文件的 7 个脚本（bias_unverified_sample.py、bias_unmatched_audit.py、stage1_composer_alignment_r2.py、stage1_composer_alignment_r3.py、stage2_acceptance_report.py、out/checks/table7_round4_2026-11-30.py、out/checks/validation_names_2026-12-03_v18.py）改成默认写带日期的新文件（r2、r3 写 out/checks/stage1_r2_<日期>/、stage1_r3_<日期>/），拒绝已有路径；table7_round5_2026-12-03.py 同样改了。r3 脚本里钉的 r2 脚本指纹 3e5e57f0 -> 43d766d5；r3 脚本现在 d2c92fca。第 4 节里这几个脚本的指纹是改之前的。external/ 的 3 个在 docs/SCRIPTS.md 标 Do not run（其中两个会把表 7 来源表截回第二、三轮）；bias_pbscr_matching_compare.py 没改，是 2026-11-26 的记录，会报错停下。
@@ -494,7 +494,7 @@
 - **核对：** 要点 123 个数字全部一致；release/ 39 个文件，8 个不同（out/checks/release_check_2026-12-03_v21.md）；图核对 0 个问题（figures_check_2026-12-03_v21.md）；docs/SCRIPTS.md 97 个脚本。
 - **新冻结集：** archive/frozen_2026-12-03_v21/（MANIFEST.csv，状态相对 archive/frozen_2026-12-03_v20/）。当时的现行参照冻结集；之后是 v22（见下一小节）。
 
-### The book behind the Wikisource page (v22) (2026-12-03, after commit 7409a9e)
+### The book behind the Wikisource page (v22) (2026-12-03, after commit 37c5065)
 
 - **用途 A。** 联网只有 en.wikisource.org 一次（书的目录页，存档 external/sources_2026-12-03_wikisource/）。没有改任何配对、国籍、判断值或数字；results/ 的 18 张表逐字节不变。报告 out/checks/open_points_2026-12-03_v22.md。备份在 out/checks/backup_2026-12-03_v22/（112 个文件）。
 - **A：** Morgan 的出生地（表 7 来源表第 866 行）来源写成原始出版物：A Woman of the Century，Frances E. Willard 和 Mary A. Livermore 编，Buffalo、Chicago、New York: Charles Wells Moulton，1893，第 521 页，accessed via Wikisource；来源表现 a1627d87。对外文字里的 Wikisource 改成 'A Woman of the Century (1893, via Wikisource)'（README、results/README、图的 README、METHODS、validation/en/README、图 9 图注）。**以后提到这条来源写原书，不写 Wikisource 作来源。** 中文分类表对应行没有写来源，没改。
@@ -502,7 +502,7 @@
 - **核对：** 要点 123 个数字全部一致；release/ 39 个文件，8 个不同（out/checks/release_check_2026-12-03_v22.md）；图核对 0 个问题，只有图 9 图注变（figures_check_2026-12-03_v22.md）；docs/SCRIPTS.md 98 个脚本。
 - **新冻结集：** archive/frozen_2026-12-03_v22/（MANIFEST.csv，状态相对 archive/frozen_2026-12-03_v21/）。当时的现行参照冻结集；之后是 v23（见下一小节）。
 
-### Morgan entry and page number (v23) (2026-12-03, after commit f182c70)
+### Morgan entry and page number (v23) (2026-12-03, after commit 1e0043d)
 
 - **用途 A。** 联网只有 en.wikisource.org 一次（扫描页 Page:Woman_of_the_Century.djvu/526，存档 external/sources_2026-12-03_wikisource_page/）。没有改任何配对、国籍、判断值或数字；results/ 的表和图都不变。报告 out/checks/open_points_2026-12-03_v23.md。备份在 out/checks/backup_2026-12-03_v23/（107 个文件）。
 - **A：** 引文在 Maud Morgan 词条里，讲她父亲 George Washbourne Morgan；表 7 第 120 行就是 George Washbourne Morgan（名字、IMSLP 键、MB a1ca4d50、作曲家表第 174 行）。521 是印刷页码（扫描页页眉 'MORGAN. MORRIS. 521'），526 是 djvu 页号；肖像文件名里的 531 含义查不出。来源表第 866 行说明、METHODS 4.7、validation/en/README 写明词条是他女儿的；来源表现 8f4618c1。
@@ -510,7 +510,7 @@
 - **核对：** 要点 123 个数字全部一致；release/ 39 个文件，7 个不同（out/checks/release_check_2026-12-03_v23.md）；图核对 0 个问题、没有变化（figures_check_2026-12-03_v23.md）；docs/SCRIPTS.md 99 个脚本。
 - **新冻结集：** archive/frozen_2026-12-03_v23/（MANIFEST.csv，状态相对 archive/frozen_2026-12-03_v22/）。当时的现行参照冻结集；之后是 v24（见下一小节）。
 
-### Lazare page and Morgan page number checked (v24) (2026-12-04, after commit c604e21)
+### Lazare page and Morgan page number checked (v24) (2026-12-04, after commit 1229431)
 
 - **用途 A。** 联网只有 www.svm.be 一次（存档 external/sources_2026-12-04_svm/）。没有改任何配对、国籍、判断值或数字；results/ 的表和图都不变。报告 out/checks/open_points_2026-12-04_v24.md。备份在 out/checks/backup_2026-12-04_v24/（106 个文件）。
 - **A：** 作者提供的 SVM 网页（Martin Lazare，生卒日期和 IMSLP、MB 逐日相同）没有写钢琴家、法国或巴黎。来源表追加第 868、869 行（现 8ca17760）：'Belgian pianist' 仍 partial，'active in France' 仍 unclear。按 METHODS 4.7 的规则（每个关键事实都是 yes 或 partial 才算 partly）这一行仍是 unsourced，计数 81、48、0、1 不变；要不要改规则等作者决定（v25 起作者按 Parent 1907 改为错误，这条理由已撤回）。脚本 out/checks/table7_round7_2026-12-04.py，报告 table7_sourcing_v7_2026-12-04.md。
@@ -521,7 +521,7 @@
 - **核对：** 要点 123 个数字全部一致；release/ 39 个文件，8 个不同（out/checks/release_check_2026-12-04_v24.md）；图核对 0 个问题、没有变化（figures_check_2026-12-04_v24.md）；docs/SCRIPTS.md 101 个脚本。
 - **新冻结集：** archive/frozen_2026-12-04_v24/（MANIFEST.csv，状态相对 archive/frozen_2026-12-03_v23/）。当时的现行参照冻结集；之后是 v25（见下一小节）。
 
-### Lazare changed to error, outward numbers check (v25) (2026-12-04, after commit 46a58e7)
+### Lazare changed to error, outward numbers check (v25) (2026-12-04, after commit 342e765)
 
 - **用途 A。** 联网只有 archive.org（含 *.us.archive.org）和 imslp.org（存档 external/sources_2026-12-04_lazare/）。没有改任何配对和国籍。报告 out/checks/open_points_2026-12-04_v25.md。备份在 out/checks/backup_2026-12-04_v25/（118 个文件）。
 - **L（作者 2026-12-04 的决定）：** 表 7 第 12 行 Martín Lazare 由移民或出生地改为错误（低），来源 Hortense Parent, Répertoire encyclopédique du pianiste, vol. 2 (Paris: Hachette, 1907), p. 170（扫描页 n209）。原来'在法国活动'的理由没有来源，已撤回。分类计数 错误 17、移民或出生地 73、历史疆域 31、可能不是同一个人 2、存疑 7；来源支撑 82、48、0、0；17 个错误 7、10；只算 supported 7/55/13/1/6。改了中英文分类表（36f4d981、a2582b12）、旧分类表的说明（18fb56a6、f6e1678d，类别不变）、out/bias_chapter/giantmidi_error_side.csv（e8682c60，17 行）、来源表（429e5425，885 行，新加第 870 到 886 行；第 52、770、865、867、869 行的事实标明已撤回）。脚本 out/checks/table7_round8_2026-12-04.py，报告 table7_sourcing_v8_2026-12-04.md。
@@ -533,7 +533,7 @@
 - **核对：** 表 7 变，其余 17 张表逐字节不变；图只有图 9 变；要点 123 个数字全部一致；release/ 39 个文件，11 个不同（out/checks/release_check_2026-12-04_v25.md）；docs/SCRIPTS.md 105 个脚本。
 - **新冻结集：** archive/frozen_2026-12-04_v25/（MANIFEST.csv，状态相对 archive/frozen_2026-12-04_v24/）。当时的现行参照冻结集；之后是 v26（见下一小节）。
 
-### Downstream reruns and Lazare wording (v26) (2026-12-04, after commit 0d0000e)
+### Downstream reruns and Lazare wording (v26) (2026-12-04, after commit ef78993)
 
 - **用途 A。** 联网只有 archive.org 一页（索引页 n25，存档 external/sources_2026-12-04_lazare/，README_2026-12-04_v26.md、manifest_2026-12-04_v26.csv）。没有改任何配对、国籍、类别、confidence 或计数。报告 out/checks/open_points_2026-12-04_v26.md。备份在 out/checks/backup_2026-12-04_v26/。
 - **A：** bias_nationality_merged.py、bias_imslp_nationality_2022.py、bias_imslp_page_dates.py、bias_authority_probe.py、bias_authority_links.py 断网重跑，新报告 out/checks/*_2026-12-04_v26；和旧报告只差指纹、时间（2022 那份另有早已计入的 MAESTRO 44 变 43），逐人表逐字节相同。merged 和两个 authority 脚本现在默认写 out/checks/ 的带日期新文件、拒绝已有文件；两个 authority 脚本改用 bias_nationality_merged.FROZEN 的现行指纹，可以跑了（probe 不带 --offline 才写报告；存盘状态都是完成或停掉，不会联网）。make_results_tables.py（30bc1828）改读这四份新报告和 nationality_comparison_r3_2026-12-04_v26.md，18 张表逐字节不变。
@@ -546,17 +546,17 @@
 - **核对：** 表只有 table7 的 Lazare 一格变；图没有变；要点 123 个数字全部一致；对外数字 59 处一致；release/ 39 个文件，10 个不同（out/checks/release_check_2026-12-04_v26.md）；docs/SCRIPTS.md 107 个脚本。
 - **新冻结集：** archive/frozen_2026-12-04_v26/（MANIFEST.csv，状态相对 archive/frozen_2026-12-04_v25/）。当时的现行参照冻结集；之后是 v27（见下一小节）。
 
-### Wesly leftovers and confidence (v27) (2026-12-04, after commit 8e8886e)
+### Wesly leftovers and confidence (v27) (2026-12-04, after commit 8e7debe)
 
 - **用途 A。** 作者说这是数据部分的最后一轮。联网只有 archive.org 三页（n1、n9、n10，存档 external/sources_2026-12-04_lazare/，README_2026-12-04_v27.md）。没有改任何配对、国籍、类别。报告 out/checks/open_points_2026-12-04_v27.md。备份在 out/checks/backup_2026-12-04_v27/。
-- **A：** METHODS 里 Wesly 撤销（0aaca5d）后漏改的数改正：合并国籍不一致 96/2,794（3.44%）、247/7,273（3.40%）、39/1,631（2.39%），原标签 288、889、154、164；MB 出生年 41.23%；配上 MB 29.25%。清单 out/checks/stale_numbers_2026-12-04_v27.md。check_outward_numbers.py（8fcb96f0）加了这些数，现在 69 处。
+- **A：** METHODS 里 Wesly 撤销（e0a9407）后漏改的数改正：合并国籍不一致 96/2,794（3.44%）、247/7,273（3.40%）、39/1,631（2.39%），原标签 288、889、154、164；MB 出生年 41.23%；配上 MB 29.25%。清单 out/checks/stale_numbers_2026-12-04_v27.md。check_outward_numbers.py（8fcb96f0）加了这些数，现在 69 处。
 - **B：** 分类表 confidence 列的定义（作者给的）写进 METHODS 6.2 和 validation/en/README.md；Lazare 由 low 改 high（作者 2026-12-04）。17 个 error 高 14、中 3、低 0；130 行 高 71、中 47、低 12。指纹：f3538764、170a1022、giantmidi_error_side.csv a7bedc5c、来源表 5b5c61ad、bias_nationality_comparison_r3.py 89caa3e4、make_results_tables.py 5ee315f0。脚本 out/checks/table7_round10_2026-12-04.py，报告 table7_sourcing_v10_2026-12-04.md、nationality_comparison_r3_2026-12-04_v27.md。
 - **C（停）：** 书名页是扫描页 n10，印刷部分没有年份，但紫色送存章下面像是 1907，所以年份注没改，等作者定。
 - **Internal record (not for outward documents):** the scan images n1, n9 and n10 were opened and read by Claude Code on 2026-12-04; the author had not checked them.
 - **核对：** 表只有 table7 变；图没有变；要点 123 个数字、对外数字 69 处全部一致；release/ 39 个文件，10 个不同（out/checks/release_check_2026-12-04_v27.md）；docs/SCRIPTS.md 109 个脚本。
 - **新冻结集：** archive/frozen_2026-12-04_v27/（MANIFEST.csv，状态相对 archive/frozen_2026-12-04_v26/）。当时的现行参照冻结集；之后是 v28（见下一小节）。
 
-### Number trace of the outward texts (v28) (2026-12-04, after commit 5b59bf6)
+### Number trace of the outward texts (v28) (2026-12-04, after commit 4a12795)
 
 - **用途 A。** 不联网。没有改任何配对、国籍、判断值或类别；results/ 的 18 张表和 10 张图和 v27 逐字节相同。备份在 out/checks/backup_2026-12-04_v28/（含改之前的 release/）。
 - **A 追源：** out/checks/number_trace_2026-12-04_v28.csv（列 文件、行号、原句、数、这个数说的是什么、来源、重算值、状态）：README.md、release/README.md（make_release.py 生成）、docs/METHODS.md、results/README.md、results/figures/README.md、要点、validation/en/README.md 里抽出 1,571 个数字记号（日期、提交号、指纹、节号、行号、页码等先按规则遮掉），其中 235 个不是数据（节号、名单名 PBSCR 100、规则常数、阶段名、DOI、版本号、书的出版年等），单列在 out/checks/number_trace_excluded_2026-12-04_v28.csv 并写明原因；其余 1,336 个：match 1,179、history 152、mismatch 2、no_source 3。抽取、自动对源和逐行复核的脚本在草稿目录，没有放进项目。自动对源只按"值出现在段落引用的文件里"会配错格子（抽查 30 个错 5 个），所以改为三种：句子内从计数重算、按名单核对到表格单元格、其余逐行人工复核并重算。
@@ -566,17 +566,17 @@
 - **C：** make_results_tables.py 重跑，18 张表和 v27 逐字节相同；图用 out/checks/check_figures.py 重画核对（out/checks/figures_check_2026-12-04_v28.md）：0 个问题，10 张 PNG 和 v27 相同；要点核对写到新文件 out/checks/supervisor_summary_numbers_2026-12-04_v28.md：123 个数字全部一致；make_release.py --frozen-set frozen_2026-12-04_v28：release/ 39 个文件，4 个不同（MANIFEST.csv、README.md、methods/METHODS.md、要点），out/checks/release_check_2026-12-04_v28.md；docs/SCRIPTS.md 111 个脚本。
 - **新冻结集：** archive/frozen_2026-12-04_v28/（MANIFEST.csv，状态相对 archive/frozen_2026-12-04_v27/）。当时的现行参照冻结集；之后是 v29（见下一小节）。
 
-### Check statements and current status (v29) (2026-12-04, after commit b0c84d3)
+### Check statements and current status (v29) (2026-12-04, after commit b194546)
 
 - **用途 A。** 不联网。没有改任何数据、配对、国籍、判断值或类别；results/ 的 18 张表和 10 张图和 v28 逐字节相同。备份在 out/checks/backup_2026-12-04_v29/（含改之前的 release/）。
 - **A（讲核对的句子）：** 清单 out/checks/check_statements_2026-12-04_v29.csv（39 处，文件、行号、说法、当前情况、状态、改动）。改了：现行冻结集名 v28 → v29（README 3 处、METHODS 2 处、要点 1 处、make_release.py）；release/README "Where the numbers come from" 重写（v28 追源的清单、三个 MAPS 文档的数在仓库里没有来源、check_outward_numbers.py 本次比了多少条、要点核对多少个数和最新报告；后两个数由 make_release.py 生成时从本次运行和最新的 supervisor_summary_numbers_*.md 取，不写死，新函数 summary_check）。补了追源的句子：README Completed 新一条、METHODS 9.3 新一条（1,336、612、123）、results/README 第 5 行那段末尾一句。
 - **A5：** check_outward_numbers.py 新加 check_scale()：结果表张数（README 3 处）、追源的数（1,336，number_trace CSV 行数）、本检查的条数（本次运行算，含这些句子自身，现在 612）、要点核对的数（最新报告）、探查脚本核对的冻结文件数（14，bias_imslp_nationality_probe.FROZEN）、三个早期冻结集的文件数（186、23、72），共 10 条；SCALE_MIN 防句子丢失。改坏测试（草稿目录 v29/test_scale.py）5 处都报错。results/README 的 "eighteen" 是英文单词，没挂。
-- **B（README 和 release/README 的现状句）：** 清单 out/checks/status_statements_2026-12-04_v29.csv（26 处）。改了：Lazare 的类别和 confidence 都在 2026-12-04 改过（README 3 处、make_release.py 2 处）；"Changes since 8688f7e" 加上数字追源和核对（README、make_release.py 的 SINCE）；README 文件表里 out/bias_chapter/nationality_comparison_r3.md 写明是 2026-11-30 的版本、现行分类在 out/checks/nationality_comparison_r3_2026-12-04_v27.md 第 6 节和表 7；reorg_progress.md 写明只记到 2026-11-28；cleanup_inventory 写明是 2026-11-24 的清单。只列没改（要作者定）：Purpose B "after the conference"；presentation_index.md（2026-11-25 以后没更新）和 README "Files used for the presentation" 一节要不要保留。
+- **B（README 和 release/README 的现状句）：** 清单 out/checks/status_statements_2026-12-04_v29.csv（26 处）。改了：Lazare 的类别和 confidence 都在 2026-12-04 改过（README 3 处、make_release.py 2 处）；"Changes since 09e9690" 加上数字追源和核对（README、make_release.py 的 SINCE）；README 文件表里 out/bias_chapter/nationality_comparison_r3.md 写明是 2026-11-30 的版本、现行分类在 out/checks/nationality_comparison_r3_2026-12-04_v27.md 第 6 节和表 7；reorg_progress.md 写明只记到 2026-11-28；cleanup_inventory 写明是 2026-11-24 的清单。只列没改（要作者定）：Purpose B "after the conference"；presentation_index.md（2026-11-25 以后没更新）和 README "Files used for the presentation" 一节要不要保留。
 - **C：** make_results_tables.py 重跑，18 张表和 v28 逐字节相同；check_figures.py（figures_check_2026-12-04_v29.md）0 个问题，图不变；要点核对 out/checks/supervisor_summary_numbers_2026-12-04_v29.md 123 个全部一致；check_outward_numbers.py 612 条全部一致（69 + 533 + 10）；make_release.py --frozen-set frozen_2026-12-04_v29：39 个文件，5 个不同（MANIFEST.csv、README.md、methods/METHODS.md、results/README.md、要点），out/checks/release_check_2026-12-04_v29.md；docs/SCRIPTS.md 仍 111 个脚本（check_outward_numbers.py 的说明和它的行号引用更新）。
 - **以后：** 对外文字里写了核对规模的句子（结果表张数、1,336、612、123、14、186、23、72）由 check_scale 核对；check_outward_numbers.py 的条数变了，要改 METHODS 9.3 的数，release/README 的数自动生成。
 - **新冻结集：** archive/frozen_2026-12-04_v29/（MANIFEST.csv，状态相对 archive/frozen_2026-12-04_v28/）。当时的现行参照冻结集；之后是 v30（见下一小节）。
 
-### Wording of four places (v30) (2026-12-04, after commit e94fd18)
+### Wording of four places (v30) (2026-12-04, after commit ac5b92f)
 
 - **用途 A。** 不联网；只改文字。results/ 的 18 张表和 10 张图和 v29 逐字节相同。备份在 out/checks/backup_2026-12-04_v30/（含改之前的 release/）。
 - **作者的决定（2026-12-04）：** README 第 69 行（IMSLP 计划"会后进行"）不改，会议还没开；README "Files used for the presentation" 一节保留。
@@ -584,7 +584,7 @@
 - **核对：** 锚点表不用重新生成（check_outward_numbers.py 612 条全部一致，改的句子没有碰到锚点）；要点核对 123 个全部一致（out/checks/supervisor_summary_numbers_2026-12-04_v30.md）；图 0 个问题（figures_check_2026-12-04_v30.md）；release/ 39 个文件，4 个不同（MANIFEST.csv、README.md、methods/METHODS.md、要点），out/checks/release_check_2026-12-04_v30.md；docs/SCRIPTS.md 111 个脚本（make_release.py 的行号引用更新）。
 - **新冻结集：** archive/frozen_2026-12-04_v30/（MANIFEST.csv，状态相对 archive/frozen_2026-12-04_v29/）。当时的现行参照冻结集；之后是 v31（见下一小节）。
 
-### MAESTRO work alignment in release/ (v31) (2026-12-06, after commit 598f2ce)
+### MAESTRO work alignment in release/ (v31) (2026-12-06, after commit f4fcfb4)
 
 - **用途 B。** 不联网；没有改任何配对、国籍、判断值或分析结果；results/ 的 18 张表和图都不变。备份在 out/checks/backup_2026-12-06_v31/（9 个要改的文件，加 release_before/ 里改之前的 release/）。
 - **作者的决定（2026-12-06）：** MAESTRO 作品层对齐（用途 B）放进 release/，和用途 A 分开：对齐结果放 release/work_alignment/，作者的核对决定放 release/validation/；METHODS 新一节、validation/en/README.md 新加的说明、release/README.md 文件表新加的行都不写数字（日期除外），数字只出现在 work_alignment/README.md，由 make_release.py 从文件算；新文字都加在各文件末尾；核对日期写 15–16 November 2026；不写准确率（97/100 是第四次运行的验收，不是现行结果）；note 列的标签只说来源并列条数；许可写 CC BY-NC-SA 4.0，出处是存档的 MAESTRO 页面 external/sources_2026-12-02_names/pages/004_maestro_magenta.html。
@@ -595,7 +595,7 @@
 - **核对：** check_outward_numbers.py 612 条 0 个问题；要点核对 out/checks/supervisor_summary_numbers_2026-12-06_v31.md 123 个全部一致；make_release.py --frozen-set frozen_2026-12-06_v31：release/ 43 个文件，7 处冻结集名一致，检查报告 out/checks/release_check_2026-12-06.md（中文 0、general knowledge 0）；原有 39 个文件里变的是 README.md、MANIFEST.csv、methods/METHODS.md、validation/README.md、summary/supervisor_summary_2026-12-02.md，其余和改之前的 release/ 逐字节相同；新增 4 个文件和来源逐字节相同。
 - **新冻结集：** archive/frozen_2026-12-06_v31/（MANIFEST.csv，状态相对 archive/frozen_2026-12-04_v30/）：v30 的全部路径，加 overrides/work_overrides.csv、validation/en/maestro_work_overrides.csv、release/ 的 4 个新文件和本轮两份检查报告。当时的现行参照冻结集；之后是 v32（见下一小节）。
 
-### Wording of the v31 additions (v32) (2026-12-06, after commit 0367322)
+### Wording of the v31 additions (v32) (2026-12-06, after commit 9a9e9be)
 
 - **用途 B 和对外说明。** 不联网；没有改任何数据、配对、判断值或结果表；results/ 的 18 张表和图都不变。备份在 out/checks/backup_2026-12-06_v32/（9 个文件和 release_before/）。
 - **作者要求改 v31 回复末尾列的第 1 到 5 条（第 6 条标签不下定义，维持 v31 的决定）：** (1) work_alignment/README.md 的 Common terms 改为 'one row for each title that the author decided'，并说明没有决定的曲名不在表里；(2) release/README.md 'What the project is' 后加一段说明 work_alignment/ 属于第二个用途（选曲），不用于偏差分析；'Where the numbers come from' 末尾加一句：work_alignment/README.md 的数字不在追源表里，由 make_release.py 每次从文件算，对不上就停；make_release.py 开头说明加上 v31 起的 work_alignment/；(3) README.md 文件夹表 release/ 一行加上 work_alignment/；(4) validation/en/README.md 那条去掉连在一起的两组括号；(5) make_release.py 的检查报告改名为 out/checks/release_check_<日期>_<轮次>.md（轮次取 --frozen-set 最后一段）。v31 的 out/checks/release_check_2026-12-06.md 照规则不改名，保留原样。
@@ -603,7 +603,7 @@
 - **核对：** check_outward_numbers.py 612 条 0 个问题；要点核对 out/checks/supervisor_summary_numbers_2026-12-06_v32.md 123 个全部一致；make_release.py --frozen-set frozen_2026-12-06_v32：43 个文件，7 处冻结集名一致，报告 out/checks/release_check_2026-12-06_v32.md（中文 0、general knowledge 0）；和本轮开始时的 release/ 比，变的是 README.md、MANIFEST.csv、methods/METHODS.md、summary/、validation/README.md、work_alignment/README.md，其余 37 个逐字节相同。
 - **新冻结集：** archive/frozen_2026-12-06_v32/（MANIFEST.csv，状态相对 archive/frozen_2026-12-06_v31/）：v31 的全部路径，加本轮两份检查报告。当时的现行参照冻结集；之后是 v33（见下一小节）。
 
-### Counts in the work_alignment README (v33) (2026-12-06, after commit 1c7b125)
+### Counts in the work_alignment README (v33) (2026-12-06, after commit ad93994)
 
 - **用途 B 的说明文字。** 不联网；没有改任何数据或结果表。备份在 out/checks/backup_2026-12-06_v33/。
 - **改动：** make_release.py 生成的两句：work_alignment/README.md 第一段 'which counts every number in it from the files' 改为 'which computes every count in it from the files'（日期等不是从文件算的）；release/README.md 'Where the numbers come from' 末句 'The numbers in ... counts them' 改为 'The counts in ... computes them'。README.md 没有这种说法；make_release.py 内部说明（第 14、443 行）不进 release/，没改。冻结集名改为 v33（README.md 3 处，'Earlier frozen sets' 终点改为 v32；METHODS 2 处；要点 1 处；make_release.py；check_supervisor_summary_numbers.py）。
@@ -611,18 +611,18 @@
 - **核对：** check_outward_numbers.py 612 条 0 个问题；要点核对 out/checks/supervisor_summary_numbers_2026-12-06_v33.md 123 个全部一致；make_release.py --frozen-set frozen_2026-12-06_v33：43 个文件，7 处冻结集名一致，报告 out/checks/release_check_2026-12-06_v33.md（中文 0、general knowledge 0、em dash 0）；和 v32 比只有冻结集名、上面两句和要点核对报告的文件名变；results/ 不变。
 - **新冻结集：** archive/frozen_2026-12-06_v33/（MANIFEST.csv，状态相对 archive/frozen_2026-12-06_v32/）：v32 的全部路径，加本轮两份检查报告。当时的现行参照冻结集；之后是 v34（见下一小节）。
 
-### README rewritten for a general audience (v34) (2026-12-06, after commit d8e47e4)
+### README rewritten for a general audience (v34) (2026-12-06, after commit f6a1dc8)
 
 - **用途 A 的说明文字。** 不联网；没有改任何数据、配对、判断值或结果表；results/ 逐字节不变。备份在 out/checks/backup_2026-12-06_v34/（9 个文件和 release_before/）。
 - **作者的要求（2026-12-06）：** 根目录 README.md 改成面向大众的说明（是什么、主要发现、从哪里开始、数据来源和许可、方法简述、局限、复现、引用），维护记录原样挪到新文件 docs/PROJECT_RECORD.md。
 - **README.md（775b8edc）：** Key findings 改成短句（数字不变，表 7 的来源核对、合并国籍、Horowitz、四个名单覆盖率表放到 PROJECT_RECORD 的 "Notes on the findings"）；World regions 表原样保留；两张来源表合并成一张（名单、来源、日期、许可；许可只有 MAESTRO 有存档依据 CC BY-NC-SA 4.0，其余写 not recorded here）；新写 Method in brief、Limitations（4 条）、Reproducing、How to cite。
-- **docs/PROJECT_RECORD.md（d780eda1）：** 开头两段新写（给维护者和细读者；路径相对仓库根目录），"Notes on the findings" 标题和一句开头新写，其余全部是旧 README 的段落（开头写明冻结集名每轮更新；提交 af9aff4 之后补了这一句，并在 README 方法简述里补了"SMD 和 MAPS MUS 的作曲家由人工指定、作者确认"）。逐段比对（out/checks/project_record_check_2026-12-06_v34.md）：旧 README 59 段，46 段原样在 PROJECT_RECORD，10 段原样留在 README，3 段（Current status、Scripts 里 'not to re-run'、Fingerprints）只差冻结集名（v33 改 v34，'Earlier frozen sets' 终点 v32 改 v33）。
+- **docs/PROJECT_RECORD.md（d780eda1）：** 开头两段新写（给维护者和细读者；路径相对仓库根目录），"Notes on the findings" 标题和一句开头新写，其余全部是旧 README 的段落（开头写明冻结集名每轮更新；提交 52fac3e 之后补了这一句，并在 README 方法简述里补了"SMD 和 MAPS MUS 的作曲家由人工指定、作者确认"）。逐段比对（out/checks/project_record_check_2026-12-06_v34.md）：旧 README 59 段，46 段原样在 PROJECT_RECORD，10 段原样留在 README，3 段（Current status、Scripts 里 'not to re-run'、Fingerprints）只差冻结集名（v33 改 v34，'Earlier frozen sets' 终点 v32 改 v33）。
 - **检查：** 旧锚点表 README 的锚点 99 个：留在 README 29（World regions 表），挪到 PROJECT_RECORD 70。新脚本 out/checks/make_outward_anchors_2026-12-06_v34.py（0e82a8ef，不覆盖已有文件）把 v28 的 533 个锚点按原句在新位置重新定位（来源不变），并给新 README 短句里 v28 锚过的数挂上同一来源，写 out/checks/outward_number_anchors_2026-12-06_v34.csv（0712775c，536 个）和 outward_number_anchors_not_added_2026-12-06_v34.csv（61 个新 README 的数：60 个旧 README 也有、v28 也没挂锚点，1 个是许可名 CC BY-NC-SA 4.0 的版本号）。新 README 没有旧 README 没有的数据数字。check_outward_numbers.py（f0fc63ed）：FILES 加 docs/PROJECT_RECORD.md；ANCHORS 改成 v34 表；跟着必须改的两处：EXPECTED_MIN、SCALE_MIN 里 README 原来的下限移给 PROJECT_RECORD，README 按新文字设下限；check_scale 读的追源表原来由 ANCHORS 文件名推出，改成常量 TRACE（仍是 number_trace_2026-12-04_v28.csv）。现在 620 条 0 个问题（612 加 8：新锚点 3，新 README 的表 7 和 MAESTRO 语句 4，新 README 的 'results tables' 1）；METHODS 9.3 的 612 改 620。
 - **引用改到新位置：** make_release.py（23dda5af）CURRENT_FROZEN 里 README.md 的三处改为 docs/PROJECT_RECORD.md；out/checks/check_supervisor_summary_numbers.py（3744aad6）四处 doc_line 和出处说明改为 docs/PROJECT_RECORD.md；docs/SCRIPTS.md（91b33a6c）第 17、89、94 行和 `README.md`:159（两处）、:92、:81 改为 PROJECT_RECORD 的行号 146、94、83，check_outward_numbers.py 的行号 124 改 127，加新脚本一行（112 个 .py，Current pipeline 83）。没改：out/checks/ 里旧轮次的记录（nationality_by_source_2026-12-01.py 的 'README.md (Key findings'、check_statements_2026-12-04_v29.csv、status_statements_2026-12-04_v29.csv）。
 - **核对：** check_outward_numbers.py 620 条 0 个问题；要点核对 out/checks/supervisor_summary_numbers_2026-12-06_v34.md 123 个全部一致；make_release.py --frozen-set frozen_2026-12-06_v34：43 个文件，7 处冻结集名一致，报告 out/checks/release_check_2026-12-06_v34.md（中文 0、general knowledge 0、em dash 0）；release/ 变的只有冻结集名、要点核对报告文件名、检查条数 612 改 620（release/README.md 和 methods/METHODS.md）和 MANIFEST.csv。
 - **新冻结集：** archive/frozen_2026-12-06_v34/（MANIFEST.csv，状态相对 archive/frozen_2026-12-06_v33/）：v33 的全部路径，加 docs/PROJECT_RECORD.md、新锚点脚本和两张表、本轮三份检查报告。当时的现行参照冻结集；之后是 v35（见下一小节）。
 
-### Links of PROJECT_RECORD and the AI sentence (v35) (2026-12-06, after commit 6b59df0)
+### Links of PROJECT_RECORD and the AI sentence (v35) (2026-12-06, after commit 336565b)
 
 - **说明文字。** 不联网；没有改数据、结果表、check_outward_numbers.py 或锚点文件；results/ 逐字节不变。备份在 out/checks/backup_2026-12-06_v35/（9 个文件和 release_before/）。
 - **作者的规则（2026-12-06）：** 提交信息不加 Co-Authored-By 行，也不加任何署名 Claude 的行（第 2 节第 8 条）。
@@ -630,9 +630,9 @@
 - **B：** Reproducing 一节 `musicbrainz-docker/` 后加 '(kept locally, not part of the repository)'，和 README 相同。
 - **C：** README.md（8bdd1324）Method in brief 末尾加 AI 使用说明一句，指向 METHODS 4.7，用 METHODS 4.7 的说法（'written and run by Claude Code ... under the author's direction'）。
 - **跟着改的：** 删掉一段后 PROJECT_RECORD 的行号前移 2 行，docs/SCRIPTS.md（50e65d64）里 `docs/PROJECT_RECORD.md`:146（两处）、:94、:83 改为 :144、:92、:81。冻结集名：PROJECT_RECORD 3 处（'Earlier frozen sets' 终点改 v34）、METHODS 2 处、要点 1 处、make_release.py、check_supervisor_summary_numbers.py。
-- **G（只读）：** 66 个提交里 57 个带 Co-Authored-By（都是 'Claude Opus 5.5'），最早 736bea6（2026-11-24），最晚 6b59df0（2026-12-06）；带 Claude-Session 的 0 个。没有改任何提交。
+- **G（只读）：** 66 个提交里 57 个带 Co-Authored-By（都是 'Claude Opus 5.5'），最早 dd24c12（2026-11-24），最晚 336565b（2026-12-06）；带 Claude-Session 的 0 个。没有改任何提交。
 - **核对：** check_outward_numbers.py 620 条 0 个问题；要点核对 out/checks/supervisor_summary_numbers_2026-12-06_v35.md 123 个全部一致；make_release.py --frozen-set frozen_2026-12-06_v35：43 个文件，7 处冻结集名一致，报告 out/checks/release_check_2026-12-06_v35.md（中文 0、general knowledge 0、em dash 0）；release/ 只有冻结集名、要点核对报告文件名和 MANIFEST.csv 里这三个文件的指纹变。
-- **新冻结集：** archive/frozen_2026-12-06_v35/（MANIFEST.csv，状态相对 archive/frozen_2026-12-06_v34/）：v34 的全部路径，加本轮两份检查报告。这是现行参照冻结集；以前的冻结集不变。
+- **新冻结集：** archive/frozen_2026-12-06_v35/（MANIFEST.csv，状态相对 archive/frozen_2026-12-06_v34/）：v34 的全部路径，加本轮两份检查报告。当时的现行参照冻结集；之后是 v36（见 'New commit ids in the outward files (v36)'）。
 
 ### Claude co-author lines removed from the commit messages (2026-12-07, after commit 0c7d0d2)
 
@@ -645,6 +645,15 @@
 - **设置（F）：** .claude/settings.local.json（不进 git）加了 "attribution": {"commit": "", "pr": "", "sessionUrl": false}，原有 permissions 不变。
 - **冻结集：** 本轮不许动 release/，没有跑 make_release.py，也没有建新冻结集；现行冻结集仍是 v35（docs/PROJECT_RECORD.md 和 CLAUDE.md 和它的副本不同，只差上面那句和本小节）。
 
+
+### New commit ids in the outward files (v36) (2026-12-07, after commit 7332669)
+
+- **用途 A 的说明文字。** 不联网；没有改数据、配对、结果表、check_outward_numbers.py 或锚点表；out/ 已有报告不改。备份在 out/checks/backup_2026-12-07_v36/（release_before/ 在里面）。
+- **A（范围内的旧号，按 docs/commit_map_2026-12-06.csv，7 位及以上、前后不是十六进制字符）：** README.md 0；CLAUDE.md 72；docs/METHODS.md 5；docs/PROJECT_RECORD.md 4；docs/SCRIPTS.md 1；docs/supervisor_summary_2026-12-02.md 2；make_release.py 3；out/checks/check_supervisor_summary_numbers.py 11；docs/ 其他文件和 check_outward_numbers.py、check_figures.py 0。release/ 里 README 4、methods/METHODS.md 5、summary 2（只列，由 make_release.py 重建）。out/checks 下三个旧轮次的 check_figures_2026-12-0x_v16/v17/v18.py 各 3 处，是那几轮的记录，按"out/ 较早的文件保留旧号"没改。
+- **B：** 替换 88 处，长度和原来相同：CLAUDE.md 62、METHODS 5、PROJECT_RECORD 4、SCRIPTS 1、要点 2、make_release.py 3（DATA_COMMIT 等）、要点核对脚本 11（git log 核对的号改为新号）。CLAUDE.md 第 0 节记 2026-12-07 改写历史的那一小节（9 处）和开头那句（1 处）讲的就是旧号，有意保留，共 10 处。CLAUDE.md 开头那句和 PROJECT_RECORD 开头那句改成"对外文件里的提交号已换成新号；archive/、out/ 等较早的文件仍是旧号，对照见 docs/commit_map_2026-12-06.csv"。
+- **C：** make_release.py --frozen-set frozen_2026-12-07_v36：43 个文件，7 处冻结集名一致，报告 out/checks/release_check_2026-12-07_v36.md。和重建前比变了 4 个：README.md、methods/METHODS.md、summary（只有提交号、冻结集名 v35 改 v36、要点核对报告文件名）和 MANIFEST.csv（只有这三个文件的指纹）。
+- **D：** check_outward_numbers.py 620 条 0 个问题（锚点表不用换）；要点核对 out/checks/supervisor_summary_numbers_2026-12-07_v36.md 123 个全部一致；check_figures.py 0 个问题（out/checks/figures_check_2026-12-07_v36.md）。release/ 和对外文件里残留旧号 0。
+- **新冻结集：** archive/frozen_2026-12-07_v36/（MANIFEST.csv，状态相对 archive/frozen_2026-12-06_v35/）：v35 的全部路径，加 docs/commit_map_2026-12-06.csv 和本轮三份检查报告。这是现行参照冻结集；以前的冻结集不变。
 ---
 
 ## 1. 项目目标

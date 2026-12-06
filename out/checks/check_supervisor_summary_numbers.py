@@ -165,8 +165,8 @@ add("2.50", "- MAESTRO: 2 of 43", f"{T15}, list = MAESTRO, version = imslp, colu
 add("43", "- MAESTRO: 2 of 43", f"{T15}, list = MAESTRO, versions mb and imslp, column composers_with_nationality",
     c15("MAESTRO", "mb", "composers_with_nationality") if c15("MAESTRO", "imslp", "composers_with_nationality") == "43" else "differ")
 MG = "**Merged nationality (supplement).**"
-ln = doc_line("docs/METHODS.md", "The merged nationality was introduced in the round of 2026-11-24 (commit 949715c")
-add("2026-11-24", MG, f"docs/METHODS.md line {ln} (section 6.4): 'introduced in the round of 2026-11-24 (commit 949715c'", "2026-11-24")
+ln = doc_line("docs/METHODS.md", "The merged nationality was introduced in the round of 2026-11-24 (commit 429bea8")
+add("2026-11-24", MG, f"docs/METHODS.md line {ln} (section 6.4): 'introduced in the round of 2026-11-24 (commit 429bea8'", "2026-11-24")
 ln = doc_line("docs/METHODS.md", "On 2026-12-01 the author decided to present the results again by that earlier principle")
 add("2026-12-01", MG, f"docs/METHODS.md line {ln} (section 6.4): 'On 2026-12-01 the author decided'", "2026-12-01")
 T1 = "results/table1_coverage.csv"
@@ -185,8 +185,8 @@ add("0.22", MG, f"docs/PROJECT_RECORD.md line {ln}: 'and 0.22 era-adjusted (2 ag
 r1 = [r for r in table("table1_coverage") if r["list"] == "IMSLP piano list (For piano category)"][0]
 add("29.3", "**Low MusicBrainz coverage:**", f"results/table1_coverage.csv, IMSLP piano list (For piano category): matched_to_musicbrainz / composers = {r1['matched_to_musicbrainz']} / {r1['composers']} ({r1['matched_percent']}%), rounded from the raw fraction to one decimal; docs/PROJECT_RECORD.md line {doc_line('docs/PROJECT_RECORD.md', 'Only 29.3% of the 10,485 composers')}",
     percent(r1["matched_to_musicbrainz"], r1["composers"], 1))
-msg = subprocess.run(["git", "log", "-1", "--format=%s", "0aaca5d"], capture_output=True, text=True, encoding="utf-8").stdout.strip()
-add("0aaca5d", "Data first frozen at commit", f"git log -1 0aaca5d: '{msg}'", "0aaca5d" if "Wesly reversal" in msg else "not the Wesly reversal")
+msg = subprocess.run(["git", "log", "-1", "--format=%s", "e0a9407"], capture_output=True, text=True, encoding="utf-8").stdout.strip()
+add("e0a9407", "Data first frozen at commit", f"git log -1 e0a9407: '{msg}'", "e0a9407" if "Wesly reversal" in msg else "not the Wesly reversal")
 AUD = "out/checks/knowledge_labels_2026-11-30.md"
 ln = doc_line(AUD, "| validation/manual_checked_vs_mb_review_r3.csv | Claude (in chat); 12 rows")
 row = Path(AUD).read_text(encoding="utf-8").split("\n")[ln - 1].split("|")
@@ -255,7 +255,7 @@ add("8", "**The 17 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md
 yrs = sorted({ln.split("|")[4].strip()[:4] for ln in REP7 if ln.startswith("| ") and ln.split("|")[1].strip().isdigit() and ln.split("|")[5].strip() not in ("", "none")})
 add("2019", "**The 17 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, years of the snapshots with the label word", "2019" if "2019" in yrs else ";".join(yrs))
 add("2020", "**The 17 GiantMIDI-side", "out/checks/table7_sourcing_v2_2026-11-30.md section 3, years of the snapshots with the label word", "2020" if "2020" in yrs and set(yrs) <= {"2019", "2020"} else ";".join(yrs))
-add("8688f7e", "Data first frozen at commit", f"docs/METHODS.md line {doc_line('docs/METHODS.md', 'were first frozen at commit 8688f7e (2026-11-30): copies')} (section 9.5)", "8688f7e")
+add("09e9690", "Data first frozen at commit", f"docs/METHODS.md line {doc_line('docs/METHODS.md', 'were first frozen at commit 09e9690 (2026-11-30): copies')} (section 9.5)", "09e9690")
 # author checks (dates from CLAUDE.md, section 0)
 ln = doc_line("CLAUDE.md", "The author checked all 44 MAESTRO composer assignments of the time (stated by the author in chat, 2026-11-26)")
 add("2026-11-26", "**Matching:**", f"CLAUDE.md line {ln}: 'The author checked all 44 MAESTRO composer assignments of the time (stated by the author in chat, 2026-11-26)'", "2026-11-26")
@@ -304,7 +304,7 @@ checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*PBSCR 100 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
     "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-06_v35": "folder names",
+    "frozen_2026-11-30, frozen_2026-12-07_v36": "folder names",
     "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
     "changed by the author on 2026-12-04 (first paragraph)": "date of the author's decision on Martín Lazare",
@@ -330,7 +330,7 @@ for i, l in enumerate(lines, 1):
     s = re.sub(r"knowledge_labels_2026-11-30|updated on 2026-11-30|author's decision of 2026-11-30|added on 2026-12-01|changed by the author on 2026-12-04", " ", s)
     s = re.sub(r"PBSCR 100(?!-)|candidate list \(2026\)|MAESTRO v3\.0\.0", " ", s)    # list names (short names since v15)
     s = re.sub(r"100-composer|2026 re-run|re-created 2026|authors' 2022 release|2022 candidate list|Early 20th century|M49|2 December 2026", " ", s)
-    s = re.sub(r"\b[0-9a-f]{7}\b(?=[ );.,])", lambda m: " " if m.group(0) in ("8688f7e", "0aaca5d") and tokens.append((m.group(0), i)) is None else m.group(0), s)
+    s = re.sub(r"\b[0-9a-f]{7}\b(?=[ );.,])", lambda m: " " if m.group(0) in ("09e9690", "e0a9407") and tokens.append((m.group(0), i)) is None else m.group(0), s)
     s = re.sub(r"7\(1\)", " 7 1 ", s)
     for m in re.finditer(r"\d[\d,]*(?:\.\d+)?(?:-\d\d-\d\d)?", s):
         tokens.append((m.group(0).rstrip(","), i))

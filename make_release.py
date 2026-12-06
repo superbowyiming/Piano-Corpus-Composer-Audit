@@ -41,8 +41,8 @@ REL = BASE / "release"
 # the check report is named by date and round (v32); the round is the part of --frozen-set after its last "_"
 def check_out(frozen_name: str) -> Path:
     return BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}_{frozen_name.rsplit('_', 1)[1]}.md"
-FROZEN_SET = "archive/frozen_2026-12-06_v35/"
-DATA_COMMIT = "0aaca5d"
+FROZEN_SET = "archive/frozen_2026-12-07_v36/"
+DATA_COMMIT = "e0a9407"
 TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v28: every number of the outward texts traced to its source
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
 CURRENT_FROZEN = [
@@ -353,8 +353,8 @@ def readme(n_outward: int) -> str:
         "",
         "## Frozen data",
         "",
-        f"The data (matches, nationalities and tables 1 to 14) were first frozen at commit 8688f7e and last changed at commit "
-        f"{DATA_COMMIT} (the author's reversal of the Émile Wesly rejects). Since 8688f7e: " + SINCE + ". Tables 15 to 18, this "
+        f"The data (matches, nationalities and tables 1 to 14) were first frozen at commit 09e9690 and last changed at commit "
+        f"{DATA_COMMIT} (the author's reversal of the Émile Wesly rejects). Since 09e9690: " + SINCE + ". Tables 15 to 18, this "
         f"folder and the wording by basis were added after {DATA_COMMIT} without changing any data; the class and the confidence of one row of table 7 (Martín Lazare) were changed by the author on 2026-12-04. The current frozen set is "
         f"`{FROZEN_SET}`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file "
         f"of the repository with its SHA-256, and also {removed_rows_text()}.",

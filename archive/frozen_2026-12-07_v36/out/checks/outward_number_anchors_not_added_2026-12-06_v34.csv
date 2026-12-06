@@ -1,0 +1,62 @@
+﻿file,line,number,text_before,reason
+README.md,7,29.3%,- Only ,"earlier README line 13, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,7,"10,485",- Only 29.3% of the ,"earlier README line 13, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,7,19.3%,ld be matched to MusicBrainz (table 1). The rate rises from ,"earlier README line 13, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,7,67.6%,rises from 19.3% for composers with one work in the list to ,"earlier README line 13, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,7,100,composers with one work in the list to 67.6% for those with ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,8,"2,831",- MusicBrainz gives a nationality for ,"earlier README line 14, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,8,"8,292",831 of these composers and IMSLP nationality categories for ,"earlier README line 14, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,8,1.4%,tabases and are reported side by side (table 15). Brazil is ,"earlier README line 14, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,8,10.51%,"MusicBrainz nationality (table 2), but Brazilian people are ","earlier README line 14, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,8,10.5%,"ghted 1/n; table 4). With the merged nationality, Brazil is ","earlier README line 14, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,9,1.3%,- Brazilian people are ,"earlier README line 15, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,9,5.0%,ationality category in the authors' 2022 candidate list but ,"earlier README line 15, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,9,82.8%,"ut 5.0% in the GiantMIDI-Piano candidate list (2026), where ","earlier README line 15, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,9,190,e not in the authors' 2022 candidate list (table 4). Of the ,"earlier README line 15, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,9,33,"90 Brazilian composers in the authors' 2022 candidate list, ","earlier README line 15, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,9,17.4%,"razilian composers in the authors' 2022 candidate list, 33 (","earlier README line 15, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,9,16.8%,"t its authors describe as manually checked, against at most ","earlier README line 15, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,10,1,- Only ,"earlier README line 16, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,10,43,- Only 1 of the ,"earlier README line 16, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,11,100,- PBSCR ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,11,2.7%,- PBSCR 100 takes ,"earlier README line 17, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,11,"3,726",- PBSCR 100 takes 2.7% of the ,"earlier README line 17, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,11,8.8%,"akes 2.7% of the 3,726 composers in the PBSCR metadata, but ","earlier README line 17, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,11,4.6%, those in the IMSLP nationality category Russian people and ,"earlier README line 17, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,11,0.9%," Russian people and 4.6% of those in German people, against ","earlier README line 17, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,11,14,"e, against 0.9% of those in American people and none of the ","earlier README line 17, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,12,130,- Of the ,"earlier README line 18, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,12,17," GiantMIDI-Piano composer table disagrees with MusicBrainz, ","earlier README line 18, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,12,82,"of IMSLP, Wikipedia and two printed sources, the reasons of ","earlier README line 18, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,12,48," two printed sources, the reasons of 82 rows are supported, ","earlier README line 18, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,18,1,"piano list, the reference | 2,831 / 8,292 | 78.21 / 66.00 | ",the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,18,1,"o list, the reference | 2,831 / 8,292 | 78.21 / 66.00 | 1 / ",the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,18,1,"st, the reference | 2,831 / 8,292 | 78.21 / 66.00 | 1 / 1 | ",the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,18,1,"the reference | 2,831 / 8,292 | 78.21 / 66.00 | 1 / 1 | 1 / ",the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,20,100,| PBSCR 100 | 93 / ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,20,96.25,| PBSCR 100 | 93 / 100 | 97.85 / ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,21,43,| MAESTRO | ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,21,43,| MAESTRO | 43 / ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,22,11,| SMD | ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,22,11,| SMD | 11 / ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,23,21,| MAPS MUS | ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,23,23,| MAPS MUS | 21 / ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,23,0.00,| MAPS MUS | 21 / 23 | 100.00 / 100.00 | too few / ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,25,1,nd every outside-Europe ratio that can be computed is below ,the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,25,12.60%,"4% of the IMSLP piano list are from outside Europe, against ","earlier README line 31, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,25,15.26%,"IMSLP piano list are from outside Europe, against 12.60% to ","earlier README line 31, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,25,2.58%,"nst 12.60% to 15.26% of the GiantMIDI-Piano composer table, ","earlier README line 31, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,25,4.14%,"% to 15.26% of the GiantMIDI-Piano composer table, 2.58% to ","earlier README line 31, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,25,100,"the GiantMIDI-Piano composer table, 2.58% to 4.14% of PBSCR ",the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,25,0.00%,"tMIDI-Piano composer table, 2.58% to 4.14% of PBSCR 100 and ","earlier README line 31, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,25,2.00%,"no composer table, 2.58% to 4.14% of PBSCR 100 and 0.00% to ","earlier README line 31, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,25,25,"able, 2.58% to 4.14% of PBSCR 100 and 0.00% to 2.00% of the ","earlier README line 31, not anchored in v28: no single table cell or computed value could be tied to it without guessing"
+README.md,25,5,"e 25 in MAESTRO (table 17). ""Too few"" means that fewer than ","earlier README line 33, not anchored in v28: no v28 reason found for this line"
+README.md,34,18, [`results/README.md`](results/README.md): what each of the ,"the earlier README had this number; source is an archived page, a quoted paper, an old report or a script constant, not a value the check recomputes"
+README.md,41,4,"leaving out pages whose Instrumentation field contains arr, ",the earlier README had this number; not anchored in v28 either (not a number of the trace that could be tied to a source)
+README.md,41,2,"ut pages whose Instrumentation field contains arr, 4 hands, ",the earlier README had this number; no single table cell or computed value could be tied to it without guessing
+README.md,44,10,"ors' paper (Kong, Li, Chen and Wang, TISMIR 5(1), 2022, doi ","the earlier README had this number; source is an archived page, a quoted paper, an old report or a script constant, not a value the check recomputes"
+README.md,44,"2,786","/tismir.80, section 4.3) says that the nationalities of its ",the earlier README had this number; not anchored in v28 either (not a number of the trace that could be tied to a source)
+README.md,45,4.0,"Version 3.0.0, published on Zenodo 2020-11-30 | CC BY-NC-SA ","not data: version of the licence named CC BY-NC-SA 4.0, not a number of the data (v28 left version numbers out of the trace)"
+README.md,46,2.0,"11, late-breaking paper | The folder corresponds to version ",the earlier README had this number; not anchored in v28 either (not a number of the trace that could be tied to a source)
+README.md,46,50,"record 13753319, published 2024-09-12), by its name and its ",the earlier README had this number; not anchored in v28 either (not a number of the trace that could be tied to a source)
