@@ -1,0 +1,35 @@
+﻿source,seq,key,stage1_reason,judgment,mb_candidate,mb_gid,cause,note
+IMSLP,3,"Thomas, Eugène",artist_without_works,cannot judge,"Eugène Thomas (1906-1983, France), Eugene Thomas and others",,,MB has several people with the name; IMSLP has no dates
+IMSLP,5,"Girtain IV, Edgar",no_artist,very likely,Edgar Girtain,bba9367d-b4d2-49f7-8d3d-c31a854648af,suffix IV,Rare name
+IMSLP,7,"Bainton, Edgar Leslie",no_artist,yes,"Edgar Bainton (1880-1956, United Kingdom)",15970f86-b7ba-498a-9958-70f1b3d735bf,middle name,"British composer, 56 works in MB"
+IMSLP,19,"Proksch, Josef",artist_without_works,yes,"Josef Proksch (1794-1864, Czechia)",74df2bfc-bb0a-4346-839b-116bff01d7ca,no works in MB,Bohemian music educator
+IMSLP,21,"Adams, George",ambiguous_unresolved,cannot judge,Several people named George Adams,,,MB has several people with the name
+IMSLP,26,"Aerts, Felix",artist_without_works,yes,"Félix Aerts (1827-1888, Belgium)",8f645967-1856-47b5-803f-cedbb9bc546d,no works in MB,Belgian violinist and composer
+IMSLP,28,"Díaz, Alejandro",artist_without_works,cannot judge,Several people named Alejandro Díaz,,,MB has several people with the name
+IMSLP,32,"Merz, Carl",artist_without_works,cannot judge,Carl Merz (1906-1971),3f42ecf4-3e18-49ec-8ddf-a25ab5e9ea88,,"This person on IMSLP may be Karl Merz (1836-1890), of a different period from the one in MB; not checked"
+IMSLP,42,"Lautenschläger, Willy",no_artist,very likely,"Wilhelm August Lautenschläger (1880-1945, Germany), alias Willi",ee7897ea-1bbe-4072-a9b9-6be7a01cbbed,spelling Willy/Willi,
+IMSLP,47,"Witte, George Hendrik",no_artist,possibly,Georg Witte (no dates),c1704b30-00da-4b1b-9d40-412eada8de8c,name spelling George Hendrik/Georg,The MB entry has no information
+IMSLP,52,"Diaz, Rafael",artist_without_works,cannot judge,Several people named Rafael Diaz,,,MB has several people with the name
+IMSLP,62,"Barron, Ted S.",no_artist,possibly,Ted Barron (no dates),fb37d2b3-6442-47bd-9b73-a201dd541747,middle initial,The MB entry has no information
+IMSLP,64,"Rose, Fabian",artist_without_works,cannot judge,Fabian Röse,55fc377e-8495-4c17-9a40-fd520bcd1554,,Neither side has information
+IMSLP,68,"Muirhead, Ed",artist_without_works,possibly,"Ed Muirhead (1976-, United Kingdom)",3ac67e16-57c1-484b-bb5b-81678534d81f,no works in MB,MB has only this one person with the name
+GiantMIDI candidate list (our 2026 re-run),1,"Gastinel, Léon",artist_without_works,yes,"Léon Gastinel (1823-1906, France)",2e2744b2-06b0-4145-b196-ab847ac13a11,no works in MB,Birth and death years agree
+GiantMIDI candidate list (our 2026 re-run),4,"Bendix, Julius",artist_without_works,very likely,Julius Bendix (1818-1871),f1533b2c-8043-4796-8840-8e0e6f45abb4,no works in MB,MB has only this one person with the name; the GiantMIDI candidate list (our 2026 re-run) has no dates
+GiantMIDI candidate list (our 2026 re-run),7,"Myers, Richard",alias_unverified,cannot judge,Several people named Richard Myers,,,MB has several people with the name
+GiantMIDI candidate list (our 2026 re-run),23,"Welsman, Frank Squire",no_artist,yes,"Frank Welsman (1873-1952, Canada)",d853f6bf-60b3-464f-8797-36797786a25c,middle name,Birth and death years agree
+GiantMIDI candidate list (our 2026 re-run),29,"Wood, Henry Joseph",no_artist,yes,"Sir Henry Wood (1869-1944, United Kingdom), alias Sir Henry Joseph Wood",9c1a1171-1c95-472e-bb1f-9da89d19ea4a,"middle name, Sir",Birth and death years agree
+GiantMIDI candidate list (our 2026 re-run),34,"Goltermann, Julius",artist_without_works,yes,"Julius Goltermann (1825-1876, Germany)",83bb4e6e-1d4a-4c43-9d23-60b51cf658db,no works under composer relationships in MB,Birth and death years agree
+GiantMIDI candidate list (our 2026 re-run),38,"Wade, Herman Avery",no_artist,possibly,Herman Wade (United States),62f3813b-fbbc-4325-aa03-2f3a452ab31a,middle name,The MB entry has no dates
+GiantMIDI candidate list (our 2026 re-run),40,"Dix, Joshua Airlie",no_artist,yes,"J. Airlie Dix (1862-1911, United Kingdom)",a4f8ff7b-36c9-4676-8f2a-da633e5190c9,given name written as an initial,British song composer
+GiantMIDI candidate list (our 2026 re-run),41,"Ottenheimer, Paul",no_artist,possibly,Paul Ottengheime,cd0a5293-db71-4ec7-9b4d-5b683dd10f53,looks like a misspelling on the MB side,The MB entry has no information
+GiantMIDI candidate list (our 2026 re-run),42,"Morris, Reginald Owen",artist_without_works,yes,Reginald Owen Morris (1886-1948),111e6569-ffc2-47b8-a66c-7972feee2db0,no works under composer relationships in MB,Birth and death years agree
+GiantMIDI candidate list (our 2026 re-run),57,"Quaw, Gene",artist_without_works,very likely,Gene Quaw (Baton Rouge),74d5590e-bf66-4f6b-9de7-42a1262d6be4,no works under composer relationships in MB,MB has only this one person with the name
+GiantMIDI candidate list (our 2026 re-run),58,"Santos, Miguel",artist_without_works,cannot judge,Several people named Miguel Santos,,,MB has several people with the name
+GiantMIDI candidate list (our 2026 re-run),60,"Wagner, Fritz",artist_without_works,cannot judge,Fritz (alias Fritz Wagner),,,Not enough information
+GiantMIDI candidate list (our 2026 re-run),71,"Carosio, Ermenegildo",artist_without_works,very likely,Ermenegildo Carosio,7b52167b-d3f4-49e2-be88-3b27e5fbb6e2,no works in MB,MB has only this one person with the name; neither side has dates
+GiantMIDI candidate list (our 2026 re-run),77,"Chautagne, Marc",no_artist,possibly,Jean-Marc Chautagne (France),370beba8-8a48-47a9-a2e8-59a4395dc582,given name Marc/Jean-Marc,
+GiantMIDI candidate list (our 2026 re-run),78,"Sarto, Johannes de",artist_without_works,yes,Johannes de Sarto (Flanders),2f0ee1cc-05d2-4619-8798-e400226cf26b,no works in MB,15th-century composer
+GiantMIDI candidate list (our 2026 re-run),84,"Casentini, Marsilio",artist_without_works,yes,Marsilio Casentini (Italy),fc662fde-5939-4c52-9bad-8e30431c739f,no works in MB,Italian madrigal composer
+GiantMIDI candidate list (our 2026 re-run),90,"Schmidt, Christian",artist_without_works,cannot judge,Several people named Christian Schmidt,,,MB has several people with the name
+GiantMIDI candidate list (our 2026 re-run),94,"Fauchet, Paul",artist_without_works,yes,"Paul Fauchet (1881-1937, France)",26ddd7c3-fec9-49ae-8d8d-2feefec514ea,no works under composer relationships in MB,Birth and death years agree
+GiantMIDI candidate list (our 2026 re-run),95,"Robinson, Rick",artist_without_works,cannot judge,Several people named Rick Robinson,,,MB has several people with the name

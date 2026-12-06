@@ -1,0 +1,56 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>00769cz  a2200193n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">no96056209</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250804222737.9</marcxml:controlfield>
+  <marcxml:controlfield tag="008">961028n| azannaabn          |a aaa     c</marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">no 96056209 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">TxU-Mu</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">TxU-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">NN</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Grandes études de Paganini.</marcxml:subfield>
+    <marcxml:subfield code="n">No 5,</marcxml:subfield>
+    <marcxml:subfield code="p">Chasse</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Chasse</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Oxota</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Hunting</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Caccia</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Liszt, F. Spanish rhapsody [SR] p1979:</marcxml:subfield>
+    <marcxml:subfield code="b">label (Paganini étude no 5. in E, "La chasse," S. 141)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Liszt, F. Oxota = Hunting : étude after Paganini [SR], [1940?]</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Harp recital, 1990:</marcxml:subfield>
+    <marcxml:subfield code="b">container (La caccia)</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

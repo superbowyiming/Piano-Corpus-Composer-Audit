@@ -1,0 +1,43 @@
+figure,element,label,source_table,source_line,source_column,source_value,value
+fig1_coverage,input,GiantMIDI-Piano composer table | musicbrainz_only,results/table8_regions.csv,2,composers_with_nationality,1557,1557.0
+fig1_coverage,input,GiantMIDI-Piano composer table | musicbrainz_only,results/table8_regions.csv,2,composers_total,2783,2783.0
+fig1_coverage,input,GiantMIDI-Piano composer table | merged,results/table8_regions.csv,16,composers_with_nationality,2508,2508.0
+fig1_coverage,input,GiantMIDI-Piano composer table | merged,results/table8_regions.csv,16,composers_total,2783,2783.0
+fig1_coverage,bar,GiantMIDI-Piano composer table | with a MusicBrainz nationality,computed,,100*mb/total,,55.94681997844053
+fig1_coverage,bar,GiantMIDI-Piano composer table | only an IMSLP nationality category,computed,,100*(merged-mb)/total,,34.17175709665828
+fig1_coverage,bar,GiantMIDI-Piano composer table | neither,computed,,100*(total-merged)/total,,9.881422924901186
+fig1_coverage,input,PBSCR 100 | musicbrainz_only,results/table8_regions.csv,23,composers_with_nationality,93,93.0
+fig1_coverage,input,PBSCR 100 | musicbrainz_only,results/table8_regions.csv,23,composers_total,100,100.0
+fig1_coverage,input,PBSCR 100 | merged,results/table8_regions.csv,37,composers_with_nationality,100,100.0
+fig1_coverage,input,PBSCR 100 | merged,results/table8_regions.csv,37,composers_total,100,100.0
+fig1_coverage,bar,PBSCR 100 | with a MusicBrainz nationality,computed,,100*mb/total,,93.0
+fig1_coverage,bar,PBSCR 100 | only an IMSLP nationality category,computed,,100*(merged-mb)/total,,7.000000000000001
+fig1_coverage,bar,PBSCR 100 | neither,computed,,100*(total-merged)/total,,0.0
+fig1_coverage,input,MAESTRO | musicbrainz_only,results/table8_regions.csv,44,composers_with_nationality,43,43.0
+fig1_coverage,input,MAESTRO | musicbrainz_only,results/table8_regions.csv,44,composers_total,43,43.0
+fig1_coverage,input,MAESTRO | merged,results/table8_regions.csv,58,composers_with_nationality,43,43.0
+fig1_coverage,input,MAESTRO | merged,results/table8_regions.csv,58,composers_total,43,43.0
+fig1_coverage,bar,MAESTRO | with a MusicBrainz nationality,computed,,100*mb/total,,100.0
+fig1_coverage,bar,MAESTRO | only an IMSLP nationality category,computed,,100*(merged-mb)/total,,0.0
+fig1_coverage,bar,MAESTRO | neither,computed,,100*(total-merged)/total,,0.0
+fig1_coverage,input,SMD | musicbrainz_only,results/table8_regions.csv,65,composers_with_nationality,11,11.0
+fig1_coverage,input,SMD | musicbrainz_only,results/table8_regions.csv,65,composers_total,11,11.0
+fig1_coverage,input,SMD | merged,results/table8_regions.csv,79,composers_with_nationality,11,11.0
+fig1_coverage,input,SMD | merged,results/table8_regions.csv,79,composers_total,11,11.0
+fig1_coverage,bar,SMD | with a MusicBrainz nationality,computed,,100*mb/total,,100.0
+fig1_coverage,bar,SMD | only an IMSLP nationality category,computed,,100*(merged-mb)/total,,0.0
+fig1_coverage,bar,SMD | neither,computed,,100*(total-merged)/total,,0.0
+fig1_coverage,input,MAPS MUS | musicbrainz_only,results/table8_regions.csv,86,composers_with_nationality,21,21.0
+fig1_coverage,input,MAPS MUS | musicbrainz_only,results/table8_regions.csv,86,composers_total,24,24.0
+fig1_coverage,input,MAPS MUS | merged,results/table8_regions.csv,100,composers_with_nationality,23,23.0
+fig1_coverage,input,MAPS MUS | merged,results/table8_regions.csv,100,composers_total,24,24.0
+fig1_coverage,bar,MAPS MUS | with a MusicBrainz nationality,computed,,100*mb/total,,87.5
+fig1_coverage,bar,MAPS MUS | only an IMSLP nationality category,computed,,100*(merged-mb)/total,,8.333333333333332
+fig1_coverage,bar,MAPS MUS | neither,computed,,100*(total-merged)/total,,4.166666666666666
+fig1_coverage,input,IMSLP piano list | musicbrainz_only,results/table8_regions.csv,107,composers_with_nationality,2831,2831.0
+fig1_coverage,input,IMSLP piano list | musicbrainz_only,results/table8_regions.csv,107,composers_total,10485,10485.0
+fig1_coverage,input,IMSLP piano list | merged,results/table8_regions.csv,121,composers_with_nationality,8329,8329.0
+fig1_coverage,input,IMSLP piano list | merged,results/table8_regions.csv,121,composers_total,10485,10485.0
+fig1_coverage,bar,IMSLP piano list | with a MusicBrainz nationality,computed,,100*mb/total,,27.000476871721506
+fig1_coverage,bar,IMSLP piano list | only an IMSLP nationality category,computed,,100*(merged-mb)/total,,52.43681449690033
+fig1_coverage,bar,IMSLP piano list | neither,computed,,100*(total-merged)/total,,20.56270863137816

@@ -1,4 +1,4 @@
-"""Check every number of docs/supervisor_summary_2026-12-02.md against results/ tables, README.md, docs/METHODS.md
+"""Check every number of docs/supervisor_summary_2026-12-02.md against results/ tables, docs/PROJECT_RECORD.md (README.md before v34), docs/METHODS.md
 (kept in the project since 2026-12-01; usage from the project root: python out/checks/check_supervisor_summary_numbers.py)
 or the audit report, and write out/checks/supervisor_summary_numbers_2026-12-02.md. Read only except that report.
 Run from the project root."""
@@ -76,9 +76,9 @@ add("94", "| PBSCR 100 |", "results/table9_pbscr100.csv, item = matched to Music
 
 ln = doc_line("results/README.md", "**Corpora** (in this order)")
 add("five", "The five corpora compared", f"results/README.md line {ln}: '**Corpora** (in this order): GiantMIDI-Piano composer table, PBSCR 100 (...), MAESTRO, SMD, MAPS MUS'", "five")
-ln = doc_line("README.md", "manual review (117 rejects, 2 accepts")
-add("117", "**Matching:**", f"README.md line {ln}: 'the manual review (117 rejects, 2 accepts; ...)'", "117")
-add("2", "**Matching:**", f"README.md line {ln}: 'the manual review (117 rejects, 2 accepts; ...)'", "2")
+ln = doc_line("docs/PROJECT_RECORD.md", "manual review (117 rejects, 2 accepts")
+add("117", "**Matching:**", f"docs/PROJECT_RECORD.md line {ln}: 'the manual review (117 rejects, 2 accepts; ...)'", "117")
+add("2", "**Matching:**", f"docs/PROJECT_RECORD.md line {ln}: 'the manual review (117 rejects, 2 accepts; ...)'", "2")
 ln = doc_line("results/README.md", "are the six UN M49 regions")
 add("six", "**Region:**", f"results/README.md line {ln}: 'Regions are the six UN M49 regions'", "six")
 add("five", "**Region:**", f"results/README.md line {ln}: '\"Outside Europe\" is the sum of the other five'", "five")
@@ -126,7 +126,7 @@ checks.append(("(largest period in every list)", [i for i, l in enumerate(lines,
                f"{T18}, column composers, all 8 lists: largest period = " + "; ".join(f"{k}: {v}" for k, v in largest.items()),
                "Romantic" if set(largest.values()) == {"Romantic"} else "not all Romantic", set(largest.values()) == {"Romantic"}))
 
-ln = doc_line("README.md", "Brazilian people make up 1.3%")
+ln = doc_line("docs/PROJECT_RECORD.md", "Brazilian people make up 1.3%")
 t4_ = {}
 for r in table("table4_brazilian_composers"):
     t4_[(r["measure"], r["list_or_group"])] = r
@@ -134,7 +134,7 @@ B22 = t4_[("share of Brazilian people", "GiantMIDI-Piano candidate list (authors
 B26 = t4_[("share of Brazilian people", "GiantMIDI-Piano candidate list (re-created 2026)")]
 BNI = t4_[("Brazilian people in the GiantMIDI-Piano candidate list (2026) but not in the authors' 2022 candidate list", "GiantMIDI-Piano candidate list (re-created 2026)")]
 for n, r in (("1.3", B22), ("5.0", B26), ("82.8", BNI)):
-    add(n, "*GiantMIDI-Piano was built", f"README.md line {ln}; table 4: {r['count']} / {r['denominator']} ({r['percent']}), one decimal, half up",
+    add(n, "*GiantMIDI-Piano was built", f"docs/PROJECT_RECORD.md line {ln}; table 4: {r['count']} / {r['denominator']} ({r['percent']}), one decimal, half up",
         percent(r["count"], r["denominator"], 1))
 T4 = "results/table4_brazilian_composers.csv"
 add("2020-04-11", "In a sample, those added", f"{T4}, IMSLP composer page creation date, added group, column earliest",
@@ -178,12 +178,12 @@ add("43", MG, f"{T1}, list = MAESTRO, columns with_musicbrainz_nationality and w
     cell("table1_coverage", "with_musicbrainz_nationality", list="MAESTRO") if cell("table1_coverage", "with_nationality_musicbrainz_or_imslp_category", list="MAESTRO") == "43" else "differ")
 add("0.07", MG, f"{T16}, corpus = MAESTRO, version = merged, column ratio_overall", c16("MAESTRO", "merged", "ratio_overall"))
 add("0.12", MG, f"{T16}, corpus = MAESTRO, version = merged, column ratio_era_adjusted", c16("MAESTRO", "merged", "ratio_era_adjusted"))
-ln = doc_line("README.md", "if Horowitz were counted in Early 20th century")
-add("0.14", MG, f"README.md line {ln}: 'its merged outside-Europe ratio would be 0.14 overall (2 against 14.7 expected)'", "0.14")
-add("0.22", MG, f"README.md line {ln}: 'and 0.22 era-adjusted (2 against 9.1 expected)'", "0.22")
+ln = doc_line("docs/PROJECT_RECORD.md", "if Horowitz were counted in Early 20th century")
+add("0.14", MG, f"docs/PROJECT_RECORD.md line {ln}: 'its merged outside-Europe ratio would be 0.14 overall (2 against 14.7 expected)'", "0.14")
+add("0.22", MG, f"docs/PROJECT_RECORD.md line {ln}: 'and 0.22 era-adjusted (2 against 9.1 expected)'", "0.22")
 
 r1 = [r for r in table("table1_coverage") if r["list"] == "IMSLP piano list (For piano category)"][0]
-add("29.3", "**Low MusicBrainz coverage:**", f"results/table1_coverage.csv, IMSLP piano list (For piano category): matched_to_musicbrainz / composers = {r1['matched_to_musicbrainz']} / {r1['composers']} ({r1['matched_percent']}%), rounded from the raw fraction to one decimal; README.md line {doc_line('README.md', 'Only 29.3% of the 10,485 composers')}",
+add("29.3", "**Low MusicBrainz coverage:**", f"results/table1_coverage.csv, IMSLP piano list (For piano category): matched_to_musicbrainz / composers = {r1['matched_to_musicbrainz']} / {r1['composers']} ({r1['matched_percent']}%), rounded from the raw fraction to one decimal; docs/PROJECT_RECORD.md line {doc_line('docs/PROJECT_RECORD.md', 'Only 29.3% of the 10,485 composers')}",
     percent(r1["matched_to_musicbrainz"], r1["composers"], 1))
 msg = subprocess.run(["git", "log", "-1", "--format=%s", "0aaca5d"], capture_output=True, text=True, encoding="utf-8").stdout.strip()
 add("0aaca5d", "Data first frozen at commit", f"git log -1 0aaca5d: '{msg}'", "0aaca5d" if "Wesly reversal" in msg else "not the Wesly reversal")
@@ -304,7 +304,7 @@ checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*PBSCR 100 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
     "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-06_v33": "folder names",
+    "frozen_2026-11-30, frozen_2026-12-06_v34": "folder names",
     "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
     "changed by the author on 2026-12-04 (first paragraph)": "date of the author's decision on Martín Lazare",
@@ -352,8 +352,8 @@ for k, v in need.items():
 out = ["# Numbers in the supervisor summary, checked against their sources (2026-12-02)", "",
        "Purpose A. Written by `out/checks/check_supervisor_summary_numbers.py` (read only except this report). Each row is one number of "
        "`docs/supervisor_summary_2026-12-02.md`: the number as written, the line of the summary, the sentence, the source "
-       "(file and cell, or line of README.md, docs/METHODS.md or the audit report) and the value read there. A number "
-       "agrees when it appears in that line of the summary and the source gives the same value (for rounded README values, "
+       "(file and cell, or line of docs/PROJECT_RECORD.md, docs/METHODS.md or the audit report) and the value read there. A number "
+       "agrees when it appears in that line of the summary and the source gives the same value (for rounded values of docs/PROJECT_RECORD.md, "
        "the unrounded table value is shown).", "",
        f"Checked numbers: {len(checks)}; agree: {sum(c[5] for c in checks)}; disagree: {sum(not c[5] for c in checks)}. "
        f"Number tokens of the summary not covered by a check: {len(uncovered)}.", "",

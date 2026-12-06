@@ -1,0 +1,21 @@
+figure,element,label,source_table,source_line,source_column,source_value,value
+fig9_giantmidi_disagreements,bar,error,results/table7_giantmidi_errors.csv,2,composers,16,16.0
+fig9_giantmidi_disagreements,bar,emigration or birthplace,results/table7_giantmidi_errors.csv,5,composers,74,74.0
+fig9_giantmidi_disagreements,bar,historical territory,results/table7_giantmidi_errors.csv,6,composers,31,31.0
+fig9_giantmidi_disagreements,bar,possibly a different person,results/table7_giantmidi_errors.csv,7,composers,2,2.0
+fig9_giantmidi_disagreements,bar,uncertain,results/table7_giantmidi_errors.csv,8,composers,7,7.0
+fig9_giantmidi_disagreements,input,error | denominator,results/table7_giantmidi_errors.csv,2,denominator,130,130.0
+fig9_giantmidi_disagreements,input,emigration or birthplace | denominator,results/table7_giantmidi_errors.csv,5,denominator,130,130.0
+fig9_giantmidi_disagreements,input,historical territory | denominator,results/table7_giantmidi_errors.csv,6,denominator,130,130.0
+fig9_giantmidi_disagreements,input,possibly a different person | denominator,results/table7_giantmidi_errors.csv,7,denominator,130,130.0
+fig9_giantmidi_disagreements,input,uncertain | denominator,results/table7_giantmidi_errors.csv,8,denominator,130,130.0
+fig9_giantmidi_disagreements,text,denominator,results/table7_giantmidi_errors.csv,2,denominator,130,130.0
+fig9_giantmidi_disagreements,label,error,computed,,100*composers/denominator,,12.307692307692308
+fig9_giantmidi_disagreements,label,emigration or birthplace,computed,,100*composers/denominator,,56.92307692307692
+fig9_giantmidi_disagreements,label,historical territory,computed,,100*composers/denominator,,23.846153846153847
+fig9_giantmidi_disagreements,label,possibly a different person,computed,,100*composers/denominator,,1.5384615384615385
+fig9_giantmidi_disagreements,label,uncertain,computed,,100*composers/denominator,,5.384615384615385
+fig9_giantmidi_disagreements,text,rows supported,computed,,table7_sourcing: validation/en/table7_classification_sources.csv,,77.0
+fig9_giantmidi_disagreements,text,rows partly supported,computed,,table7_sourcing: validation/en/table7_classification_sources.csv,,48.0
+fig9_giantmidi_disagreements,text,rows contradicted,computed,,table7_sourcing: validation/en/table7_classification_sources.csv,,0.0
+fig9_giantmidi_disagreements,text,rows unsourced,computed,,table7_sourcing: validation/en/table7_classification_sources.csv,,5.0

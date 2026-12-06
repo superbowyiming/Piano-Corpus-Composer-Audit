@@ -22,7 +22,7 @@ and named judges in release/; the files are only listed, not changed). No networ
 
 Usage (from the project root): python make_release.py --frozen-set frozen_YYYY-MM-DD_vN
 --frozen-set is the frozen set made in the same round; the script stops unless FROZEN_SET below and every place of CURRENT_FROZEN
-(README.md, docs/METHODS.md, the summary, release/README.md) name it.
+(docs/PROJECT_RECORD.md since v34, docs/METHODS.md, the summary, release/README.md) name it.
 """
 from __future__ import annotations
 
@@ -41,14 +41,14 @@ REL = BASE / "release"
 # the check report is named by date and round (v32); the round is the part of --frozen-set after its last "_"
 def check_out(frozen_name: str) -> Path:
     return BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}_{frozen_name.rsplit('_', 1)[1]}.md"
-FROZEN_SET = "archive/frozen_2026-12-06_v33/"
+FROZEN_SET = "archive/frozen_2026-12-06_v34/"
 DATA_COMMIT = "0aaca5d"
 TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v28: every number of the outward texts traced to its source
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
 CURRENT_FROZEN = [
-    ("README.md", "The current frozen set is `archive/{}/`", 1),
-    ("README.md", "and are frozen in `archive/{}/`; ask the author", 1),
-    ("README.md", "in the current frozen set, `archive/{}/`", 1),
+    ("docs/PROJECT_RECORD.md", "The current frozen set is `archive/{}/`", 1),
+    ("docs/PROJECT_RECORD.md", "and are frozen in `archive/{}/`; ask the author", 1),
+    ("docs/PROJECT_RECORD.md", "in the current frozen set, `archive/{}/`", 1),
     ("docs/METHODS.md", "the current frozen set is `archive/{}/` (section 9.5)", 1),
     ("docs/METHODS.md", "The current frozen set is `archive/{}/`: the files", 1),
     ("docs/supervisor_summary_2026-12-02.md", "added on 2026-12-01 (`archive/{}/`)", 1),

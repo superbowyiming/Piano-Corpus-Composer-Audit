@@ -1,6 +1,6 @@
 # Examining Dataset Selection and Bias in Classical Piano Corpora: A Decolonial Perspective
 
-Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data first frozen at commit 8688f7e (`archive/frozen_2026-11-30/`) and last changed at commit 0aaca5d, when the matches of one composer, Émile Wesly, were restored by the author's decision of 2026-11-30; the class and the confidence of one row of table 7 (Martín Lazare) changed by the author on 2026-12-04; documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30, and the presentation by nationality source, table 18 and the files for outside readers added on 2026-12-01 (`archive/frozen_2026-12-06_v33/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
+Summary for the supervisor, 2 December 2026: the current state of the corpus selection-bias analysis. Data first frozen at commit 8688f7e (`archive/frozen_2026-11-30/`) and last changed at commit 0aaca5d, when the matches of one composer, Émile Wesly, were restored by the author's decision of 2026-11-30; the class and the confidence of one row of table 7 (Martín Lazare) changed by the author on 2026-12-04; documents, source labels and the notes of tables 1, 7, 11 and 13 updated on 2026-11-30, and the presentation by nationality source, table 18 and the files for outside readers added on 2026-12-01 (`archive/frozen_2026-12-06_v34/`). Numbers come from `results/`, the README Key findings or `docs/METHODS.md`.
 
 ## 1. What was analysed
 

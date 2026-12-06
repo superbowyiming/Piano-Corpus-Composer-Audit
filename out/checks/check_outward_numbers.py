@@ -7,7 +7,7 @@ results/table7_giantmidi_errors.csv; source support (supported, partly supported
 the rule of docs/METHODS.md section 4.7; the number of MAESTRO composers from results/table1_coverage.csv; Ukrainian people from table 6; the
 disagreements of the merged nationality from out/bias_chapter/nationality_merged_persons.csv (v27), the matched composers and their shares from table 1, and the
 birth-year coverage of section 1.1 of era_sources_coverage.md; the 1,459 comparable composers as the sum of agreements and disagreements of the nationality report, and that table 11 has no row for them.
-Read: README.md, results/README.md, results/figures/README.md, docs/METHODS.md, validation/en/README.md, the summary. Text of earlier rounds is
+Read: README.md, docs/PROJECT_RECORD.md (since v34), results/README.md, results/figures/README.md, docs/METHODS.md, validation/en/README.md, the summary. Text of earlier rounds is
 history and is not compared: in METHODS and validation/en/README.md the paragraphs or sections that begin with "Nth round (date)" except the
 last one, and the paragraph "Sources for the classification behind table 7 (2026-11-30)". Anything that looks like a support count and is not
 recognised is an error, and so is a file that has lost a statement this script expects (EXPECTED_MIN).
@@ -34,12 +34,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from half_up import half_up  # noqa: E402
 
-FILES = ["README.md", "results/README.md", "results/figures/README.md", "docs/METHODS.md", "validation/en/README.md", "docs/supervisor_summary_2026-12-02.md"]
+FILES = ["README.md", "docs/PROJECT_RECORD.md", "results/README.md", "results/figures/README.md", "docs/METHODS.md", "validation/en/README.md", "docs/supervisor_summary_2026-12-02.md"]
 CLASSES = ["error", "emigration or birthplace", "historical territory", "possibly a different person", "uncertain"]
 NUM = r"(\d+|none)"
 # statements each file must hold at least (name of the pattern: number), so that a reworded sentence does not escape the check
 EXPECTED_MIN = {
-    "README.md": {"support of the 130 rows": 2, "classes": 1, "confidence of errors": 1, "support of the errors": 1, "number of errors": 2, "MAESTRO composers": 2},
+    # v34 (2026-12-06): the README was rewritten and its earlier text moved unchanged to docs/PROJECT_RECORD.md, which keeps the earlier minimums
+    "README.md": {"support of the 130 rows": 1, "number of errors": 2, "MAESTRO composers": 1},
+    "docs/PROJECT_RECORD.md": {"support of the 130 rows": 2, "classes": 1, "confidence of errors": 1, "support of the errors": 1, "number of errors": 2, "MAESTRO composers": 2},
     "results/README.md": {"support of the 130 rows": 2, "classes, supported only": 1, "classes, supported or partly": 1, "number of errors": 4, "MAESTRO composers": 2, "matched composers": 1},
     "results/figures/README.md": {"support of the 130 rows": 1},
     "docs/METHODS.md": {"support of the 130 rows": 3, "classes": 2, "classes, supported only": 1, "classes, supported or partly": 1, "confidence of errors": 1, "support of the errors": 2,
@@ -102,7 +104,8 @@ def history(text, name):
     return [s for s in spans if s != last]
 
 
-ANCHORS = "out/checks/outward_number_anchors_2026-12-04_v28.csv"  # v28: one row per traced number (where it stands, what it must equal)
+ANCHORS = "out/checks/outward_number_anchors_2026-12-06_v34.csv"  # v28: one row per traced number (where it stands, what it must equal); v34: regenerated after the README was rewritten
+TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v34: named here, because it is no longer the ANCHORS name with "number_trace" in it
 DOCNUM = r"((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?)"
 
 
@@ -309,7 +312,7 @@ def check_scale(base, data, n_before, hist_of):
     numbers of the summary check, frozen files of the probe scripts and of three early frozen sets. Each is counted from a file
     or from this run, not written down. The number of statements of this check counts these statements too."""
     data = Path(data)
-    tr = rows_of(data / ANCHORS.replace("outward_number_anchors", "number_trace"))
+    tr = rows_of(data / TRACE)
     reps = sorted((data / "out/checks").glob("supervisor_summary_numbers_*.md"))
     m = re.search(r"Checked numbers: (\d+); agree: (\d+); disagree: 0\.", reps[-1].read_text(encoding="utf-8")) if reps else None
     probe = ast.literal_eval(re.search(r"^FROZEN\s*=\s*(\{.*?\n\})", (data / "bias_imslp_nationality_probe.py").read_text(encoding="utf-8"), re.S | re.M).group(1))
@@ -348,7 +351,7 @@ def check_scale(base, data, n_before, hist_of):
 
 
 # statements of check_scale each file must hold at least (2026-12-04, v29)
-SCALE_MIN = {("README.md", "results tables"): 3, ("docs/METHODS.md", "traced numbers"): 1, ("docs/METHODS.md", "statements of this check"): 1,
+SCALE_MIN = {("README.md", "results tables"): 1, ("docs/PROJECT_RECORD.md", "results tables"): 3, ("docs/METHODS.md", "traced numbers"): 1, ("docs/METHODS.md", "statements of this check"): 1,
              ("docs/METHODS.md", "numbers of the summary check"): 1, ("docs/METHODS.md", "frozen files of the probe scripts"): 1,
              ("docs/METHODS.md", "files of a frozen set"): 3}
 
