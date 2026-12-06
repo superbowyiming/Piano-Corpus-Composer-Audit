@@ -1,6 +1,6 @@
 # MAESTRO work-level alignment
 
-These two tables give, for each MAESTRO v3.0.0 recording and for each MAESTRO composer and title, the MusicBrainz work it was matched to. They are kept for later repertoire selection (purpose B) and are not used in the bias analysis or in the `results/` tables. Both are written by `stage2_work_alignment.py` in the repository root and copied here unchanged (`MANIFEST.csv` gives the source path and SHA-256 of each). This README is written by `make_release.py`, which counts every number in it from the files.
+These two tables give, for each MAESTRO v3.0.0 recording and for each MAESTRO composer and title, the MusicBrainz work it was matched to. They are kept for later repertoire selection (purpose B) and are not used in the bias analysis or in the `results/` tables. Both are written by `stage2_work_alignment.py` in the repository root and copied here unchanged (`MANIFEST.csv` gives the source path and SHA-256 of each). This README is written by `make_release.py`, which computes every count in it from the files.
 
 ## Common terms
 

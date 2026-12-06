@@ -1,0 +1,27 @@
+﻿file,line,sentence,judgement,basis,change in v29
+README.md,69,Purpose B: MAESTRO is done; an IMSLP plan exists and will be carried out after the conference; GiantMIDI has not started,"not changed, needs the author",no Purpose B work since; whether the conference has taken place is not recorded in the repository,listed only
+README.md,75,"frozen data: first frozen 8688f7e, last changed 0aaca5d; the class of one row of table 7 changed on 2026-12-04; current frozen set",outdated (incomplete; set name),"the confidence of the same row changed on 2026-12-04 too (5b59bf6, v27); new set v29",class and confidence; v29
+README.md,76,changes since 8688f7e,outdated,"Lazare's confidence (v27) and the traced and checked numbers (v25, v28) were missing",two items added
+README.md,77-86,completed items,"current, one item added",each item checked against the files it names,A4 bullet added
+README.md,83,documents brought up to date with the frozen data (2026-12-01),explicitly historical (dated),a completed step of 2026-12-01,
+README.md,88,"new_corpora.md and new_corpora_step2.md kept as written (MAPS 18, MAESTRO 44); scripts rerunnable since 2026-12-03",current,out/checks/new_corpora_2026-12-03.md exists; reports unchanged,
+README.md,89,Ferd. Keller not identified,current,"table 1: MAPS 24 composers, 23 with a nationality",
+README.md,90,"17 errors: 7 supported, 10 partly; 8 of 17 with a label word in 2019/2020 categories",current,table7_sourcing_v10_2026-12-04.md; check_outward_numbers.py,
+README.md,91,kept matches of two review lists (29 and 107) have no row-level record,current,wikidata_gap_kept.csv 31 rows minus 2 reversed; 143 - 36 = 107 (v28 trace),
+README.md,92,four drafting labels kept in originals; 7 unmatched-audit rows without a citable source,current,"validation/stage1_r3_review.csv line 6 and manual_checked_vs_mb_review_r3.csv lines 128, 130, 131 still carry them; knowledge_labels A.2",
+README.md,93,Purpose B: review queue not filled; IMSLP plan not carried out,current,no change to out/stage1_composer/composer_review_queue.csv or Purpose B files since,
+README.md,122,out/piece_selection/ not created yet,current,folder does not exist,
+README.md,"79, 83, 125, 172","figures being redesigned, not included for outside readers",current,make_release.py does not copy figures; no redesign in the repository,
+README.md,144,"nationality_comparison_r3.md: the comparison used in the thesis, including the classification (frozen)",outdated,its section 6 says error 16 (written 0aaca5d); since 2026-12-04 the current classification (error 17) is in out/checks/nationality_comparison_r3_2026-12-04_v27.md and table 7,row rewritten
+README.md,137,files used for the presentation are based on presentation_index.md,needs the author,presentation_index.md was last changed 2026-11-25 and predates tables 15 to 18 and the per-source presentation; whether to keep the presentation list is a decision,listed only
+README.md,176,"data last changed at 0aaca5d (one class of table 7 on 2026-12-04), frozen in v28",outdated,class and confidence; v29,changed
+README.md,177,bias_era_year_mismatch.py and bias_risky_matches.py would stop on a rerun,current,"docs/SCRIPTS.md: both 'no: stops' (tried in a copy 2026-12-03); the reason given for the second (master-table fingerprint) is one of its checks, SCRIPTS.md names the MAESTRO count",
+README.md,178,bias_unverified_sample.py writes a new file since 2026-12-03,current,v21,
+README.md,234,current frozen set v28,outdated,v29,changed
+README.md,242,reorg_progress.md: step-by-step progress log,outdated,last entry 2026-11-28 (commit e92a8ce); later rounds are in CLAUDE.md and out/checks/,dated
+README.md,243,cleanup_inventory_2026-11-24.md: inventory of all project files,outdated,"a snapshot of 2026-11-24 (last commit 4bf7d78, 2026-11-25); scripts added since are only in docs/SCRIPTS.md","dated, SCRIPTS.md named"
+README.md,244,presentation_index.md: index for the conference presentation,needs the author,last changed 2026-11-25; see line 137,listed only
+make_release.py (source of release/README.md),release/README.md 79,where the numbers come from,outdated,see A,rewritten
+make_release.py (source of release/README.md),release/README.md 83,frozen data,outdated,Lazare's confidence; the traced numbers; set v29,"changed (SINCE, the sentence on table 7, FROZEN_SET)"
+make_release.py (source of release/README.md),release/README.md 87,"figures being redesigned, not part of this release",current,as above,
+make_release.py (source of release/README.md),release/README.md 92,process record maps_br_bk_identification_log.md kept in the repository,current,VALIDATION_NOT_COPIED,

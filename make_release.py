@@ -41,7 +41,7 @@ REL = BASE / "release"
 # the check report is named by date and round (v32); the round is the part of --frozen-set after its last "_"
 def check_out(frozen_name: str) -> Path:
     return BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}_{frozen_name.rsplit('_', 1)[1]}.md"
-FROZEN_SET = "archive/frozen_2026-12-06_v32/"
+FROZEN_SET = "archive/frozen_2026-12-06_v33/"
 DATA_COMMIT = "0aaca5d"
 TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v28: every number of the outward texts traced to its source
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
@@ -347,8 +347,8 @@ def readme(n_outward: int) -> str:
         f"{n_outward:,} numbers and statements of the summary, the methods and the READMEs with the current tables and with "
         "values recomputed from the data; all agreed (it stops on a difference). The "
         f"{n_summary} numbers of the summary are checked one by one against their sources by "
-        f"`out/checks/check_supervisor_summary_numbers.py` (latest report: `{summary_report}`). The numbers in "
-        "`work_alignment/README.md` are not in that list: `make_release.py` counts them from the files each time it writes "
+        f"`out/checks/check_supervisor_summary_numbers.py` (latest report: `{summary_report}`). The counts in "
+        "`work_alignment/README.md` are not in that list: `make_release.py` computes them from the files each time it writes "
         "this folder, and stops if the files do not fit the text.",
         "",
         "## Frozen data",
@@ -498,8 +498,8 @@ def work_alignment_readme() -> str:
         "These two tables give, for each MAESTRO v3.0.0 recording and for each MAESTRO composer and title, the MusicBrainz work "
         "it was matched to. They are kept for later repertoire selection (purpose B) and are not used in the bias analysis or in "
         "the `results/` tables. Both are written by `stage2_work_alignment.py` in the repository root and copied here unchanged "
-        "(`MANIFEST.csv` gives the source path and SHA-256 of each). This README is written by `make_release.py`, which counts "
-        "every number in it from the files.",
+        "(`MANIFEST.csv` gives the source path and SHA-256 of each). This README is written by `make_release.py`, which computes "
+        "every count in it from the files.",
         "",
         "## Common terms",
         "",
@@ -570,7 +570,7 @@ def work_alignment_readme() -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-06_v32")
+    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-06_v33")
     name = ap.parse_args().frozen_set
     if FROZEN_SET != f"archive/{name}/":
         stop(f"FROZEN_SET in this script is {FROZEN_SET!r}, --frozen-set is {name!r}")
