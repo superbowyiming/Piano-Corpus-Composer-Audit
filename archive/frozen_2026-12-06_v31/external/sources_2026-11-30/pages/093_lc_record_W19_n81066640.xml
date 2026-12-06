@@ -1,0 +1,102 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>01599cz  a2200289n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">n81066640</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250805003424.1</marcxml:controlfield>
+  <marcxml:controlfield tag="008">810817n| azannaabn          |a aaa      </marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">n  81066640 </marcxml:subfield>
+    <marcxml:subfield code="z">n  84040473 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">DLC</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">OOC</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">OOC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Paraphrases de concert.</marcxml:subfield>
+    <marcxml:subfield code="p">Rigoletto</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="382" ind1="0" ind2=" ">
+    <marcxml:subfield code="a">piano</marcxml:subfield>
+    <marcxml:subfield code="n">1</marcxml:subfield>
+    <marcxml:subfield code="s">1</marcxml:subfield>
+    <marcxml:subfield code="2">lcmpt</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="383" ind1=" " ind2=" ">
+    <marcxml:subfield code="c">S. 434</marcxml:subfield>
+    <marcxml:subfield code="d">Searle</marcxml:subfield>
+    <marcxml:subfield code="2">mlati</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="383" ind1=" " ind2=" ">
+    <marcxml:subfield code="c">LW A187</marcxml:subfield>
+    <marcxml:subfield code="c">R. 267</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Concert paraphrase on the quartet from Verdi's Rigoletto</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Konzert-Paraphrase über das Quartett aus der Oper Rigoletto von Giuseppe Verdi</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Rigoletto paraphrase</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Rigoletto</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Concert paraphrase "Rigoletto"</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Paraphrase from Verdi's opera Rigoletto</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Rigoletto de Verdi</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="500" ind1="1" ind2=" ">
+    <marcxml:subfield code="w">r</marcxml:subfield>
+    <marcxml:subfield code="i">Based on (work):</marcxml:subfield>
+    <marcxml:subfield code="a">Verdi, Giuseppe,</marcxml:subfield>
+    <marcxml:subfield code="d">1813-1901.</marcxml:subfield>
+    <marcxml:subfield code="t">Rigoletto.</marcxml:subfield>
+    <marcxml:subfield code="p">Quartetto</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">New Grove</marcxml:subfield>
+    <marcxml:subfield code="b">(Rigoletto : paraphrase de concert)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Liszt, F. Barenboim, Liszt [SR] 2011:</marcxml:subfield>
+    <marcxml:subfield code="b">insert (Rigoletto : paraphrase de concert : S434)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Grove music online, July 19, 2012</marcxml:subfield>
+    <marcxml:subfield code="b">(piano: LW A187=S. 434=R. 267, Rigoletto: paraphrase de concert (Verdi), 1855? (Leipzig: Schuberth, 1860); based on the Act 4 quartet)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Liszt, F. Trois paraphrases de concert, 1860:</marcxml:subfield>
+    <marcxml:subfield code="b">t.p. (Trois paraphrases de concert : pour piano. N. 3, Rigoletto) caption (Rigoletto de Verdi)</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

@@ -9,6 +9,8 @@ edited by hand; the internal working files stay where they are. Each run empties
   release/results/                  every CSV table of results/ (tables 1 to 17) and results/README.md; no figures
                                     (the figures of make_results_figures.py are being redesigned)
   release/validation/               every file of validation/en/
+  release/work_alignment/           purpose B (2026-12-06, v31): the MAESTRO work-level alignment (two CSVs copied from
+                                    out/stage2_work/) and a README written here, its numbers counted from the files
   release/sources/sources_index.csv the manifests of external/ merged into one table, without those of
                                     SOURCES_NOT_INCLUDED (no archived page is copied)
   release/MANIFEST.csv              release path, source path and SHA-256 of every file
@@ -35,7 +37,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 REL = BASE / "release"
 CHECK_OUT = BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}.md"
-FROZEN_SET = "archive/frozen_2026-12-04_v30/"
+FROZEN_SET = "archive/frozen_2026-12-06_v31/"
 DATA_COMMIT = "0aaca5d"
 TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v28: every number of the outward texts traced to its source
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
@@ -72,6 +74,7 @@ TABLES = {
 VALIDATION = {
     "README.md": "what each file of this folder is, which internal table it translates, and its fingerprints",
     "arrangement_rule_rda.md": "the RDA rule for pieces involving two people (arrangement or adaptation), decided by the author",
+    "maestro_work_overrides.csv": "the author's decisions on the MusicBrainz work matched to MAESTRO composers and titles (purpose B, later repertoire selection; not used in the bias analysis)",
     "manual_checked_vs_mb_review.csv": "earlier version of the classification of nationality disagreements (129 rows), kept for comparison",
     "manual_checked_vs_mb_review_r3.csv": "classification of the 130 nationality disagreements behind table 7, with the reason of each row",
     "maps_prefixes.csv": "MAPS piece prefix to MusicBrainz composer, with the author's check",
@@ -94,6 +97,67 @@ VALIDATION_NOT_COPIED = {"maps_br_bk_identification_log.md": "process record of 
 SOURCES_NOT_INCLUDED = {"external/sources_2026-12-02_talk", "external/sources_2026-12-03_brazil_creators",
                         "external/sources_2026-12-03_brazil_creators_v21", "external/sources_2026-12-03_manual"}
 SOURCES_COLUMNS = ["url", "archived_file", "sha256", "fetched_at", "http_status", "manifest"]
+# Purpose B (2026-12-06, v31): the MAESTRO work-level alignment, copied unchanged; its README is written by work_alignment_readme()
+WORK_ALIGNMENT = {
+    "maestro_aligned.csv": ("out/stage2_work/maestro_aligned.csv", "one row per MAESTRO recording, with the MusicBrainz work matched to it (purpose B, later repertoire selection; not used in the bias analysis)"),
+    "work_map_maestro.csv": ("out/stage2_work/work_map_maestro.csv", "one row per MAESTRO composer and title, with the MusicBrainz work matched to it (purpose B; not used in the bias analysis)"),
+}
+WORK_DECISIONS = "overrides/work_overrides.csv"  # copied to validation/ as maestro_work_overrides.csv
+MAESTRO_RAW = "raw/maestro-v3.0.0.csv"
+MAESTRO_LICENCE_PAGE = "external/sources_2026-12-02_names/pages/004_maestro_magenta.html"
+MAESTRO_LICENCE_TEXT = ("The dataset is made available by Google LLC under a Creative Commons Attribution Non-Commercial "
+                        "Share-Alike 4.0 (CC BY-NC-SA 4.0) license.")
+# column groups of the two files; the script stops unless they cover the columns of each file exactly
+WORK_COLUMN_GROUPS = [
+    ("Composer and title (both files)", ["canonical_composer", "canonical_title"],
+     "As in `raw/maestro-v3.0.0.csv`, unchanged."),
+    ("Other MAESTRO metadata (`maestro_aligned.csv` only)",
+     ["split", "performance_year", "midi_filename", "audio_filename", "duration"],
+     "The other columns of `raw/maestro-v3.0.0.csv`, unchanged, except that `year` is renamed `performance_year` (see Years below)."),
+    ("Recordings per title (`work_map_maestro.csv` only)", ["n_rows"],
+     "The number of MAESTRO recordings with this composer and title."),
+    ("Composer and arranger",
+     ["composer_main", "composer_mb_gid", "arranger", "arranger_mb_gid", "roles_source", "row_type", "is_arrangement",
+      "arranger_in_work_relations"],
+     "`composer_main` is the composer under whom the work is searched, `arranger` the arranger where there is one, each with its "
+     "MusicBrainz artist id from the composer-level matching. `roles_source`: `single` (one person in the MAESTRO composer "
+     "string), `string_override` or `title_override` (roles set by a composer-level decision in `overrides/composer_overrides.csv` "
+     "for the whole string or for this title). `row_type`: `single`, `arrangement`, or `new_work_on_others_theme` (a new work on "
+     "another composer's theme, such as variations). `is_arrangement`: yes or no. `arranger_in_work_relations`: for arrangements, "
+     "whether the arranger is in the arranger or instrument arranger relations of the matched work (`yes`), of its parent work "
+     "(`yes_on_parent`), in neither (`no`), or has no MusicBrainz id (`unknown`); empty for other rows."),
+    ("What was read from the title",
+     ["parsed_catalog", "parsed_number", "parsed_listed", "parsed_key", "parsed_movement", "partial_movements", "collection_rule"],
+     "Catalogue numbers (Op., BWV, K., D., S. and others), number, listed numbers or movements, key and movement read from the "
+     "MAESTRO title by `stage2_title_parser.py`; `partial_movements` is yes when the title lists some movements of a work; "
+     "`collection_rule` names the rule that turned a collection title without a catalogue number (for example WTC I) into one."),
+    ("The matched MusicBrainz work",
+     ["mb_work_gid", "mb_work_name", "mb_work_comment", "mb_work_composer_gid", "mb_work_composer_name", "mb_parent_work_gid",
+      "mb_parent_work_name", "mb_top_work_gid", "mb_top_work_name", "granularity", "relation_used"],
+     "The work, its MusicBrainz disambiguation comment and its composers in MusicBrainz; the work it is part of (parent) and the "
+     "top of that chain. `granularity`: `whole`, `part` (a movement or a piece of a collection), `partial_movements` (the title "
+     "lists some movements; the whole work is matched), or empty when there is no work. `relation_used`: the MusicBrainz "
+     "relation that links `composer_main` to the work (composer, arranger or instrument arranger)."),
+    ("Checks of the match",
+     ["title_numbers", "work_numbers", "number_check", "genre_check", "work_other_arrangers"],
+     "Numbers read from the title and from the work name, and whether they agree (`number_check`); whether a genre word of the "
+     "title is in the name of the work or its parent (`genre_check`, for matches by catalogue number only); arranger relations of "
+     "the work held by people other than `composer_main` (`work_other_arrangers`)."),
+    ("How the match was made",
+     ["match_method", "match_basis", "score_1", "score_2", "score_token_sort", "score_wratio", "fuzzy_best_text", "n_candidates",
+      "cand2_gid", "cand2_name", "confidence"],
+     "`match_method` is the step that gave the final work (see the table below); `match_basis` adds detail. The scores belong to "
+     "the title-similarity step (rapidfuzz): `score_1` is the best score (the higher of `score_token_sort` and `score_wratio`, "
+     "both given), `score_2` the best score of a different work, `fuzzy_best_text` the MusicBrainz name compared. `n_candidates` "
+     "and `cand2_gid`, `cand2_name` give the number of candidate works and the next one. `confidence`: `high` for an automatic "
+     "match by catalogue number, collection rule or genre and key, `low` for an automatic match by title similarity, `manual` "
+     "where the author's decision applies."),
+    ("Review and decisions",
+     ["needs_review", "review_reason", "auto_method", "auto_mb_work_gid", "override_decision", "override_note"],
+     "`auto_method` and `auto_mb_work_gid` keep the result of the automatic rules before the author's decisions; "
+     "`override_decision` and `override_note` are the decision and note of `validation/maestro_work_overrides.csv` that apply; "
+     "`needs_review` and `review_reason` say whether the title is still waiting for a decision."),
+]
 SINCE = ("the sources of the classification behind table 7 and the author's corrections of its reasons; the class and the confidence of Martín Lazare in table 7 (2026-12-04); the reversal of the "
          "Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as "
          "a supplement; the period shares of table 18; this folder; judgements described by their basis; the names of the "
@@ -261,6 +325,8 @@ def readme(n_outward: int) -> str:
         *t,
         *v,
         "| `sources/sources_index.csv` | every web page archived as evidence for this project: address, path of the archived file in the repository, SHA-256, time of retrieval and HTTP status |",
+        "| `work_alignment/README.md` | description of the MAESTRO work-level alignment (purpose B, later repertoire selection; not used in the bias analysis) |",
+        *[f"| `work_alignment/{n}` | {d} |" for n, (_, d) in WORK_ALIGNMENT.items()],
         "",
         "## Where the numbers come from",
         "",
@@ -357,9 +423,144 @@ def sources_index() -> tuple[list[list[str]], list[str]]:
     return rows, problems
 
 
+def read_rows(path: str) -> tuple[list[str], list[dict]]:
+    with open(BASE / path, encoding="utf-8-sig", newline="") as f:
+        rd = csv.DictReader(f)
+        return list(rd.fieldnames or []), list(rd)
+
+
+def work_alignment_readme() -> str:
+    """README of release/work_alignment/ (purpose B, 2026-12-06, v31). Every number is counted from the files here; the
+    script stops if the files do not fit what the text says."""
+    a_cols, aligned = read_rows(WORK_ALIGNMENT["maestro_aligned.csv"][0])
+    m_cols, wmap = read_rows(WORK_ALIGNMENT["work_map_maestro.csv"][0])
+    _, decisions = read_rows(WORK_DECISIONS)
+    r_cols, raw = read_rows(MAESTRO_RAW)
+    # column groups cover each file exactly
+    grouped = [c for _, cols, _ in WORK_COLUMN_GROUPS for c in cols]
+    meta = WORK_COLUMN_GROUPS[0][1] + WORK_COLUMN_GROUPS[1][1]
+    if len(grouped) != len(set(grouped)) or set(a_cols) != set(grouped) - {"n_rows"} or set(m_cols) != set(grouped) - set(WORK_COLUMN_GROUPS[1][1]):
+        stop(f"work_alignment: column groups differ from the files: {set(grouped) ^ (set(a_cols) | set(m_cols))}")
+    if [("year" if c == "year" else c) for c in r_cols] != [("year" if c == "performance_year" else c) for c in meta]:
+        stop(f"work_alignment: MAESTRO columns {r_cols} differ from {meta}")
+    # performance_year is MAESTRO's year column, row by row
+    year_of = {r["midi_filename"]: r["year"] for r in raw}
+    if len(aligned) != len(raw) or any(year_of.get(r["midi_filename"]) != r["performance_year"] for r in aligned):
+        stop("work_alignment: performance_year differs from the year column of raw/maestro-v3.0.0.csv")
+    if sum(int(r["n_rows"]) for r in wmap) != len(aligned):
+        stop("work_alignment: n_rows of work_map_maestro.csv do not add up to the rows of maestro_aligned.csv")
+    if any(r["source"] != "MAESTRO" for r in decisions):
+        stop(f"{WORK_DECISIONS}: a row whose source is not MAESTRO")
+    if (decisions[-1]["canonical_composer"], decisions[-1]["canonical_title"], decisions[-1]["decision"]) != ("Johannes Brahms", "Intermezzos Op. 119", "accept"):
+        stop(f"{WORK_DECISIONS}: the last row is not the Brahms decision named in the README")
+    dec_count = {d: sum(1 for r in decisions if r["decision"] == d) for d in sorted({r["decision"] for r in decisions})}
+    map_dec = {d: sum(1 for r in wmap if r["override_decision"] == d) for d in dec_count}
+    if map_dec != dec_count or sum(1 for r in wmap if r["override_decision"]) != len(decisions):
+        stop(f"work_alignment: decisions in work_map_maestro.csv {map_dec} differ from {WORK_DECISIONS} {dec_count}")
+    no_work = [r for r in wmap if not r["mb_work_gid"]]
+    rejected = [r for r in wmap if r["override_decision"] == "reject"]
+    if any(r["mb_work_gid"] for r in rejected) or any(r["override_decision"] != "reject" for r in no_work):
+        stop("work_alignment: titles without a work are not exactly the rejected ones")
+    no_work_rows = sum(int(r["n_rows"]) for r in no_work)
+    if no_work_rows != sum(1 for r in aligned if not r["mb_work_gid"]):
+        stop("work_alignment: recordings without a work differ between the two files")
+    waiting = sum(1 for r in wmap if r["needs_review"] != "no")
+    methods: dict = {}
+    for r in wmap:
+        n, k = methods.get(r["match_method"], (0, 0))
+        methods[r["match_method"]] = (n + 1, k + int(r["n_rows"]))
+    tags: dict = {}
+    for r in decisions:
+        m = re.match(r"\[([^\]]+)\]", r["note"])
+        tags[m.group(1) if m else ""] = tags.get(m.group(1) if m else "", 0) + 1
+    if not (BASE / MAESTRO_LICENCE_PAGE).exists() or MAESTRO_LICENCE_TEXT not in re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", (BASE / MAESTRO_LICENCE_PAGE).read_text(encoding="utf-8"))):
+        stop(f"{MAESTRO_LICENCE_PAGE}: licence sentence not found")
+    auto = len(wmap) - len(decisions)
+    method_rows = [f"| `{k}` | {n:,} | {rows:,} |" for k, (n, rows) in sorted(methods.items(), key=lambda x: (-x[1][0], x[0]))]
+    tag_rows = [f"| `[{k}]` | {n:,} |" for k, n in sorted(tags.items(), key=lambda x: (-x[1], x[0])) if k]
+    tag_rows.append(f"| (no tag) | {tags.get('', 0):,} |")
+    groups = []
+    for title, cols, text in WORK_COLUMN_GROUPS:
+        groups += [f"- **{title}:** " + ", ".join(f"`{c}`" for c in cols) + ". " + text]
+    return "\n".join([
+        "# MAESTRO work-level alignment",
+        "",
+        "These two tables give, for each MAESTRO v3.0.0 recording and for each MAESTRO composer and title, the MusicBrainz work "
+        "it was matched to. They are kept for later repertoire selection (purpose B) and are not used in the bias analysis or in "
+        "the `results/` tables. Both are written by `stage2_work_alignment.py` in the repository root and copied here unchanged "
+        "(`MANIFEST.csv` gives the source path and SHA-256 of each). This README is written by `make_release.py`, which counts "
+        "every number in it from the files.",
+        "",
+        "## Common terms",
+        "",
+        "- **Title:** a MAESTRO composer string with a title (`canonical_composer`, `canonical_title`). The same title is played in "
+        "several recordings, and matching is done once per title.",
+        "- **MusicBrainz work:** a work in a local MusicBrainz snapshot (last replication 2026-11-04), searched among the works "
+        "linked to the title's composer or arranger by a composer, arranger or instrument arranger relation.",
+        "- **The author's decisions:** `validation/maestro_work_overrides.csv`, one row per title, made by the author on "
+        "15–16 November 2026 (use_work_gid: the work named there is used; reject: no work is matched; accept: the automatic "
+        "match is kept).",
+        "",
+        "## maestro_aligned.csv",
+        "",
+        f"One row per MAESTRO recording: {len(aligned):,} rows, the same as `raw/maestro-v3.0.0.csv`, in {len(a_cols)} columns. "
+        "Each row keeps the MAESTRO metadata and adds the match of its title.",
+        "",
+        "## work_map_maestro.csv",
+        "",
+        f"One row per title: {len(wmap):,} rows, in {len(m_cols)} columns. The column `n_rows` gives the number of recordings of "
+        "the title; the other columns are those of `maestro_aligned.csv` without the metadata of single recordings (`split`, "
+        "`performance_year`, `midi_filename`, `audio_filename`, `duration`).",
+        "",
+        "## Columns",
+        "",
+        *groups,
+        "",
+        "## How the work was matched",
+        "",
+        "`mb_work_gid` is the final result. Each title was first matched automatically to a MusicBrainz work (by catalogue "
+        "number, by a collection rule, by genre and key, or by title similarity). The titles that the automatic rules sent for "
+        "review were then checked by the author one by one, with a decision for each; the author also decided some titles that "
+        "already had an automatic match. Where the author made a decision, the decision is used. The decisions are in "
+        f"`validation/maestro_work_overrides.csv`: {len(decisions):,} titles, of which " +
+        ", ".join(f"{n:,} {d}" for d, n in dec_count.items()) +
+        f". The other {auto:,} titles keep the automatic match and were not checked one by one. Titles with the decision reject have no work: "
+        f"{len(no_work):,} titles ({no_work_rows:,} recordings); every other title has one. Titles still waiting for a decision: "
+        f"{waiting:,}.",
+        "",
+        "| match_method | Titles | Recordings |",
+        "|---|---|---|",
+        *method_rows,
+        "",
+        "## The tag in the note column of the decisions",
+        "",
+        "The `note` of a decision (in `validation/maestro_work_overrides.csv`, and as `override_note` in the two tables) may start "
+        "with a tag in square brackets. The tag is copied from the confidence column of the author's checking table and records "
+        "how sure the author was of each decision; one decision added later (Johannes Brahms, Intermezzos Op. 119) was written "
+        "in the same form.",
+        "",
+        "| Tag | Decisions |",
+        "|---|---|",
+        *tag_rows,
+        "",
+        "## Years",
+        "",
+        "`performance_year` is the year of the performance in the competition, taken from the `year` column of MAESTRO "
+        f"(`raw/maestro-v3.0.0.csv`; equal for all {len(aligned):,} rows, checked when this folder was written). Neither table "
+        "contains the year in which a work was composed.",
+        "",
+        "## Licence",
+        "",
+        "`maestro_aligned.csv` contains the original metadata columns of MAESTRO v3.0.0: " +
+        ", ".join(f"`{c}`" for c in r_cols) + " (with `year` renamed `performance_year`). Licence CC BY-NC-SA 4.0: the MAESTRO "
+        f"dataset page says '{MAESTRO_LICENCE_TEXT}' (archived: `{MAESTRO_LICENCE_PAGE}`; listed in `sources/sources_index.csv`).",
+        "",
+    ])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-04_v30")
+    ap.add_argument("--frozen-set", required=True, help="name of the frozen set of this round, e.g. frozen_2026-12-06_v31")
     name = ap.parse_args().frozen_set
     if FROZEN_SET != f"archive/{name}/":
         stop(f"FROZEN_SET in this script is {FROZEN_SET!r}, --frozen-set is {name!r}")
@@ -382,6 +583,10 @@ def main() -> None:
               ("methods/METHODS.md", "docs/METHODS.md"), ("results/README.md", "results/README.md")]
     copies += [(f"results/{n}", f"results/{n}") for n in TABLES]
     copies += [(f"validation/{n}", f"validation/en/{n}") for n in VALIDATION]
+    copies += [(f"work_alignment/{n}", src) for n, (src, _) in WORK_ALIGNMENT.items()]
+    if sha(BASE / "validation" / "en" / "maestro_work_overrides.csv") != sha(BASE / WORK_DECISIONS):
+        stop(f"validation/en/maestro_work_overrides.csv differs from {WORK_DECISIONS}")
+    wa_readme = work_alignment_readme()
     manifest = []
     for dst, src in copies:
         (REL / dst).parent.mkdir(parents=True, exist_ok=True)
@@ -396,6 +601,11 @@ def main() -> None:
         w.writerow(SOURCES_COLUMNS)
         w.writerows(rows)
     manifest.append(["sources/sources_index.csv", "generated by make_release.py from the manifests of external/ named in its column manifest", sha(REL / "sources" / "sources_index.csv")])
+    (REL / "work_alignment" / "README.md").write_text(wa_readme, encoding="utf-8", newline="\n")
+    if "—" in wa_readme:
+        stop("em dash in release/work_alignment/README.md")
+    manifest.append(["work_alignment/README.md", "generated by make_release.py from the two tables of work_alignment/, "
+                     f"{WORK_DECISIONS}, {MAESTRO_RAW} and {MAESTRO_LICENCE_PAGE}", sha(REL / "work_alignment" / "README.md")])
     (REL / "README.md").write_text(readme(len(num_lines)), encoding="utf-8", newline="\n")
     if "—" in (REL / "README.md").read_text(encoding="utf-8"):
         stop("em dash in release/README.md")

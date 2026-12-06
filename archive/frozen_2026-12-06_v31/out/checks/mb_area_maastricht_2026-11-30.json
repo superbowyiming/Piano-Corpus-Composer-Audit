@@ -1,0 +1,51 @@
+{
+ "purpose": "Purpose A. Table 7 sources, fourth round (2026-11-30): the country of Maastricht (classification row 38, Emile Wesly) from the MusicBrainz area hierarchy of the local mirror. Same queries as external/sources_2026-11-30_table7c/scripts/mb_area_query.py.",
+ "queried_at": "2026-11-30T08:56:42Z",
+ "queries": {
+  "find": "SELECT DISTINCT a.id, a.gid::text, a.name, t.name AS type, a.ended\nFROM musicbrainz.area a LEFT JOIN musicbrainz.area_type t ON t.id = a.type\nLEFT JOIN musicbrainz.area_alias al ON al.area = a.id\nWHERE lower(a.name) = lower(%s) OR lower(al.name) = lower(%s)\nORDER BY a.id",
+  "chain": "WITH RECURSIVE chain(id, depth) AS (\n  SELECT %s::int, 0\n  UNION ALL\n  SELECT laa.entity0, chain.depth + 1\n  FROM chain JOIN musicbrainz.l_area_area laa ON laa.entity1 = chain.id\n  JOIN musicbrainz.link l ON l.id = laa.link JOIN musicbrainz.link_type lt ON lt.id = l.link_type\n  WHERE lt.name = 'part of' AND chain.depth < 10\n)\nSELECT chain.depth, ar.gid::text, ar.name, aty.name AS type, ar.ended\nFROM chain JOIN musicbrainz.area ar ON ar.id = chain.id LEFT JOIN musicbrainz.area_type aty ON aty.id = ar.type\nORDER BY chain.depth"
+ },
+ "places": [
+  {
+   "name_as_written": "Maastricht",
+   "areas": [
+    {
+     "gid": "0b565bc6-05e7-4c3a-bc28-075fabd9a8d0",
+     "name": "Maastricht",
+     "type": "City",
+     "chain": [
+      {
+       "depth": 0,
+       "gid": "0b565bc6-05e7-4c3a-bc28-075fabd9a8d0",
+       "name": "Maastricht",
+       "type": "City",
+       "ended": false
+      },
+      {
+       "depth": 1,
+       "gid": "10a879a3-fe49-4051-9d14-58509e5833aa",
+       "name": "Limburg",
+       "type": "Subdivision",
+       "ended": false
+      },
+      {
+       "depth": 2,
+       "gid": "ef1b7cc0-cd26-36f4-8ea0-04d9623786c7",
+       "name": "Netherlands",
+       "type": "Country",
+       "ended": false
+      },
+      {
+       "depth": 3,
+       "gid": "aee96acc-29ab-4f1b-b23d-52012b29c25b",
+       "name": "Kingdom of the Netherlands",
+       "type": "Country",
+       "ended": false
+      }
+     ],
+     "country": "Netherlands"
+    }
+   ]
+  }
+ ]
+}
