@@ -15,6 +15,8 @@
 
 **规则（2026-11-26 加）：数字或指纹变了，要在 CLAUDE.md 全文搜旧值，讲现状的地方全部更新。**
 
+**提交号改写过（2026-12-07）：** 用 git filter-repo 删掉了提交说明里的 Claude 署名行，736bea6 及以后的 58 个提交换了新号。此前文件里（包括本文件）引用的是旧号，对照见 docs/commit_map_2026-12-06.csv（旧号、新号、日期、标题）。
+
 **给外人看的英文方法说明在 docs/METHODS.md（2026-11-26 新建，同日按用户要求改过一轮）。**
 
 来历：用户 2026-11-20 在复核修正表加 70 行 reject 后第一次冻结（archive/frozen_2026-11-20/，保留不动）。2026-11-21 用户决定再加 10 行 reject：先用存盘的 Wikidata 结果做出生年核对（out/bias_chapter/wikidata_birthcheck.md 第 3.1 节），再由聊天里的 Claude 上 IMSLP 逐个查证，确认 7 位 MB 作曲家配错（IMSLP 3 个 key、复现表 7 个 key）；重跑阶段 3、国籍对比、年代对比后重新冻结。（2026-11-30 更正：其中 Émile Wesly 是按生卒年不同判的，作者 2026-11-30 认定是同一个人，两条 reject 撤销，现在剩 6 位、8 个 key；见本节末尾'Table 7 fourth round and the Wesly reversal (v8)'。）
@@ -631,6 +633,17 @@
 - **G（只读）：** 66 个提交里 57 个带 Co-Authored-By（都是 'Claude Opus 5.5'），最早 736bea6（2026-11-24），最晚 6b59df0（2026-12-06）；带 Claude-Session 的 0 个。没有改任何提交。
 - **核对：** check_outward_numbers.py 620 条 0 个问题；要点核对 out/checks/supervisor_summary_numbers_2026-12-06_v35.md 123 个全部一致；make_release.py --frozen-set frozen_2026-12-06_v35：43 个文件，7 处冻结集名一致，报告 out/checks/release_check_2026-12-06_v35.md（中文 0、general knowledge 0、em dash 0）；release/ 只有冻结集名、要点核对报告文件名和 MANIFEST.csv 里这三个文件的指纹变。
 - **新冻结集：** archive/frozen_2026-12-06_v35/（MANIFEST.csv，状态相对 archive/frozen_2026-12-06_v34/）：v34 的全部路径，加本轮两份检查报告。这是现行参照冻结集；以前的冻结集不变。
+
+### Claude co-author lines removed from the commit messages (2026-12-07, after commit 0c7d0d2)
+
+- **作者同意改写已有提交的说明（只这一轮）。** 不改文件内容；README 的 AI 使用说明照留。不联网，只为装 git-filter-repo 访问了 PyPI。
+- **改写前（A）：** 工作区干净、没有 stash；只有 main，没有 tag；origin 是 https://github.com/superbowyiming/Corpus-Aligned-MusicBrainz.git；origin/main 停在 6b59df0，所以 67 个提交里 66 个上次 fetch 时已在 GitHub，0c7d0d2 只在本地。署名行只有一种：'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'，57 次，57 个提交（736bea6 到 6b59df0）；没有 Claude-Session 或 'Generated with Claude Code'。67 个提交的 author 和 committer 都是 superbowyiming（GitHub noreply 邮箱）。
+- **备份（B）：** E:/Corpus-Aligned-MusicBrainz_before_rewrite_2026-12-07.bundle（--all，git bundle verify 通过），SHA-256 45084dfc3659b5d58c21b36c00786c76798c90f4c0423f50d04e46e22acaa745。仓库里没有留备份分支或 tag。
+- **改写（C、D）：** git filter-repo（pip 装的，版本 a40bce548d2c）--message-callback，只删整行的署名行和末尾多出的空行；跑完把 origin 原样加回（origin/main 的远程跟踪引用被 filter-repo 删了，下次 fetch 才会回来）。提交数 67 不变，67 个 tree 全部相同；删了 57 行；3 个提交说明里的旧提交号被 filter-repo 换成新号；此外说明没有任何变化。736bea6 及以后的 58 个提交换了号，之前的 9 个不变。
+- **对照表（E）：** docs/commit_map_2026-12-06.csv（67 行：old_commit、new_commit、date、subject）。CLAUDE.md 第 0 节开头和 docs/PROJECT_RECORD.md 开头各加了一句。引用旧提交号的文件 1,673 个（archive/ 和备份目录以外 72 个），没有逐个改。
+- **检查：** check_outward_numbers.py 620 条 0 个问题；check_figures.py 0 个问题（725 个单元格、56 个算出来的值）；check_supervisor_summary_numbers.py 123 个里 1 个不一致：要点写的 0aaca5d 由脚本用 git log 核对，改写后这个号不存在了（新号 e0a9407）。不是新加的那句造成的，按要求没改检查脚本；要点、README、METHODS、PROJECT_RECORD、release/README 和 make_release.py 里的 8688f7e（新号 09e9690）和 0aaca5d 要等作者决定怎么改。两份检查报告写在草稿目录，没有进项目。
+- **设置（F）：** .claude/settings.local.json（不进 git）加了 "attribution": {"commit": "", "pr": "", "sessionUrl": false}，原有 permissions 不变。
+- **冻结集：** 本轮不许动 release/，没有跑 make_release.py，也没有建新冻结集；现行冻结集仍是 v35（docs/PROJECT_RECORD.md 和 CLAUDE.md 和它的副本不同，只差上面那句和本小节）。
 
 ---
 

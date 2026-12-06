@@ -1,0 +1,68 @@
+old_commit,new_commit,date,subject
+9ce94f570d1f68ec8f3fa066a45f070ee4e4cd75,9ce94f570d1f68ec8f3fa066a45f070ee4e4cd75,2026-11-15,Initial commit
+f2aaf2a8cf795012d85684955a97b45e3e3dde42,f2aaf2a8cf795012d85684955a97b45e3e3dde42,2026-11-15,Create .gitignore
+af1cbfcbf25895af66c86a8d31163f33c54700ab,af1cbfcbf25895af66c86a8d31163f33c54700ab,2026-11-16,Manual check of Maestro
+b0d97c0170eae34ea3de23fa80fec24ff3845feb,b0d97c0170eae34ea3de23fa80fec24ff3845feb,2026-11-16,update
+8b4e78305fb9f7dd3901c85463317c714bc94b6b,8b4e78305fb9f7dd3901c85463317c714bc94b6b,2026-11-18,a
+f4ad13c2e37f052b8ed159b873c1a213c0c381ab,f4ad13c2e37f052b8ed159b873c1a213c0c381ab,2026-11-19,s
+556fd2f0d429b8a3a161349037630f57c5359bad,556fd2f0d429b8a3a161349037630f57c5359bad,2026-11-20,update
+75e615dd092701bace7f009bf76c832718b41d66,75e615dd092701bace7f009bf76c832718b41d66,2026-11-22,s
+097595c8ad5f1bbac91dfb9bcc3f7cf4f245dcdc,097595c8ad5f1bbac91dfb9bcc3f7cf4f245dcdc,2026-11-24,z
+736bea6cc4c335364896a1a7939380a9351f0b76,dd24c12548af238dd4a3852f745b5ddffab7f6f8,2026-11-24,用途 A 收尾整理：盘点报告、拆分 CLAUDE.md、端口改动前的备份
+949715c2ca55e3896454ef83bbeb8d15b34fa30e,429bea84445538a5a2913294096639c5c2b9af5f,2026-11-25,用途 A：MB 国籍为主、IMSLP 国籍分类补充的合并国籍分布；README 更新
+1f2fe7bfa6972a902ef8147d3cf2794ca282ae57,ca29b1f970defafb45d44c7c2f487b93a2a2486f,2026-11-25,"Web check of judgement tables, re-freeze 2026-11-25, English copies of validation tables"
+4bf7d78c730bf68ebeed96522ca11b4f7ebfa676,e321fab7373795f65105237467b1983d0607097f,2026-11-25,Add English results tables and reader-facing README
+13df7250f7ba28e2ceebe625fb1d21998cf39360,d809d7866e631cf38ba4299c2ecf41443bd5db87,2026-11-25,Fix wording in results tables and README
+54dfa6daefd6696a38ad2f678013b2247b13d924,34fc2bbd39f4baa69786177285e918c52f668f93,2026-11-25,Add region tables and figures by corpus
+45d72ac8c5f0e0a76823796568610c5c82bc116f,1bbcb49297e436b9b3ae7c551b431012607b8795,2026-11-26,Add English methods description docs/METHODS.md
+ed60e1ba34b14858edb40d0d2903b52cb15a52cc,cc2d6b0dfa0d74de9ef993366c9f2413afd46c8c,2026-11-26,Fix a cross-reference in docs/METHODS.md
+ec73e386545d2c3976dc63f95f1872dbc46e8fba,448b0fe609e076521238b69c7595fb3d188a078c,2026-11-26,"PBSCR matched on its own, error checks, METHODS and notes fixes"
+fc80aee6b6f973622480d7fc6540abe9957757ef,d9df332ffcb26938445586841b1018270d8b9b2a,2026-11-27,PBSCR new matches reviewed
+47577e95304de5fe3fd613175aee78d051281c5c,25175f216c5e83971b9ff32abf75193591b1698e,2026-11-27,"Final update: PBSCR frozen, error tables, METHODS, README, figures"
+e81618a725158262680d3c1bc9bb54d602e91616,ecb632ea8366f377f487dbd87872007ffd4ece8f,2026-11-27,Era sources coverage report
+7e2d070858facb1fea4d9f7e2528f9729539c676,e717c0ad1f702cb268a0a3c9beb35b5da5db7589,2026-11-27,Era by region tables (IMSLP period categories)
+dab9cb0b68f988c46705f6295505c17f82f73e60,863da815206ceb5e81ce77e6b3748d0f46d70af1,2026-11-28,Docs: regions and eras
+2907a976bf4bb12e9a83e4da7d30c55b1e1290aa,5db09759aa3b2de44a7688b35db773468ca2fb80,2026-11-28,Inventory of judgement sources
+344e61c1db50dedefcd8a086aba3892ad40acbde,745ebc5df704a71f0952eb59f1e4a09bc9a3cef6,2026-11-28,Sources for data-affecting judgements (step 1)
+de5fd638022bac4c6d1d81471ef993bf46aeea84,11a7b15f820b1dccb71b0147df654f9d721491cb,2026-11-28,"Sources step 1 follow-up: MAESTRO, MAPS, Hawaii check"
+e92a8ced93c6a2be41b87cadf9fecc421239b428,66aca1aa831ef914ae616d5d24d90f29a84c6904,2026-11-28,MAPS sources from archived piano-midi.de pages
+00224e565822a0c038f8e1097eb574173e5b56a2,0f52e5ab748cca2e3dc47bce31d7eecee6767bc5,2026-11-29,Data change: MAESTRO Paganini / Liszt to Liszt; MAPS br and bk assigned
+8688f7ee517e4659de71cc0e0c964a650798e942,09e9690aa827cedde220c7996a3ab47054a99797,2026-11-30,"Apply the RDA arrangement/adaptation rule to MAESTRO, SMD and MAPS"
+de43b9fbb36bfd33008a1c27196a530dab4222d9,82b43a0284da4aa8992d317923d796ce4fd64f8d,2026-11-30,Docs and figures brought up to date with the frozen data of 2026-11-30
+2222fba1b2849b4084e2689caa6a8989cbb3c495,ec6e9b1cd6b57c843d0d500c22d5bcbcb0c83f92,2026-11-30,Source audit of judgement labels; Jack Ailau and Basque checks; full frozen set
+bd1be33c09327e54da710427f467caffb004fe01,f102d3ea028cd2239e84b7237f7ff2260819cb64,2026-11-30,Supervisor summary; describe judgements by their basis in the outward documents
+a23d8a7acba29ef963760ea0823d0ed0e93ecdfd,0ca6c26172a986b0bc85936bd4a13a511340753d,2026-11-30,"Docs round v2: AI paragraph, author checks, saved web sources, PBSCR 100 criterion"
+b48169b3126f8dbfee0701c13bf846a239a037e3,6e578fab7cc3d0e8ec119efccca909cd350af680,2026-11-30,"Docs round v3: fig9 caption by basis, four-level supports_judgement"
+9d8dc30a2e8d07912c66d280cc4852472cd727c1,2e81f593d36c6cb8fea385e1343d39123397691c,2026-11-30,"Docs round v4: figures README fig9 entry, table7 note by the author, source of 119"
+5cd80daf8e91261f8037649319055f256076f135,19a7e751a34aac38b7e981b79dd4cc0a4dde2fb7,2026-11-30,Table 7 sources: facts of the classification checked against saved pages (v5)
+b5d0c0e621374b372e1e9f0f466080827f2d5cec,804b95f7d1a53db8ffef0f02384df82561894a00,2026-11-30,"Table 7 sources, second round: author's corrections, MusicBrainz-alone rule, 2020 snapshots (v6)"
+22a651fc4a09aaeae0920b81f7d0a0f4f7641595,99eb50c905fe202b4a788173320515a13e583fe7,2026-11-30,"Table 7 sources, third round: place names to today's countries; Wesly identity check (v7)"
+0aaca5d6accb603c139e1ca0a79b3e9c5747c540,e0a94079bda67cb2f268aafa3bb6b419351565b2,2026-12-01,Table 7 fourth round and Wesly reversal (v8)
+bbe19378bd5208df7e1cfe0f26ad3de0ed7df925,36402e796cd6d4e659ad8f6d00c049c0ce8e10a3,2026-12-01,"Nationality by source, release/ folder (v9)"
+8e3cd06be160bafc25c3197f329299cb1558c315,2336758c8da52e6009d763b048181b5a01855706,2026-12-01,Final wording before the presentation (v10)
+4d1206bab2b2a0ce8647c868afbb9e270575aef4,5a7bec33a02eb4ed8797193733707bf202d37c69,2026-12-01,Basis labels in the English copies (v11)
+581c9f1f5374a834e1cd2bc6c9f1341c1ccbc899,9ec795f3ee3331edb1f113f5c1fafa7e8ca65bba,2026-12-01,README texts brought up to date (v12)
+c6de3ff5f66d08eeb59e3ec806250324fcf35a52,03805876d83fb07d9e6e8b6be5eceec5193948e9,2026-12-01,Current frozen state and IMSLP category count (v13)
+43e7dbfdf08d5849a24830802361b02e3ee9dc1d,2ea9d35171eeae57926407493022ebc2d947c887,2026-12-02,List names explained and unified (v14)
+fad4008a50d6444b2c67e45745000068e31fc7dc,f299130a02d65da20fd073d771ee8561538fb72a,2026-12-02,List names and sources of the lists (v15)
+4c963640349b4c840fd22ff473d99f8c97bb0062,02cd2ed1b2b23112a296fd98af085373a5ad5bb3,2026-12-02,Figures with the v15 list names; references for the talk archived (v16)
+e2ae51909e11e03617e584db3a1a91889852efb7,4639eec2efe35f7f42ef851d4e66e8133be54662,2026-12-03,"Open points of v16: talk sources kept out of release, frozen path, old names, figure 9 label (v17)"
+0bd3cb1b66a4872484d567903ee3114c6ed567e3,4eb8007aebf970fe7b39dcfea93658557de21120,2026-12-03,"Open points of v17: checks that stop instead of skipping, old names table, rounding half up (v18)"
+cdf35d6cb71172d4f51817d33b352749cc9581e2,d4e7002d4521dfbd38a39c33f73f45976be2aacb,2026-12-03,"Open points of v18: own input list for the 2022 report, frozen-set check, table 11 row removed, script index (v19)"
+cc44cc0f7dedb44233628e6b6219b53f92caa49d,3f820f9553a425193cc7d55dea8cf98e9bb1d1c9,2026-12-03,"Open points of v19: table 7 sources, figure checker, reruns that keep the old reports, category-page creators, script groups (v20)"
+7409a9ecbd6aae06db7e9456b5bd655323a07e34,37c50653402731cade9daa7705565caed6544171,2026-12-03,"Open points of v20: no overwriting of reviewed files, Morgan supported, Viëtor note in the originals, creators for the IMSLP piano list (v21)"
+f182c7070e8fbc6dab506030cbb6e78a47328a83,1e0043d144696c29a7af4acc6e8433276953402c,2026-12-03,The book behind the Wikisource page of Morgan named in the sources; talk PDFs not supplied (v22)
+c604e2175b804dd16caf1623302dab32f492048c,1229431bde7c41de94ac64a51bef6385b540965d,2026-12-03,"Morgan's source: the entry is his daughter's, printed page number confirmed; talk PDFs not supplied (v23)"
+46a58e75fe3074339d250ae467c70e122c5d50a1,342e765501d07c2482965ed1d8ed10ddee4d6e11,2026-12-03,"Lazare page archived (row stays unsourced), Morgan's page number checked by the author against the scan image (v24)"
+0d0000e3b5296f993560b9433f3156fce379cee4,ef78993e8495233b93785a522ee67e48c50e65d3,2026-12-04,"Lazare changed to error from Parent 1907 (table 7: 17 errors, 82 supported), METHODS 54 to 55, stale-number search, check of outward numbers in make_release.py (v25)"
+8e8886ebe9812fdb5c9c8089bca44b9a9fe21789,8e7debee352b28bca69c8ca52c39a124e0c8d311,2026-12-04,"Five downstream scripts rerun without network, Lazare's last sentence deleted, index page archived, notes on files quoting the withdrawn reason (v26)"
+5b59bf666feffe01ac1e94806c280e3c156f5b5b,4a127951b6f30743eb4bc4124dcad3f1f4f4b3e0,2026-12-04,"Numbers left from before the Wesly reversal corrected in METHODS and added to the outward check, confidence column defined, Lazare's confidence high, title page archived (v27)"
+b0c84d3966d7cf23c7a47fe4e969bd2b6649da71,b19454659123f7221ede5c29a06baa1f800545f2,2026-12-04,"Every number of the outward texts traced to its source; METHODS 1,699 to 1,700 and 17 to 16; 533 traced numbers added to the outward check (v28)"
+e94fd18169a5f8a5c8b79eb622066f07f62e8edc,ac5b92f37cf5f5307ff8d9201f86371d46c86b51,2026-12-04,"Check statements and current status brought up to date: number trace named in the documents, check sizes hooked into the outward check, Lazare's confidence and dated file descriptions in the READMEs, frozen set v29"
+598f2ce3e54d09a8c4b5bc91dfa955c7ef0d4437,f4fcfb45a5eb1de7a046631fcc373dd0c7f5ce68,2026-12-04,"Wording of four places: presentation index dated, class and confidence of the Lazare row in METHODS and the summary, removed row of MANIFEST named in release/README, frozen set v30"
+0367322e098ee07672ac5d1fa2641460c710d583,9a9e9bedb598f8a6e1762522062dfed714ac7bb2,2026-12-06,"MAESTRO work-level alignment added to release/ (purpose B): work_alignment/ with its README, the author's work decisions in validation/, a METHODS section, frozen set v31"
+1c7b125f0d12d5aadbe1dc6b532d6146ed13c9f1,ad939945ae1adaec1652ef0fbeb500563d8f3674,2026-12-06,"Wording of the v31 additions: decided titles only in the decisions file, the second purpose named in release/README and README, brackets in the validation note, check report named by round, frozen set v32"
+d8e47e4ca1261c2835c96bda5afe6c2cf60ae7e4,f6a1dc8c67602d1e9b668054c1cd997acc1f4441,2026-12-06,"""Counts"" instead of ""numbers"" for what make_release.py computes in the work_alignment README, frozen set v33"
+af9aff4e585ea907d7499e60062885dbb2152108,52fac3e2e539fffd8804e9105f7352e12ac2bef8,2026-12-06,"README rewritten for a general audience, maintenance record moved unchanged to docs/PROJECT_RECORD.md, anchors regenerated, frozen set v34"
+6b59df0349bf19ed6bec9b595dbb57f0386a9f9d,336565b693bf040a98e6b1d37d52439eee46e00c,2026-12-06,"Two sentences of v34 corrected: PROJECT_RECORD says that the frozen set name is updated, README says that SMD and MAPS MUS composers were assigned by hand"
+0c7d0d28d4ae35cace3126909376f9caac3c50b3,9ae75980364815be7fa137a32ffae3c1894ee15a,2026-12-06,"Links of docs/PROJECT_RECORD.md made relative to docs/, musicbrainz-docker/ noted as local only, AI sentence in the README method, frozen set v35"

@@ -814,3 +814,8 @@
 - G (read only): 57 of 66 commits carry Co-Authored-By (earliest 736bea6, latest 6b59df0); 0 carry Claude-Session.
 - From this round, commit messages carry no Co-Authored-By or other Claude attribution line.
 
+## 2026-12-07: Claude co-author lines removed from the commit messages
+
+- Backup bundle E:/Corpus-Aligned-MusicBrainz_before_rewrite_2026-12-07.bundle (verified; SHA-256 45084dfc...). git filter-repo removed 57 "Co-Authored-By: Claude Opus 5.5" lines from 57 commits; 67 commits, all trees identical; origin added back. Map: docs/commit_map_2026-12-06.csv.
+- Checks: outward numbers 620, 0 problems; figures 0 problems; summary check 122 of 123 (0aaca5d no longer exists after the rewrite). .claude/settings.local.json: attribution hidden for commits and PRs.
+
