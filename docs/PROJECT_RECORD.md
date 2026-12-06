@@ -1,6 +1,6 @@
 # Project record
 
-This file is for maintainers and for readers who want the details: the working record of the project (status, folders, scripts, sources and dates, names, fingerprints) and notes on the key findings. Everything below the next paragraph was moved unchanged from `README.md` on 2026-12-06, when the README was rewritten for a general audience; only the headings "Notes on the findings" and the sentence that opens that section are new.
+This file is for maintainers and for readers who want the details: the working record of the project (status, folders, scripts, sources and dates, names, fingerprints) and notes on the key findings. Everything below the next paragraph was moved unchanged from `README.md` on 2026-12-06, when the README was rewritten for a general audience; only the heading "Notes on the findings" and the sentence that opens that section are new, and the name of the current frozen set is updated in each round (in "Current status", "Scripts" and "Fingerprints").
 
 Paths and links in the moved text are written relative to the repository root, as they were in `README.md`, not relative to `docs/`.
 
