@@ -6,7 +6,7 @@ These two tables give, for each MAESTRO v3.0.0 recording and for each MAESTRO co
 
 - **Title:** a MAESTRO composer string with a title (`canonical_composer`, `canonical_title`). The same title is played in several recordings, and matching is done once per title.
 - **MusicBrainz work:** a work in a local MusicBrainz snapshot (last replication 2026-11-04), searched among the works linked to the title's composer or arranger by a composer, arranger or instrument arranger relation.
-- **The author's decisions:** `validation/maestro_work_overrides.csv`, one row per title, made by the author on 15–16 November 2026 (use_work_gid: the work named there is used; reject: no work is matched; accept: the automatic match is kept).
+- **The author's decisions:** `validation/maestro_work_overrides.csv`, one row for each title that the author decided, made by the author on 15–16 November 2026 (use_work_gid: the work named there is used; reject: no work is matched; accept: the automatic match is kept). Titles without a decision have no row there.
 
 ## maestro_aligned.csv
 
