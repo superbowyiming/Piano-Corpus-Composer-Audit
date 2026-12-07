@@ -665,6 +665,17 @@
 - **核对：** check_outward_numbers.py 620 条 0 个问题；要点核对 out/checks/supervisor_summary_numbers_2026-12-07_v37.md 123 个全部一致；check_figures.py 0 个问题（out/checks/figures_check_2026-12-07_v37.md，725 个单元格、56 个算出来的值）。make_release.py --frozen-set frozen_2026-12-07_v37：43 个文件，7 处冻结集名一致，报告 out/checks/release_check_2026-12-07_v37.md；和重建前比变了 5 个：README.md（冻结集名、要点核对报告文件名）、methods/METHODS.md、summary/、work_alignment/README.md（日期写法、新加的一句、冻结集名）和 MANIFEST.csv（这四个文件的指纹）。
 - **另外只读确认：** IMSLP 外部文件夹的 imslp_crawler.py 的 parse_wikitext 按 Instrumentation 字段去掉含 arr、4 hands、2 pianos、duet、orchestra、strings 的页（代码贴在本轮回复里）。
 - **新冻结集：** archive/frozen_2026-12-07_v37/（MANIFEST.csv，状态相对 archive/frozen_2026-12-07_v36/）：v36 的全部路径，加新锚点脚本和锚点表、本轮三份检查报告。这是现行参照冻结集；以前的冻结集不变。
+
+### Birth year by region from IMSLP composer pages (2026-12-07, after commit 88a132a)
+
+- **用途 A，讲稿的核心图。** 作者的要求：各名单作曲家按"出生年区间 × 地区"的分布和 IMSLP 钢琴曲表比；出生年是客观的，不用 IMSLP 时期分类；2026-12-06 关于 IMSLP 时期的提示作废。没有改已有数据、配对、results/ 的表、release/、对外文件（README、METHODS、PROJECT_RECORD、要点）和 docs/SCRIPTS.md；没有建新冻结集（现行仍是 v37）。联网只有 imslp.org/api.php 和 H 的三个网址。
+- **A（只读）：** 没有现成的出生年组 × 地区表：table5 只有 MB 出生年组、没有地区；table13、14、17、18 是时期；table15、16 是地区、没有出生年；out/bias_chapter/era_sources_coverage.md 只讲覆盖率（3.1 节是时期 × MB 出生年组，没有地区）；era_comparison.md 没有地区。
+- **B（联网）：** IMSLP 作曲家页经 api.php 取，每次最多 50 页、间隔至少 1.5 秒，存在 out/bias_chapter/imslp_birthyear_probe_2026-12-07/（responses.json fe06fca4、meta.json a7ec2854、试跑 trial.md bb859a39）。222 次请求，失败 0，complete true，11,100 个 key（缺页 3）。字段：Born Year（10,622 页有、7,552 页填了）、旧式 Birth Date（522、496）、Flourished（2,578 页填了，不当出生年）。读法：确切年份和 c. 年份、带 ? 的年份用（c. 和 ? 另计）；fl.、只到世纪或年代、区间或几个年份、其他文字不分组，单列在 birthyear_region_2026-12-07_not_grouped.csv。能用的：IMSLP 钢琴曲表 7,193/10,485（68.60%），GiantMIDI 作者作曲家表 2,470/2,783，PBSCR 100 98/100，MAESTRO 42/43，SMD 11/11，MAPS 23/24。
+- **主出生年来源：** 两种国籍来源都选 IMSLP 作曲家页（在 IMSLP 钢琴曲表上覆盖率最高、各地区最均匀，均匀度 = 最低地区 / 最高地区）。MB 国籍：IMSLP 页 97.67%、MB 97.60%、Wikidata 82.73%；IMSLP 国籍分类：81.84%、34.59%、45.49%，拉美 46.79%、10.83%、8.97%（欧洲 88.09%）。另两个来源作对照（报告附录 A、6.3 节）。
+- **E：** 按出生年组调整的欧洲以外 O/E（Ulm 1990 精确区间）。MB 国籍：GiantMIDI 作者作曲家表 0.85（0.75 到 0.96）、PBSCR 100 0.16（0.02 到 0.57）、MAESTRO 0.34（0.04 到 1.22）、SMD、MAPS 是 0、E < 5。IMSLP 国籍分类：0.76（0.69 到 0.83）、0.22（0.06 到 0.57）、0.34（0.06 到 1.10）、SMD 0.25、MAPS 0（E < 5）。
+- **文件：** bias_birthyear_region_2026-12-07.py（538289ae；fetch、trial-report、analyse 三个子命令；analyse 不联网、拒绝覆盖已有输出），报告 out/bias_chapter/birthyear_region_2026-12-07.md（baf9b3c2，英文；报告里 6,719 个数字逐个在 CSV 里），长表 birthyear_region_2026-12-07.csv（7eab061e，3,440 行），birthyear_region_2026-12-07_not_grouped.csv（e4df4f1a）。核对：两种国籍来源的地区人数和 table15 相同（72 格），MB 出生年组和 table5 相同（60 格）。
+- **H：** external/sources_2026-12-06_talk/（manifest.csv caef05eb，scripts/fetch.py e8622b7d），三个网址各请求一次：OUP contact-us 403（Cloudflare 验证页，TDM 那一节没取到）；UN M49 200（真页面）；PMC3406211 200 但内容是 reCAPTCHA 页，不是文章。
+- **没做、要注意的：** 新脚本没有写进 docs/SCRIPTS.md（对外文件，本轮不改）；make_release.py 下次运行会把 external/sources_2026-12-06_talk/ 的 manifest 并进 sources_index.csv，除非先加进 SOURCES_NOT_INCLUDED（和 2026-12-02 的讲稿出处同样处理）。
 ---
 
 ## 1. 项目目标
