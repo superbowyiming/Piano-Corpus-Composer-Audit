@@ -1,0 +1,458 @@
+﻿file,line,number,text_before,reason
+README.md,34,21,`](results/README.md): what each of the ,number of results tables (checked by check_scale in out/checks/check_outward_numbers.py)
+docs/PROJECT_RECORD.md,49,8,cks each one against its source; tables ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,10,ach one against its source; tables 8 to ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,11,"uted from the per-composer table, table ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,12,"hecks) from the judgement tables, table ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,13,"rom the saved Wikidata response, tables ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,14," saved Wikidata response, tables 13 and ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,15,"and the IMSLP period categories, tables ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,17,"e IMSLP period categories, tables 15 to ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,18," separately) from the same files, table ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,19,"the IMSLP period categories, and tables ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,21,"SLP period categories, and tables 19 to ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,49,2026,orts `out/bias_chapter/birthyear_region_,date
+docs/PROJECT_RECORD.md,49,12,`out/bias_chapter/birthyear_region_2026-,date
+docs/PROJECT_RECORD.md,49,07,t/bias_chapter/birthyear_region_2026-12-,date
+docs/PROJECT_RECORD.md,49,2026,n_2026-12-07.md` and `birthyear_country_,date
+docs/PROJECT_RECORD.md,49,12,6-12-07.md` and `birthyear_country_2026-,date
+docs/PROJECT_RECORD.md,49,07,2-07.md` and `birthyear_country_2026-12-,date
+docs/PROJECT_RECORD.md,49,11,untry_2026-12-07.md`; the two files `fig,file name
+docs/PROJECT_RECORD.md,49,11,1_birthyear_country_groups.csv` and `fig,file name
+docs/PROJECT_RECORD.md,75,09, `results/` were first frozen at commit ,commit id
+docs/PROJECT_RECORD.md,75,9690,esults/` were first frozen at commit 09e,commit id
+docs/PROJECT_RECORD.md,75,2026,/` were first frozen at commit 09e9690 (,date
+docs/PROJECT_RECORD.md,75,11,re first frozen at commit 09e9690 (2026-,date
+docs/PROJECT_RECORD.md,75,30,first frozen at commit 09e9690 (2026-11-,date
+docs/PROJECT_RECORD.md,75,2026,"it 09e9690 (2026-11-30, `archive/frozen_",date
+docs/PROJECT_RECORD.md,75,11,"e9690 (2026-11-30, `archive/frozen_2026-",date
+docs/PROJECT_RECORD.md,75,30,"90 (2026-11-30, `archive/frozen_2026-11-",date
+docs/PROJECT_RECORD.md,75,0,26-11-30/`) and last changed at commit e,commit id
+docs/PROJECT_RECORD.md,75,9407,-11-30/`) and last changed at commit e0a,commit id
+docs/PROJECT_RECORD.md,75,2026,/`) and last changed at commit e0a9407 (,date
+docs/PROJECT_RECORD.md,75,11,nd last changed at commit e0a9407 (2026-,date
+docs/PROJECT_RECORD.md,75,30,last changed at commit e0a9407 (2026-11-,date
+docs/PROJECT_RECORD.md,75,7, and the confidence of one row of table ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,75,2026,n Lazare) were changed by the author on ,date
+docs/PROJECT_RECORD.md,75,12,are) were changed by the author on 2026-,date
+docs/PROJECT_RECORD.md,75,04,) were changed by the author on 2026-12-,date
+docs/PROJECT_RECORD.md,75,2026,e current frozen set is `archive/frozen_,date
+docs/PROJECT_RECORD.md,75,12,rent frozen set is `archive/frozen_2026-,date
+docs/PROJECT_RECORD.md,75,07,t frozen set is `archive/frozen_2026-12-,date
+docs/PROJECT_RECORD.md,75,38,ozen set is `archive/frozen_2026-12-07_v,name of a frozen set
+docs/PROJECT_RECORD.md,75,256,"ths, with a `MANIFEST.csv` of their SHA-",name of a hash function
+docs/PROJECT_RECORD.md,75,2026,s. Earlier frozen sets (`archive/frozen_,date
+docs/PROJECT_RECORD.md,75,11,rlier frozen sets (`archive/frozen_2026-,date
+docs/PROJECT_RECORD.md,75,20,er frozen sets (`archive/frozen_2026-11-,date
+docs/PROJECT_RECORD.md,75,2026,/frozen_2026-11-20/` to `archive/frozen_,date
+docs/PROJECT_RECORD.md,75,12,en_2026-11-20/` to `archive/frozen_2026-,date
+docs/PROJECT_RECORD.md,75,07,2026-11-20/` to `archive/frozen_2026-12-,date
+docs/PROJECT_RECORD.md,75,37,-11-20/` to `archive/frozen_2026-12-07_v,name of a frozen set
+docs/PROJECT_RECORD.md,76,09,- **Changes since commit ,commit id
+docs/PROJECT_RECORD.md,76,9690,- **Changes since commit 09e,commit id
+docs/PROJECT_RECORD.md,76,7,rces of the classification behind table ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,76,7,he confidence of Martín Lazare in table ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,76,2026,confidence of Martín Lazare in table 7 (,date
+docs/PROJECT_RECORD.md,76,12,dence of Martín Lazare in table 7 (2026-,date
+docs/PROJECT_RECORD.md,76,04,ce of Martín Lazare in table 7 (2026-12-,date
+docs/PROJECT_RECORD.md,76,15,nted for each source separately (tables ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,76,17,or each source separately (tables 15 to ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,76,18, supplement; the period shares of table ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,76,19,ser pages by region and country (tables ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,76,21,ges by region and country (tables 19 to ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,76,2026,"by region and country (tables 19 to 21, ",date
+docs/PROJECT_RECORD.md,76,12,"gion and country (tables 19 to 21, 2026-",date
+docs/PROJECT_RECORD.md,76,07,"n and country (tables 19 to 21, 2026-12-",date
+docs/PROJECT_RECORD.md,76,2026,and checked against the current tables (,date
+docs/PROJECT_RECORD.md,76,12,hecked against the current tables (2026-,date
+docs/PROJECT_RECORD.md,76,04,ked against the current tables (2026-12-,date
+docs/PROJECT_RECORD.md,79,15,"tegories, reported side by side (tables ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,79,17,"es, reported side by side (tables 15 to ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,79,49, none) as a supplement; world regions (M,"part of a name (for example v38, table21, fig11)"
+docs/PROJECT_RECORD.md,79,18,s of all composers with a period (table ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,79,19,y from the IMSLP composer pages (tables ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,79,21, the IMSLP composer pages (tables 19 to ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,79,21,IMSLP composer pages (tables 19 to 21); ,number of results tables (checked by check_scale in out/checks/check_outward_numbers.py)
+docs/PROJECT_RECORD.md,110,21,| `results/` | The ,number of results tables (checked by check_scale in out/checks/check_outward_numbers.py)
+docs/PROJECT_RECORD.md,110,11,wo data files for a planned figure (`fig,"part of a name (for example v38, table21, fig11)"
+docs/PROJECT_RECORD.md,122,2026,"sentation_index.md`, a working index of ",date
+docs/PROJECT_RECORD.md,122,11,"tion_index.md`, a working index of 2026-",date
+docs/PROJECT_RECORD.md,122,25,"n_index.md`, a working index of 2026-11-",date
+docs/PROJECT_RECORD.md,122,15,dated since and does not include tables ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,122,21,since and does not include tables 15 to ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,143,1,| `results/table,file name
+docs/PROJECT_RECORD.md,143,21,s/table1_coverage.csv` to `results/table,file name
+docs/PROJECT_RECORD.md,143,21,"rthyear_expected.csv`, `release/` | The ",number of results tables (checked by check_scale in out/checks/check_outward_numbers.py)
+docs/PROJECT_RECORD.md,143,15,s for each nationality source in tables ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,143,17,each nationality source in tables 15 to ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,143,18,"es 15 to 17, the period shares in table ","table, section, item or figure number"
+docs/PROJECT_RECORD.md,143,19,th year by region and country in tables ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,143,21,r by region and country in tables 19 to ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,161,0,* The data were last changed at commit e,commit id
+docs/PROJECT_RECORD.md,161,9407,The data were last changed at commit e0a,commit id
+docs/PROJECT_RECORD.md,161,7, and the confidence of one row of table ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,161,2026,the confidence of one row of table 7 on ,date
+docs/PROJECT_RECORD.md,161,12,onfidence of one row of table 7 on 2026-,date
+docs/PROJECT_RECORD.md,161,04,idence of one row of table 7 on 2026-12-,date
+docs/PROJECT_RECORD.md,161,2026,2-04) and are frozen in `archive/frozen_,date
+docs/PROJECT_RECORD.md,161,12, and are frozen in `archive/frozen_2026-,date
+docs/PROJECT_RECORD.md,161,07,d are frozen in `archive/frozen_2026-12-,date
+docs/PROJECT_RECORD.md,161,38,e frozen in `archive/frozen_2026-12-07_v,name of a frozen set
+docs/PROJECT_RECORD.md,219,2026,"the current frozen set, `archive/frozen_",date
+docs/PROJECT_RECORD.md,219,12,"urrent frozen set, `archive/frozen_2026-",date
+docs/PROJECT_RECORD.md,219,07,"ent frozen set, `archive/frozen_2026-12-",date
+docs/PROJECT_RECORD.md,219,38,"frozen set, `archive/frozen_2026-12-07_v",name of a frozen set
+docs/PROJECT_RECORD.md,229,2026," for the conference presentation, as of ",date
+docs/PROJECT_RECORD.md,229,11,"the conference presentation, as of 2026-",date
+docs/PROJECT_RECORD.md,229,25," conference presentation, as of 2026-11-",date
+docs/PROJECT_RECORD.md,229,15,5; not updated since and without tables ,"table, section, item or figure number"
+docs/PROJECT_RECORD.md,229,21, updated since and without tables 15 to ,"table, section, item or figure number"
+results/README.md,5,1,The numbers in tables ,"table, section, item or figure number"
+results/README.md,5,7,The numbers in tables 1 to ,"table, section, item or figure number"
+results/README.md,5,1,"hem, except that the PBSCR rows (tables ","table, section, item or figure number"
+results/README.md,5,2,", except that the PBSCR rows (tables 1, ","table, section, item or figure number"
+results/README.md,5,5,"xcept that the PBSCR rows (tables 1, 2, ","table, section, item or figure number"
+results/README.md,5,2026, from PBSCR's own MusicBrainz matching (,date
+results/README.md,5,11, PBSCR's own MusicBrainz matching (2026-,date
+results/README.md,5,26,SCR's own MusicBrainz matching (2026-11-,date
+results/README.md,5,1,that the MAESTRO and MAPS rows of table ,"table, section, item or figure number"
+results/README.md,5,4,"ws of table 1, the MAESTRO row of table ","table, section, item or figure number"
+results/README.md,5,5,w of table 4 and the MAPS rows of table ,"table, section, item or figure number"
+results/README.md,5,2026,r master table since the data change of ,date
+results/README.md,5,11,ter table since the data change of 2026-,date
+results/README.md,5,29, table since the data change of 2026-11-,date
+results/README.md,5,2026,26-11-29 (`out/bias_chapter/data_change_,date
+results/README.md,5,11,-29 (`out/bias_chapter/data_change_2026-,date
+results/README.md,5,29, (`out/bias_chapter/data_change_2026-11-,date
+results/README.md,5,2026,ntMIDI-Piano candidate list (re-created ,part of a list name
+results/README.md,5,1,ndidate list (re-created 2026) in table ,"table, section, item or figure number"
+results/README.md,5,2026, reversal of the Émile Wesly rejects on ,date
+results/README.md,5,11,rsal of the Émile Wesly rejects on 2026-,date
+results/README.md,5,30,l of the Émile Wesly rejects on 2026-11-,date
+results/README.md,5,8,o be copied from were not rerun. Tables ,"table, section, item or figure number"
+results/README.md,5,10,copied from were not rerun. Tables 8 to ,"table, section, item or figure number"
+results/README.md,5,8,"he mapping tables (see ""Regions: tables ","table, section, item or figure number"
+results/README.md,5,10,"pping tables (see ""Regions: tables 8 to ","table, section, item or figure number"
+results/README.md,5,11,"""Regions: tables 8 to 10"" below), table ","table, section, item or figure number"
+results/README.md,5,12,"ble 11 from the judgement tables, table ","table, section, item or figure number"
+results/README.md,5,13,"rom the saved Wikidata response, tables ","table, section, item or figure number"
+results/README.md,5,14," saved Wikidata response, tables 13 and ","table, section, item or figure number"
+results/README.md,5,15,"and the IMSLP period categories, tables ","table, section, item or figure number"
+results/README.md,5,17,"e IMSLP period categories, tables 15 to ","table, section, item or figure number"
+results/README.md,5,18," separately) from the same files, table ","table, section, item or figure number"
+results/README.md,5,19,"the IMSLP period categories, and tables ","table, section, item or figure number"
+results/README.md,5,21,"SLP period categories, and tables 19 to ","table, section, item or figure number"
+results/README.md,5,11, together with the two figure files `fig,file name
+results/README.md,5,11,1_birthyear_country_groups.csv` and `fig,file name
+results/README.md,5,2026, README were traced to their sources on ,date
+results/README.md,5,12,ME were traced to their sources on 2026-,date
+results/README.md,5,04,were traced to their sources on 2026-12-,date
+results/README.md,5,2026,her documents (`out/checks/number_trace_,date
+results/README.md,5,12,ocuments (`out/checks/number_trace_2026-,date
+results/README.md,5,04,ments (`out/checks/number_trace_2026-12-,date
+results/README.md,5,28,s (`out/checks/number_trace_2026-12-04_v,file name
+results/README.md,175,19,irth year by region and country: tables ,"table, section, item or figure number"
+results/README.md,175,21,ear by region and country: tables 19 to ,"table, section, item or figure number"
+results/README.md,177,2026,Added on ,date
+results/README.md,177,12,Added on 2026-,date
+results/README.md,177,07,Added on 2026-12-,date
+results/README.md,177,7.1,"ource are in `docs/METHODS.md`, section ","table, section, item or figure number"
+results/README.md,177,2026,rts: `out/bias_chapter/birthyear_region_,date
+results/README.md,177,12,`out/bias_chapter/birthyear_region_2026-,date
+results/README.md,177,07,t/bias_chapter/birthyear_region_2026-12-,date
+results/README.md,177,19,birthyear_region_2026-12-07.md` (tables ,"table, section, item or figure number"
+results/README.md,177,21,ar_region_2026-12-07.md` (tables 19 and ,"table, section, item or figure number"
+results/README.md,177,2026,and `out/bias_chapter/birthyear_country_,date
+results/README.md,177,12,out/bias_chapter/birthyear_country_2026-,date
+results/README.md,177,07,/bias_chapter/birthyear_country_2026-12-,date
+results/README.md,177,20,birthyear_country_2026-12-07.md` (table ,"table, section, item or figure number"
+results/README.md,177,21,"md` (table 20, the region rows of table ","table, section, item or figure number"
+results/README.md,177,13,e the IMSLP period categories of tables ,"table, section, item or figure number"
+results/README.md,177,18,IMSLP period categories of tables 13 to ,"table, section, item or figure number"
+results/README.md,181,100,"e GiantMIDI-Piano composer table, PBSCR ",part of a list name
+results/README.md,182,1,omposer with n mapped categories counts ,symbol (weight 1/n)
+results/README.md,182,15,"counts can be fractional), as in tables ","table, section, item or figure number"
+results/README.md,182,17," can be fractional), as in tables 15 to ","table, section, item or figure number"
+results/README.md,184,50,- **birth_year_group:** the ,constant: width of a birth-year group
+results/README.md,184,5,ar_group:** the 50-year groups of table ,"table, section, item or figure number"
+results/README.md,184,1600,* the 50-year groups of table 5 (before ,names of the birth-year groups
+results/README.md,184,1600,"50-year groups of table 5 (before 1600, ",names of the birth-year groups
+results/README.md,184,1649,"ar groups of table 5 (before 1600, 1600-",names of the birth-year groups
+results/README.md,184,1950,"f table 5 (before 1600, 1600-1649, ..., ",names of the birth-year groups
+results/README.md,184,1999,"le 5 (before 1600, 1600-1649, ..., 1950-",names of the birth-year groups
+results/README.md,184,2000,"before 1600, 1600-1649, ..., 1950-1999, ",names of the birth-year groups
+results/README.md,187,19,## table,file name
+results/README.md,189,6,"ar source, birth-year group and region (","number of rows as lists x versions x sources x groups x regions (2,160, the row count of the table)"
+results/README.md,189,2,"ource, birth-year group and region (6 x ","number of rows as lists x versions x sources x groups x regions (2,160, the row count of the table)"
+results/README.md,189,3,"e, birth-year group and region (6 x 2 x ","number of rows as lists x versions x sources x groups x regions (2,160, the row count of the table)"
+results/README.md,189,10,irth-year group and region (6 x 2 x 3 x ,"number of rows as lists x versions x sources x groups x regions (2,160, the row count of the table)"
+results/README.md,189,6,year group and region (6 x 2 x 3 x 10 x ,"number of rows as lists x versions x sources x groups x regions (2,160, the row count of the table)"
+results/README.md,189,0,e of row_total; empty when row_total is ,constant of a rule (empty share when the total is 0)
+results/README.md,191,20,## table,file name
+results/README.md,193,2,"e country), country (labels as in table ","table, section, item or figure number"
+results/README.md,193,19,"e of row_total), row_total (as in table ","table, section, item or figure number"
+results/README.md,193,19,the counts equal the composers of table ,"table, section, item or figure number"
+results/README.md,195,21,## table,file name
+results/README.md,197,95%, ratio (O/E); ci_low and ci_high (exact ,constant: level of the intervals
+results/README.md,197,1990,"and ci_high (exact 95% interval of Ulm, ",year of the cited paper
+results/README.md,197,5,"ion it is an approximation); note (""E < ","constant of a rule (expected counts below 5, or zero)"
+results/README.md,197,0,"oo few expected composers to read; ""E = ","constant of a rule (expected counts below 5, or zero)"
+results/README.md,199,11,## Figure files: fig,file name
+results/README.md,199,11,g11_birthyear_country_groups.csv and fig,file name
+results/README.md,201,11, of birth-year group by country (figure ,"table, section, item or figure number"
+results/README.md,201,20,: every count is a sum of rows of table ,"table, section, item or figure number"
+results/README.md,203,2%, is shown on its own if it has at least ,constant of the grouping rule for the figure
+results/README.md,203,5%,omposers with a birth year) or at least ,constant of the grouping rule for the figure
+results/README.md,203,100,"e GiantMIDI-Piano composer table, PBSCR ",part of a list name
+results/README.md,204,11,- **fig,file name
+results/README.md,204,0,", share_of_row (empty when row_total is ",constant of a rule (empty share when the total is 0)
+results/README.md,204,19,_total is 0) and row_total (as in table ,"table, section, item or figure number"
+results/README.md,204,20,ear are not included (they are in table ,"table, section, item or figure number"
+results/README.md,204,100%,"ow with composers, the shares add up to ",constant: the shares of a row add up to 100%
+results/README.md,205,11,- **fig,file name
+docs/METHODS.md,5,09,s: the data were first frozen at commit ,commit id
+docs/METHODS.md,5,9690,the data were first frozen at commit 09e,commit id
+docs/METHODS.md,5,0,mit 09e9690 and last changed at commit e,commit id
+docs/METHODS.md,5,9407,t 09e9690 and last changed at commit e0a,commit id
+docs/METHODS.md,5,2026,690 and last changed at commit e0a9407 (,date
+docs/METHODS.md,5,11,nd last changed at commit e0a9407 (2026-,date
+docs/METHODS.md,5,30,last changed at commit e0a9407 (2026-11-,date
+docs/METHODS.md,5,7, and the confidence of one row of table ,"table, section, item or figure number"
+docs/METHODS.md,5,2026,n Lazare) were changed by the author on ,date
+docs/METHODS.md,5,12,are) were changed by the author on 2026-,date
+docs/METHODS.md,5,04,) were changed by the author on 2026-12-,date
+docs/METHODS.md,5,4.7,ed by the author on 2026-12-04 (section ,"table, section, item or figure number"
+docs/METHODS.md,5,2026,e current frozen set is `archive/frozen_,date
+docs/METHODS.md,5,12,rent frozen set is `archive/frozen_2026-,date
+docs/METHODS.md,5,07,t frozen set is `archive/frozen_2026-12-,date
+docs/METHODS.md,5,38,ozen set is `archive/frozen_2026-12-07_v,name of a frozen set
+docs/METHODS.md,5,9.5,rchive/frozen_2026-12-07_v38/` (section ,"table, section, item or figure number"
+docs/METHODS.md,5,4.7,d the use of AI is described in section ,"table, section, item or figure number"
+docs/METHODS.md,25,6,,item or section number
+docs/METHODS.md,25,50,"d percentages by country, world region, ",constant: width of a birth-year group
+docs/METHODS.md,25,95%,"birth-year group, the latter with exact ",constant: level of the intervals
+docs/METHODS.md,25,7.1,"tervals), and selection rates. Sections ","table, section, item or figure number"
+docs/METHODS.md,25,8,", and selection rates. Sections 7.1 and ","table, section, item or figure number"
+docs/METHODS.md,25,1, 8; the result tables are `results/table,file name
+docs/METHODS.md,25,21,s/table1_coverage.csv` to `results/table,file name
+docs/METHODS.md,67,19,ry IMSLP key of the six lists of tables ,"table, section, item or figure number"
+docs/METHODS.md,67,21,LP key of the six lists of tables 19 to ,"table, section, item or figure number"
+docs/METHODS.md,67,50,gh the IMSLP API: 222 requests of up to ,constant of the fetch (the IMSLP API takes at most 50 titles per request)
+docs/METHODS.md,67,7.1,", 11,100 keys, 3 pages missing (section ","table, section, item or figure number"
+docs/METHODS.md,67,2026,"0 keys, 3 pages missing (section 7.1) | ",date
+docs/METHODS.md,67,12,"s, 3 pages missing (section 7.1) | 2026-",date
+docs/METHODS.md,67,07,3 pages missing (section 7.1) | 2026-12-,date
+docs/METHODS.md,67,2026,`out/bias_chapter/imslp_birthyear_probe_,date
+docs/METHODS.md,67,12,bias_chapter/imslp_birthyear_probe_2026-,date
+docs/METHODS.md,67,07,s_chapter/imslp_birthyear_probe_2026-12-,date
+docs/METHODS.md,485,7.1,### ,item or section number
+docs/METHODS.md,485,2026,th years from the IMSLP composer pages (,date
+docs/METHODS.md,485,12,ars from the IMSLP composer pages (2026-,date
+docs/METHODS.md,485,07, from the IMSLP composer pages (2026-12-,date
+docs/METHODS.md,487,2026,Sources: `bias_birthyear_region_,date
+docs/METHODS.md,487,12,Sources: `bias_birthyear_region_2026-,date
+docs/METHODS.md,487,07,Sources: `bias_birthyear_region_2026-12-,date
+docs/METHODS.md,487,2026, by region) and `bias_birthyear_country_,date
+docs/METHODS.md,487,12,egion) and `bias_birthyear_country_2026-,date
+docs/METHODS.md,487,07,on) and `bias_birthyear_country_2026-12-,date
+docs/METHODS.md,487,2026,orts `out/bias_chapter/birthyear_region_,date
+docs/METHODS.md,487,12,`out/bias_chapter/birthyear_region_2026-,date
+docs/METHODS.md,487,07,t/bias_chapter/birthyear_region_2026-12-,date
+docs/METHODS.md,487,2026,and `out/bias_chapter/birthyear_country_,date
+docs/METHODS.md,487,12,out/bias_chapter/birthyear_country_2026-,date
+docs/METHODS.md,487,07,/bias_chapter/birthyear_country_2026-12-,date
+docs/METHODS.md,487,19,irthyear_country_2026-12-07.md`; tables ,"table, section, item or figure number"
+docs/METHODS.md,487,21,ar_country_2026-12-07.md`; tables 19 to ,"table, section, item or figure number"
+docs/METHODS.md,489,19,ts and fetch.** The six lists of tables ,"table, section, item or figure number"
+docs/METHODS.md,489,21, fetch.** The six lists of tables 19 to ,"table, section, item or figure number"
+docs/METHODS.md,489,100,"e GiantMIDI-Piano composer table, PBSCR ",part of a list name
+docs/METHODS.md,489,8.4,used for the period categories (section ,"table, section, item or figure number"
+docs/METHODS.md,489,2026,y key was read through the IMSLP API on ,date
+docs/METHODS.md,489,12, was read through the IMSLP API on 2026-,date
+docs/METHODS.md,489,07,s read through the IMSLP API on 2026-12-,date
+docs/METHODS.md,489,50,PI on 2026-12-07: 222 requests of up to ,constant of the fetch (the IMSLP API takes at most 50 titles per request)
+docs/METHODS.md,489,2.2,", 11,100 keys, 3 pages missing (section ","table, section, item or figure number"
+docs/METHODS.md,491,2026,s in `out/bias_chapter/birthyear_region_,date
+docs/METHODS.md,491,12,`out/bias_chapter/birthyear_region_2026-,date
+docs/METHODS.md,491,07,t/bias_chapter/birthyear_region_2026-12-,date
+docs/METHODS.md,491,1850," decade only, a range or alternatives (""","example of a form of date, not a count"
+docs/METHODS.md,491,1851,"only, a range or alternatives (""1850 or ","example of a form of date, not a count"
+docs/METHODS.md,491,1850,"r alternatives (""1850 or 1851"", ""before ","example of a form of date, not a count"
+docs/METHODS.md,492,50,"*Groups, nationality and regions.** The ",constant: width of a birth-year group
+docs/METHODS.md,492,5, regions.** The 50-year groups of table ,"table, section, item or figure number"
+docs/METHODS.md,492,15,"categories are kept apart, as in tables ","table, section, item or figure number"
+docs/METHODS.md,492,17,"ries are kept apart, as in tables 15 to ","table, section, item or figure number"
+docs/METHODS.md,492,1,omposer with n mapped categories counts ,symbol (weight 1/n)
+docs/METHODS.md,492,8.3,ries counts 1/n in each); regions as in ,section number
+docs/METHODS.md,492,20,regions as in 8.3. For countries (table ,"table, section, item or figure number"
+docs/METHODS.md,492,2,"erged into their countries, as in table ","table, section, item or figure number"
+docs/METHODS.md,494,5,"he highest, among regions with at least ","constant of a rule (expected counts below 5, or zero)"
+docs/METHODS.md,494,19,th years are kept as comparisons (table ,"table, section, item or figure number"
+docs/METHODS.md,494,21,"9, and the outside-Europe rows of table ","table, section, item or figure number"
+docs/METHODS.md,495,8.4,- **Expected counts.** As in ,section number
+docs/METHODS.md,495,95%,ty source). O/E is given with the exact ,constant: level of the intervals
+docs/METHODS.md,495,1990,ven with the exact 95% interval of Ulm (,year of the cited paper
+docs/METHODS.md,495,2,lm (1990) for a Poisson count: lower chi,constants of the formula
+docs/METHODS.md,495,2, (1990) for a Poisson count: lower chi2(,constants of the formula
+docs/METHODS.md,495,0.025,"90) for a Poisson count: lower chi2(2O, ",constants of the formula
+docs/METHODS.md,495,2,"Poisson count: lower chi2(2O, 0.025) / (",constants of the formula
+docs/METHODS.md,495,2," lower chi2(2O, 0.025) / (2E), upper chi",constants of the formula
+docs/METHODS.md,495,2,"ower chi2(2O, 0.025) / (2E), upper chi2(",constants of the formula
+docs/METHODS.md,495,1,"hi2(2O, 0.025) / (2E), upper chi2(2(O + ",constants of the formula
+docs/METHODS.md,495,0.975,"2O, 0.025) / (2E), upper chi2(2(O + 1), ",constants of the formula
+docs/METHODS.md,495,2," / (2E), upper chi2(2(O + 1), 0.975) / (",constants of the formula
+docs/METHODS.md,495,5, interval is an approximation). E below ,"constant of a rule (expected counts below 5, or zero)"
+docs/METHODS.md,495,5,". E below 5 is computed and marked ""E < ","constant of a rule (expected counts below 5, or zero)"
+docs/METHODS.md,495,0,"nce has no composer from Africa, so E = ","constant of a rule (expected counts below 5, or zero)"
+docs/METHODS.md,496,21,- **Results** (table ,"table, section, item or figure number"
+docs/METHODS.md,496,100, 0.83) with the IMSLP categories; PBSCR ,part of a list name
+docs/METHODS.md,496,1,"her source, with intervals that include ",constant: the value 1 (no difference from the reference)
+docs/METHODS.md,496,5,every region outside Europe has E below ,"constant of a rule (expected counts below 5, or zero)"
+docs/METHODS.md,497,8.4,n time.** Era by IMSLP period category (,section number
+docs/METHODS.md,497,13,a by IMSLP period category (8.4; tables ,"table, section, item or figure number"
+docs/METHODS.md,497,14," IMSLP period category (8.4; tables 13, ","table, section, item or figure number"
+docs/METHODS.md,497,16,"LP period category (8.4; tables 13, 14, ","table, section, item or figure number"
+docs/METHODS.md,497,17,"eriod category (8.4; tables 13, 14, 16, ","table, section, item or figure number"
+docs/METHODS.md,497,18,"ategory (8.4; tables 13, 14, 16, 17 and ","table, section, item or figure number"
+docs/METHODS.md,497,19,SLP composer page (this section; tables ,"table, section, item or figure number"
+docs/METHODS.md,497,21,mposer page (this section; tables 19 to ,"table, section, item or figure number"
+docs/METHODS.md,497,5, birth year; they are not merged. Table ,"table, section, item or figure number"
+docs/METHODS.md,498,11,- **Figure files.** `results/fig,file name
+docs/METHODS.md,498,11,ear_country_groups.csv` and `results/fig,file name
+docs/METHODS.md,498,20,olors.csv` group the countries of table ,"table, section, item or figure number"
+docs/METHODS.md,498,2%, is shown on its own if it has at least ,constant of the grouping rule for the figure
+docs/METHODS.md,498,5%,omposers with a birth year) or at least ,constant of the grouping rule for the figure
+docs/METHODS.md,498,100,"e GiantMIDI-Piano composer table, PBSCR ",part of a list name
+docs/METHODS.md,545,13,n time by IMSLP period category (tables ,"table, section, item or figure number"
+docs/METHODS.md,545,14,"me by IMSLP period category (tables 13, ","table, section, item or figure number"
+docs/METHODS.md,545,16,"y IMSLP period category (tables 13, 14, ","table, section, item or figure number"
+docs/METHODS.md,545,17,"SLP period category (tables 13, 14, 16, ","table, section, item or figure number"
+docs/METHODS.md,545,18,"iod category (tables 13, 14, 16, 17 and ","table, section, item or figure number"
+docs/METHODS.md,545,2026,"y (tables 13, 14, 16, 17 and 18). Since ",date
+docs/METHODS.md,545,12,"bles 13, 14, 16, 17 and 18). Since 2026-",date
+docs/METHODS.md,545,07,"s 13, 14, 16, 17 and 18). Since 2026-12-",date
+docs/METHODS.md,545,7.1,"6, 17 and 18). Since 2026-12-07 section ","table, section, item or figure number"
+docs/METHODS.md,545,19,d from the IMSLP composer pages (tables ,"table, section, item or figure number"
+docs/METHODS.md,545,21, the IMSLP composer pages (tables 19 to ,"table, section, item or figure number"
+docs/METHODS.md,636,95%, hypothesis test was made. Two kinds of ,constant: level of the intervals
+docs/METHODS.md,636,21,-group-adjusted ratios of `results/table,file name
+docs/METHODS.md,636,1990,"pected.csv`, the exact interval of Ulm (",year of the cited paper
+docs/METHODS.md,636,7.1,Ulm (1990) for a Poisson count (section ,"table, section, item or figure number"
+docs/METHODS.md,636,5,.1); and for the error checks (sections ,"table, section, item or figure number"
+docs/METHODS.md,636,8.7,nd for the error checks (sections 5 and ,"table, section, item or figure number"
+docs/METHODS.md,636,11,"ecks (sections 5 and 8.7, `results/table",file name
+docs/METHODS.md,636,1.96,"` in `make_results_tables.py`, with z = ",constant of the formula
+docs/METHODS.md,636,10,r ratios and shares (for example tables ,"table, section, item or figure number"
+docs/METHODS.md,636,14,"tios and shares (for example tables 10, ","table, section, item or figure number"
+docs/METHODS.md,636,16,"d shares (for example tables 10, 14 and ","table, section, item or figure number"
+docs/METHODS.md,676,16,,item or section number
+docs/METHODS.md,676,2026,16. `bias_birthyear_region_,date
+docs/METHODS.md,676,12,16. `bias_birthyear_region_2026-,date
+docs/METHODS.md,676,07,16. `bias_birthyear_region_2026-12-,date
+docs/METHODS.md,676,2026, by region) and `bias_birthyear_country_,date
+docs/METHODS.md,676,12,egion) and `bias_birthyear_country_2026-,date
+docs/METHODS.md,676,07,on) and `bias_birthyear_country_2026-12-,date
+docs/METHODS.md,676,7.1,d files to `out/bias_chapter/` (section ,"table, section, item or figure number"
+docs/METHODS.md,677,17,,item or section number
+docs/METHODS.md,677,17,"ntmidi_error_side.csv`, the side of the ",count of table 7 errors (checked by the statement 'number of errors' in out/checks/check_outward_numbers.py)
+docs/METHODS.md,677,13,ter/era_periods_persons.csv` for tables ,"table, section, item or figure number"
+docs/METHODS.md,677,14,_periods_persons.csv` for tables 13 and ,"table, section, item or figure number"
+docs/METHODS.md,677,16," 13 and 14, and the two scripts of item ","table, section, item or figure number"
+docs/METHODS.md,677,19,item 16 with their CSV files for tables ,"table, section, item or figure number"
+docs/METHODS.md,677,21,6 with their CSV files for tables 19 to ,"table, section, item or figure number"
+docs/METHODS.md,695,09,The data were first frozen at commit ,commit id
+docs/METHODS.md,695,9690,The data were first frozen at commit 09e,commit id
+docs/METHODS.md,695,2026,ta were first frozen at commit 09e9690 (,date
+docs/METHODS.md,695,11,re first frozen at commit 09e9690 (2026-,date
+docs/METHODS.md,695,30,first frozen at commit 09e9690 (2026-11-,date
+docs/METHODS.md,695,186,mit 09e9690 (2026-11-30): copies of the ,size of an earlier frozen set (checked by check_scale in out/checks/check_outward_numbers.py)
+docs/METHODS.md,695,2026, results tables) are in `archive/frozen_,date
+docs/METHODS.md,695,11,lts tables) are in `archive/frozen_2026-,date
+docs/METHODS.md,695,30, tables) are in `archive/frozen_2026-11-,date
+docs/METHODS.md,695,0,. The data were last changed at commit e,commit id
+docs/METHODS.md,695,9407,The data were last changed at commit e0a,commit id
+docs/METHODS.md,695,2026,ta were last changed at commit e0a9407 (,date
+docs/METHODS.md,695,11,re last changed at commit e0a9407 (2026-,date
+docs/METHODS.md,695,30,last changed at commit e0a9407 (2026-11-,date
+docs/METHODS.md,695,4.5,e three rejects of Émile Wesly (section ,"table, section, item or figure number"
+docs/METHODS.md,695,15,rsals.csv`); later commits added tables ,"table, section, item or figure number"
+docs/METHODS.md,695,21,csv`); later commits added tables 15 to ,"table, section, item or figure number"
+docs/METHODS.md,695,7, and the confidence of one row of table ,"table, section, item or figure number"
+docs/METHODS.md,695,2026,n Lazare) were changed by the author on ,date
+docs/METHODS.md,695,12,are) were changed by the author on 2026-,date
+docs/METHODS.md,695,04,) were changed by the author on 2026-12-,date
+docs/METHODS.md,695,4.7,ed by the author on 2026-12-04 (section ,"table, section, item or figure number"
+docs/METHODS.md,695,2026,e current frozen set is `archive/frozen_,date
+docs/METHODS.md,695,12,rent frozen set is `archive/frozen_2026-,date
+docs/METHODS.md,695,07,t frozen set is `archive/frozen_2026-12-,date
+docs/METHODS.md,695,38,ozen set is `archive/frozen_2026-12-07_v,name of a frozen set
+docs/METHODS.md,695,256,ith a `MANIFEST.csv` that gives the SHA-,name of a hash function
+docs/METHODS.md,695,2026,"t unchanged, among them `archive/frozen_",date
+docs/METHODS.md,695,11,"hanged, among them `archive/frozen_2026-",date
+docs/METHODS.md,695,27,"ged, among them `archive/frozen_2026-11-",date
+docs/METHODS.md,695,23,mong them `archive/frozen_2026-11-27/` (,size of an earlier frozen set (checked by check_scale in out/checks/check_outward_numbers.py)
+docs/METHODS.md,695,2026,"3 files, before the two data changes of ",date
+docs/METHODS.md,695,11,"es, before the two data changes of 2026-",date
+docs/METHODS.md,695,29, before the two data changes of 2026-11-,date
+docs/METHODS.md,695,2026, the two data changes of 2026-11-29 and ,date
+docs/METHODS.md,695,11,two data changes of 2026-11-29 and 2026-,date
+docs/METHODS.md,695,30, data changes of 2026-11-29 and 2026-11-,date
+docs/METHODS.md,695,0,"0; fingerprints in `CLAUDE.md`, section ","table, section, item or figure number"
+docs/METHODS.md,695,2026,"CLAUDE.md`, section 0), `archive/frozen_",date
+docs/METHODS.md,695,11,"E.md`, section 0), `archive/frozen_2026-",date
+docs/METHODS.md,695,29,"d`, section 0), `archive/frozen_2026-11-",date
+docs/METHODS.md,695,72,"ction 0), `archive/frozen_2026-11-29/` (",size of an earlier frozen set (checked by check_scale in out/checks/check_outward_numbers.py)
+docs/METHODS.md,695,2026,"9/` (72 files, after the data change of ",date
+docs/METHODS.md,695,11,"72 files, after the data change of 2026-",date
+docs/METHODS.md,695,29,"files, after the data change of 2026-11-",date
+docs/METHODS.md,695,2026,ange of 2026-11-29) and `archive/frozen_,date
+docs/METHODS.md,695,11,of 2026-11-29) and `archive/frozen_2026-,date
+docs/METHODS.md,695,30,2026-11-29) and `archive/frozen_2026-11-,date
+docs/METHODS.md,695,2026,anges are `out/bias_chapter/data_change_,date
+docs/METHODS.md,695,11, are `out/bias_chapter/data_change_2026-,date
+docs/METHODS.md,695,29,e `out/bias_chapter/data_change_2026-11-,date
+docs/METHODS.md,695,2026,9.md` and `out/bias_chapter/data_change_,date
+docs/METHODS.md,695,11, and `out/bias_chapter/data_change_2026-,date
+docs/METHODS.md,695,30,d `out/bias_chapter/data_change_2026-11-,date
+docs/METHODS.md,721,10,,item or section number
+docs/METHODS.md,721,21," lists are described, not tested. Table ","table, section, item or figure number"
+docs/METHODS.md,721,95%,"ribed, not tested. Table 21 gives exact ",constant: level of the intervals
+docs/METHODS.md,721,1990,Table 21 gives exact 95% intervals (Ulm ,year of the cited paper
+docs/METHODS.md,721,11," birth-group-adjusted ratios, and table ","table, section, item or figure number"
+docs/METHODS.md,736,25,,item or section number
+docs/METHODS.md,736,19, Latin America and the Caribbean (table ,"table, section, item or figure number"
+docs/METHODS.md,736,7.1," that region (10.83% and 8.97%, section ","table, section, item or figure number"
+docs/METHODS.md,736,19,"(10.83% and 8.97%, section 7.1). Tables ","table, section, item or figure number"
+docs/METHODS.md,736,21,"% and 8.97%, section 7.1). Tables 19 to ","table, section, item or figure number"
+docs/supervisor_summary_2026-12-02.md,3,2026,"Summary for the supervisor, ",date
+docs/supervisor_summary_2026-12-02.md,3,12,"Summary for the supervisor, 2026-",date
+docs/supervisor_summary_2026-12-02.md,3,02,"Summary for the supervisor, 2026-12-",date
+docs/supervisor_summary_2026-12-02.md,3,09,s analysis. Data first frozen at commit ,commit id
+docs/supervisor_summary_2026-12-02.md,3,9690,nalysis. Data first frozen at commit 09e,commit id
+docs/supervisor_summary_2026-12-02.md,3,2026,ozen at commit 09e9690 (`archive/frozen_,date
+docs/supervisor_summary_2026-12-02.md,3,11,at commit 09e9690 (`archive/frozen_2026-,date
+docs/supervisor_summary_2026-12-02.md,3,30,commit 09e9690 (`archive/frozen_2026-11-,date
+docs/supervisor_summary_2026-12-02.md,3,0,26-11-30/`) and last changed at commit e,commit id
+docs/supervisor_summary_2026-12-02.md,3,9407,-11-30/`) and last changed at commit e0a,commit id
+docs/supervisor_summary_2026-12-02.md,3,2026,re restored by the author's decision of ,date
+docs/supervisor_summary_2026-12-02.md,3,11,stored by the author's decision of 2026-,date
+docs/supervisor_summary_2026-12-02.md,3,30,red by the author's decision of 2026-11-,date
+docs/supervisor_summary_2026-12-02.md,3,7, and the confidence of one row of table ,"table, section, item or figure number"
+docs/supervisor_summary_2026-12-02.md,3,2026,Martín Lazare) changed by the author on ,date
+docs/supervisor_summary_2026-12-02.md,3,12,n Lazare) changed by the author on 2026-,date
+docs/supervisor_summary_2026-12-02.md,3,04,azare) changed by the author on 2026-12-,date
+docs/supervisor_summary_2026-12-02.md,3,1,", source labels and the notes of tables ","table, section, item or figure number"
+docs/supervisor_summary_2026-12-02.md,3,7,"ource labels and the notes of tables 1, ","table, section, item or figure number"
+docs/supervisor_summary_2026-12-02.md,3,11,"ce labels and the notes of tables 1, 7, ","table, section, item or figure number"
+docs/supervisor_summary_2026-12-02.md,3,13,"ls and the notes of tables 1, 7, 11 and ","table, section, item or figure number"
+docs/supervisor_summary_2026-12-02.md,3,2026,"es of tables 1, 7, 11 and 13 updated on ",date
+docs/supervisor_summary_2026-12-02.md,3,11," tables 1, 7, 11 and 13 updated on 2026-",date
+docs/supervisor_summary_2026-12-02.md,3,30,"bles 1, 7, 11 and 13 updated on 2026-11-",date
+docs/supervisor_summary_2026-12-02.md,3,18,"esentation by nationality source, table ","table, section, item or figure number"
+docs/supervisor_summary_2026-12-02.md,3,2026, the files for outside readers added on ,date
+docs/supervisor_summary_2026-12-02.md,3,12,files for outside readers added on 2026-,date
+docs/supervisor_summary_2026-12-02.md,3,01,es for outside readers added on 2026-12-,date
+docs/supervisor_summary_2026-12-02.md,3,2026,rs added on 2026-12-01 (`archive/frozen_,date
+docs/supervisor_summary_2026-12-02.md,3,12,ded on 2026-12-01 (`archive/frozen_2026-,date
+docs/supervisor_summary_2026-12-02.md,3,07, on 2026-12-01 (`archive/frozen_2026-12-,date
+docs/supervisor_summary_2026-12-02.md,3,38,2026-12-01 (`archive/frozen_2026-12-07_v,name of a frozen set

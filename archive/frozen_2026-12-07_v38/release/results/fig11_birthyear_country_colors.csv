@@ -1,0 +1,18 @@
+group_label,region,hex,stack_order
+Germany,Europe,#262626,1
+France,Europe,#393939,2
+United Kingdom,Europe,#4C4C4C,3
+Italy,Europe,#616161,4
+Poland,Europe,#767676,5
+Austria,Europe,#8C8C8C,6
+Russia,Europe,#A3A3A3,7
+Spain,Europe,#BBBBBB,8
+Czechia,Europe,#D2D2D2,9
+Other Europe,Europe,#EBEBEB,10
+United States,Northern America,#0072B2,11
+Other Northern America,Northern America,#E1ECFC,12
+Brazil,Latin America and the Caribbean,#E69F00,13
+Other Latin America & Caribbean,Latin America and the Caribbean,#FFE7CC,14
+Asia,Asia,#009E73,15
+Africa,Africa,#CC79A7,16
+Oceania,Oceania,#56B4E9,17

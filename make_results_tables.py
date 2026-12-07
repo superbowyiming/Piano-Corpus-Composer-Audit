@@ -1,7 +1,7 @@
 """Write the English results tables in results/ (purpose A: conference presentation and thesis corpus chapter).
 
 Read-only: copies numbers from existing reports and tables, and checks every copied number against its source;
-stops on any mismatch. No network, no database. Writes only the CSV tables in results/ (tables 1 to 18; tables 8 to 18 are computed, see results/README.md;
+stops on any mismatch. No network, no database. Writes only the CSV tables in results/ (tables 1 to 21 and two figure files; tables 8 to 21 are computed, see results/README.md;
 tables 15 to 17, added 2026-12-01, give the regional measures for each nationality source and are checked against
 out/checks/nationality_by_source_2026-12-01.md; table 18, added 2026-12-01, gives the period shares of all composers with an
 IMSLP period category and is checked against table 13).
@@ -1134,6 +1134,7 @@ def main() -> None:
                                        "composers_with_period", "composers_in_list", "composers_without_period", "note"], t18)
     print("table18: restricted to the composers with a merged nationality, every count and share equals table13")
 
+    birthyear_tables()
     for p, v in SOURCES_SHA.items():
         check(sha8(p) == v, f"source {p.relative_to(BASE)} changed during the run")
     print("--- one-decimal values for the README key findings (rounded from raw fractions) ---")
@@ -1146,6 +1147,254 @@ def main() -> None:
             print(k, "; ".join(f"{l} {a:.1f} {b:.1f}" for l, (a, b) in v.items()))
         else:
             print(k, v)
+
+
+# ---------------- tables 19 to 21 and the two figure files: birth year by region and country (2026-12-07, v38) ----------------
+# Author's decision of 2026-12-07: the birth-year results of commits ab6fa72 and 2761b0a are part of results/. The numbers are
+# computed again here from the per-composer tables, the saved IMSLP composer pages, the composer master table and match tables
+# and the saved Wikidata query, with the functions of the two scripts that wrote them, and every cell is checked against
+# their CSV files in out/bias_chapter/; any difference stops the script before anything is written.
+BY_REGION_SCRIPT = BASE / "bias_birthyear_region_2026-12-07.py"
+BY_COUNTRY_SCRIPT = BASE / "bias_birthyear_country_2026-12-07.py"
+BY_REGION = BC / "birthyear_region_2026-12-07.csv"
+BY_COUNTRIES = BC / "birthyear_country_2026-12-07_countries.csv"
+BY_GROUPS = BC / "birthyear_country_2026-12-07_groups.csv"
+BY_COLORS = BC / "birthyear_country_2026-12-07_colors.csv"
+BY_SUMMARY = BC / "birthyear_country_2026-12-07_summary.csv"
+BY_SHA = {BY_REGION_SCRIPT: "538289ae", BY_COUNTRY_SCRIPT: "53bba0a2", BY_REGION: "7eab061e", BY_COUNTRIES: "310aa8cf",
+          BY_GROUPS: "882a73e2", BY_COLORS: "e169a748", BY_SUMMARY: "3b08161e"}
+BY_VERSIONS = [("mb", "MB nationality"), ("imslp", "IMSLP nationality category")]
+BY_SOURCES = [("imslp_composer_page", "IMSLP composer page"), ("musicbrainz", "MusicBrainz"), ("wikidata", "Wikidata")]
+BY_SOURCE_NOTE = {
+    "imslp_composer_page": "main birth-year source: field Born Year (or Birth Date) of the IMSLP composer page; exact years, c. years "
+                           "and single years with ? are used",
+    "musicbrainz": "comparison: MusicBrainz birth year of the usable match",
+    "wikidata": "comparison: Wikidata date of birth (P569) of the item with this IMSLP key; a key with more than one different year "
+                "counts as without one"}
+
+
+def _load_script(path: Path, name: str):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def birthyear_tables() -> None:
+    import json
+    from urllib.parse import unquote
+    for p, v in BY_SHA.items():
+        check(sha8(p) == v, f"source {p.relative_to(BASE)} has fingerprint {sha8(p)}, expected {v}")
+    with contextlib.redirect_stdout(io.StringIO()):
+        cty = _load_script(BY_COUNTRY_SCRIPT, "bias_birthyear_country")
+        from bias_wikidata_birthcheck import wd_year
+        from bias_wikidata_probe import qid
+        from stage1_r3_review import load_reviewed_map
+    br = cty.br
+    rows_of = lambda p: list(csv.DictReader(open(p, encoding="utf-8-sig", newline="")))
+    # names: the lists of the two scripts -> the internal names of this script (renamed by write())
+    by_name = {n: (PB100 if n == br.PB100 else EN[n]) for n in br.LISTS}
+    out_name = {n: LIST_RENAME[by_name[n]] for n in br.LISTS}   # as printed in the CSV files of the two scripts
+
+    # ---- per composer: country labels of both versions, and the three birth years
+    with contextlib.redirect_stdout(io.StringIO()):
+        people, rmap = cty.load_people(None)
+        keys = br.load_keys()
+    mb_birth = {r["mb_gid"]: r["mb_birth_year"] for r in rows_of(MASTER)}
+    with contextlib.redirect_stdout(io.StringIO()):
+        extra = [load_reviewed_map("manual_checked")[0], load_reviewed_pbscr()]
+    maestro_map = rows_of(BASE / "out" / "stage1_composer" / "composer_map_maestro.csv")
+    pairs = [(g, b) for m in extra for g, b, u in zip(m["mb_gid"], m["mb_birth_year"], m["usable_for_corpus"]) if u == "yes"]
+    pairs += [(r["mb_gid"], r["mb_birth_year"]) for r in maestro_map if r["usable_for_corpus"] == "yes"]
+    for g, b in pairs:
+        check(mb_birth.setdefault(g, b) == b, f"birth-year tables: MB birth year of {g} differs between the master table and a map")
+    wd = json.loads(WD_MAIN.read_text(encoding="utf-8"))
+    item_p839, item_birth = defaultdict(set), defaultdict(set)
+    for bnd in wd["results"]["bindings"]:
+        it = qid(bnd["item"]["value"])
+        item_p839[it].add(bnd["imslp"]["value"])
+        if "dob" in bnd and bnd["dob"]["type"] == "literal":
+            y = wd_year(bnd["dob"]["value"])
+            if y is not None:
+                item_birth[it].add(y)
+    key_wd = defaultdict(set)
+    for it, vals in item_p839.items():
+        for v in vals:
+            s = unquote(v).replace("_", " ").strip()
+            key_wd[s[len("Category:"):] if s.startswith("Category:") else s] |= item_birth[it]
+    for n in br.LISTS:
+        check(len(people[n]) == len(keys[n]) and all(p["key"] == k["key"] for p, k in zip(people[n], keys[n])),
+              f"birth-year tables: {n}: composers out of order")
+        for p, k in zip(people[n], keys[n]):
+            check(not k["gid"] or k["gid"] in mb_birth, f"birth-year tables: {n}: gid {k['gid']} without an MB record")
+            b = mb_birth.get(k["gid"], "") if k["gid"] else ""
+            ys = sorted(key_wd.get(k["ikey"], ())) if k["ikey"] else []
+            p["years"] = {"imslp_composer_page": p["year"], "musicbrainz": int(b) if b else None,
+                          "wikidata": ys[0] if len(ys) == 1 else None}
+
+    G = br.GROUPS
+    NB = "no birth year"
+    tot = lambda d: sum(d.values(), Fraction(0))
+    reg = lambda d, r: sum((v for l, v in d.items() if rmap[l] == r), Fraction(0))
+    # counts by country: (list, version, source) -> {group: {country: weight}}
+    cnt = {}
+    for n in br.LISTS:
+        for v, nat in BY_VERSIONS:
+            for s, _ in BY_SOURCES:
+                g = {gr: defaultdict(Fraction) for gr in G + [NB]}
+                for p in people[n]:
+                    if p["labels"][nat]:
+                        y = p["years"][s]
+                        for l, w in p["labels"][nat].items():
+                            g[br.birth_group(y) if y is not None else NB][l] += w
+                cnt[(n, v, s)] = g
+    n_checked = 0
+
+    def same(got, want, what):
+        nonlocal n_checked
+        check(got == want, f"birth-year tables: {what}: {got} here, {want} in out/bias_chapter/")
+        n_checked += len(want) if isinstance(want, list) and not isinstance(want[0], list) else 1
+
+    # ---- table 19, checked against the distribution and coverage rows of birthyear_region_2026-12-07.csv
+    old = rows_of(BY_REGION)
+    dist = {(r["list"], r["nationality_source"], r["birthyear_source"], r["birth_group"], r["region"]): r for r in old if r["table"] == "distribution"}
+    cov = {(r["list"], r["nationality_source"], r["birthyear_source"], r["region"]): r for r in old if r["table"] == "coverage"}
+    check(len(dist) == len(br.LISTS) * 2 * 3 * (len(G) + 1) * len(REGIONS), f"birth-year tables: {len(dist)} distribution rows")
+    t19 = []
+    for n in br.LISTS:
+        for v, nat in BY_VERSIONS:
+            for s, sname in BY_SOURCES:
+                g = cnt[(n, v, s)]
+                missing = tot(g[NB])
+                for r in REGIONS + ["all regions"]:
+                    rt = (lambda gr: tot(g[gr])) if r == "all regions" else (lambda gr, r=r: reg(g[gr], r))
+                    with_y = sum((rt(gr) for gr in G), Fraction(0))
+                    o = cov[(out_name[n], nat, sname, r)]
+                    same([o["composers"], o["row_total"], o["missing_birthyear"]], [num(with_y), num(with_y + rt(NB)), num(rt(NB))],
+                         f"coverage {n} {nat} {sname} {r}")
+                for gr in G + [NB]:
+                    rtot = tot(g[gr])
+                    for r in REGIONS:
+                        c = reg(g[gr], r)
+                        o = dist[(out_name[n], nat, sname, gr, r)]
+                        same([o["composers"], o["share_of_row"], o["row_total"], o["missing_birthyear"]],
+                             [num(c), pct(c, rtot) if rtot else "", num(rtot), num(missing)], f"distribution {n} {nat} {sname} {gr} {r}")
+                        if gr == NB:
+                            continue
+                        rw = sum((reg(g[x], r) for x in G), Fraction(0))
+                        t19.append([by_name[n], v, s, gr, r, num(c), pct(c, rtot) if rtot else "", num(rtot), num(missing),
+                                    num(rw + reg(g[NB], r)), num(rw), BY_SOURCE_NOTE[s]])
+    write("table19_birthyear_region.csv",
+          ["list", "version", "birth_year_source", "birth_year_group", "region", "composers", "share_of_row", "row_total",
+           "composers_without_birth_year", "region_composers_with_nationality", "region_composers_with_birth_year", "note"], t19)
+
+    # ---- table 20, checked against birthyear_country_2026-12-07_countries.csv (all rows, in order)
+    old_c = rows_of(BY_COUNTRIES)
+    t20, mine = [], []
+    for n in br.LISTS:
+        for v, nat in BY_VERSIONS:
+            for gr in G + [NB]:
+                d = cnt[(n, v, "imslp_composer_page")][gr]
+                rtot = tot(d)
+                for l in sorted(d, key=lambda l: (REGIONS.index(rmap[l]), -d[l], l)):
+                    mine.append([out_name[n], nat, "IMSLP composer page", gr, rmap[l], l, num(d[l]), pct(d[l], rtot), num(rtot)])
+                    t20.append([by_name[n], v, gr, rmap[l], l, num(d[l]), pct(d[l], rtot), num(rtot)])
+    same(len(mine), len(old_c), "rows of the country table")
+    ccols = ["list", "nationality_source", "birthyear_source", "birth_group", "region", "country", "composers", "share_of_row", "row_total"]
+    for a, o in zip(mine, old_c):
+        same(a, [o[c] for c in ccols], "country row")
+    write("table20_birthyear_country.csv",
+          ["list", "version", "birth_year_group", "region", "country", "composers", "share_of_row", "row_total"], t20)
+
+    # ---- table 21: outside Europe (three birth-year sources) and the five regions (IMSLP composer page)
+    old_ratio = {(r["list"], r["nationality_source"], r["birthyear_source"]): r for r in old if r["table"] == "ratio"}
+    summ = rows_of(BY_SUMMARY)
+    old_reg = {(r["list"], r["nationality_source"], r["region"]): r for r in summ if r["table"] == "region_ratio"}
+    corpora = br.CORPORA
+    t21 = []
+    for n in corpora:
+        for v, nat in BY_VERSIONS:
+            for s, sname in BY_SOURCES:
+                g, ref = cnt[(n, v, s)], cnt[(br.REF, v, s)]
+                n_all = sum((tot(g[gr]) for gr in G), Fraction(0))
+                targets = ["outside Europe"] + (REGIONS[1:] if s == "imslp_composer_page" else [])
+                for r in targets:
+                    val = (lambda d: tot(d) - reg(d, "Europe")) if r == "outside Europe" else (lambda d, r=r: reg(d, r))
+                    o_, e_ = Fraction(0), Fraction(0)
+                    for gr in G:
+                        if tot(g[gr]):
+                            check(tot(ref[gr]) > 0, f"birth-year tables: {n} {v} {s}: group {gr} has composers, the reference none")
+                            o_ += val(g[gr])
+                            e_ += tot(g[gr]) * val(ref[gr]) / tot(ref[gr])
+                    if e_:
+                        lo, hi = br.ulm(o_, e_)
+                        ratio, cl, ch = half_up(o_ / e_, 2), br.fl2(lo), br.fl2(hi)
+                    else:
+                        ratio = cl = ch = ""
+                    note = "E = 0, ratio not defined" if not e_ else ("E < 5" if e_ < 5 else "")
+                    if r == "outside Europe":
+                        o = old_ratio[(out_name[n], nat, sname)]
+                        same([o["composers"], o["row_total"], o["expected"], o["ratio"], o["ci_low"], o["ci_high"], o["note"]],
+                             [num(o_), num(n_all), num(e_), ratio, cl, ch, note], f"outside Europe {n} {nat} {sname}")
+                    else:
+                        o = old_reg[(out_name[n], nat, r)]
+                        same([o["composers"], o["expected"], o["ratio"], o["ci_low"], o["ci_high"], o["note"]],
+                             [num(o_), num(e_), ratio, cl, ch, note], f"region {n} {nat} {r}")
+                    t21.append([by_name[n], v, s, r, num(n_all), num(o_), num(e_), ratio, cl, ch, note])
+    write("table21_birthyear_expected.csv",
+          ["corpus", "version", "birth_year_source", "region", "composers_with_nationality_and_birth_year", "observed", "expected",
+           "ratio", "ci_low", "ci_high", "note"], t21)
+
+    # ---- figure files: the grouping is made again with the rule of bias_birthyear_country_2026-12-07.py and checked
+    colors = rows_of(BY_COLORS)
+    sel_nat = cty.SEL_NAT
+    def shares(n):
+        acc = defaultdict(Fraction)
+        for gr in G:
+            for l, w in cnt[(n, "imslp", "imslp_composer_page")][gr].items():
+                acc[l] += w
+        return acc, tot(acc)
+    check(sel_nat == "IMSLP nationality category", "birth-year tables: selection source")
+    ref_c, ref_t = shares(br.REF)
+    sel_corp = [shares(n) for n in cty.SEL_CORPORA]
+    selected = {l for l in set(ref_c) | {l for c, _ in sel_corp for l in c}
+                if ref_c.get(l, 0) / ref_t >= cty.SEL_REF_SHARE or any(c.get(l, 0) / t >= cty.SEL_CORPUS_SHARE for c, t in sel_corp)}
+    items = []
+    for r in REGIONS:
+        sel = sorted((l for l in selected if rmap[l] == r), key=lambda l: (-ref_c.get(l, Fraction(0)), l))
+        items += [(r, l, {l}) for l in sel]
+        items.append((r, ("Other " + cty.REGION_SHORT[r]) if sel else cty.REGION_SHORT[r], {l for l in rmap if rmap[l] == r and l not in selected}))
+    same([[c["group_label"], c["region"], c["stack_order"]] for c in colors], [[lab, r, str(i)] for i, (r, lab, _) in enumerate(items, 1)],
+         "group labels, regions and stacking order of the colour file")
+    for c in colors:
+        check(re.fullmatch(r"#[0-9A-F]{6}", c["hex"]) is not None, f"birth-year tables: colour {c['hex']}")
+    check(len({c["hex"] for c in colors}) == len(colors), "birth-year tables: colours repeat")
+    old_g = rows_of(BY_GROUPS)
+    fg, mine = [], []
+    for n in br.LISTS:
+        for v, nat in BY_VERSIONS:
+            for gr in G:
+                d = cnt[(n, v, "imslp_composer_page")][gr]
+                rtot = tot(d)
+                exact = Fraction(0)
+                for r, lab, mem in items:
+                    x = sum((d.get(l, Fraction(0)) for l in mem), Fraction(0))
+                    exact += x
+                    mine.append([out_name[n], nat, gr, r, lab, num(x), pct(x, rtot) if rtot else "", num(rtot)])
+                    fg.append([by_name[n], v, gr, r, lab, num(x), pct(x, rtot) if rtot else "", num(rtot)])
+                check(exact == rtot, f"birth-year tables: groups of {n} {v} {gr} do not add up")
+    gcols = ["list", "nationality_source", "birth_group", "region", "group_label", "composers", "share_of_row", "row_total"]
+    same(len(mine), len(old_g), "rows of the grouped table")
+    for a, o in zip(mine, old_g):
+        same(a, [o[c] for c in gcols], "grouped row")
+    write("fig11_birthyear_country_groups.csv",
+          ["list", "version", "birth_year_group", "region", "group_label", "composers", "share_of_row", "row_total"], fg)
+    write("fig11_birthyear_country_colors.csv", ["group_label", "region", "hex", "stack_order"],
+          [[c["group_label"], c["region"], c["hex"], c["stack_order"]] for c in colors])
+    for p, v in BY_SHA.items():
+        check(sha8(p) == v, f"source {p.relative_to(BASE)} changed during the run")
+    print(f"tables 19 to 21 and the two figure files: {n_checked} values compared with out/bias_chapter/, all equal")
 
 
 if __name__ == "__main__":

@@ -7,7 +7,8 @@ edited by hand; the internal working files stay where they are. Each run empties
   release/README.md                 entry point (text below, in this script)
   release/summary/                  docs/supervisor_summary_2026-12-02.md
   release/methods/                  docs/METHODS.md
-  release/results/                  every CSV table of results/ (tables 1 to 17) and results/README.md; no figures
+  release/results/                  every CSV file of results/ (tables 1 to 21 and, since v38, the two data files of a planned
+                                    figure 11) and results/README.md; no figures
                                     (the figures of make_results_figures.py are being redesigned)
   release/validation/               every file of validation/en/
   release/work_alignment/           purpose B (2026-12-06, v31): the MAESTRO work-level alignment (two CSVs copied from
@@ -41,7 +42,7 @@ REL = BASE / "release"
 # the check report is named by date and round (v32); the round is the part of --frozen-set after its last "_"
 def check_out(frozen_name: str) -> Path:
     return BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}_{frozen_name.rsplit('_', 1)[1]}.md"
-FROZEN_SET = "archive/frozen_2026-12-07_v37/"
+FROZEN_SET = "archive/frozen_2026-12-07_v38/"
 DATA_COMMIT = "e0a9407"
 TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v28: every number of the outward texts traced to its source
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
@@ -74,6 +75,11 @@ TABLES = {
     "table16_outside_europe_by_source.csv": "outside-Europe ratios, overall and era-adjusted, for each nationality source separately (main result)",
     "table17_romantic_by_source.csv": "share from outside Europe among Romantic composers, for each nationality source separately (main result)",
     "table18_period_share.csv": "IMSLP period shares of all composers with a period category, whatever their nationality",
+    "table19_birthyear_region.csv": "composers by birth-year group and world region, for each nationality source and three birth-year sources (IMSLP composer page the main one)",
+    "table20_birthyear_country.csv": "composers by birth-year group and country (birth year from the IMSLP composer page), with the region of each country",
+    "table21_birthyear_expected.csv": "observed and expected composers outside Europe and in each region outside Europe, adjusted for birth-year group, with exact 95% intervals",
+    "fig11_birthyear_country_groups.csv": "data for a figure of birth-year group by country: the countries shown on their own and one item per region for the rest (for drawing only, not another way of counting)",
+    "fig11_birthyear_country_colors.csv": "colours and stacking order of the items of fig11_birthyear_country_groups.csv (for drawing only)",
 }
 VALIDATION = {
     "README.md": "what each file of this folder is, which internal table it translates, and its fingerprints",
@@ -98,8 +104,10 @@ VALIDATION_NOT_COPIED = {"maps_br_bk_identification_log.md": "process record of 
 # external/sources_2026-12-02_talk/ is left out of sources_index.csv: it holds references for the talk, not sources of data or judgements (author's decision of 2026-12-03).
 # external/sources_2026-12-03_brazil_creators/ and its supplement of round v21 are left out too: they belong to a read-only analysis that is not part of results/ or release/ (round v20).
 # external/sources_2026-12-03_manual/ is left out as well: papers supplied by the author as references for the talk (round v21).
+# external/sources_2026-12-06_talk/ is left out like external/sources_2026-12-02_talk/: references for the talk (round v38).
 SOURCES_NOT_INCLUDED = {"external/sources_2026-12-02_talk", "external/sources_2026-12-03_brazil_creators",
-                        "external/sources_2026-12-03_brazil_creators_v21", "external/sources_2026-12-03_manual"}
+                        "external/sources_2026-12-03_brazil_creators_v21", "external/sources_2026-12-03_manual",
+                        "external/sources_2026-12-06_talk"}
 SOURCES_COLUMNS = ["url", "archived_file", "sha256", "fetched_at", "http_status", "manifest"]
 # Purpose B (2026-12-06, v31): the MAESTRO work-level alignment, copied unchanged; its README is written by work_alignment_readme()
 WORK_ALIGNMENT = {
@@ -164,7 +172,7 @@ WORK_COLUMN_GROUPS = [
 ]
 SINCE = ("the sources of the classification behind table 7 and the author's corrections of its reasons; the class and the confidence of Martín Lazare in table 7 (2026-12-04); the reversal of the "
          "Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as "
-         "a supplement; the period shares of table 18; this folder; judgements described by their basis; the names of the "
+         "a supplement; the period shares of table 18; birth years from the IMSLP composer pages by region and country (tables 19 to 21, 2026-12-07); this folder; judgements described by their basis; the names of the "
          "lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD; and the numbers of these files traced "
          "to their sources and checked against the current tables (2026-12-04)")
 
@@ -354,7 +362,7 @@ def readme(n_outward: int) -> str:
         "## Frozen data",
         "",
         f"The data (matches, nationalities and tables 1 to 14) were first frozen at commit 09e9690 and last changed at commit "
-        f"{DATA_COMMIT} (the author's reversal of the Émile Wesly rejects). Since 09e9690: " + SINCE + ". Tables 15 to 18, this "
+        f"{DATA_COMMIT} (the author's reversal of the Émile Wesly rejects). Since 09e9690: " + SINCE + ". Tables 15 to 21, this "
         f"folder and the wording by basis were added after {DATA_COMMIT} without changing any data; the class and the confidence of one row of table 7 (Martín Lazare) were changed by the author on 2026-12-04. The current frozen set is "
         f"`{FROZEN_SET}`, created in the commit that adds this version of the folder; its `MANIFEST.csv` lists every frozen file "
         f"of the repository with its SHA-256, and also {removed_rows_text()}.",

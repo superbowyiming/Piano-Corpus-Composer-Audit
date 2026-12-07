@@ -46,7 +46,7 @@ The row "At least one IMSLP nationality category" counts every composer with an 
 
 ## Results
 
-The tables behind these findings are in [`results/`](../results/), with a description of each table, its lists, nationality sources, denominators and source reports in [`results/README.md`](../results/README.md). They are written by `make_results_tables.py`, which copies the numbers from the reports in `out/bias_chapter/` and checks each one against its source; tables 8 to 10 (world regions) are computed from the per-composer table, table 11 (error checks) from the judgement tables, table 12 (Wikidata birth years) from the saved Wikidata response, tables 13 and 14 (era by region) from the per-composer table and the IMSLP period categories, tables 15 to 17 (world regions and era for each nationality source separately) from the same files, and table 18 (period shares of all composers with an IMSLP period category) from the IMSLP period categories.
+The tables behind these findings are in [`results/`](../results/), with a description of each table, its lists, nationality sources, denominators and source reports in [`results/README.md`](../results/README.md). They are written by `make_results_tables.py`, which copies the numbers from the reports in `out/bias_chapter/` and checks each one against its source; tables 8 to 10 (world regions) are computed from the per-composer table, table 11 (error checks) from the judgement tables, table 12 (Wikidata birth years) from the saved Wikidata response, tables 13 and 14 (era by region) from the per-composer table and the IMSLP period categories, tables 15 to 17 (world regions and era for each nationality source separately) from the same files, table 18 (period shares of all composers with an IMSLP period category) from the IMSLP period categories, and tables 19 to 21 (birth year by region and country, with birth-group-adjusted ratios and their exact intervals) from the birth years on the IMSLP composer pages, the MusicBrainz birth years and the saved Wikidata response, checked against the reports `out/bias_chapter/birthyear_region_2026-12-07.md` and `birthyear_country_2026-12-07.md`; the two files `fig11_birthyear_country_groups.csv` and `fig11_birthyear_country_colors.csv` are for drawing a figure only.
 
 ## Data sources and licences
 
@@ -72,11 +72,11 @@ The aim is an auditable alignment rather than a cleaned dataset: every value can
 
 ## Current status
 
-- **Frozen data.** The data behind `results/` were first frozen at commit 09e9690 (2026-11-30, `archive/frozen_2026-11-30/`) and last changed at commit e0a9407 (2026-11-30: the author reversed the three rejects of Émile Wesly); the class and the confidence of one row of table 7 (Martín Lazare) were changed by the author on 2026-12-04. The current frozen set is `archive/frozen_2026-12-07_v37/`: copies of the files that the results and the documents depend on (data, judgement and override tables, pipeline scripts, results tables, documents and `release/`) at their original paths, with a `MANIFEST.csv` of their SHA-256 fingerprints. Earlier frozen sets (`archive/frozen_2026-11-20/` to `archive/frozen_2026-12-07_v36/`) are kept unchanged.
-- **Changes since commit 09e9690:** the sources of the classification behind table 7 and the author's corrections of its reasons; the class and the confidence of Martín Lazare in table 7 (2026-12-04); the reversal of the Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as a supplement; the period shares of table 18; the folder `release/` for outside readers; judgements described by their basis in the files for outside readers; the names of the lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD; and the numbers in the files for outside readers traced to their sources and checked against the current tables (2026-12-04).
+- **Frozen data.** The data behind `results/` were first frozen at commit 09e9690 (2026-11-30, `archive/frozen_2026-11-30/`) and last changed at commit e0a9407 (2026-11-30: the author reversed the three rejects of Émile Wesly); the class and the confidence of one row of table 7 (Martín Lazare) were changed by the author on 2026-12-04. The current frozen set is `archive/frozen_2026-12-07_v38/`: copies of the files that the results and the documents depend on (data, judgement and override tables, pipeline scripts, results tables, documents and `release/`) at their original paths, with a `MANIFEST.csv` of their SHA-256 fingerprints. Earlier frozen sets (`archive/frozen_2026-11-20/` to `archive/frozen_2026-12-07_v37/`) are kept unchanged.
+- **Changes since commit 09e9690:** the sources of the classification behind table 7 and the author's corrections of its reasons; the class and the confidence of Martín Lazare in table 7 (2026-12-04); the reversal of the Émile Wesly rejects; nationality presented for each source separately (tables 15 to 17), with the merged nationality as a supplement; the period shares of table 18; birth years from the IMSLP composer pages by region and country (tables 19 to 21, 2026-12-07); the folder `release/` for outside readers; judgements described by their basis in the files for outside readers; the names of the lists, with the archived papers and dataset pages of GiantMIDI-Piano, MAESTRO and SMD; and the numbers in the files for outside readers traced to their sources and checked against the current tables (2026-12-04).
 - **Completed:**
   - matching of every list to MusicBrainz, the manual review (117 rejects, 2 accepts; PBSCR its own review file; three rejects of Émile Wesly reversed by the author on 2026-11-30, `validation/en/review_reversals.csv`) and the checks of the matching (tables 11 and 12);
-  - nationality from MusicBrainz and from IMSLP nationality categories, reported side by side (tables 15 to 17), with the merged nationality (MusicBrainz first, IMSLP nationality categories where MusicBrainz has none) as a supplement; world regions (M49), era by IMSLP period category and the period shares of all composers with a period (table 18); 18 results tables in all (the figures are being redesigned and are not included in the files for outside readers);
+  - nationality from MusicBrainz and from IMSLP nationality categories, reported side by side (tables 15 to 17), with the merged nationality (MusicBrainz first, IMSLP nationality categories where MusicBrainz has none) as a supplement; world regions (M49), era by IMSLP period category and the period shares of all composers with a period (table 18); birth year by region and country from the IMSLP composer pages (tables 19 to 21); 21 results tables in all (the figures are being redesigned and are not included in the files for outside readers);
   - sources for the judgements that affect the data (2026-11-28, `external/sources_2026-11-28/`);
   - data change of 2026-11-29: the MAESTRO row "Niccolò Paganini / Franz Liszt" is credited to Liszt (MAESTRO 43 composers), and the MAPS prefixes br (Brahms) and bk (five composers) are assigned (MAPS 24 composers); record `out/bias_chapter/data_change_2026-11-29.md`;
   - data change of 2026-11-30: the RDA rule for pieces that involve two people (`validation/en/arrangement_rule_rda.md`), which re-credits two MAESTRO pieces; record `out/bias_chapter/data_change_2026-11-30.md`;
@@ -107,7 +107,7 @@ The aim is an auditable alignment rather than a cleaned dataset: every value can
 | `out/piece_selection/` | Not created yet; reserved for Purpose B analyses. |
 | `validation/` | Judgement and review tables. Each judgement records its reason and its source or rule; judgements without a citable source are listed in `out/checks/knowledge_labels_2026-11-30.md`. Scripts only read them. |
 | `validation/en/` | English copies of the validation tables that contain Chinese, and English-only files that record sources and decisions, with a README listing each original, its fingerprint when translated and the fixed translations. The copies describe each judgement by its basis. Scripts read the originals; if a copy and its original disagree, the original is authoritative. |
-| `results/` | The 18 English results tables and their README, written by `make_results_tables.py`. The figures in `results/figures/` are being redesigned and are not included in the files for outside readers. |
+| `results/` | The 21 English results tables, the two data files for a planned figure (`fig11_*.csv`) and their README, written by `make_results_tables.py`. The figures in `results/figures/` are being redesigned and are not included in the files for outside readers. |
 | `release/` | The files for outside readers (summary, methods, results tables, English validation files, an index of the archived sources, and in `work_alignment/` the MAESTRO work-level alignment, kept for later repertoire selection and not used in the bias analysis), written by `make_release.py`; not edited by hand. |
 | `external/` | Archived third-party web pages used as sources, with a `manifest.csv` per folder (address, time, HTTP status, SHA-256). |
 | `out/checks/` | Checks and records of the documentation rounds, including the number check of the supervisor summary and the check of `release/`. |
@@ -119,7 +119,7 @@ The aim is an auditable alignment rather than a cleaned dataset: every value can
 
 ## Files used for the presentation
 
-This list started from `out/bias_chapter/presentation_index.md`, a working index of 2026-11-25 that lists each file with key numbers, their sources and fingerprints. That index has not been updated since and does not include tables 15 to 18; all current results tables are described in [`results/README.md`](../results/README.md).
+This list started from `out/bias_chapter/presentation_index.md`, a working index of 2026-11-25 that lists each file with key numbers, their sources and fingerprints. That index has not been updated since and does not include tables 15 to 21; all current results tables are described in [`results/README.md`](../results/README.md).
 
 | Path | Contents |
 |---|---|
@@ -140,7 +140,7 @@ This list started from `out/bias_chapter/presentation_index.md`, a working index
 | `out/bias_chapter/nationality_merged.md` | A supplement since 2026-12-01. Merged nationality distribution for all seven lists: MusicBrainz nationality where it exists, otherwise mapped IMSLP nationality categories (several categories split 1/n); where both exist and disagree, MusicBrainz is used. Includes the three groups, the merged distribution next to MusicBrainz only, and the disagreements. |
 | `out/bias_chapter/nationality_merged_persons.csv` | One row per person per list: MusicBrainz value, IMSLP labels, merged labels, source (MB or IMSLP) and weights. |
 | `validation/imslp_category_map.csv` | Mapping of the 130 IMSLP nationality categories to MusicBrainz country names (five rules). Each row records its rule; the source of each row is in `validation/imslp_category_map_sources.csv` (Basque people: rule only). |
-| `results/table1_coverage.csv` to `results/table18_period_share.csv`, `release/` | The 18 English results tables (the main regional results for each nationality source in tables 15 to 17, the period shares in table 18) and the files for outside readers. |
+| `results/table1_coverage.csv` to `results/table21_birthyear_expected.csv`, `release/` | The 21 English results tables (the main regional results for each nationality source in tables 15 to 17, the period shares in table 18, birth year by region and country in tables 19 to 21) and the files for outside readers. |
 | `out/bias_chapter/authority_probe.md`, `authority_links.md` | Other authority files (VIAF, GND, Library of Congress, RISM). Numbers are not used in the presentation; one sentence only. |
 
 Method and review records (era mismatches, unverified matches, risky matches, unmatched audit, data provenance) are listed in group (6) of the index.
@@ -158,7 +158,7 @@ The full order that produced the frozen results is in [`docs/METHODS.md`](METHOD
 
 Scripts not to re-run:
 
-- **The pipeline scripts.** The data were last changed at commit e0a9407 (the class and the confidence of one row of table 7 on 2026-12-04) and are frozen in `archive/frozen_2026-12-07_v37/`; ask the author before re-running or changing any of them.
+- **The pipeline scripts.** The data were last changed at commit e0a9407 (the class and the confidence of one row of table 7 on 2026-12-04) and are frozen in `archive/frozen_2026-12-07_v38/`; ask the author before re-running or changing any of them.
 - **`bias_era_year_mismatch.py` and `bias_risky_matches.py`.** Their expected counts (and, for the second, the master-table fingerprint) date from before the review rounds of 2026-11-20, so a re-run would stop.
 - **`bias_unverified_sample.py`.** Its expectations are imported from the review script and follow the current maps, so a re-run would not stop; since 2026-12-03 it writes a new file in `out/checks/` and does not overwrite the report that has already been reviewed.
 - **Probe scripts that went online.** They read their stored responses in `out/bias_chapter/*/` instead of fetching again; do not delete those responses.
@@ -216,7 +216,7 @@ Older names that remain in file names, column names and earlier reports:
 ## Fingerprints
 
 - **What is recorded.** CLAUDE.md, the index and the reports record the first 8 hex digits of each file's SHA-256, computed on the working copy on this machine.
-- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies and the `MANIFEST.csv` in the current frozen set, `archive/frozen_2026-12-07_v37/`.
+- **Line endings.** A git checkout may change line endings and therefore the hashes, so check frozen files against the copies and the `MANIFEST.csv` in the current frozen set, `archive/frozen_2026-12-07_v38/`.
 
 ## More detail
 
@@ -226,4 +226,4 @@ Older names that remain in file names, column names and earlier reports:
 | `docs/history.md` | Historical sections moved out of CLAUDE.md on 2026-11-24, unchanged. |
 | `reorg_progress.md` | Step-by-step progress log, kept until 2026-11-28; later rounds are recorded in `CLAUDE.md`, section 0, and in the reports in `out/checks/`. |
 | `out/cleanup_inventory_2026-11-24.md` | Inventory of all project files as of 2026-11-24, with categories and which scripts mention them; the current scripts are indexed in `docs/SCRIPTS.md`. |
-| `out/bias_chapter/presentation_index.md` | Working index of the tables and reports for the conference presentation, as of 2026-11-25; not updated since and without tables 15 to 18. All current results tables: `results/README.md`. |
+| `out/bias_chapter/presentation_index.md` | Working index of the tables and reports for the conference presentation, as of 2026-11-25; not updated since and without tables 15 to 21. All current results tables: `results/README.md`. |

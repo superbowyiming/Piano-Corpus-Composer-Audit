@@ -1,0 +1,292 @@
+table,list,nationality_source,birth_group,region,label,composers,share,row_total,expected,ratio,ci_low,ci_high,note
+region_ratio,GiantMIDI-Piano composer table,MB nationality,all groups,Northern America,,178,,,216.27,0.82,0.71,0.95,
+region_ratio,GiantMIDI-Piano composer table,MB nationality,all groups,Latin America and the Caribbean,,50,,,60.59,0.83,0.61,1.09,
+region_ratio,GiantMIDI-Piano composer table,MB nationality,all groups,Asia,,16,,,13.36,1.20,0.68,1.95,
+region_ratio,GiantMIDI-Piano composer table,MB nationality,all groups,Africa,,0,,,0,,,,"E = 0, ratio not defined"
+region_ratio,GiantMIDI-Piano composer table,MB nationality,all groups,Oceania,,8,,,6.48,1.23,0.53,2.43,
+region_ratio,PBSCR 100-composer labelled set,MB nationality,all groups,Northern America,,2,,,9.68,0.21,0.03,0.75,
+region_ratio,PBSCR 100-composer labelled set,MB nationality,all groups,Latin America and the Caribbean,,0,,,2.66,0.00,0.00,1.39,E < 5
+region_ratio,PBSCR 100-composer labelled set,MB nationality,all groups,Asia,,0,,,0.21,0.00,0.00,17.98,E < 5
+region_ratio,PBSCR 100-composer labelled set,MB nationality,all groups,Africa,,0,,,0,,,,"E = 0, ratio not defined"
+region_ratio,PBSCR 100-composer labelled set,MB nationality,all groups,Oceania,,0,,,0.16,0.00,0.00,23.37,E < 5
+region_ratio,MAESTRO v3.0.0,MB nationality,all groups,Northern America,,2,,,4.44,0.45,0.05,1.63,E < 5
+region_ratio,MAESTRO v3.0.0,MB nationality,all groups,Latin America and the Caribbean,,0,,,1.23,0.00,0.00,3.01,E < 5
+region_ratio,MAESTRO v3.0.0,MB nationality,all groups,Asia,,0,,,0.18,0.00,0.00,20.12,E < 5
+region_ratio,MAESTRO v3.0.0,MB nationality,all groups,Africa,,0,,,0,,,,"E = 0, ratio not defined"
+region_ratio,MAESTRO v3.0.0,MB nationality,all groups,Oceania,,0,,,0.09,0.00,0.00,42.85,E < 5
+region_ratio,SMD,MB nationality,all groups,Northern America,,0,,,1.21,0.00,0.00,3.06,E < 5
+region_ratio,SMD,MB nationality,all groups,Latin America and the Caribbean,,0,,,0.34,0.00,0.00,10.85,E < 5
+region_ratio,SMD,MB nationality,all groups,Asia,,0,,,0.04,0.00,0.00,98.89,E < 5
+region_ratio,SMD,MB nationality,all groups,Africa,,0,,,0,,,,"E = 0, ratio not defined"
+region_ratio,SMD,MB nationality,all groups,Oceania,,0,,,0.03,0.00,0.00,128.56,E < 5
+region_ratio,MAPS MUS part,MB nationality,all groups,Northern America,,0,,,2.05,0.00,0.00,1.80,E < 5
+region_ratio,MAPS MUS part,MB nationality,all groups,Latin America and the Caribbean,,0,,,0.55,0.00,0.00,6.65,E < 5
+region_ratio,MAPS MUS part,MB nationality,all groups,Asia,,0,,,0.04,0.00,0.00,98.89,E < 5
+region_ratio,MAPS MUS part,MB nationality,all groups,Africa,,0,,,0,,,,"E = 0, ratio not defined"
+region_ratio,MAPS MUS part,MB nationality,all groups,Oceania,,0,,,0.03,0.00,0.00,128.56,E < 5
+region_ratio,GiantMIDI-Piano composer table,IMSLP nationality category,all groups,Northern America,,320.42,,,380.28,0.84,0.75,0.94,
+region_ratio,GiantMIDI-Piano composer table,IMSLP nationality category,all groups,Latin America and the Caribbean,,90,,,183.66,0.49,0.39,0.60,
+region_ratio,GiantMIDI-Piano composer table,IMSLP nationality category,all groups,Asia,,43.83,,,43.64,1.00,0.73,1.35,
+region_ratio,GiantMIDI-Piano composer table,IMSLP nationality category,all groups,Africa,,0.50,,,1.65,0.30,0.00,2.83,E < 5
+region_ratio,GiantMIDI-Piano composer table,IMSLP nationality category,all groups,Oceania,,20.83,,,18.63,1.12,0.69,1.71,
+region_ratio,PBSCR 100-composer labelled set,IMSLP nationality category,all groups,Northern America,,3.25,,,11.30,0.29,0.06,0.81,
+region_ratio,PBSCR 100-composer labelled set,IMSLP nationality category,all groups,Latin America and the Caribbean,,0.50,,,5.19,0.10,0.00,0.90,
+region_ratio,PBSCR 100-composer labelled set,IMSLP nationality category,all groups,Asia,,0,,,0.36,0.00,0.00,10.24,E < 5
+region_ratio,PBSCR 100-composer labelled set,IMSLP nationality category,all groups,Africa,,0,,,0.03,0.00,0.00,141.11,E < 5
+region_ratio,PBSCR 100-composer labelled set,IMSLP nationality category,all groups,Oceania,,0,,,0.40,0.00,0.00,9.34,E < 5
+region_ratio,MAESTRO v3.0.0,IMSLP nationality category,all groups,Northern America,,2,,,4.71,0.43,0.05,1.54,E < 5
+region_ratio,MAESTRO v3.0.0,IMSLP nationality category,all groups,Latin America and the Caribbean,,0,,,2.18,0.00,0.00,1.69,E < 5
+region_ratio,MAESTRO v3.0.0,IMSLP nationality category,all groups,Asia,,0,,,0.24,0.00,0.00,15.47,E < 5
+region_ratio,MAESTRO v3.0.0,IMSLP nationality category,all groups,Africa,,0,,,0.01,0.00,0.00,361.38,E < 5
+region_ratio,MAESTRO v3.0.0,IMSLP nationality category,all groups,Oceania,,0.50,,,0.17,2.92,0.00,27.27,E < 5
+region_ratio,SMD,IMSLP nationality category,all groups,Northern America,,0.50,,,1.28,0.39,0.00,3.66,E < 5
+region_ratio,SMD,IMSLP nationality category,all groups,Latin America and the Caribbean,,0,,,0.61,0.00,0.00,6.05,E < 5
+region_ratio,SMD,IMSLP nationality category,all groups,Asia,,0,,,0.05,0.00,0.00,79.36,E < 5
+region_ratio,SMD,IMSLP nationality category,all groups,Africa,,0,,,0.00,0.00,0.00,1320.72,E < 5
+region_ratio,SMD,IMSLP nationality category,all groups,Oceania,,0,,,0.05,0.00,0.00,76.99,E < 5
+region_ratio,MAPS MUS part,IMSLP nationality category,all groups,Northern America,,0,,,2.65,0.00,0.00,1.39,E < 5
+region_ratio,MAPS MUS part,IMSLP nationality category,all groups,Latin America and the Caribbean,,0,,,1.23,0.00,0.00,3.01,E < 5
+region_ratio,MAPS MUS part,IMSLP nationality category,all groups,Asia,,0,,,0.08,0.00,0.00,43.53,E < 5
+region_ratio,MAPS MUS part,IMSLP nationality category,all groups,Africa,,0,,,0.01,0.00,0.00,599.93,E < 5
+region_ratio,MAPS MUS part,IMSLP nationality category,all groups,Oceania,,0,,,0.09,0.00,0.00,39.49,E < 5
+color_contrast,,,,Europe,10 shades,10,8.3,,,,,,share: smallest CIE76 delta E between adjacent shades
+color_contrast,,,,Northern America,2 shades,2,57.2,,,,,,share: smallest CIE76 delta E between adjacent shades
+color_contrast,,,,Latin America and the Caribbean,2 shades,2,63.9,,,,,,share: smallest CIE76 delta E between adjacent shades
+color_contrast,,,,Asia,1 shades,1,,,,,,,one shade
+color_contrast,,,,Africa,1 shades,1,,,,,,,one shade
+color_contrast,,,,Oceania,1 shades,1,,,,,,,one shade
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Europe,Germany,429,15.52,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Europe,Germany,252,16.64,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Europe,Germany,32,34.78,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Europe,Germany,8,19.05,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Europe,Germany,1032.50,15.22,6786,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Europe,Germany,419.33,17.76,2361,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Europe,Germany,30.08,30.70,98,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Europe,Germany,8.75,20.83,42,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Europe,France,452,16.35,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Europe,France,268,17.70,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Europe,France,13,14.13,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Europe,France,6,14.29,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Europe,France,896.33,13.21,6786,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Europe,France,373.58,15.82,2361,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Europe,France,16.08,16.41,98,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Europe,France,6.75,16.07,42,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Europe,United Kingdom,237,8.57,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Europe,United Kingdom,132,8.72,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Europe,United Kingdom,5,5.43,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Europe,United Kingdom,3,7.14,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Europe,United Kingdom,568.42,8.38,6786,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Europe,United Kingdom,187,7.92,2361,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Europe,United Kingdom,5,5.10,98,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Europe,United Kingdom,2,4.76,42,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Europe,Italy,128,4.63,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Europe,Italy,114,7.53,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Europe,Italy,3,3.26,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Europe,Italy,2,4.76,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Europe,Italy,313.33,4.62,6786,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; MAESTRO
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Europe,Italy,165.50,7.01,2361,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; MAESTRO
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Europe,Italy,3.50,3.57,98,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; MAESTRO
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Europe,Italy,2.50,5.95,42,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; MAESTRO
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Europe,Poland,74,2.68,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Europe,Poland,46,3.04,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Europe,Poland,5,5.43,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Europe,Poland,1,2.38,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Europe,Poland,248.58,3.66,6786,,,,,selected by: IMSLP piano list; PBSCR 100
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Europe,Poland,80.75,3.42,2361,,,,,selected by: IMSLP piano list; PBSCR 100
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Europe,Poland,5.75,5.87,98,,,,,selected by: IMSLP piano list; PBSCR 100
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Europe,Poland,0.50,1.19,42,,,,,selected by: IMSLP piano list; PBSCR 100
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Europe,Austria,144,5.21,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Europe,Austria,68,4.49,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Europe,Austria,7,7.61,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Europe,Austria,6,14.29,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Europe,Austria,244.17,3.60,6786,,,,,selected by: IMSLP piano list; PBSCR 100; MAESTRO
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Europe,Austria,88.75,3.76,2361,,,,,selected by: IMSLP piano list; PBSCR 100; MAESTRO
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Europe,Austria,7.25,7.40,98,,,,,selected by: IMSLP piano list; PBSCR 100; MAESTRO
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Europe,Austria,5.75,13.69,42,,,,,selected by: IMSLP piano list; PBSCR 100; MAESTRO
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Europe,Russia,118,4.27,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Europe,Russia,77,5.09,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Europe,Russia,9,9.78,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Europe,Russia,8,19.05,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Europe,Russia,242.08,3.57,6786,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Europe,Russia,121.17,5.13,2361,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Europe,Russia,9.58,9.78,98,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Europe,Russia,8,19.05,42,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table; PBSCR 100; MAESTRO
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Europe,Spain,61,2.21,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Europe,Spain,40,2.64,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Europe,Spain,1,1.09,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Europe,Spain,2,4.76,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Europe,Spain,207.42,3.06,6786,,,,,selected by: IMSLP piano list
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Europe,Spain,58.25,2.47,2361,,,,,selected by: IMSLP piano list
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Europe,Spain,1.50,1.53,98,,,,,selected by: IMSLP piano list
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Europe,Spain,2,4.76,42,,,,,selected by: IMSLP piano list
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Europe,Czechia,70,2.53,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Europe,Czechia,35,2.31,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Europe,Czechia,2,2.17,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Europe,Czechia,1,2.38,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Europe,Czechia,166.42,2.45,6786,,,,,selected by: IMSLP piano list
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Europe,Czechia,43.08,1.82,2361,,,,,selected by: IMSLP piano list
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Europe,Czechia,1.50,1.53,98,,,,,selected by: IMSLP piano list
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Europe,Czechia,1,2.38,42,,,,,selected by: IMSLP piano list
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Europe,Other Europe,449,16.24,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Europe,Other Europe,230,15.19,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Europe,Other Europe,13,14.13,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Europe,Other Europe,3,7.14,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Europe,Other Europe,901.75,13.29,6786,,,,,
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Europe,Other Europe,348,14.74,2361,,,,,
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Europe,Other Europe,14,14.29,98,,,,,
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Europe,Other Europe,2.25,5.36,42,,,,,
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Northern America,United States,416,15.05,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Northern America,United States,174,11.49,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Northern America,United States,2,2.17,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Northern America,United States,2,4.76,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Northern America,United States,1110.33,16.36,6786,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Northern America,United States,304.42,12.89,2361,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Northern America,United States,3.25,3.32,98,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Northern America,United States,2,4.76,42,,,,,selected by: IMSLP piano list; GiantMIDI-Piano composer table
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Northern America,Other Northern America,20,0.72,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Northern America,Other Northern America,4,0.26,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Northern America,Other Northern America,0,0.00,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Northern America,Other Northern America,0,0.00,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Northern America,Other Northern America,68.33,1.01,6786,,,,,
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Northern America,Other Northern America,16,0.68,2361,,,,,
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Northern America,Other Northern America,0,0.00,98,,,,,
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Northern America,Other Northern America,0,0.00,42,,,,,
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Latin America and the Caribbean,Brazil,41,1.48,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Latin America and the Caribbean,Brazil,16,1.06,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Latin America and the Caribbean,Brazil,0,0.00,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Latin America and the Caribbean,Brazil,0,0.00,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Latin America and the Caribbean,Brazil,278.33,4.10,6786,,,,,selected by: IMSLP piano list
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Latin America and the Caribbean,Brazil,31.50,1.33,2361,,,,,selected by: IMSLP piano list
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Latin America and the Caribbean,Brazil,0,0.00,98,,,,,selected by: IMSLP piano list
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Latin America and the Caribbean,Brazil,0,0.00,42,,,,,selected by: IMSLP piano list
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Latin America and the Caribbean,Other Latin America & Caribbean,80,2.89,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Latin America and the Caribbean,Other Latin America & Caribbean,34,2.25,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Latin America and the Caribbean,Other Latin America & Caribbean,0,0.00,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Latin America and the Caribbean,Other Latin America & Caribbean,0,0.00,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Latin America and the Caribbean,Other Latin America & Caribbean,274,4.04,6786,,,,,
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Latin America and the Caribbean,Other Latin America & Caribbean,58.50,2.48,2361,,,,,
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Latin America and the Caribbean,Other Latin America & Caribbean,0.50,0.51,98,,,,,
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Latin America and the Caribbean,Other Latin America & Caribbean,0,0.00,42,,,,,
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Asia,Asia,33,1.19,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Asia,Asia,16,1.06,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Asia,Asia,0,0.00,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Asia,Asia,0,0.00,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Asia,Asia,172.67,2.54,6786,,,,,
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Asia,Asia,43.83,1.86,2361,,,,,
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Asia,Asia,0,0.00,98,,,,,
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Asia,Asia,0,0.00,42,,,,,
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Africa,Africa,0,0.00,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Africa,Africa,0,0.00,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Africa,Africa,0,0.00,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Africa,Africa,0,0.00,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Africa,Africa,5,0.07,6786,,,,,
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Africa,Africa,0.50,0.02,2361,,,,,
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Africa,Africa,0,0.00,98,,,,,
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Africa,Africa,0,0.00,42,,,,,
+selection,IMSLP piano list (For piano category),MB nationality,all groups with a birth year,Oceania,Oceania,13,0.47,2765,,,,,
+selection,GiantMIDI-Piano composer table,MB nationality,all groups with a birth year,Oceania,Oceania,8,0.53,1514,,,,,
+selection,PBSCR 100-composer labelled set,MB nationality,all groups with a birth year,Oceania,Oceania,0,0.00,92,,,,,
+selection,MAESTRO v3.0.0,MB nationality,all groups with a birth year,Oceania,Oceania,0,0.00,42,,,,,
+selection,IMSLP piano list (For piano category),IMSLP nationality category,all groups with a birth year,Oceania,Oceania,56.33,0.83,6786,,,,,
+selection,GiantMIDI-Piano composer table,IMSLP nationality category,all groups with a birth year,Oceania,Oceania,20.83,0.88,2361,,,,,
+selection,PBSCR 100-composer labelled set,IMSLP nationality category,all groups with a birth year,Oceania,Oceania,0,0.00,98,,,,,
+selection,MAESTRO v3.0.0,IMSLP nationality category,all groups with a birth year,Oceania,Oceania,0.50,1.19,42,,,,,
+share_sum,IMSLP piano list (For piano category),MB nationality,before 1600,,,,100.00,5,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),MB nationality,1600-1649,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),MB nationality,1650-1699,,,,100.00,10,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),MB nationality,1700-1749,,,,100.01,96,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),MB nationality,1750-1799,,,,100.01,256,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),MB nationality,1800-1849,,,,100.00,740,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),MB nationality,1850-1899,,,,100.01,1394,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),MB nationality,1900-1949,,,,99.99,168,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),MB nationality,1950-1999,,,,99.99,94,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),MB nationality,2000 or later,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),IMSLP nationality category,before 1600,,,,100.00,5,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),IMSLP nationality category,1600-1649,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),IMSLP nationality category,1650-1699,,,,100.00,10,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),IMSLP nationality category,1700-1749,,,,99.98,146,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),IMSLP nationality category,1750-1799,,,,100.01,541,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),IMSLP nationality category,1800-1849,,,,100.01,1914,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),IMSLP nationality category,1850-1899,,,,100.00,2986,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),IMSLP nationality category,1900-1949,,,,100.00,332,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),IMSLP nationality category,1950-1999,,,,100.01,707,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,IMSLP piano list (For piano category),IMSLP nationality category,2000 or later,,,,100.01,144,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,MB nationality,before 1600,,,,99.99,61,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,MB nationality,1600-1649,,,,100.00,17,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,MB nationality,1650-1699,,,,100.00,36,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,MB nationality,1700-1749,,,,100.02,52,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,MB nationality,1750-1799,,,,100.00,130,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,MB nationality,1800-1849,,,,99.99,411,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,MB nationality,1850-1899,,,,100.01,721,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,MB nationality,1900-1949,,,,100.02,44,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,MB nationality,1950-1999,,,,100.01,41,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,MB nationality,2000 or later,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,IMSLP nationality category,before 1600,,,,100.00,64,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,IMSLP nationality category,1600-1649,,,,100.01,18,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,IMSLP nationality category,1650-1699,,,,100.01,38,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,IMSLP nationality category,1700-1749,,,,100.01,58,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,IMSLP nationality category,1750-1799,,,,100.00,172,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,IMSLP nationality category,1800-1849,,,,100.00,661,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,IMSLP nationality category,1850-1899,,,,99.99,1042,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,IMSLP nationality category,1900-1949,,,,99.99,78,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,IMSLP nationality category,1950-1999,,,,100.00,225,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,GiantMIDI-Piano composer table,IMSLP nationality category,2000 or later,,,,100.00,5,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,MB nationality,1600-1649,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,MB nationality,1650-1699,,,,100.00,3,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,MB nationality,1700-1749,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,MB nationality,1750-1799,,,,100.00,16,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,MB nationality,1800-1849,,,,99.99,49,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,MB nationality,1850-1899,,,,100.02,22,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,IMSLP nationality category,1600-1649,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,IMSLP nationality category,1650-1699,,,,100.00,3,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,IMSLP nationality category,1700-1749,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,IMSLP nationality category,1750-1799,,,,100.01,16,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,IMSLP nationality category,1800-1849,,,,100.00,52,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,PBSCR 100-composer labelled set,IMSLP nationality category,1850-1899,,,,100.00,25,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,MB nationality,1650-1699,,,,100.00,6,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,MB nationality,1700-1749,,,,100.00,2,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,MB nationality,1750-1799,,,,100.00,5,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,MB nationality,1800-1849,,,,100.00,16,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,MB nationality,1850-1899,,,,99.98,12,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,MB nationality,1900-1949,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,IMSLP nationality category,1650-1699,,,,100.01,6,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,IMSLP nationality category,1700-1749,,,,100.00,2,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,IMSLP nationality category,1750-1799,,,,100.00,5,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,IMSLP nationality category,1800-1849,,,,100.00,16,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,IMSLP nationality category,1850-1899,,,,99.99,12,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAESTRO v3.0.0,IMSLP nationality category,1900-1949,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,SMD,MB nationality,1650-1699,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,SMD,MB nationality,1700-1749,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,SMD,MB nationality,1750-1799,,,,100.00,2,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,SMD,MB nationality,1800-1849,,,,99.99,3,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,SMD,MB nationality,1850-1899,,,,100.00,4,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,SMD,IMSLP nationality category,1650-1699,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,SMD,IMSLP nationality category,1700-1749,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,SMD,IMSLP nationality category,1750-1799,,,,100.00,2,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,SMD,IMSLP nationality category,1800-1849,,,,100.00,3,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,SMD,IMSLP nationality category,1850-1899,,,,100.00,4,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAPS MUS part,MB nationality,1650-1699,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAPS MUS part,MB nationality,1700-1749,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAPS MUS part,MB nationality,1750-1799,,,,100.00,3,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAPS MUS part,MB nationality,1800-1849,,,,100.00,12,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAPS MUS part,MB nationality,1850-1899,,,,100.00,4,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAPS MUS part,IMSLP nationality category,1650-1699,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAPS MUS part,IMSLP nationality category,1700-1749,,,,100.00,1,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAPS MUS part,IMSLP nationality category,1750-1799,,,,100.00,3,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAPS MUS part,IMSLP nationality category,1800-1849,,,,100.00,12,,,,,share: sum of the rounded share_of_row of the group labels
+share_sum,MAPS MUS part,IMSLP nationality category,1850-1899,,,,100.00,6,,,,,share: sum of the rounded share_of_row of the group labels
+check,,,,,region cells compared with ab6fa72,3168,,,,,,,
+check,,,,,distribution rows of ab6fa72,792,,,,,,,
+check,,,,,outside-Europe ratio cells compared with ab6fa72,50,,,,,,,
+check,,,,,table2 cells compared,43,,,,,,,
+check,,,,,reading-rule tests,28,,,,,,,
+check,,,,,country rows,1218,,,,,,,
+check,,,,,grouped rows,2040,,,,,,,
+check,,,,,group labels,17,,,,,,,
+check,,,,,rows with composers (share sums checked),84,,,,,,,
+check,,,,,rows without composers,36,,,,,,,
+check,,,,,"list, source and birth-group rows",120,,,,,,,
+check,,,,,countries selected,11,,,,,,,
+check,,,,,distinct country labels,92,,,,,,,
+check,,,,,smallest sum of rounded shares,,99.98,,,,,,
+check,,,,,largest sum of rounded shares,,100.02,,,,,,

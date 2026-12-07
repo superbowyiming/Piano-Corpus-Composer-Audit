@@ -31,7 +31,7 @@ More on these findings (how the reasons behind table 7 were checked, the merged 
 ## Start here
 
 - [`release/README.md`](release/README.md): the files for readers outside the project (summary, methods, results tables, validation files and an index of the archived sources), in one folder.
-- [`results/README.md`](results/README.md): what each of the 18 results tables contains, with its lists, denominators and sources.
+- [`results/README.md`](results/README.md): what each of the 21 results tables contains, with its lists, denominators and sources.
 - [`docs/METHODS.md`](docs/METHODS.md): the methods, for readers who do not program.
 
 ## Data sources and licences

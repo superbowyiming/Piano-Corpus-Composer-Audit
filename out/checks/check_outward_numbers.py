@@ -104,7 +104,7 @@ def history(text, name):
     return [s for s in spans if s != last]
 
 
-ANCHORS = "out/checks/outward_number_anchors_2026-12-07_v37.csv"  # v28: one row per traced number (where it stands, what it must equal); v34: regenerated after the README was rewritten; v37: one anchor remade after the times were removed from the dates
+ANCHORS = "out/checks/outward_number_anchors_2026-12-07_v38.csv"  # v28: one row per traced number (where it stands, what it must equal); v34: regenerated after the README was rewritten; v37: one anchor remade after the times were removed from the dates; v38: 49 anchors added for the birth-year section of docs/METHODS.md
 TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v34: named here, because it is no longer the ANCHORS name with "number_trace" in it
 DOCNUM = r"((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?)"
 
