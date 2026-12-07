@@ -41,7 +41,7 @@ REL = BASE / "release"
 # the check report is named by date and round (v32); the round is the part of --frozen-set after its last "_"
 def check_out(frozen_name: str) -> Path:
     return BASE / "out" / "checks" / f"release_check_{datetime.date.today().isoformat()}_{frozen_name.rsplit('_', 1)[1]}.md"
-FROZEN_SET = "archive/frozen_2026-12-07_v36/"
+FROZEN_SET = "archive/frozen_2026-12-07_v37/"
 DATA_COMMIT = "e0a9407"
 TRACE = "out/checks/number_trace_2026-12-04_v28.csv"  # v28: every number of the outward texts traced to its source
 # where the documents name the current frozen set (2026-12-03, v19): file, text around the name, number of places
@@ -508,7 +508,7 @@ def work_alignment_readme() -> str:
         "- **MusicBrainz work:** a work in a local MusicBrainz snapshot (last replication 2026-11-04), searched among the works "
         "linked to the title's composer or arranger by a composer, arranger or instrument arranger relation.",
         "- **The author's decisions:** `validation/maestro_work_overrides.csv`, one row for each title that the author decided, "
-        "made by the author on 15–16 November 2026 (use_work_gid: the work named there is used; reject: no work is matched; "
+        "made by the author on 2026-11-15 and 2026-11-16 (use_work_gid: the work named there is used; reject: no work is matched; "
         "accept: the automatic match is kept). Titles without a decision have no row there.",
         "",
         "## maestro_aligned.csv",

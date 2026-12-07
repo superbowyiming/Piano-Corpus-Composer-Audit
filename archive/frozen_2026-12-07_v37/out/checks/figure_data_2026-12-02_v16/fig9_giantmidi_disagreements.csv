@@ -1,0 +1,16 @@
+figure,element,label,source_table,source_line,source_column,source_value,value
+fig9_giantmidi_disagreements,bar,error,results/table7_giantmidi_errors.csv,2,composers,16,16.0
+fig9_giantmidi_disagreements,bar,emigration or birthplace,results/table7_giantmidi_errors.csv,5,composers,74,74.0
+fig9_giantmidi_disagreements,bar,historical territory,results/table7_giantmidi_errors.csv,6,composers,31,31.0
+fig9_giantmidi_disagreements,bar,possibly a different person,results/table7_giantmidi_errors.csv,7,composers,2,2.0
+fig9_giantmidi_disagreements,bar,uncertain,results/table7_giantmidi_errors.csv,8,composers,7,7.0
+fig9_giantmidi_disagreements,text,error | percent,results/table7_giantmidi_errors.csv,2,percent,12.31,12.31
+fig9_giantmidi_disagreements,text,emigration or birthplace | percent,results/table7_giantmidi_errors.csv,5,percent,56.92,56.92
+fig9_giantmidi_disagreements,text,historical territory | percent,results/table7_giantmidi_errors.csv,6,percent,23.85,23.85
+fig9_giantmidi_disagreements,text,possibly a different person | percent,results/table7_giantmidi_errors.csv,7,percent,1.54,1.54
+fig9_giantmidi_disagreements,text,uncertain | percent,results/table7_giantmidi_errors.csv,8,percent,5.38,5.38
+fig9_giantmidi_disagreements,text,denominator,results/table7_giantmidi_errors.csv,2,denominator,130,130.0
+fig9_giantmidi_disagreements,text,rows supported,computed,,table7_sourcing: validation/en/table7_classification_sources.csv,,77.0
+fig9_giantmidi_disagreements,text,rows partly supported,computed,,table7_sourcing: validation/en/table7_classification_sources.csv,,48.0
+fig9_giantmidi_disagreements,text,rows contradicted,computed,,table7_sourcing: validation/en/table7_classification_sources.csv,,0.0
+fig9_giantmidi_disagreements,text,rows unsourced,computed,,table7_sourcing: validation/en/table7_classification_sources.csv,,5.0

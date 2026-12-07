@@ -303,8 +303,8 @@ checks.append(("(quotation)", [i for i, l in enumerate(lines, 1) if "*PBSCR 100 
 
 # every number-like token of the summary must be covered, or be in the excluded list
 EXCLUDED = {
-    "2 December 2026": "date of the summary",
-    "frozen_2026-11-30, frozen_2026-12-07_v36": "folder names",
+    "Summary for the supervisor, 2026-12-02": "date of the summary",
+    "frozen_2026-11-30, frozen_2026-12-07_v37": "folder names",
     "added on 2026-12-01 (first paragraph)": "date of the later round of updates (document date)",
     "author's decision of 2026-11-30 (first paragraph)": "date of the author's decision on Émile Wesly",
     "changed by the author on 2026-12-04 (first paragraph)": "date of the author's decision on Martín Lazare",
@@ -329,7 +329,7 @@ for i, l in enumerate(lines, 1):
     s = re.sub(r"1/\(n×m\)|1/[nm]", " ", s)
     s = re.sub(r"knowledge_labels_2026-11-30|updated on 2026-11-30|author's decision of 2026-11-30|added on 2026-12-01|changed by the author on 2026-12-04", " ", s)
     s = re.sub(r"PBSCR 100(?!-)|candidate list \(2026\)|MAESTRO v3\.0\.0", " ", s)    # list names (short names since v15)
-    s = re.sub(r"100-composer|2026 re-run|re-created 2026|authors' 2022 release|2022 candidate list|Early 20th century|M49|2 December 2026", " ", s)
+    s = re.sub(r"100-composer|2026 re-run|re-created 2026|authors' 2022 release|2022 candidate list|Early 20th century|M49|Summary for the supervisor, 2026-12-02", " ", s)
     s = re.sub(r"\b[0-9a-f]{7}\b(?=[ );.,])", lambda m: " " if m.group(0) in ("09e9690", "e0a9407") and tokens.append((m.group(0), i)) is None else m.group(0), s)
     s = re.sub(r"7\(1\)", " 7 1 ", s)
     for m in re.finditer(r"\d[\d,]*(?:\.\d+)?(?:-\d\d-\d\d)?", s):

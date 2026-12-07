@@ -1,0 +1,155 @@
+<marcxml:record xmlns:mets="http://www.loc.gov/METS/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:marcxml="http://www.loc.gov/MARC21/slim">
+  <marcxml:leader>02607cz  a2200397n  4500</marcxml:leader>
+  <marcxml:controlfield tag="001">n81133547</marcxml:controlfield>
+  <marcxml:controlfield tag="003">DLC</marcxml:controlfield>
+  <marcxml:controlfield tag="005">20250804231811.6</marcxml:controlfield>
+  <marcxml:controlfield tag="008">820108n| azannaabn          |a aaa      </marcxml:controlfield>
+  <marcxml:datafield tag="010" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">n  81133547 </marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="040" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">DLC</marcxml:subfield>
+    <marcxml:subfield code="b">eng</marcxml:subfield>
+    <marcxml:subfield code="e">rda</marcxml:subfield>
+    <marcxml:subfield code="c">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+    <marcxml:subfield code="d">IEN-Mu</marcxml:subfield>
+    <marcxml:subfield code="d">PPi-MA</marcxml:subfield>
+    <marcxml:subfield code="d">DLC</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="046" ind1=" " ind2=" ">
+    <marcxml:subfield code="k">1851</marcxml:subfield>
+    <marcxml:subfield code="2">edtf</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="100" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Grandes études de Paganini</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="380" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Concert etudes</marcxml:subfield>
+    <marcxml:subfield code="2">lcgft</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="382" ind1="0" ind2=" ">
+    <marcxml:subfield code="a">piano</marcxml:subfield>
+    <marcxml:subfield code="n">1</marcxml:subfield>
+    <marcxml:subfield code="s">1</marcxml:subfield>
+    <marcxml:subfield code="2">lcmpt</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="383" ind1=" " ind2=" ">
+    <marcxml:subfield code="c">S. 141</marcxml:subfield>
+    <marcxml:subfield code="d">Searle</marcxml:subfield>
+    <marcxml:subfield code="2">mlati</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="383" ind1=" " ind2=" ">
+    <marcxml:subfield code="c">R. 3b</marcxml:subfield>
+    <marcxml:subfield code="d">Raabe</marcxml:subfield>
+    <marcxml:subfield code="2">mlati</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="383" ind1=" " ind2=" ">
+    <marcxml:subfield code="c">LW A173</marcxml:subfield>
+    <marcxml:subfield code="d">Eckhardt</marcxml:subfield>
+    <marcxml:subfield code="2">mlati</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="w">nnaa</marcxml:subfield>
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Grandes études de Paganini,</marcxml:subfield>
+    <marcxml:subfield code="m">piano</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Etudes d'après Paganini</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Paganini variations</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Paganini studies</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Paganini etudes</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Bolʹshie éti︠u︡dy po Paganini</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Etudes de Paganini</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Grosse Etüden nach Paganini</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Grand etudes after Paganini</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="400" ind1="1" ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Paganini-Etüden</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="500" ind1="1" ind2=" ">
+    <marcxml:subfield code="w">r</marcxml:subfield>
+    <marcxml:subfield code="i">Based on (work):</marcxml:subfield>
+    <marcxml:subfield code="a">Paganini, Nicolò,</marcxml:subfield>
+    <marcxml:subfield code="d">1782-1840.</marcxml:subfield>
+    <marcxml:subfield code="t">Caprices,</marcxml:subfield>
+    <marcxml:subfield code="m">violin,</marcxml:subfield>
+    <marcxml:subfield code="n">M.S. 25</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="500" ind1="1" ind2=" ">
+    <marcxml:subfield code="w">r</marcxml:subfield>
+    <marcxml:subfield code="i">Based on (work):</marcxml:subfield>
+    <marcxml:subfield code="a">Paganini, Nicolò,</marcxml:subfield>
+    <marcxml:subfield code="d">1782-1840.</marcxml:subfield>
+    <marcxml:subfield code="t">Concertos,</marcxml:subfield>
+    <marcxml:subfield code="m">violin, orchestra,</marcxml:subfield>
+    <marcxml:subfield code="n">no. 2, op. 7,</marcxml:subfield>
+    <marcxml:subfield code="r">B minor.</marcxml:subfield>
+    <marcxml:subfield code="p">Rondò</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="500" ind1="1" ind2=" ">
+    <marcxml:subfield code="w">r</marcxml:subfield>
+    <marcxml:subfield code="i">Revision of (work):</marcxml:subfield>
+    <marcxml:subfield code="a">Liszt, Franz,</marcxml:subfield>
+    <marcxml:subfield code="d">1811-1886.</marcxml:subfield>
+    <marcxml:subfield code="t">Études d'exécution transcendante d'après Paganini</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Liszt, F. Etudes d'exécution transcendante d'après Paganini, 1966:</marcxml:subfield>
+    <marcxml:subfield code="b">t.p. (Grandes études de Paganini = Grosse Etüden nach Paganini = Grand etudes after Paganini)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Liszt, F. Complete Paganini etudes [SR] p1998:</marcxml:subfield>
+    <marcxml:subfield code="b">container (Grandes études de Paganini) insert (S141, 1851; Liszt wrote a set of 6 studies in 1838 and rewrote them in 1851)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Grove music online, July 2, 2004</marcxml:subfield>
+    <marcxml:subfield code="b">(under Liszt and the piano: the 6 "Paganini" studies were published as Etudes d'exécution d'après Paganini, rev. 1851 with their final title, Grandes études de Paganini; worklist: LW A173, Grandes études de Paganini, 1851; original title: Grandes études de Paganini transcendantes pour le piano)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Raabe</marcxml:subfield>
+    <marcxml:subfield code="b">(3b, Grandes études de Paganini, 1851)</marcxml:subfield>
+  </marcxml:datafield>
+  <marcxml:datafield tag="670" ind1=" " ind2=" ">
+    <marcxml:subfield code="a">Liszt, Franz. Transcendental, ℗2016:</marcxml:subfield>
+    <marcxml:subfield code="b">label (Grandes études de Paganini : S. 141) insert (based on themes from the 24 caprices for solo violin op. 1 and from the Violin concerto no. 2 op. 7 by Nicolò Paganini)</marcxml:subfield>
+  </marcxml:datafield>
+</marcxml:record>

@@ -50,7 +50,7 @@ More on these findings (how the reasons behind table 7 were checked, the merged 
 
 The papers and dataset pages quoted here are archived in `external/sources_2026-12-02_names/` (`manifest.csv` gives the URL, time and SHA-256 of each).
 
-Reference data: a local MusicBrainz snapshot (last replication 2026-11-04 00:22:23 UTC); IMSLP nationality categories fetched 2026-11-21; IMSLP period categories fetched 2026-11-22; Wikidata queried 2026-11-20 (used only as a robustness check).
+Reference data: a local MusicBrainz snapshot (last replication 2026-11-04); IMSLP nationality categories fetched 2026-11-21; IMSLP period categories fetched 2026-11-22; Wikidata queried 2026-11-20 (used only as a robustness check).
 
 **Licences.** This repository does not set licence terms for any of these datasets; see the original dataset for its licence. The folder `raw/` contains third-party data (copies or extracts of the lists above), and `out/` contains stored responses from IMSLP, Wikidata and other services.
 
