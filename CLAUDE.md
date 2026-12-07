@@ -676,6 +676,15 @@
 - **文件：** bias_birthyear_region_2026-12-07.py（538289ae；fetch、trial-report、analyse 三个子命令；analyse 不联网、拒绝覆盖已有输出），报告 out/bias_chapter/birthyear_region_2026-12-07.md（baf9b3c2，英文；报告里 6,719 个数字逐个在 CSV 里），长表 birthyear_region_2026-12-07.csv（7eab061e，3,440 行），birthyear_region_2026-12-07_not_grouped.csv（e4df4f1a）。核对：两种国籍来源的地区人数和 table15 相同（72 格），MB 出生年组和 table5 相同（60 格）。
 - **H：** external/sources_2026-12-06_talk/（manifest.csv caef05eb，scripts/fetch.py e8622b7d），三个网址各请求一次：OUP contact-us 403（Cloudflare 验证页，TDM 那一节没取到）；UN M49 200（真页面）；PMC3406211 200 但内容是 reCAPTCHA 页，不是文章。
 - **没做、要注意的：** 新脚本没有写进 docs/SCRIPTS.md（对外文件，本轮不改）；make_release.py 下次运行会把 external/sources_2026-12-06_talk/ 的 manifest 并进 sources_index.csv，除非先加进 SOURCES_NOT_INCLUDED（和 2026-12-02 的讲稿出处同样处理）。
+
+### Birth year by country, grouping and colours for one figure (2026-12-07, after commit ab6fa72)
+
+- **用途 A，讲稿的图。** 口径和 ab6fa72 完全相同（出生年取 IMSLP 作曲家页的存盘回应，读法照旧；50 年一组；两个国籍来源分开，IMSLP 国籍分类 1/n；9 个保留地区并进今天的国家，和 table2、图一致；地区用 region_map.csv）。不联网，不连数据库；没有改已有数据、配对、results/、release/、对外文件和 docs/SCRIPTS.md；没有建新冻结集。
+- **A：** 从国家级加总回地区级，和 ab6fa72 的长表（出生年来源 IMSLP 作曲家页）逐格比：792 行 × 4 列 3,168 格全部一致；欧洲以外的 O、E、O/E、区间等于五个地区之和，50 格一致；MB 国籍按国家的人数和 table2 的 composers_musicbrainz_only 一致（43 格）。
+- **C：** 单列的国家按 IMSLP 国籍分类定一次，两个国籍来源共用：Germany、France、United Kingdom、Italy、Poland、Austria、Russia、Spain、Czechia、United States、Brazil（11 个）；改用 MB 国籍会多 Belgium、少 Brazil（只报告，没用）。分组后 17 项；Asia、Africa、Oceania 没有单列国家，各一项写地区名。颜色：每个地区第一项用基色，往后在 CIELAB 里均匀变浅，"Other" 最浅；欧洲没有给基色，用深灰 #262626；相邻两档 CIE76 delta E 至少 6（欧洲 10 档最小 8.3）。分组长表每个名单每个出生年组按分数精确合计 100%，四舍五入后 99.98 到 100.02。
+- **D：** 五个欧洲以外地区各自按出生年组调整的 O/E 和 Ulm 区间。IMSLP 国籍分类下 GiantMIDI 作者作曲家表 拉美 0.49（0.39 到 0.60）、北美 0.84（0.75 到 0.94）；PBSCR 100 北美 0.29（0.06 到 0.81）、拉美 0.10（0.00 到 0.90）；MAESTRO 各地区 E 都小于 5。MB 国籍下基准没有非洲作曲家，E = 0。
+- **文件：** bias_birthyear_country_2026-12-07.py（53bba0a2；导入 ab6fa72 的脚本取读法和连接，开头核对 9 个输入指纹，拒绝覆盖输出）；报告 out/bias_chapter/birthyear_country_2026-12-07.md（a61520b2，英文；437 个数字都在 CSV 里）；_countries.csv（310aa8cf，1,218 行）、_groups.csv（882a73e2，2,040 行）、_colors.csv（e169a748，17 行）、_summary.csv（3b08161e；核对、单列国家的占比、颜色差、D 的比值，作者只要了三个 CSV，第四个是为了让报告里的数都有出处）。
+- **没做：** 新脚本没写进 docs/SCRIPTS.md（对外文件）。
 ---
 
 ## 1. 项目目标
